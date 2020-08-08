@@ -1,4 +1,6 @@
 # Development environment
+.vscode/
+.idea/
 node_modules/
 
 # Build output
