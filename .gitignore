@@ -1,0 +1,5 @@
+# Development environment
+node_modules/
+
+# Build output
+build/
