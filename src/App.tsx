@@ -1,9 +1,75 @@
 import * as React from "react";
 import * as ReactDOM from "react-dom";
+import UILoginWindow from "./ui/auth/UILoginWindow";
+import AuthorizationManager from "./auth/AuthorizationManager";
 
-class RedWarn { 
-    
-    render() {
+// Haven't decided what to do with this yet.
+/**
+*  The properties interface used by the {@link RedWarn} component.
+**/
+// eslint-disable-next-line @typescript-eslint/no-empty-interface
+interface IRWProps {}
+
+/**
+ * The state interface used by the {@link RedWarn} component.
+ **/
+interface IRWState {
+
+    activeWindow : JSX.Element;
+
+}
+
+/**
+ * The properties interface used by RedWarn windows. This allows windows the opportunity to
+ * grab properties from the main RedWarn "app".
+ **/
+export interface IRWWindowProps {
+
+    rw : RedWarn;
+
+}
+
+/**
+ * The main RedWarn class. This class represents the entire RedWarn app as a
+ * whole, and manages renders to the browser screen.
+ **/
+class RedWarn extends React.Component<IRWProps, IRWState> {
+
+    constructor(props : any, context : any) {
+        super(props, context);
+
+        this.state = {
+            activeWindow: this.determineFirstWindow()
+            // activeWindow: <p theme={{textAlign: "center"}} onClick={() => {
+            //     console.log(this);
+            //     this.setState({
+            //         activeWindow: <p theme={{textAlign: "center"}}>You clicked me!</p>
+            //     });
+            // }}>Nothing yet.</p>
+        };
+    }
+
+    /**
+     * Determines the first window that RedWarn will show the user. If the user is already
+     * authorized (a.k.a. they have logged in with their Wikipedia account), then they should
+     * be automatically forwarded to the patrol screen.
+     *
+     * @returns The first window to show the user (a JSX Element).
+     **/
+    determineFirstWindow() : JSX.Element {
+        const authorizationManager = new AuthorizationManager();
+        if (!authorizationManager.isAuthorized())
+            return <UILoginWindow rw={this} />;
+        else
+            return <p>Authorized.</p>;
+    }
+
+    // Application components.
+
+    /**
+     * Renders the current active element.
+     **/
+    public render() : JSX.Element {
         // Planned actions:
         // 1. Load/generate user settings
         // 2. Download required cached materials
@@ -11,17 +77,18 @@ class RedWarn {
         // 4. Render!
         //
         // Loading screen will be removed after render (see below).
-        return <p style={{"textAlign": "center"}}>Nothing yet.</p>;
+
+        return this.state.activeWindow;
     }
-    
+
 }
 
 (async () => {
-    const App = new RedWarn();
-    ReactDOM.render(App.render(), document.getElementById("main"));
-    
-    await new Promise((r) => { setTimeout(r, 1000 )});
-    
+    ReactDOM.render(
+        <RedWarn/>,
+        document.getElementById("app")
+    );
+
     document.getElementById("loading").addEventListener("transitionend", function () {
         this.parentElement.removeChild(this);
     });

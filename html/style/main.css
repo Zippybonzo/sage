@@ -1,6 +1,4 @@
 #loading {
-    display: block;
-
     position: fixed;
     top: 0;
     bottom: 0;
@@ -31,13 +29,6 @@
     width: auto;
 }
 
-/* Temporary while I haven't thought of a good animation. */
-
-@keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-#loading img {
-    animation: spin 5s linear infinite;
+#loading h4 {
+    font-weight: normal;
 }

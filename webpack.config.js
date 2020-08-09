@@ -1,6 +1,7 @@
-var path = require("path");
+/* eslint-disable */
+const path = require("path");
 
-var config = {
+const config = {
     mode: "development",
     entry: ["./src/App.tsx"],
     output: {
@@ -14,15 +15,17 @@ var config = {
         rules: [
             {
                 test: /\.tsx?$/,
-                use: [
-                    {loader: "ts-loader"}
-                ],
+                use: ["ts-loader"],
                 include: [
                     path.resolve(__dirname, "src")
                 ],
                 exclude: [
                     path.resolve(__dirname, "node_modules")
                 ]
+            },
+            {
+                test: /\.css$/,
+                use: ["style-loader", "css-loader"]
             }
         ]
     }

@@ -23,6 +23,9 @@
 
 ## Additional Notes
 
-Every time you make a change, you'll have to rebuild the bundle using the same command you used in step 3.
-
-As of 8 August, there is no feature that requires you to run `html/index.html` in a web server, but if you want to do that, then you're free to do so.
+* Every time you make a change, you'll have to rebuild the bundle using the same command you used in step 3.
+* As of 8 August, there is no feature that requires you to run `html/index.html` in a web server, but if you want to do that, then you're free to do so.
+* The `html/` folder has a few static files, and while you might have the urge to get rid of them since we can instead just make a purely-React file, we do have to consider that it works as a polyfill if:
+    * The user does not have a fast internet connection and cannot quickly load the RedWarn React script.
+    * The user has JavaScript disabled.
+    * The user's connection drops while loading the RedWarn React script.
