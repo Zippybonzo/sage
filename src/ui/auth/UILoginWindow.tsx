@@ -3,11 +3,11 @@ import DialogTitle from "@material-ui/core/DialogTitle";
 import Dialog from "@material-ui/core/Dialog";
 import DialogContent from "@material-ui/core/DialogContent";
 import DialogContentText from "@material-ui/core/DialogContentText";
-import RWLogo from "../components/RWLogo";
+import {RWWordmarkAuto} from "../components/RWLogo";
 import {IRWWindowProps} from "../../App";
+import Button from "@material-ui/core/Button";
 
 import "../style/login.css";
-import Button from "@material-ui/core/Button";
 
 /**
  * The UILoginWindow is a RedWarn window with a login button that leads to an OAuth verification page,
@@ -25,7 +25,7 @@ export default class UILoginWindow extends React.Component<IRWWindowProps> {
             PaperProps={{style: {padding: "64px 0"}}}
             maxWidth={"xs"}>
             <DialogTitle style={{textAlign: "center"}}>
-                <RWLogo/>
+                <RWWordmarkAuto />
             </DialogTitle>
             <DialogContent className={"rw-login-content"}>
                 <DialogContentText>Hello, and welcome to RedWarn!</DialogContentText>

@@ -2,11 +2,14 @@ import * as React from "react";
 import * as ReactDOM from "react-dom";
 import UILoginWindow from "./ui/auth/UILoginWindow";
 import AuthorizationManager from "./auth/AuthorizationManager";
+import UIPatrolWindow from "./ui/auth/UIPatrolWindow";
+import {ThemeProvider} from "@material-ui/core/styles";
+import Theme, {DefaultTheme, getTheme} from "./ui/Themes";
 
-// Haven't decided what to do with this yet.
+// Interfaces
 /**
-*  The properties interface used by the {@link RedWarn} component.
-**/
+ *  The properties interface used by the {@link RedWarn} component.
+ **/
 // eslint-disable-next-line @typescript-eslint/no-empty-interface
 interface IRWProps {}
 
@@ -15,6 +18,7 @@ interface IRWProps {}
  **/
 interface IRWState {
 
+    theme : Theme;
     activeWindow : JSX.Element;
 
 }
@@ -25,9 +29,25 @@ interface IRWState {
  **/
 export interface IRWWindowProps {
 
+    className? : string;
     rw : RedWarn;
 
 }
+
+/**
+ * RedWarn context.
+ **/
+export interface IRedWarnContext {
+
+    rw : RedWarn;
+
+}
+
+// RedWarn main class
+
+const RedWarnContext = React.createContext(({
+    rw: null
+} as IRedWarnContext));
 
 /**
  * The main RedWarn class. This class represents the entire RedWarn app as a
@@ -39,13 +59,8 @@ class RedWarn extends React.Component<IRWProps, IRWState> {
         super(props, context);
 
         this.state = {
+            theme: DefaultTheme,
             activeWindow: this.determineFirstWindow()
-            // activeWindow: <p theme={{textAlign: "center"}} onClick={() => {
-            //     console.log(this);
-            //     this.setState({
-            //         activeWindow: <p theme={{textAlign: "center"}}>You clicked me!</p>
-            //     });
-            // }}>Nothing yet.</p>
         };
     }
 
@@ -61,7 +76,7 @@ class RedWarn extends React.Component<IRWProps, IRWState> {
         if (!authorizationManager.isAuthorized())
             return <UILoginWindow rw={this} />;
         else
-            return <p>Authorized.</p>;
+            return <UIPatrolWindow rw={this} />;
     }
 
     // Application components.
@@ -77,8 +92,13 @@ class RedWarn extends React.Component<IRWProps, IRWState> {
         // 4. Render!
         //
         // Loading screen will be removed after render (see below).
-
-        return this.state.activeWindow;
+        return <ThemeProvider theme={getTheme(this.state.theme)}>
+            <RedWarnContext.Provider value={({
+                rw: this
+            } as IRedWarnContext)}>
+                {this.state.activeWindow}
+            </RedWarnContext.Provider>
+        </ThemeProvider>;
     }
 
 }
