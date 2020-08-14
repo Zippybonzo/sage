@@ -4,6 +4,7 @@
     "description": "The recent edits patrol and warning tool (abbreviated as RedWarn) is a Wikipedia patrol and counter-vandalism tool, designed to be a user-friendly way to perform common moderation tasks.",
     "main": "index.js",
     "scripts": {
+        "build": "webpack",
         "bundle": "webpack"
     },
     "repository": {
