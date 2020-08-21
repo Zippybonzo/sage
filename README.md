@@ -3,6 +3,8 @@ RedWarn's core app - made with Typescript and React.
 
 The [**R**ecent **Ed**its Patrol and **Warn**ing Tool](https://en.wikipedia.org/wiki/WP:RedWarn) (abbreviated as RedWarn) is a [Wikipedia](https://en.wikipedia.org/wiki/) [patrol](https://en.wikipedia.org/wiki/WP:RCP) and [counter-vandalism](https://en.wikipedia.org/wiki/WP:VD) tool, designed to be a user-friendly way to perform common moderation tasks.
 
+This repository contains both frontend and backend. You can find them in their respective folders (`frontend`, and `backend`).
+
 ## Contributors
 RedWarn is primarily maintained and developed by the RedWarn contributors.
 

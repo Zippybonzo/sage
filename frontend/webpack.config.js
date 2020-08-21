@@ -1,8 +1,8 @@
 /* eslint-disable */
 const path = require("path");
 
-const config = {
-    mode: "development",
+module.exports = {
+    mode: process.env.NODE_ENV === "production" ? "production" : "development",
     entry: ["./src/App.tsx"],
     output: {
         path: path.resolve(__dirname, "build"),
@@ -30,5 +30,3 @@ const config = {
         ]
     }
 };
-
-module.exports = config;

@@ -1,0 +1,15 @@
+{
+    "compilerOptions": {
+        "composite": true,
+        "noImplicitAny": true,
+        "module": "CommonJS",
+        "target": "ES6",
+        "outDir": "./build/"
+    },
+    "include": [
+        "./src/**/*"
+    ],
+    "exclude": [
+        "../node_modules"
+    ]
+}

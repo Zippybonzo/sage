@@ -1,0 +1,16 @@
+{
+    "compilerOptions": {
+        "composite": true,
+        "noImplicitAny": true,
+        "module": "CommonJS",
+        "target": "es6",
+        "jsx": "react",
+        "outDir": "./build"
+    },
+    "include": [
+        "./src/**/*"
+    ],
+    "exclude": [
+        "../node_modules"
+    ]
+}

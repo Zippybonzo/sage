@@ -1,14 +1,12 @@
 {
     "compilerOptions": {
-        "noImplicitAny": true,
-        "module": "CommonJS",
-        "target": "es6",
-        "jsx": "react"
+        // Needed for project references.
+        "composite": true,
+        "declaration": true,
+        "strict": true
     },
-    "include": [
-        "./src/**/*"
-    ],
-    "exclude": [
-        "./node_modules"
+    "references": [
+        { "path":  "./frontend/" },
+        { "path":  "./backend/" }
     ]
 }
