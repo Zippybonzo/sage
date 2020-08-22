@@ -171,7 +171,11 @@ module.exports = (async () => {
             ""
         ].join("\n")
     );
-    const rwStaticJsPath = path.resolve(topDir, "static", "scripts", `redwarn-v${rwIdentifier}.js`);
+    const rwStaticScripts = path.resolve(topDir, "static", "scripts");
+    if (!fs.existsSync(rwStaticScripts))
+        fs.mkdirSync(rwStaticScripts);
+
+    const rwStaticJsPath = path.resolve(rwStaticScripts, `redwarn-v${rwIdentifier}.js`);
     fs.writeFileSync(rwStaticJsPath,
         Buffer.concat([rwJsHeader, fs.readFileSync(
             path.resolve(srcDir, "build", "redwarn.js")
@@ -195,7 +199,6 @@ module.exports = (async () => {
     // This is performed after creating the file so if anyone reloads so we can
     // avoid the infinitesimal chance that someone would load RedWarn while the
     // old RedWarn had just been deleted.
-    const rwStaticScripts = path.resolve(topDir, "static", "scripts");
     fs.readdirSync(rwStaticScripts).forEach(v => {
         if (v !== `redwarn-v${rwIdentifier}.js`
             && /redwarn-v[0-9.dp]+?-[a-f0-9]+?.js/.test(v))
