@@ -5,7 +5,7 @@ const { exec } = require("child_process");
 const path = require("path");
 const fs = require("fs");
 
-(async () => {
+module.exports = (async () => {
     const begin = Date.now();
 
     const srcDir = (() => {
@@ -20,7 +20,6 @@ const fs = require("fs");
                 && fs.existsSync(path.join(src, "package-lock.json"))
                 && fs.existsSync(path.join(src, "tsconfig.json"))
                 && fs.existsSync(path.join(src, "webpack.config.js"))
-                && fs.existsSync(path.join(src, "static"))
             ) {
                 ok = true;
                 break;
@@ -36,6 +35,9 @@ const fs = require("fs");
 
         return src;
     })();
+    const topDir = path.resolve(srcDir, "..");
+    const commonsDir = path.resolve(topDir, "common");
+
 
     const runProcess = async (command, options, runOptions = {
         silent: false
@@ -50,19 +52,23 @@ const fs = require("fs");
         let stdout = Buffer.alloc(0);
         let stderr = Buffer.alloc(0);
 
+        // noinspection JSUnresolvedFunction
         proc.stdout.on("data", function (d) {
             const data = typeof d === "string" ? Buffer.from(d) : d;
 
             if (!runOptions.silent)
+                // noinspection JSUnresolvedFunction
                 process.stdout.write(d);
 
             stdout = Buffer.concat([stdout, data]);
         });
 
+        // noinspection JSUnresolvedFunction
         proc.stderr.on("data", function (d) {
             const data = typeof d === "string" ? Buffer.from(d) : d;
 
             if (!runOptions.silent)
+                // noinspection JSUnresolvedFunction
                 process.stderr.write(d);
 
             stderr = Buffer.concat([stderr, data]);
@@ -83,37 +89,23 @@ const fs = require("fs");
         };
     };
 
-    const browseDir = (dir, filter) => {
-        const paths = [];
-        fs.readdirSync(path.resolve(dir)).forEach(v => {
-            if (fs.statSync(path.resolve(dir, v)).isFile())
-                paths.push(v);
-            else
-                browseDir(path.resolve(dir, v)).forEach(f => {
-                    paths.push(path.join(v, `${f}`));
-                });
-        });
-        if (typeof filter === "function")
-            return paths.filter(filter);
-        else
-            return paths;
-    };
-
     // Introduction
-    console.log();
-    console.log(" ---- RedWarn Build Script ---- ");
-    console.log("         (for frontend)         ");
-    console.log(" ------------------------------ ");
-    console.log();
+    if (require.main === module) {
+        console.log();
+        console.log(" ---- RedWarn Build Script ---- ");
+        console.log("         (for frontend)         ");
+        console.log(" ------------------------------ ");
+        console.log();
+    }
 
     // Determine RedWarn version
-    const rwVersion = (/RW_VERSION\s?=\s?"(.*)";/g
-        .exec(fs.readFileSync(path.resolve(srcDir, "src", "Constants.ts")).toString("utf-8")))[1];
+    const rwVersion = (/RW_FRONTEND_VERSION\s?=\s?"(.*)";/g
+        .exec(fs.readFileSync(path.resolve(commonsDir, "src", "Constants.ts")).toString("utf-8")))[1];
 
     // Determine git commit
     const gitHash = (await runProcess("git rev-parse HEAD", {}, {
         silent: true
-    })).stdout.toString("utf-8");
+    })).stdout.toString("utf-8").trim();
 
     const rwIdentifier = `${rwVersion}${
         process.env.NODE_ENV === "production" ? "p" : "d"
@@ -145,69 +137,18 @@ const fs = require("fs");
         console.log("Dependencies all OK.");
     }
 
-    // Recheck sums
-    console.log("Scanning for file changes...");
-    let changed = false;
-    const hashes = {};
-    const oldHashes = {};
-    if (fs.existsSync(path.resolve(srcDir, "build", ".hashes"))) {
-        fs.readFileSync(path.resolve(srcDir, "build", ".hashes"))
-            .toString("utf-8")
-            .split("\n")
-            .map(v => {
-                const x = v.split(":");
-                oldHashes[x[0]] = x[1];
-            });
-    } else {
-        changed = true;
-    }
-
-    const files = browseDir(path.resolve(srcDir, "src"), f => /(?!\.d\.ts).(tsx?|css)$/.test(f));
-    for (const file of files) {
-        hashes[file] = require("crypto").createHash("md5").update(
-            fs.readFileSync(path.resolve(srcDir, "src", file)).toString("utf-8")
-        ).digest("hex");
-    }
-    for (const file in oldHashes) {
-        if (hashes[file] === undefined) {
-            changed = true;
-            break;
-        } else if (hashes[file] !== oldHashes[file]) {
-            changed = true;
-            break;
-        }
-    }
-    if (!changed) {
-        for (const file in hashes) {
-            if (oldHashes[file] === undefined) {
-                changed = true;
-                break;
-            }
-        }
-    }
-    fs.writeFileSync(
-        path.resolve(srcDir, "build", ".hashes"),
-        Object.entries(hashes)
-            .map(([k, v]) => `${k}:${v}`)
-            .join("\n")
-    );
-
     // Webpack
-    if (changed) {
-        console.log("(Web)packing things up...");
+    console.log("(Web)packing things up...");
 
-        const wpPackCode = (await runProcess("npm run webpack")).code;
+    const wpPackCode = (await runProcess("npm run webpack")).code;
 
-        if (wpPackCode !== 0) {
-            console.error(`Webpack finished with code: \`${wpPackCode}\`.`);
-            console.error("Something bad must have happened. Please fix the issue before rebuilding.");
+    if (wpPackCode !== 0) {
+        console.error(`Webpack finished with code: \`${wpPackCode}\`.`);
+        console.error("Something bad must have happened. Please fix the issue before rebuilding.");
 
-            process.exit();
-        } else {
-            console.log("Webpack finished successfully.");
-        }
+        process.exit();
     } else {
-        console.log("Didn't find any source changes, so skipping webpack build.");
+        console.log("Webpack finished successfully.");
     }
 
     console.log();
@@ -221,6 +162,8 @@ const fs = require("fs");
             " * ",
             " * RedWarn - the modern counter-vandalism tool for Wikipedians.",
             " * ",
+            ` * rw-version = ${rwIdentifier}`,
+            " * ",
             " * (c) 2020 The RedWarn contributors. Lead by Ed. E (ed6767wiki@gmail.com)",
             " * Licensed under the Apache License 2.0 - read more at https://gitlab.com/redwarn",
             " * ",
@@ -228,7 +171,7 @@ const fs = require("fs");
             ""
         ].join("\n")
     );
-    const rwStaticJsPath = path.resolve(srcDir, "static", "scripts", `redwarn-v${rwIdentifier}.js`);
+    const rwStaticJsPath = path.resolve(topDir, "static", "scripts", `redwarn-v${rwIdentifier}.js`);
     fs.writeFileSync(rwStaticJsPath,
         Buffer.concat([rwJsHeader, fs.readFileSync(
             path.resolve(srcDir, "build", "redwarn.js")
@@ -237,13 +180,13 @@ const fs = require("fs");
     );
 
     // Swap out RedWarn file in static.
-    const rwMainHTMLPath = path.resolve(srcDir, "static", "index.html");
+    const rwMainHTMLPath = path.resolve(topDir, "static", "index.html");
     fs.writeFileSync(rwMainHTMLPath,
         fs.readFileSync(rwMainHTMLPath)
             .toString("utf-8")
             .replace(
-                /(script\sid="redwarn-script"\ssrc=").+(")/,
-                `$1scripts/redwarn-v${rwIdentifier}.js$2`
+                /(script\sid="redwarn-script"\ssrc=").*?("\sdata-rw-commit=").*?(")/,
+                `$1scripts/redwarn-v${rwIdentifier}.js$2${gitHash}$3`
             )
     );
 
@@ -252,15 +195,17 @@ const fs = require("fs");
     // This is performed after creating the file so if anyone reloads so we can
     // avoid the infinitesimal chance that someone would load RedWarn while the
     // old RedWarn had just been deleted.
-    const rwStaticScripts = path.resolve(srcDir, "static", "scripts");
+    const rwStaticScripts = path.resolve(topDir, "static", "scripts");
     fs.readdirSync(rwStaticScripts).forEach(v => {
         if (v !== `redwarn-v${rwIdentifier}.js`
             && /redwarn-v[0-9.dp]+?-[a-f0-9]+?.js/.test(v))
             fs.unlinkSync(path.resolve(rwStaticScripts, v));
     });
 
-    for (let i = 0; i < 10; i++) console.log();
+    if (require.main === module) {
+        for (let i = 0; i < 10; i++) console.log();
 
-    console.log(`Build successfully completed after ${(Date.now() - begin) / 1000}s.`);
-    console.log("Happy patrolling! ~~~~");
+        console.log(`Build successfully completed after ${(Date.now() - begin) / 1000}s.`);
+        console.log("Happy patrolling! ~~~~");
+    }
 })();

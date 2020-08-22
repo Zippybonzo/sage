@@ -7,3 +7,5 @@ node_modules/
 # Build output
 build/
 */build/
+tsconfig.tsbuildinfo
+static/scripts/redwarn-v*.js

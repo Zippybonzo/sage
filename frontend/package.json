@@ -1,31 +1,24 @@
 {
-    "name": "redwarn",
+    "name": "redwarn-frontend",
     "version": "0.1.0",
-    "description": "The recent edits patrol and warning tool (abbreviated as RedWarn) is a Wikipedia patrol and counter-vandalism tool, designed to be a user-friendly way to perform common moderation tasks.",
-    "main": "index.js",
+    "description": "The frontend for RedWarn (recent edits patrol and warning tool), a Wikipedia patrol and counter-vandalism tool, designed to be a user-friendly way to perform common moderation tasks.",
+    "main": "src/App.js",
     "scripts": {
-        "build": "webpack",
+        "build": "node scripts/build.js",
         "webpack": "webpack"
     },
     "repository": {
         "type": "git",
-        "url": "git@gitlab.com:redwarn/redwarn"
+        "url": "git+https://gitlab.com/redwarn/redwarn.git"
     },
     "author": "The RedWarn contributors",
     "license": "Apache-2.0",
     "devDependencies": {
         "@typescript-eslint/eslint-plugin": "^3.8.0",
         "@typescript-eslint/parser": "^3.8.0",
-        "css-loader": "^4.2.1",
-        "eslint": "^7.6.0",
+        "eslint": "^7.7.0",
         "eslint-plugin-react": "^7.20.5",
-        "eslint-plugin-react-hooks": "^4.0.8",
-        "file-loader": "^6.0.0",
-        "raw-loader": "^4.0.1",
-        "style-loader": "^1.2.1",
-        "ts-loader": "^8.0.2",
-        "typescript": "^3.9.7",
-        "webpack-cli": "^3.3.12"
+        "eslint-plugin-react-hooks": "^4.0.8"
     },
     "dependencies": {
         "@material-ui/core": "^4.11.0",
@@ -35,6 +28,13 @@
         "@types/react-dom": "^16.9.8",
         "react": "^16.13.1",
         "react-dom": "^16.13.1",
-        "webpack": "^4.44.1"
+        "webpack": "^4.44.1",
+        "css-loader": "^4.2.1",
+        "file-loader": "^6.0.0",
+        "raw-loader": "^4.0.1",
+        "style-loader": "^1.2.1",
+        "ts-loader": "^8.0.2",
+        "typescript": "^3.9.7",
+        "webpack-cli": "^3.3.12"
     }
 }

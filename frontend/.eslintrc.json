@@ -3,7 +3,8 @@
     "env": {
         "commonjs": true,
         "es6": true,
-        "node": false
+        "node": false,
+        "browser": true
     },
     "plugins": [
         "react-hooks"
