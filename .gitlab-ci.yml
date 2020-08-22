@@ -1,0 +1,20 @@
+image: alpine
+
+before_script:
+  - docker info
+
+stages:
+  - build
+  - test
+  - deploy
+
+build_image:
+  stage: build
+  script:
+    - "docker build -t redwarn ."
+
+deploy_to_prod:
+  stage: deploy
+  script:
+    - "docker stop redwarn-production || true && docker rm redwarn-production || true"
+    - "docker run -p 45990:45990 --detach --name redwarn-production redwarn"
