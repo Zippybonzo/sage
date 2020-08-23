@@ -1,4 +1,4 @@
-image: alpine
+image: docker:dind
 
 before_script:
   - docker info
@@ -14,6 +14,10 @@ build_image:
     - "docker build -t redwarn ."
 
 deploy_to_prod:
+  only:
+    refs:
+      - tags
+      - master
   stage: deploy
   script:
     - "docker stop redwarn-production || true && docker rm redwarn-production || true"
