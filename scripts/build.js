@@ -8,40 +8,27 @@ const fs = require("fs");
 (async () => {
     const begin = Date.now();
 
-    const srcDir = (() => {
+    const rootDir = (() => {
         const root = path.resolve("/");
-        let src = path.resolve(__dirname);
+        let currentPath = path.resolve(__dirname);
 
-        let ok = false;
-        do {
-            if (
-                fs.existsSync(path.join(src, "common"))
-                && fs.existsSync(path.join(src, "static"))
-                && fs.existsSync(path.join(src, "backend"))
-                && fs.existsSync(path.join(src, "frontend"))
-            ) {
-                ok = true;
-                break;
-            } else {
-                src = path.resolve(src, "..");
-            }
-        } while (src !== root);
-
-        if (!ok) {
-            console.error("Looks like we couldn't find the root folder. Is the script in the right place?");
-            process.exit(124);
+        while (!fs.existsSync(path.join(currentPath, ".redwarn-anchor"))) {
+            if (currentPath === root)
+                return null;
+            else
+                currentPath = path.resolve(currentPath, "..");
         }
 
-        return src;
+        return currentPath;
     })();
-    const commonsDir = path.join(srcDir, "common");
+    const commonsDir = path.join(rootDir, "common");
 
     const runProcess = async (command, options, runOptions = {
         silent: false
     }) => {
         if (!runOptions.silent) console.log("-".repeat(60));
         const proc = exec(command, {
-            cwd: srcDir,
+            cwd: rootDir,
             windowsHide: true,
             ...options
         });
@@ -95,10 +82,11 @@ const fs = require("fs");
     console.log();
 
     // Determine RedWarn version
+    const rwConstants = fs.readFileSync(path.resolve(commonsDir, "src", "Constants.ts")).toString("utf-8");
     const rwbVersion = (/RW_BACKEND_VERSION\s?=\s?"(.*)";/g
-        .exec(fs.readFileSync(path.resolve(commonsDir, "src", "Constants.ts")).toString("utf-8")))[1];
+        .exec(rwConstants))[1];
     const rwfVersion = (/RW_FRONTEND_VERSION\s?=\s?"(.*)";/g
-        .exec(fs.readFileSync(path.resolve(commonsDir, "src", "Constants.ts")).toString("utf-8")))[1];
+        .exec(rwConstants))[1];
 
     // Determine git commit
     const gitHash = (await runProcess("git rev-parse HEAD", {}, {
@@ -116,6 +104,15 @@ const fs = require("fs");
     console.log(`RedWarn (Frontend) v${rwfIdentifier}`);
     console.log(`RedWarn (Backend) v${rwbIdentifier}`);
     console.log();
+
+    console.log("Updating constants...")
+    console.log();
+
+    fs.writeFileSync(
+        path.resolve(commonsDir, "src", "Constants.ts"),
+        rwConstants
+            .replace(/(RW_GIT_HASH\s?=\s?").+?(")/g, `$1${gitHash}$2`)
+    );
 
     console.log("Executing frontend build script...");
     console.log("=".repeat(60));

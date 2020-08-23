@@ -12,6 +12,18 @@ stages:
   - deploy
 
 build_image:
+  except:
+    - tags
+    - master
+  stage: build
+  script:
+    - "docker build -t redwarn-test-img ."
+    - "docker image rm redwarn-test-img"
+
+build_image_prod:
+  only:
+    - tags
+    - master
   stage: build
   script:
     - "docker build -t redwarn ."

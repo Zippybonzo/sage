@@ -8,35 +8,21 @@ const fs = require("fs");
 module.exports = (async () => {
     const begin = Date.now();
 
-    const srcDir = (() => {
+    const rootDir = (() => {
         const root = path.resolve("/");
-        let src = path.resolve(__dirname);
+        let currentPath = path.resolve(__dirname);
 
-        let ok = false;
-        do {
-            if (
-                fs.existsSync(path.join(src, "src"))
-                && fs.existsSync(path.join(src, "package.json"))
-                && fs.existsSync(path.join(src, "package-lock.json"))
-                && fs.existsSync(path.join(src, "tsconfig.json"))
-                && fs.existsSync(path.join(src, "webpack.config.js"))
-            ) {
-                ok = true;
-                break;
-            } else {
-                src = path.resolve(src, "..");
-            }
-        } while (src !== root);
-
-        if (!ok) {
-            console.error("Looks like we couldn't find the frontend. Is the script in the right place?");
-            process.exit(124);
+        while (!fs.existsSync(path.join(currentPath, ".redwarn-anchor"))) {
+            if (currentPath === root)
+                return null;
+            else
+                currentPath = path.resolve(currentPath, "..");
         }
 
-        return src;
+        return currentPath;
     })();
-    const topDir = path.resolve(srcDir, "..");
-    const commonsDir = path.resolve(topDir, "common");
+    const srcDir = path.resolve(rootDir, "frontend");
+    const commonsDir = path.resolve(rootDir, "common");
 
 
     const runProcess = async (command, options, runOptions = {
@@ -171,7 +157,7 @@ module.exports = (async () => {
             ""
         ].join("\n")
     );
-    const rwStaticScripts = path.resolve(topDir, "static", "scripts");
+    const rwStaticScripts = path.resolve(rootDir, "static", "scripts");
     if (!fs.existsSync(rwStaticScripts))
         fs.mkdirSync(rwStaticScripts);
 
@@ -184,7 +170,7 @@ module.exports = (async () => {
     );
 
     // Swap out RedWarn file in static.
-    const rwMainHTMLPath = path.resolve(topDir, "static", "index.html");
+    const rwMainHTMLPath = path.resolve(rootDir, "static", "index.html");
     fs.writeFileSync(rwMainHTMLPath,
         fs.readFileSync(rwMainHTMLPath)
             .toString("utf-8")

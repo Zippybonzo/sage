@@ -39,6 +39,7 @@ RedWarn's build scripts are written in JavaScript for maximum cross-platform com
     * The user does not have a fast internet connection and cannot quickly load the RedWarn React script.
     * The user has JavaScript disabled.
     * The user's connection drops while loading the RedWarn React script.
+* The scripts were made without Docker in mind, which means users who don't want to use Docker can just run everything as is (but that's not recommended, of course).
     
 ## Directory Tree
 An explainer of files and directories.

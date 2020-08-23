@@ -8,33 +8,21 @@ const fs = require("fs");
 module.exports = (async () => {
     const begin = Date.now();
 
-    const srcDir = (() => {
+    const rootDir = (() => {
         const root = path.resolve("/");
-        let src = path.resolve(__dirname);
+        let currentPath = path.resolve(__dirname);
 
-        let ok = false;
-        do {
-            if (
-                fs.existsSync(path.join(src, "src"))
-                && fs.existsSync(path.join(src, "package.json"))
-                && fs.existsSync(path.join(src, "package-lock.json"))
-                && fs.existsSync(path.join(src, "tsconfig.json"))
-            ) {
-                ok = true;
-                break;
-            } else {
-                src = path.resolve(src, "..");
-            }
-        } while (src !== root);
-
-        if (!ok) {
-            console.error("Looks like we couldn't find the backend. Is the script in the right place?");
-            process.exit(124);
+        while (!fs.existsSync(path.join(currentPath, ".redwarn-anchor"))) {
+            if (currentPath === root)
+                return null;
+            else
+                currentPath = path.resolve(currentPath, "..");
         }
 
-        return src;
+        return currentPath;
     })();
-    const commonsDir = path.resolve(srcDir, "..", "common");
+    const srcDir = path.resolve(rootDir, "backend");
+    const commonsDir = path.resolve(rootDir, "common");
 
     const runProcess = async (command, options, runOptions = {
         silent: false
