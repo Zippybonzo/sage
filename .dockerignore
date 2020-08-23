@@ -7,5 +7,6 @@ desktop.ini
 
 .vscode/
 .idea/
+.run/
 
 static/scripts/redwarn-v*.js

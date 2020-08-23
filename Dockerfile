@@ -19,8 +19,11 @@ COPY . /app
 RUN cd /app && node scripts/build.js
 
 # Expose RedWarn port
+ENV PORT 45990
 EXPOSE 45990
 
 # Start command
 WORKDIR /app/backend
+
+ENV TZ utc
 CMD [ "npm", "start" ]
