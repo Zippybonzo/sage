@@ -1,3 +1,15 @@
+a {
+    color: var(--rw-primary-main)
+}
+
+a:focus {
+    color: var(--rw-primary-light)
+}
+
+a:visited {
+    color: var(--rw-primary-dark)
+}
+
 .body {
     overflow: hidden;
 }

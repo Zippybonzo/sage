@@ -1,8 +1,9 @@
 import * as React from "react";
 import Paper from "@material-ui/core/Paper";
 import {UIPatrolContext} from "./Contexts";
-import {Typography} from "@material-ui/core";
+import {Typography, Chip} from "@material-ui/core";
 import {RecentChangesPatrolEntry} from "../../patrol/RecentChangesPatrolManager";
+import Avatar from "@material-ui/core/Avatar";
 
 /**
  * The review and reversion panel for the {@link UIPatrolBody}.
@@ -65,27 +66,29 @@ export class UIPatrolReviewRevisionPanel extends React.Component {
                 <Typography
                     noWrap={true}
                     className={"rw-patrol-review-rev-pagetitle"}
-                    variant={"h3"}>
+                    variant={"h4"}>
                     {activeEntry.page}
                 </Typography>
 
                 <Typography
-                    className={"rw-patrol-review-rev-editinfo"}
+                    className={
+                        [...entryBytesClasses, "rw-patrol-review-rev-editinfo"].join(" ")
+                    }
                     variant={"caption"}>
-                    <span className={
-                        entryBytesClasses.join(" ")
-                    }>
-                        {Math.abs(activeEntry.bytes).toLocaleString()} bytes {
-                            (Math.sign(activeEntry.bytes) === -1 ?
-                                "removed" : "added")
-                        }
-                    </span>
-                        |
-                    <span className={"rw-patrol-review-rev-editor"}>
-                        <span><a href={"#"}>{activeEntry.editor.username}</a></span>
-                        <span>(<a href={"#"}>talk</a> • <a href={"#"}>contribs</a>)</span>
-                    </span>
+                    {Math.abs(activeEntry.bytes).toLocaleString()} bytes {
+                        (Math.sign(activeEntry.bytes) === -1 ?
+                            "removed" : "added")
+                    }
                 </Typography>
+
+                <div className={"rw-patrol-review-rev-editor"}>
+                    <Chip
+                        avatar={<Avatar>{activeEntry.editor.username[0]}</Avatar>}
+                        label={activeEntry.editor.username}
+                        onClick={() => {
+                            /* Open User Info mini-dialog, which I am about to make */
+                        }} />
+                </div>
 
                 <Typography
                     className={"rw-patrol-review-rev-editsummary"}
