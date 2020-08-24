@@ -29,10 +29,6 @@
     width: auto;
 }
 
-#loading h4 {
-    font-weight: normal;
-}
-
 /* Loading logo animation - we only need to animate while active */
 #loading.active img {
     animation-name: rwLogo_pulse_animation;
