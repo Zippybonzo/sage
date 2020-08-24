@@ -77,7 +77,7 @@ const fs = require("fs");
     console.log();
     console.log(" ---------------------------- RedWarn Build Script  ---------------------------- ");
     console.log();
-    console.log("(c) 2020 The RedWarn contributors. Lead by Ed. E (ed6767wiki@gmail.com)");
+    console.log("(c) 2020 The RedWarn contributors");
     console.log("Licensed under the Apache License 2.0 - read more at https://gitlab.com/redwarn");
     console.log();
 
