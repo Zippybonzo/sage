@@ -20,7 +20,7 @@
         <!-- The RedWarn Bundle Script and Style Container. -->
 		<!-- Both of these are autopopulated by build script. Please don't touch them. -->
 		<style id="redwarn-style">/* Autopopulated. */</style>
-        <script id="redwarn-script" src="scripts/redwarn.js" data-rw-commit="hash" defer></script>
+        <script id="redwarn-script" src="scripts/redwarn-v0.1.0d-7d172d.js" data-rw-commit="7d172d832b1b3328487199913d11b99dc9578f03" defer></script>
     </head>
     <body>
         <!-- JavaScript requirement -->
@@ -28,14 +28,18 @@
             <div>
                 <img src="images/RW_Wordmark.svg" alt="RedWarn logo">
                 <h1>JavaScript Required</h1>
-                <p>Unfortunately, JavaScript is required for RedWarn to operate. That should be pretty obvious, but by the look of it, your JavaScript is still disabled.</p>
-                <p>Since JavaScript is pretty much required for anything in this page to load, you'll have to enable JavaScript first. You can easily do that by looking for the option in your browser settings, or doing a quick Google search.</p>
+                <p>Unfortunately, JavaScript is required for RedWarn to operate. Please enable it for this website. If you need help, please ask on RedWarn's talk page.</p>
             </div>
         </noscript>
 
         <div id="loading" class="active">
-            <img src="images/RW_Wordmark.svg" alt="RedWarn logo">
-            <h4>Loading...</h4>
+            <img src="images/RW_Wordmark_dark.svg" alt="RedWarn logo">
+            <h4>Please wait...</h4>
+            <!-- Error text, probable if stuck on the loading screen for too long. Shows after 15 seconds if screen still active. -->
+            <h4 class="timeoutErrorText">
+                Whoops! RedWarn is taking an unusually long time to load and may have encountered an error. If RedWarn doesn't load soon, please reload the app and try again.
+                If the problem persists, please let us know.
+            </h4>
         </div>
         <div id="app" class="redwarn-app">
             <!-- RedWarn React goes here. -->

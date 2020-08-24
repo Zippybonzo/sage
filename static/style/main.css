@@ -9,8 +9,8 @@
     z-index: 100;
     opacity: 0;
 
-    background-color: white;
-    color: black;
+    background-color: #23272A; /* kinda gray */
+    color: white;
 
     display: flex;
     flex-direction: column;
@@ -31,4 +31,42 @@
 
 #loading h4 {
     font-weight: normal;
+}
+
+/* Loading logo animation - we only need to animate while active */
+#loading.active img {
+    animation-name: rwLogo_pulse_animation;
+    animation-duration: 2500ms;
+    transform-origin:70% 70%;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+@keyframes rwLogo_pulse_animation {
+    0% {
+		transform: scale(0.95);
+	}
+
+	70% {
+		transform: scale(1);
+	}
+
+	100% {
+		transform: scale(0.95);
+	}
+}
+
+/* Loading timeout text - will show after 15 seconds (change this in the animation below) */
+#loading.active h4.timeoutErrorText {
+    opacity:0;
+    width:340px;
+    color:red;
+    animation: rwLoading_timeoutErrorTextAnimation 3s;
+    animation-delay: 15s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes rwLoading_timeoutErrorTextAnimation {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
