@@ -54,7 +54,7 @@ export class UIPatrolRCPanel extends React.Component {
                     }}>
                     <DynamicFeed/><br/>
                     <Typography variant={"caption"}>
-                        That&apos;s as recent as Recent Changes can get.
+                        It looks like that&apos;s the end.
                     </Typography>
                 </Paper>
             </div>
@@ -108,7 +108,7 @@ export class UIPatrolRCEntry extends React.Component<{patrolEntry : RecentChange
             <div className={"rw-patrol-recentchanges-metainfo"}>
                 <small>
                     <span className={
-                        entryBytesClasses.join(" ")
+                        entryBytesClasses.join(" ") // x byte(s if != 1)
                     }>{Math.abs(this.props.patrolEntry.bytes).toLocaleString()} bytes {
                             (Math.sign(this.props.patrolEntry.bytes) === -1 ?
                                 "removed" : "added")

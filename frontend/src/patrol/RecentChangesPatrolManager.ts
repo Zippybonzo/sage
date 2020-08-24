@@ -1,3 +1,5 @@
+import { RW_FRONTEND_WIKI } from "../../../common/src/Constants";
+
 export interface RecentChangesPatrolEntry {
 
     revisionId : string;
@@ -26,69 +28,38 @@ export default class RecentChangesPatrolManager {
     private entryUpdatedCallbacks : ((entry : RecentChangesPatrolEntry) => void)[] = [];
 
     constructor() {
-        // Attach to webhook listener.
-        setTimeout(() => {
+        // Connect the WMF event stream. In an ideal world, we'd just get directly from our own Kaftka stream, but that's not possible atm :(
+        const url = "https://stream.wikimedia.org/v2/stream/recentchange"; //todo: make global const
+
+        console.log(`Connecting to WMF RC EventStreams at ${url}`);
+
+        const eventSource = new EventSource(url);
+
+        eventSource.onopen = ()=>console.log("Connected to WMF recent changes feed"); // change to do more stuff later :p
+
+        eventSource.onerror = ()=>console.error("Error :(", event); // change later ofc
+
+        eventSource.onmessage = (event)=>{ // When a new change is detected - ALL WMF WIKIS
+            // event.data will be a JSON string containing the message event.
+            const change = JSON.parse(event.data);
+
+            // if this isn't our defined Wiki, return and skip, along with non-edit types for now. No need to waste our time.
+            if ((change.wiki != RW_FRONTEND_WIKI) || (change.type != "edit")) return; 
+
+            // Push entry out to add
             this.addEntry({
-                revisionId: "12383150134",
-                page: "User:Sandbox for user warnings/sandbox",
-                time: Date.now(),
-                tags: [],
+                revisionId: change.revision.new,
+                page: change.title,
+                time: change.timestamp * 1000, // take seconds unix timestamp to JS millisecond timestamp
+                tags: [], // not used
                 editor: {
-                    id: "13410291203",
-                    username: "Sandbox for user warnings"
+                    id: "13410291203", // not used
+                    username: change.user
                 },
-                bytes: 0,
-                summary: "a"
+                bytes: (change.length.new - change.length.old), // calc size difference
+                summary: change.parsedcomment
             });
-            this.addEntry({
-                revisionId: "1238796134",
-                page: "List of people who died on the toilet",
-                time: Date.now(),
-                tags: [],
-                editor: {
-                    id: "13410291203",
-                    username: "Chlod"
-                },
-                bytes: -124,
-                summary: "unsourced"
-            });
-            this.addEntry({
-                revisionId: "15138790134",
-                page: "Main Page",
-                time: Date.now(),
-                tags: [],
-                editor: {
-                    id: "13410291203",
-                    username: "ClueBot NG"
-                },
-                bytes: 12125,
-                summary: "Reverted edits by [[Special:Contributions/127.0.0.1|127.0.0.1]] to last edit by [[User:Ed6767|Ed6767]]."
-            });
-            this.addEntry({
-                revisionId: "1238473134",
-                page: "Main Page",
-                time: Date.now(),
-                tags: [],
-                editor: {
-                    id: "13410291203",
-                    username: "127.0.0.1"
-                },
-                bytes: -12125,
-                summary: "lolololololololololololol"
-            });
-            this.addEntry({
-                revisionId: "1238142154",
-                page: "Wikipedia:RedWarn",
-                time: Date.now(),
-                tags: [],
-                editor: {
-                    id: "13410291203",
-                    username: "Ed6767"
-                },
-                bytes: 501,
-                summary: "added content(?)"
-            });
-        }, 1000);
+        };
     }
 
     enumerate() : RecentChangesPatrolEntry[] {
