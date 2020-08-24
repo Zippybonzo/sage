@@ -12,7 +12,8 @@ import WatchLater from "@material-ui/icons/WatchLater";
 import SupervisedUserCircle from "@material-ui/icons/SupervisedUserCircle";
 import Cancel from "@material-ui/icons/Cancel";
 import Typography from "@material-ui/core/Typography";
-import {UIPatrolContext} from "./UIPatrolWindow";
+import {UIPatrolContext} from "./Contexts";
+import Info from "@material-ui/icons/Info";
 
 
 /**
@@ -45,6 +46,16 @@ export class UIPatrolHeader extends React.Component<{hotdog? : boolean}> {
                     className={"rw-patrol-header-center"}/>
                 <div className={"rw-patrol-header-right"}>
                     <UIPatrolHeaderPageInfo />
+                    {
+                        this.context.patrolWindow.state.activeEntry != null ?
+                            <IconButton
+                                onClick={() => {
+                                    this.context.patrolWindow.setExtraPageInfoState();
+                                }}
+                                color="inherit">
+                                <Info />
+                            </IconButton> : undefined
+                    }
                     <IconButton color="inherit">
                         <Avatar>RW</Avatar>
                     </IconButton>
@@ -121,7 +132,7 @@ export class UIPatrolHeaderPageInfo extends React.Component<{className? : string
     static contextType = UIPatrolContext;
 
     render() : JSX.Element {
-        return <div className={`rw-patrol-pageinfo ${this.props.className}`}>
+        return <div className={`rw-patrol-pageinfo ${this.props.className ?? ""}`}>
             <Typography variant="h6">
                 {this.context.patrolWindow.state.activeEntry != null ?
                     this.context.patrolWindow.state.activeEntry.page : ""}

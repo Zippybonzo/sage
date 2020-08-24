@@ -6,16 +6,7 @@ import RecentChangesPatrolManager, {RecentChangesPatrolEntry} from "../../patrol
 import {UIPatrolRCPanel} from "./UIPatrolRecentChanges";
 import {UIPatrolReviewPanel} from "./UIPatrolReview";
 import { UIPatrolHeader } from "./UIPatrolHeader";
-
-/**
- * RedWarn Patrol Window Context interface.
- */
-interface RedWarnPatrolContext {
-
-    patrolWindow : UIPatrolWindow;
-    rcPatrolManager : RecentChangesPatrolManager;
-
-}
+import { UIPatrolContext } from "./Contexts";
 
 /**
  * RedWarn Patrol Window State.
@@ -23,17 +14,10 @@ interface RedWarnPatrolContext {
 interface IUIPatrolWindowState {
 
     recentChangesDrawerOpen: boolean;
+    extraPageInfoDrawerOpen: boolean;
     activeEntry : RecentChangesPatrolEntry;
 
 }
-
-/**
- * RedWarn Patrol Window Context.
- */
-export const UIPatrolContext = React.createContext(({
-    patrolWindow: null,
-    rcPatrolManager: new RecentChangesPatrolManager()
-} as RedWarnPatrolContext));
 
 /**
  * The actual "RedWarn" part of "RedWarn", the UIPatrolWindow is where recent changes are patrolled and
@@ -49,6 +33,7 @@ export default class UIPatrolWindow extends React.Component<IRWWindowProps, IUIP
 
         this.state = {
             recentChangesDrawerOpen: true,
+            extraPageInfoDrawerOpen: true,
             activeEntry: null
         };
     }
@@ -65,7 +50,6 @@ export default class UIPatrolWindow extends React.Component<IRWWindowProps, IUIP
         </div>;
     }
 
-
     /**
      * Changes the state of the drawer to either opened or not opened.
      **/
@@ -74,6 +58,17 @@ export default class UIPatrolWindow extends React.Component<IRWWindowProps, IUIP
 
         this.setState({
             recentChangesDrawerOpen: open
+        });
+    }
+
+    /**
+     * Changes the state of the extra page info sidebar to either opened or not opened.
+     **/
+    setExtraPageInfoState(open? : boolean) : void {
+        if (open == null) open = !this.state.extraPageInfoDrawerOpen;
+
+        this.setState({
+            extraPageInfoDrawerOpen: open
         });
     }
 

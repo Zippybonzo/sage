@@ -4,7 +4,7 @@ import {Drawer} from "@material-ui/core";
 import Paper from "@material-ui/core/Paper";
 import DynamicFeed from "@material-ui/icons/DynamicFeed";
 import Typography from "@material-ui/core/Typography";
-import {UIPatrolContext} from "./UIPatrolWindow";
+import {UIPatrolContext} from "./Contexts";
 
 
 /**

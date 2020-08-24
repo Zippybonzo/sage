@@ -43,6 +43,11 @@
 
 .rw-patrol .rw-patrol-header .rw-patrol-pageinfo {
     text-align: right;
+    margin-right: 8px;
+}
+
+.rw-patrol-pageinfo > * {
+    line-height: 1.1;
 }
 
 .rw-patrol .rw-patrol-body {
@@ -61,7 +66,7 @@
     width: 100%;
     flex: initial;
 
-    transition: max-width 0.25s ease;
+    transition: max-width var(--rw-transition-duration-standard) var(--rw-transition-easing-easeInOut);
 }
 
 .rw-patrol .rw-patrol-body .rw-patrol-recentchanges-container.inactive {
@@ -100,7 +105,7 @@
 .rw-patrol .rw-patrol-bytes {
     font-weight: normal;
     text-transform: uppercase;
-    color: darkgray;
+    color: var(--rw-grey-600);
 }
 
 .rw-patrol .rw-patrol-bytes-positive {
@@ -142,16 +147,20 @@
     pointer-events: none;
     opacity: 0;
 
-    transition: opacity 0.25s ease;
+    transition: opacity var(--rw-transition-duration-standard) var(--rw-transition-easing-easeInOut);
 }
 
 .rw-patrol .rw-patrol-recentchanges-entry:not([data-rw-rev-active]),
 .rw-patrol .rw-patrol-recentchanges-entry[data-rw-rev-active="false"] {
-    border-right: 1px solid rgba(0, 0, 0, 0.2);
+    border-right: 1px solid rgba(0, 0, 0, 0.2); /* not using --rw-divider, since it's too light */
 }
 
 .rw-patrol .rw-patrol-recentchanges-entry[data-rw-rev-active="false"] .rw-patrol-recentchanges-overlay {
     opacity: 0.5;
+}
+
+.rw-patrol .rw-patrol-recentchanges-entry[data-rw-rev-active="true"] {
+    z-index: 91;
 }
 
 .rw-patrol .rw-patrol-recentchanges-end {
@@ -162,4 +171,39 @@
 
 .rw-patrol .rw-patrol-recentchanges-end > * {
     display: inline-block;
+}
+
+.rw-patrol .rw-patrol-review {
+    flex: 1;
+    width: 100%;
+
+    display: flex;
+    background-color: var(--rw-background-default);
+}
+
+.rw-patrol .rw-patrol-review .rw-patrol-review-pageinfo {
+    flex: initial;
+    max-width: 0;
+    width: 100%;
+
+    transition: max-width var(--rw-transition-duration-standard) var(--rw-transition-easing-easeInOut);
+}
+
+.rw-patrol .rw-patrol-review .rw-patrol-review-pageinfo.open {
+    max-width: 35%;
+}
+
+.rw-patrol .rw-patrol-review-rev {
+    flex: 1;
+    width: 100%;
+    padding: 16px;
+
+    box-sizing: border-box;
+    overflow: auto;
+
+    text-align: center;
+}
+
+.rw-patrol .rw-patrol-review-rev-editinfo span {
+    margin: 0 2px;
 }

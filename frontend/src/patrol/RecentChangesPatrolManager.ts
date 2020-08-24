@@ -3,6 +3,8 @@ export interface RecentChangesPatrolEntry {
     revisionId : string;
     page : string;
 
+    time : number;
+
     tags : string[];
 
     editor: {
@@ -29,6 +31,7 @@ export default class RecentChangesPatrolManager {
             this.addEntry({
                 revisionId: "12383150134",
                 page: "User:Sandbox for user warnings/sandbox",
+                time: Date.now(),
                 tags: [],
                 editor: {
                     id: "13410291203",
@@ -40,6 +43,7 @@ export default class RecentChangesPatrolManager {
             this.addEntry({
                 revisionId: "1238796134",
                 page: "List of people who died on the toilet",
+                time: Date.now(),
                 tags: [],
                 editor: {
                     id: "13410291203",
@@ -51,6 +55,7 @@ export default class RecentChangesPatrolManager {
             this.addEntry({
                 revisionId: "15138790134",
                 page: "Main Page",
+                time: Date.now(),
                 tags: [],
                 editor: {
                     id: "13410291203",
@@ -62,6 +67,7 @@ export default class RecentChangesPatrolManager {
             this.addEntry({
                 revisionId: "1238473134",
                 page: "Main Page",
+                time: Date.now(),
                 tags: [],
                 editor: {
                     id: "13410291203",
@@ -73,6 +79,7 @@ export default class RecentChangesPatrolManager {
             this.addEntry({
                 revisionId: "1238142154",
                 page: "Wikipedia:RedWarn",
+                time: Date.now(),
                 tags: [],
                 editor: {
                     id: "13410291203",
@@ -85,7 +92,7 @@ export default class RecentChangesPatrolManager {
     }
 
     enumerate() : RecentChangesPatrolEntry[] {
-        return Object.values(this.entries);
+        return Object.values(this.entries).sort((a, b) => b.time - a.time);
     }
 
     registerCallback(

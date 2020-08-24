@@ -83,16 +83,22 @@ class RedWarn extends React.Component<IRWProps, IRWState> {
 
     injectTheme() {
         const muiTheme = createMuiTheme(getTheme(this.state.theme));
-        const getValues = (prefix : string, object : Record<string, any>) : Record<string, any> => {
+        const getValues = (prefix : string, object : Record<string, any>, options : {
+            numberUnits: "raw" | "ms" | "s" | "px" | "vh" | "vw" | "vmin" | "vmax" | "em" | "rem"
+        } = {
+            numberUnits: "raw"
+        }) : Record<string, any> => {
             let foundValues : Record<string, any> = {};
             for (const [key, value] of Object.entries(object)) {
                 if (typeof value === "object") {
                     foundValues = Object.assign(
                         foundValues,
-                        getValues(prefix + "-" + key, value)
+                        getValues(prefix + "-" + key, value, options)
                     );
-                } else if (typeof value === "number"
-                    || typeof value === "string") {
+                } else if (typeof value === "number") {
+                    foundValues[prefix + "-" + key] =
+                        (options.numberUnits === "raw" ? value : `${value}${options.numberUnits}`);
+                } else if (typeof value === "string") {
                     foundValues[prefix + "-" + key] = value;
                 }
             }
@@ -100,6 +106,9 @@ class RedWarn extends React.Component<IRWProps, IRWState> {
         };
         let styleVariables = "";
         for (const [key, value] of Object.entries(getValues("--rw", muiTheme.palette)))
+            styleVariables = styleVariables + `${key}: ${value};`;
+        for (const [key, value] of
+            Object.entries(getValues("--rw-transition", muiTheme.transitions, {numberUnits: "ms"})))
             styleVariables = styleVariables + `${key}: ${value};`;
         document.getElementById("redwarn-style").innerHTML = `:root{${styleVariables}}`;
     }
