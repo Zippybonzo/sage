@@ -31,6 +31,24 @@ RedWarn's build scripts are written in JavaScript for maximum cross-platform com
 4. If you built the backend, the output files should be in `backend/build/`. If you built the frontend, the output script should be in `frontend/build/redwarn.js`, and an updated script should be available in the `static/scripts` directory. Building the frontend will also automatically update the `index.html` of the frontend.
 5. If you have the backend server running, you can now visit RedWarn using the port configured. By default, this is port `45990`.
 
+## Developing with RedWarn
+Since having to Dockerize everything is slow, you can just run RedWarn's backend server bare on your machine. To do that, follow the following steps:
+1. Build the backend at least once with the instructions above on "Building RedWarn", or by running the following from the `backend/` directory.
+   ```shell script
+   npm run build
+   ```
+2. Run the RedWarn backend server with the following from the `backend/` directory.
+   ```shell script
+   npm start
+   ```
+   This should start the RedWarn backend server. Do note that since RedWarn uses [bunyan](https://www.npmjs.com/package/bunyan) for logging, the log output is in JSON. You can pass the output to `bunyan-cli` in case you want to read it.
+4. The web server should now be available at your system's port `45990`. Opening it should bring you to the RedWarn frontend.
+5. For every change in `frontend/` that requires rebuilding, you have to pack everything again. However, RedWarn's `index.html` changes depending on the commit, so you'll have to use the provided npm script instead of manually building with `webpack`.
+   ```shell script
+   npm run repack
+   ```
+6. Just repack again whenever you change `frontend` components.
+
 ## Additional Notes
 
 * [Frontend] Every time you make a change, you'll have to rebuild the bundle or just run `webpack` again. When recompiling TypeScript or repacking the webpack bundle, you should just let the IDE do the work for you.
