@@ -109,7 +109,7 @@ export class UIPatrolRCEntry extends React.Component<{patrolEntry : RecentChange
                 <small>
                     <span className={
                         entryBytesClasses.join(" ") // x byte(s if != 1)
-                    }>{Math.abs(this.props.patrolEntry.bytes).toLocaleString()} byte{(Math.sign(this.props.patrolEntry.bytes) == 1 ? "" : "s")} {
+                    }>{Math.abs(this.props.patrolEntry.bytes).toLocaleString()} bytes {
                             (Math.sign(this.props.patrolEntry.bytes) === -1 ?
                                 "removed" : "added")
                         }</span>
