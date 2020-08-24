@@ -35,7 +35,7 @@
     animation-duration: 2500ms;
     transform-origin:70% 70%;
     animation-iteration-count: infinite;
-    animation-timing-function: linear;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1); /* big load small out */
 }
 
 @keyframes rwLogo_pulse_animation {
@@ -50,19 +50,4 @@
 	100% {
 		transform: scale(0.95);
 	}
-}
-
-/* Loading timeout text - will show after 15 seconds (change this in the animation below) */
-#loading.active h4.timeoutErrorText {
-    opacity:0;
-    width:340px;
-    color:red;
-    animation: rwLoading_timeoutErrorTextAnimation 3s;
-    animation-delay: 15s;
-    animation-fill-mode: forwards;
-}
-
-@keyframes rwLoading_timeoutErrorTextAnimation {
-    from { opacity: 0; }
-    to { opacity: 1; }
 }
