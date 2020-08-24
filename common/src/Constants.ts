@@ -1,6 +1,6 @@
 export const RW_DEBUG = process.env.NODE_ENV === "production" ? "production" : "development";
 
-export const RW_GIT_HASH = "<-- git hash is inserted by build script -->";
+export const RW_GIT_HASH = "21542e57205e31aaf4aed0a9ca2de4b3ea4837e9";
 
 export const RW_FRONTEND_VERSION = "0.1.0";
 export const RW_BACKEND_VERSION = "0.1.0";
