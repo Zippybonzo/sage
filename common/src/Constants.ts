@@ -26,3 +26,9 @@ export const RW_FRONTEND_SPLASH_DELAY = 1000;
 
 // The wiki we are currently on. DO NOT KEEP! This must be changed later on!
 export const RW_FRONTEND_WIKI = "enwiki";
+
+// The delay between ORES checks
+export const RW_FRONTEND_RC_DELAY = 2000;
+
+// ORES supported Wikis - You can update this with $.getJSON("https://ores.wikimedia.org/v3/scores/", d=>{console.log(Object.keys(d));});
+export const RW_FRONTENT_ORES_SUPPORTED_WIKIS = ["arwiki", "bnwiki", "bswiki", "cawiki", "cswiki", "dewiki", "elwiki", "enwiki", "enwiktionary", "eswiki", "eswikibooks", "eswikiquote", "etwiki", "euwiki", "fakewiki", "fawiki", "fiwiki", "frwiki", "frwikisource", "glwiki", "hewiki", "hrwiki", "huwiki", "idwiki", "iswiki", "itwiki", "jawiki", "kowiki", "lvwiki", "nlwiki", "nowiki", "plwiki", "ptwiki", "rowiki", "ruwiki", "simplewiki", "sqwiki", "srwiki", "svwiki", "tawiki", "testwiki", "trwiki", "ukwiki", "viwiki", "wikidatawiki", "zhwiki"];
