@@ -66,7 +66,7 @@ export default class RecentChangesPatrolManager {
             if (eC.length < 1) {setTimeout(oresHandler, RW_FRONTEND_RC_DELAY); return;} // If nothing in the queue, skip
 
             // Let's get info about these users first, assemble into array of usernames
-            const userArray = ((a:Array<string>)=>{eC.forEach(c=>a.push(c.user)); return a;})([]); // ik spaghett but basically hands out all the usernames
+            const userArray = eC.map(c=>c.user);
             // Lets get a request now https://en.wikipedia.org/w/api.php?action=query&list=users&ususers=Example|a&usprop=groups%7Ceditcount&format=json
             // Use Wiki API for this Wiki TODO!!! DO NOT USE THIS, FIXED TO EN WIKI AS A TEST
             fetch(`https://en.wikipedia.org/w/api.php?action=query&list=users&ususers=${userArray.join("|")}&usprop=groups%7Ceditcount&format=json`)
