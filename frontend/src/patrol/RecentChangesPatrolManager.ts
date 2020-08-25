@@ -35,16 +35,16 @@ export default class RecentChangesPatrolManager {
 
         const eventSource = new EventSource(url);
 
-        eventSource.onopen = ()=>console.log("Connected to WMF recent changes feed"); // change to do more stuff later :p
-
-        eventSource.onerror = ()=>console.error("Error :(", event); // change later ofc
+        // todo: make error-handling solution
+        eventSource.onopen = () => console.log("Connected to WMF recent changes feed"); // change to do more stuff later :p
+        eventSource.onerror = () => console.error("Error :(", event); // change later ofc
 
         eventSource.onmessage = (event)=>{ // When a new change is detected - ALL WMF WIKIS
             // event.data will be a JSON string containing the message event.
             const change = JSON.parse(event.data);
 
             // if this isn't our defined Wiki, return and skip, along with non-edit types for now. No need to waste our time.
-            if ((change.wiki != RW_FRONTEND_WIKI) || (change.type != "edit")) return; 
+            if ((change.wiki != RW_FRONTEND_WIKI) || (change.type != "edit")) return;
 
             // Push entry out to add
             this.addEntry({
