@@ -7,6 +7,7 @@ import { AddressInfo } from "net";
 
 import {RW_BACKEND_IDENTIFIER, RW_DEBUG} from "../../common/src/Constants";
 import {RW_ROOT_PATH} from "../../common/src/backend/BackendConstants";
+import RecentChangesWebsocket from "./websocket/RecentChangesWebsocket";
 
 /**
  * The RedWarn Backend server. This is where the magic happens.
@@ -16,6 +17,8 @@ export default class RedWarnBackendServer {
     log : Logger;
     app : express.Express;
     startTime : number;
+
+    recentChangesWebsocket : RecentChangesWebsocket;
 
     private httpListener? : http.Server;
     private routers : { [key : string] : express.Router } = {};
@@ -48,11 +51,12 @@ export default class RedWarnBackendServer {
      * Start up the Express routers to be used.
      */
     async initializeExpressRouters() : Promise<express.Router[]> {
-        this.routers["static"] = express.Router();
+        this.routers["socket_fallback"] = express.Router();
 
-        this.routers["static"]
-            .get("/test", (req, res) => {
-                res.send("It worked!");
+        this.routers["socket_fallback"]
+            .get("/ws", (req, res) => {
+                res.status(503);
+                res.send();
             });
 
         return Object.values(this.routers);
@@ -73,6 +77,15 @@ export default class RedWarnBackendServer {
             this.app.use(router);
 
         this.app.use("/", express.static(path.resolve(RW_ROOT_PATH, "static")));
+    }
+
+    async initializeWebsocketServer() : Promise<void> {
+
+        this.recentChangesWebsocket = new RecentChangesWebsocket(this.log, {
+            server: this.httpListener,
+            path: "/ws/recent_changes"
+        });
+
     }
 
     /**
@@ -102,6 +115,9 @@ export default class RedWarnBackendServer {
                 (this.httpListener.address() as AddressInfo).port
             }.`);
         });
+
+        // Create the WSS after the thing initializes.
+        await this.initializeWebsocketServer();
     }
 
     /**

@@ -2,12 +2,13 @@ enum WebSocketMessageType {
 
     Handshake,
     Disconnect,
-    Ping
+    Ping,
     // Please decide which other types will exist.
 
     // RC-related messages
     // RecentChange,
     // UpdateChange
+    Talkback
 
 }
 
