@@ -9,6 +9,12 @@ export const LightTheme : ThemeOptions = {
             main: "#d50000",
             dark: "#9b0000",
             contrastText: "#fff"
+        },
+        secondary: {
+            light: "#67daff",
+            main: "#01a9f4",
+            dark: "#007ac1",
+            contrastText: "#fff"
         }
     }
 };

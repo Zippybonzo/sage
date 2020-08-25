@@ -5,7 +5,7 @@ import AuthorizationManager from "./auth/AuthorizationManager";
 import {createMuiTheme, ThemeProvider} from "@material-ui/core/styles";
 import Theme, {DefaultTheme, getTheme} from "./ui/Themes";
 import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
-import { RW_FRONTEND_SPLASH_DELAY } from "./../../common/src/Constants"; // constants
+import { RW_FRONTEND_SPLASH_DELAY } from "../../common/src/Constants"; // constants
 
 // Interfaces
 /**
@@ -139,14 +139,15 @@ class RedWarn extends React.Component<IRWProps, IRWState> {
 
 // Actual rendering bit (epic swag)
 (async () => {
-    setTimeout(()=>{ // timeout is to have the "RedWarn" logo as a splash screen - if issues occur, we can remove this. Delay tied to RW_FRONTEND_SPLASH_DELAY
-        ReactDOM.render(
-            <RedWarn/>,
-            document.getElementById("app")
-        );
-        document.getElementById("loading").addEventListener("transitionend", function () {
-            this.parentElement.removeChild(this);
-        });
-        document.getElementById("loading").classList.remove("active");
-    }, RW_FRONTEND_SPLASH_DELAY);
+    // timeout is to have the "RedWarn" logo as a splash screen - if issues occur, we can remove this. Delay tied to RW_FRONTEND_SPLASH_DELAY
+    await new Promise(r => { setTimeout(r, RW_FRONTEND_SPLASH_DELAY); });
+
+    ReactDOM.render(
+        <RedWarn/>,
+        document.getElementById("app")
+    );
+    document.getElementById("loading").addEventListener("transitionend", function () {
+        this.parentElement.removeChild(this);
+    });
+    document.getElementById("loading").classList.remove("active");
 })();

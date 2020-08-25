@@ -1,12 +1,15 @@
 import * as React from "react";
 import {IRWWindowProps} from "../../App";
-import "../style/global.css";
-import "../style/patrol.css";
 import RecentChangesPatrolManager, {RecentChangesPatrolEntry} from "../../patrol/RecentChangesPatrolManager";
 import {UIPatrolRCPanel} from "./UIPatrolRecentChanges";
 import {UIPatrolReviewPanel} from "./UIPatrolReview";
 import { UIPatrolHeader } from "./UIPatrolHeader";
 import { UIPatrolContext } from "./Contexts";
+
+import "../style/global.css";
+import "../style/patrol.css";
+import "../style/patrol-review.css";
+import "../style/patrol-recentchanges.css";
 
 /**
  * RedWarn Patrol Window State.
