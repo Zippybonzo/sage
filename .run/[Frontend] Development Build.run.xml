@@ -1,8 +1,0 @@
-<component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="[Frontend] Development Build" type="NodeJSConfigurationType" path-to-js-file="frontend/scripts/build.js" working-dir="$PROJECT_DIR$">
-    <envs>
-      <env name="NODE_ENV" value="development" />
-    </envs>
-    <method v="2" />
-  </configuration>
-</component>

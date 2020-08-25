@@ -13,4 +13,5 @@ node_modules/
 build/
 */build/
 tsconfig.tsbuildinfo
-static/scripts/redwarn-v*.js
+static/scripts/redwarn*.js
+common/src/DynamicConstants.ts

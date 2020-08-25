@@ -8,7 +8,17 @@
 		<!-- Plus, having RedWarn work on mobile would be utter HELL. -->
 
 		<!-- Meta -->
-		<link rel="icon" href="favicon.ico">
+		<meta name="twitter:card" content="summary"/>
+		<meta name="twitter:creator" content="WP_RedWarn"/>
+		<meta name="twitter:image" content="images/RW_Logo_OnWhite.png"/>
+
+		<meta name="og:title" property="og:title" content="RedWarn" />
+		<meta name="og:description" property="og:description" content="wikipedia anti-piece of shit tool" />
+		<meta name="description" content="wikipedia anti-piece of shit tool">
+		<meta name="og:image" property="og:image" content="images/RW_Logo_OnWhite.png"/>
+
+		<link rel="shortcut" type="image/png" href="images/RW_Logo_OnWhite.png">
+		<link rel="icon" type="image/ico" href="favicon.ico">
 
         <!-- Required stylesheets -->
         <link rel="stylesheet" type="text/css" href="style/global.css">
@@ -17,8 +27,10 @@
         <!-- Page-specific stylesheets -->
         <link rel="stylesheet" type="text/css" href="style/main.css">
 
-        <!-- The RedWarn Bundle Script -->
-        <script id="redwarn-script" src="scripts/redwarn-v0.1.0d-98fb14.js" data-rw-commit="98fb14b658079e79fea429e851359747d86d5b62" defer></script>
+        <!-- The RedWarn Bundle Script and Style Container. -->
+		<!-- Both of these are autopopulated by build script. Please don't touch them. -->
+		<style id="redwarn-style">/* Autopopulated. */</style>
+        <script id="redwarn-script" src="scripts/redwarn.js" defer></script>
     </head>
     <body>
         <!-- JavaScript requirement -->
@@ -26,14 +38,12 @@
             <div>
                 <img src="images/RW_Wordmark.svg" alt="RedWarn logo">
                 <h1>JavaScript Required</h1>
-                <p>Unfortunately, JavaScript is required for RedWarn to operate. That should be pretty obvious, but by the look of it, your JavaScript is still disabled.</p>
-                <p>Since JavaScript is pretty much required for anything in this page to load, you'll have to enable JavaScript first. You can easily do that by looking for the option in your browser settings, or doing a quick Google search.</p>
+                <p>Unfortunately, JavaScript is required for RedWarn to operate. Please enable it for this website. If you need help, please ask on RedWarn's talk page.</p>
             </div>
         </noscript>
 
         <div id="loading" class="active">
-            <img src="images/RW_Wordmark.svg" alt="RedWarn logo">
-            <h4>Loading...</h4>
+            <img src="images/RW_Wordmark_Dark.svg" alt="RedWarn logo"> <!-- Logo only, minimal. If error occurs, we can redirect elsewhere or use scripts to handle -->
         </div>
         <div id="app" class="redwarn-app">
             <!-- RedWarn React goes here. -->
