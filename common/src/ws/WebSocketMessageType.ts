@@ -3,7 +3,7 @@ enum WebSocketMessageType {
     Handshake,
     Disconnect,
     Ping,
-
+    Talkback
 
 }
 
