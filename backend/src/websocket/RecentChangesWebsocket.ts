@@ -5,18 +5,15 @@ import {RW_BACKEND_IDENTIFIER, RW_BACKEND_VERSION} from "../../../common/src/Con
 import {RW_GIT_HASH} from "../../../common/src/DynamicConstants";
 import Logger from "bunyan";
 
-// Now for the event stream things
-// Removed the node-fetch since it was not being used and lint was killing me.
-// BTW Ed, use Axios instead please, since it's much more safe for backend. It's basically
-// the same as node-fetch except with better security (and cross-browser support for frontend).
-import EventSource from "eventsource"; 
-
 export default class RecentChangesWebsocket {
 
     private readonly log : Logger;
     
     private websocketServer : WebSocket.Server;
-    private websockets : WebSocket[];
+    websockets : ({ // Might add token info, etc. related to socket here
+        socket: WebSocket;
+        wiki: string;
+    })[] = [];
 
     constructor(log : Logger, options : ServerOptions) {
         this.log = log;
@@ -30,13 +27,13 @@ export default class RecentChangesWebsocket {
             // and follow the same format.
             this.wsConnectionOpen(ws);
         });
-        this.websocketServer.on("close", (ws) => {
-            this.wsServerClose();
+        this.websocketServer.on("close", (ws: WebSocket)=> {
+            this.wsConnectionClose(ws);
         });
     }
 
     wsConnectionOpen(ws : WebSocket) : void {
-        this.log.info("Connection established.");
+        this.log.info(`Connection established from ${ws.url}`);
         ws.send(WSMS.serialize({
             type: WebSocketMessageType.Handshake,
             payload: {
@@ -47,17 +44,23 @@ export default class RecentChangesWebsocket {
         }));
         // Await return handshake before acknowledging other messages. Like a start codon (biology).
         // After acknowledging the connection:
-        this.websockets.push(ws);
+        this.websockets.push({
+            "socket": ws,
+            "wiki": "all"
+        });
     }
     
     wsConnectionClose(ws : WebSocket) : void {
         this.log.info("Connection closed.");
-        this.websockets = this.websockets.filter(s => s !== ws);
+        this.websockets = this.websockets.filter(s => s.socket !== ws); // remove our closed socket from the list
         // Await return handshake before acknowledging other messages. Like a start codon (biology).
     }
 
     wsConnectionMessage(ws : WebSocket, message : string) : void {
-        this.log.info(`Message from socket: ${message}`);
+        // When a connection is made, the socket needs to select a Wiki for filtering, this is done by sending it, if none is defined then traffic from all Wikis will be sent
+        // Below matches our socket in the array and swaps its wiki
+        this.websockets[this.websockets.findIndex(s=>s.socket===ws)].wiki = message;
+        this.log.info(`Socket changed wiki to: ${message}`);
     }
 
 }
