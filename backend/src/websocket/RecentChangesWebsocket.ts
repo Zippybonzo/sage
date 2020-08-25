@@ -5,6 +5,10 @@ import {RW_BACKEND_IDENTIFIER, RW_BACKEND_VERSION} from "../../../common/src/Con
 import {RW_GIT_HASH} from "../../../common/src/DynamicConstants";
 import Logger from "bunyan";
 
+// Now for the event stream things
+import fetch from "node-fetch";
+import EventSource from "eventsource"; 
+
 export default class RecentChangesWebsocket {
 
     private readonly log : Logger;
