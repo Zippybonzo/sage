@@ -91,7 +91,7 @@ const fs = require("fs");
     console.log();
     console.log(" ---------------------------- RedWarn Clean Script  ---------------------------- ");
     console.log();
-    console.log("(c) 2020 The RedWarn contributors. Lead by Ed. E (ed6767wiki@gmail.com)");
+    console.log("(c) 2020 The RedWarn contributors.");
     console.log("Licensed under the Apache License 2.0 - read more at https://gitlab.com/redwarn");
     console.log();
     console.log("This will clean up all build files and articles. If you want a full reset,");
@@ -106,11 +106,9 @@ const fs = require("fs");
     console.log("Updating constants...")
     console.log();
 
-    const rwConstants = fs.readFileSync(path.resolve(commonsDir, "src", "Constants.ts")).toString("utf-8");
     fs.writeFileSync(
-        path.resolve(commonsDir, "src", "Constants.ts"),
-        rwConstants
-            .replace(/(RW_GIT_HASH\s?=\s?").+?(")/g, `$1${gitHash}$2`)
+        path.resolve(commonsDir, "src", "DynamicConstants.ts"),
+        `export const RW_GIT_HASH = "${gitHash}";`
     );
 
     console.log("Deleting build artifacts...");
@@ -123,13 +121,7 @@ const fs = require("fs");
         if (/redwarn-v[0-9.dp]+?-[a-f0-9]+?.js/.test(v))
             fs.unlinkSync(path.resolve(rwStaticScripts, v));
     });
-
-    console.log();
-    console.log("Resetting `index.html` to version from HEAD...");
-
-    await runProcess("git checkout HEAD -- static/index.html", {
-        cwd: rootDir
-    });
+    fs.unlinkSync(path.resolve(rootDir, "static", "scripts", "redwarn.js"));
 
     console.log();
     console.log();

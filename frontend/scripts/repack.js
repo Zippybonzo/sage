@@ -23,8 +23,10 @@ const fs = require("fs");
     const runProcess = async (command, options, runOptions = {
         silent: false
     }) => {
-        console.log(`> ${command}`);
-        console.log();
+        if (!runOptions.silent) {
+            console.log(`> ${command}`);
+            console.log();
+        }
         const proc = exec(command, {
             cwd: srcDir,
             windowsHide: true,
@@ -63,7 +65,7 @@ const fs = require("fs");
             });
         }).catch(r => r);
 
-        console.log();
+        if (!runOptions.silent) console.log();
         return {
             code: code,
             stdout: stdout,
@@ -93,6 +95,11 @@ const fs = require("fs");
         process.exit();
     }
 
+    fs.writeFileSync(
+        path.resolve(commonsDir, "src", "DynamicConstants.ts"),
+        `export const RW_GIT_HASH = "${gitHash}";`
+    );
+
     // Create new RedWarn file.
     const rwJsHeader = Buffer.from(
         [
@@ -102,7 +109,7 @@ const fs = require("fs");
             " * ",
             ` * rw-version = ${rwIdentifier}`,
             " * ",
-            " * (c) 2020 The RedWarn contributors. Lead by Ed. E (ed6767wiki@gmail.com)",
+            " * (c) 2020 The RedWarn contributors.",
             " * Licensed under the Apache License 2.0 - read more at https://gitlab.com/redwarn",
             " * ",
             "**/",
@@ -122,14 +129,33 @@ const fs = require("fs");
     );
 
     // Swap out RedWarn file in static.
-    const rwMainHTMLPath = path.resolve(rootDir, "static", "index.html");
-    fs.writeFileSync(rwMainHTMLPath,
-        fs.readFileSync(rwMainHTMLPath)
-            .toString("utf-8")
-            .replace(
-                /(script\sid="redwarn-script"\ssrc=").*?("\sdata-rw-commit=").*?(")/,
-                `$1scripts/redwarn-v${rwIdentifier}.js$2${gitHash}$3`
-            )
+    const rwScriptLoader = path.resolve(rwStaticScripts, "redwarn.js");
+    fs.writeFileSync(rwScriptLoader,
+        [
+            "/**",
+            " *",
+            " * RedWarn - the modern counter-vandalism tool for Wikipedians.",
+            " *",
+            " * Loading Script. This script will automatically load the latest RedWarn version.",
+            " *",
+            " * (c) 2020 The RedWarn contributors.",
+            " * Licensed under the Apache License 2.0 - read more at https://gitlab.com/redwarn",
+            " *",
+            " **/",
+            "",
+            "(() => {",
+            "    const rw_script = document.getElementById(\"redwarn-script\");",
+            "",
+            "    rw_script.id = undefined;",
+            "    rw_script.parentElement.removeChild(rw_script);",
+            "",
+            "    const redwarn = document.createElement(\"script\");",
+            "    redwarn.id = \"redwarn-script\";",
+            `    redwarn.src = "scripts/redwarn-v${rwIdentifier}.js";`,
+            `    redwarn.setAttribute("data-rw-commit", "${gitHash}");`,
+            "    document.getElementsByTagName(\"head\")[0].appendChild(redwarn);",
+            "})();"
+        ].join("\n")
     );
 
     // Delete other RedWarn JS files.
