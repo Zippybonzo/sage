@@ -119,9 +119,13 @@ export class UIPatrolRCEntry extends React.Component<{patrolEntry : RecentChange
                     </span>
                 </small>
             </div>
-            <Typography variant="caption" style={{
-                fontStyle: "italic"
-            }}>{this.props.patrolEntry.summary}</Typography>
+            <Typography
+                variant="caption"
+                style={{
+                    fontStyle: "italic"
+                }}>
+                <div dangerouslySetInnerHTML={{__html: this.props.patrolEntry.summary}}/>
+            </Typography>
         </Paper>;
     }
 
