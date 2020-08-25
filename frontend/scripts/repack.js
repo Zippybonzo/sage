@@ -87,6 +87,11 @@ const fs = require("fs");
         process.env.NODE_ENV === "production" ? "p" : "d"
     }-${gitHash.substr(0, 6)}`;
 
+    fs.writeFileSync(
+        path.resolve(commonsDir, "src", "DynamicConstants.ts"),
+        `export const RW_GIT_HASH = "${gitHash}";`
+    );
+
     const wpPackCode = (await runProcess("npm run webpack")).code;
     if (wpPackCode !== 0) {
         console.error(`Webpack finished with code: \`${wpPackCode}\`.`);
@@ -94,11 +99,6 @@ const fs = require("fs");
 
         process.exit();
     }
-
-    fs.writeFileSync(
-        path.resolve(commonsDir, "src", "DynamicConstants.ts"),
-        `export const RW_GIT_HASH = "${gitHash}";`
-    );
 
     // Create new RedWarn file.
     const rwJsHeader = Buffer.from(

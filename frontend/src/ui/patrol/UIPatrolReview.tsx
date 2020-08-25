@@ -88,16 +88,16 @@ export class UIPatrolReviewRevisionPanel extends React.Component {
 
                 <div className={"rw-patrol-review-rev-editor"}>
                     <Chip
-                        avatar={<Avatar>{activeEntry.editor[0]}</Avatar>}
+                        avatar={<Avatar>{activeEntry.editor.username[0]}</Avatar>}
                         label={activeEntry.editor}
                         onClick={() => {
-                            if (document.getElementById(`editorinfo-${activeEntry.editor}`) == null) {
+                            if (document.getElementById(`editorinfo-${activeEntry.editor.username}`) == null) {
                                 const anchor = document.createElement("div");
 
                                 anchor.classList.add("rw-anchor");
 
                                 ReactDOM.render(
-                                    <EditorInfoCard editor={activeEntry.editor} />,
+                                    <EditorInfoCard editor={activeEntry.editor.username} />,
                                     document.body.appendChild(anchor)
                                 );
                             }

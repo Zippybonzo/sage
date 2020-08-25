@@ -1,14 +1,18 @@
-import { RW_FRONTEND_WIKI } from "../../../common/src/Constants";
+import {RW_FRONTEND_RC_DELAY, RW_FRONTEND_WIKI} from "../../../common/src/Constants";
 
+// Replace with a `common` version for the love of God.
 export interface RecentChangesPatrolEntry {
+
     revisionId : string;
     page : string;
 
     time : number;
 
-    tags : string[];
-
-    editor: string;
+    editor : {
+        username: string,
+        editCount: number,
+        userGroups: Array<string>
+    };
 
     bytes : number;
     summary : string;
