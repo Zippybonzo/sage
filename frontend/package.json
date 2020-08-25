@@ -5,7 +5,8 @@
     "main": "src/App.js",
     "scripts": {
         "build": "node scripts/build.js",
-        "webpack": "webpack"
+        "webpack": "webpack",
+        "repack": "node scripts/repack.js"
     },
     "repository": {
         "type": "git",
@@ -26,15 +27,16 @@
         "@types/node": "^14.6.0",
         "@types/react": "^16.9.44",
         "@types/react-dom": "^16.9.8",
-        "react": "^16.13.1",
-        "react-dom": "^16.13.1",
-        "webpack": "^4.44.1",
+        "axios": "^0.20.0",
         "css-loader": "^4.2.1",
         "file-loader": "^6.0.0",
         "raw-loader": "^4.0.1",
+        "react": "^16.13.1",
+        "react-dom": "^16.13.1",
         "style-loader": "^1.2.1",
         "ts-loader": "^8.0.2",
         "typescript": "^3.9.7",
+        "webpack": "^4.44.1",
         "webpack-cli": "^3.3.12"
     }
 }

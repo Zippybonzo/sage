@@ -2,9 +2,10 @@ import * as React from "react";
 import * as ReactDOM from "react-dom";
 import UILoginWindow from "./ui/auth/UILoginWindow";
 import AuthorizationManager from "./auth/AuthorizationManager";
-import UIPatrolWindow from "./ui/auth/UIPatrolWindow";
-import {ThemeProvider} from "@material-ui/core/styles";
+import {createMuiTheme, ThemeProvider} from "@material-ui/core/styles";
 import Theme, {DefaultTheme, getTheme} from "./ui/Themes";
+import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
+import { RW_FRONTEND_SPLASH_DELAY } from "../../common/src/Constants"; // constants
 
 // Interfaces
 /**
@@ -81,6 +82,38 @@ class RedWarn extends React.Component<IRWProps, IRWState> {
 
     // Application components.
 
+    injectTheme() {
+        const muiTheme = createMuiTheme(getTheme(this.state.theme));
+        const getValues = (prefix : string, object : Record<string, any>, options : {
+            numberUnits: "raw" | "ms" | "s" | "px" | "vh" | "vw" | "vmin" | "vmax" | "em" | "rem"
+        } = {
+            numberUnits: "raw"
+        }) : Record<string, any> => {
+            let foundValues : Record<string, any> = {};
+            for (const [key, value] of Object.entries(object)) {
+                if (typeof value === "object") {
+                    foundValues = Object.assign(
+                        foundValues,
+                        getValues(prefix + "-" + key, value, options)
+                    );
+                } else if (typeof value === "number") {
+                    foundValues[prefix + "-" + key] =
+                        (options.numberUnits === "raw" ? value : `${value}${options.numberUnits}`);
+                } else if (typeof value === "string") {
+                    foundValues[prefix + "-" + key] = value;
+                }
+            }
+            return foundValues;
+        };
+        let styleVariables = "";
+        for (const [key, value] of Object.entries(getValues("--rw", muiTheme.palette)))
+            styleVariables = styleVariables + `${key}: ${value};`;
+        for (const [key, value] of
+            Object.entries(getValues("--rw-transition", muiTheme.transitions, {numberUnits: "ms"})))
+            styleVariables = styleVariables + `${key}: ${value};`;
+        document.getElementById("redwarn-style").innerHTML = `:root{${styleVariables}}`;
+    }
+
     /**
      * Renders the current active element.
      **/
@@ -92,6 +125,7 @@ class RedWarn extends React.Component<IRWProps, IRWState> {
         // 4. Render!
         //
         // Loading screen will be removed after render (see below).
+        this.injectTheme();
         return <ThemeProvider theme={getTheme(this.state.theme)}>
             <RedWarnContext.Provider value={({
                 rw: this
@@ -103,12 +137,15 @@ class RedWarn extends React.Component<IRWProps, IRWState> {
 
 }
 
+// Actual rendering bit (epic swag)
 (async () => {
+    // timeout is to have the "RedWarn" logo as a splash screen - if issues occur, we can remove this. Delay tied to RW_FRONTEND_SPLASH_DELAY
+    await new Promise(r => { setTimeout(r, RW_FRONTEND_SPLASH_DELAY); });
+
     ReactDOM.render(
         <RedWarn/>,
         document.getElementById("app")
     );
-
     document.getElementById("loading").addEventListener("transitionend", function () {
         this.parentElement.removeChild(this);
     });

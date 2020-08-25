@@ -101,6 +101,16 @@ module.exports = (async () => {
     console.log(`RedWarn (Backend) v${rwIdentifier}`);
     console.log();
 
+    if (require.main === module) {
+        console.log("Updating constants...");
+        console.log();
+
+        fs.writeFileSync(
+            path.resolve(commonsDir, "src", "DynamicConstants.ts"),
+            `export const RW_GIT_HASH = "${gitHash}";`
+        );
+    }
+
     // Change package.json version
     const packageJsonPath = path.resolve(srcDir, "package.json");
     fs.writeFileSync(packageJsonPath,

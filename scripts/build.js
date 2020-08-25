@@ -77,7 +77,7 @@ const fs = require("fs");
     console.log();
     console.log(" ---------------------------- RedWarn Build Script  ---------------------------- ");
     console.log();
-    console.log("(c) 2020 The RedWarn contributors");
+    console.log("(c) 2020 The RedWarn contributors.");
     console.log("Licensed under the Apache License 2.0 - read more at https://gitlab.com/redwarn");
     console.log();
 
@@ -105,13 +105,12 @@ const fs = require("fs");
     console.log(`RedWarn (Backend) v${rwbIdentifier}`);
     console.log();
 
-    console.log("Updating constants...")
+    console.log("Updating constants...");
     console.log();
 
     fs.writeFileSync(
-        path.resolve(commonsDir, "src", "Constants.ts"),
-        rwConstants
-            .replace(/(RW_GIT_HASH\s?=\s?").+?(")/g, `$1${gitHash}$2`)
+        path.resolve(commonsDir, "src", "DynamicConstants.ts"),
+        `export const RW_GIT_HASH = "${gitHash}";`
     );
 
     console.log("Executing frontend build script...");

@@ -101,6 +101,16 @@ module.exports = (async () => {
     console.log(`RedWarn (frontend) v${rwIdentifier}`);
     console.log();
 
+    if (require.main === module) {
+        console.log("Updating constants...");
+        console.log();
+
+        fs.writeFileSync(
+            path.resolve(commonsDir, "src", "DynamicConstants.ts"),
+            `export const RW_GIT_HASH = "${gitHash}";`
+        );
+    }
+
     // Change package.json version
     const packageJsonPath = path.resolve(srcDir, "package.json");
     fs.writeFileSync(packageJsonPath,
@@ -150,7 +160,7 @@ module.exports = (async () => {
             " * ",
             ` * rw-version = ${rwIdentifier}`,
             " * ",
-            " * (c) 2020 The RedWarn contributors",
+            " * (c) 2020 The RedWarn contributors.",
             " * Licensed under the Apache License 2.0 - read more at https://gitlab.com/redwarn",
             " * ",
             "**/",
@@ -170,14 +180,32 @@ module.exports = (async () => {
     );
 
     // Swap out RedWarn file in static.
-    const rwMainHTMLPath = path.resolve(rootDir, "static", "index.html");
-    fs.writeFileSync(rwMainHTMLPath,
-        fs.readFileSync(rwMainHTMLPath)
-            .toString("utf-8")
-            .replace(
-                /(script\sid="redwarn-script"\ssrc=").*?("\sdata-rw-commit=").*?(")/,
-                `$1scripts/redwarn-v${rwIdentifier}.js$2${gitHash}$3`
-            )
+    const rwScriptLoader = path.resolve(rwStaticScripts, "redwarn.js");
+    fs.writeFileSync(rwScriptLoader,
+        [
+            "/**",
+            " *",
+            " * RedWarn - the modern counter-vandalism tool for Wikipedians.",
+            " *",
+            " * Loading Script. This script will automatically load the latest RedWarn version.",
+            " *",
+            " * (c) 2020 The RedWarn contributors.",
+            " * Licensed under the Apache License 2.0 - read more at https://gitlab.com/redwarn",
+            " *",
+            " **/",
+            "",
+            "(() => {",
+            "    const rw_script = document.getElementById(\"redwarn-script\");",
+            "",
+            "    rw_script.id = undefined;",
+            "    rw_script.parentElement.removeChild(rw_script);",
+            "",
+            "    const redwarn = document.createElement(\"script\");",
+            `    redwarn.src = "scripts/redwarn-v${rwIdentifier}.js";`,
+            `    redwarn.setAttribute("data-rw-commit", "${gitHash}");`,
+            "    document.getElementsByTagName(\"head\")[0].appendChild(redwarn);",
+            "})();"
+        ].join("\n")
     );
 
     // Delete other RedWarn JS files.
