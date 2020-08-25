@@ -7,6 +7,10 @@
     background-color: var(--rw-background-default);
 }
 
+.rw-patrol .rw-popup-editorinfo-editcount {
+    text-transform: uppercase;
+}
+
 .rw-patrol .rw-patrol-header {
     position: relative;
     height: 64px;

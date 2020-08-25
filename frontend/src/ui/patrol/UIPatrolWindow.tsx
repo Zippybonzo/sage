@@ -30,8 +30,7 @@ export default class UIPatrolWindow extends React.Component<IRWWindowProps, IUIP
 
     rcPatrolManager = new RecentChangesPatrolManager();
 
-    // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-    constructor(props : any, state : any) {
+    constructor(props : IRWWindowProps, state : IUIPatrolWindowState) {
         super(props, state);
 
         this.state = {
@@ -84,11 +83,6 @@ export default class UIPatrolWindow extends React.Component<IRWWindowProps, IUIP
 export class UIPatrolBody extends React.Component {
 
     static contextType = UIPatrolContext;
-
-    // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-    constructor(props : any, state : any) {
-        super(props, state);
-    }
 
     render() : JSX.Element {
         return <div className={"rw-patrol-body"}>

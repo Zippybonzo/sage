@@ -1,7 +1,6 @@
 import { RW_FRONTEND_WIKI } from "../../../common/src/Constants";
 
 export interface RecentChangesPatrolEntry {
-
     revisionId : string;
     page : string;
 
@@ -9,14 +8,10 @@ export interface RecentChangesPatrolEntry {
 
     tags : string[];
 
-    editor: {
-        id : string,
-        username : string
-    };
+    editor: string;
 
     bytes : number;
     summary : string;
-
 }
 
 export default class RecentChangesPatrolManager {
@@ -52,10 +47,7 @@ export default class RecentChangesPatrolManager {
                 page: change.title,
                 time: change.timestamp * 1000, // take seconds unix timestamp to JS millisecond timestamp
                 tags: [], // not used
-                editor: {
-                    id: "13410291203", // not used
-                    username: change.user
-                },
+                editor: change.user,
                 bytes: (change.length.new - change.length.old), // calc size difference
                 summary: change.parsedcomment
             });

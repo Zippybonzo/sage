@@ -4,6 +4,8 @@ import {UIPatrolContext} from "./Contexts";
 import {Typography, Chip} from "@material-ui/core";
 import {RecentChangesPatrolEntry} from "../../patrol/RecentChangesPatrolManager";
 import Avatar from "@material-ui/core/Avatar";
+import ReactDOM = require("react-dom");
+import EditorInfoCard from "../components/EditorInfoCard";
 
 /**
  * The review and reversion panel for the {@link UIPatrolBody}.
@@ -75,18 +77,30 @@ export class UIPatrolReviewRevisionPanel extends React.Component {
                         [...entryBytesClasses, "rw-patrol-review-rev-editinfo"].join(" ")
                     }
                     variant={"caption"}>
-                    {Math.abs(activeEntry.bytes).toLocaleString()} bytes {
-                        (Math.sign(activeEntry.bytes) === -1 ?
-                            "removed" : "added")
+                    {
+                        Math.abs(activeEntry.bytes).toLocaleString()
+                    } {
+                        Math.abs(activeEntry.bytes) !== 1 ? "bytes" : "byte"
+                    } {
+                        Math.sign(activeEntry.bytes) === -1 ? "removed" : "added"
                     }
                 </Typography>
 
                 <div className={"rw-patrol-review-rev-editor"}>
                     <Chip
-                        avatar={<Avatar>{activeEntry.editor.username[0]}</Avatar>}
-                        label={activeEntry.editor.username}
+                        avatar={<Avatar>{activeEntry.editor[0]}</Avatar>}
+                        label={activeEntry.editor}
                         onClick={() => {
-                            /* Open User Info mini-dialog, which I am about to make */
+                            if (document.getElementById(`editorinfo-${activeEntry.editor}`) == null) {
+                                const anchor = document.createElement("div");
+
+                                anchor.classList.add("rw-anchor");
+
+                                ReactDOM.render(
+                                    <EditorInfoCard editor={activeEntry.editor} />,
+                                    document.body.appendChild(anchor)
+                                );
+                            }
                         }} />
                 </div>
 

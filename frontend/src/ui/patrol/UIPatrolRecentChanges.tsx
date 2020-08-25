@@ -14,8 +14,7 @@ export class UIPatrolRCPanel extends React.Component {
 
     static contextType = UIPatrolContext;
 
-    // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-    constructor(props : any, state : any) {
+    constructor(props : unknown, state : unknown) {
         super(props, state);
 
         this.context.rcPatrolManager.registerCallback("add", () => {
@@ -109,13 +108,18 @@ export class UIPatrolRCEntry extends React.Component<{patrolEntry : RecentChange
                 <small>
                     <span className={
                         entryBytesClasses.join(" ") // x byte(s if != 1)
-                    }>{Math.abs(this.props.patrolEntry.bytes).toLocaleString()} bytes {
-                            (Math.sign(this.props.patrolEntry.bytes) === -1 ?
-                                "removed" : "added")
-                        }</span>
+                    }>
+                        {
+                            Math.abs(this.props.patrolEntry.bytes).toLocaleString()
+                        } {
+                            Math.abs(this.props.patrolEntry.bytes) !== 1 ? "bytes" : "byte"
+                        } {
+                            Math.sign(this.props.patrolEntry.bytes) === -1 ? "removed" : "added"
+                        }
+                    </span>
                     |
                     <span className={"rw-patrol-recentchanges-editor-username"}>
-                        {this.props.patrolEntry.editor.username}
+                        {this.props.patrolEntry.editor}
                     </span>
                 </small>
             </div>

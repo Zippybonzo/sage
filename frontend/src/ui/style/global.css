@@ -14,6 +14,15 @@ a:visited {
     overflow: hidden;
 }
 
+.rw-anchor {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: min-content;
+    height: min-content;
+}
+
 .MuiPaper-elevation0,
 .MuiPaper-elevation1,
 .MuiPaper-elevation2,

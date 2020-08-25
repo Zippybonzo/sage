@@ -150,7 +150,7 @@ module.exports = (async () => {
             " * ",
             ` * rw-version = ${rwIdentifier}`,
             " * ",
-            " * (c) 2020 The RedWarn contributors. Lead by Ed. E (ed6767wiki@gmail.com)",
+            " * (c) 2020 The RedWarn contributors.",
             " * Licensed under the Apache License 2.0 - read more at https://gitlab.com/redwarn",
             " * ",
             "**/",
