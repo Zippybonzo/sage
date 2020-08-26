@@ -7,7 +7,7 @@ import { AddressInfo } from "net";
 
 import {RW_BACKEND_IDENTIFIER, RW_DEBUG, RW_BACKEND_RC_SOURCE_URL, RW_BACKEND_RC_DELAY, RW_ORES_SUPPORTED_WIKIS} from "../../common/src/Constants";
 import {RW_ROOT_PATH} from "../../common/src/backend/BackendConstants";
-import RecentChangesWebsocket from "./websocket/RecentChangesWebsocket";
+import RecentChangesWebsocketServer from "./websocket/RecentChangesWebsocketServer";
 
 // Now for the event stream things
 import EventSource from "eventsource"; 
@@ -86,7 +86,7 @@ export default class RedWarnBackendServer {
 
     async initializeWebsocketServer() : Promise<void> {
 
-        this.recentChangesWebsocket = new RecentChangesWebsocket(this.log, {
+        this.recentChangesWebsocket = new RecentChangesWebsocketServer(this.log, {
             server: this.httpListener,
             path: "/ws/recent_changes"
         });

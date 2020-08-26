@@ -1,14 +1,17 @@
 enum WebSocketMessageType {
 
     Handshake,
+    FinishHandshake, // Only server can send.
     Disconnect,
+    Error,
     Ping,
     // Please decide which other types will exist.
 
     // RC-related messages
     // RecentChange,
     // UpdateChange
-    Talkback
+    Talkback,
+    WikiSwitch
 
 }
 
