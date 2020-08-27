@@ -7,7 +7,7 @@ import Logger from "bunyan";
 import {
     WSClientHandshakeMessage, WSErrorMessage,
     WSHandshakeVersionMismatchMessage,
-    WSHanshakeFinishMessage
+    WSHanshakeFinishMessage, WSWikiSwitchMessage
 } from "../../../common/src/ws/WebSocketMessage";
 
 export default class RecentChangesWebsocket {
@@ -109,7 +109,7 @@ export default class RecentChangesWebsocket {
                 break;
             }
             case WebSocketMessageType.WikiSwitch: {
-                socketInfo.wiki = message.payload.wiki;
+                socketInfo.wiki = (message as WSWikiSwitchMessage).payload.wiki;
                 this.log.info(`Socket changed wiki to: ${socketInfo.wiki}`);
                 break;
             }
