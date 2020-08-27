@@ -1,8 +1,3 @@
-/* eslint-disable camelcase */
-/* Disabling camelcase since it's not my schema. */
-
-import UserInfo from "./UserInfo";
-
 /**
  * Interface dervied from schema at https://www.mediawiki.org/wiki/Manual:RCFeed.
  *
@@ -22,13 +17,13 @@ interface MWRecentChange {
 
     timestamp : number; /* API provides a non-Node second-based unix timestamp. */
 
-    user : string | UserInfo | Promise<UserInfo>;
+    user : string;
     bot : boolean;
 
     /* Common server information. */
-    server_url : string;
-    server_name  : string;
-    server_script_path  : string;
+    "server_url" : string;
+    "server_name"  : string;
+    "server_script_path"  : string;
     wiki : string;
 
     /* If type == "edit" or type == "new", the following will be populated. */
@@ -44,9 +39,5 @@ interface MWRecentChange {
     };
 
 }
-
-// export interface ORESData {
-//    
-// }
 
 export default MWRecentChange;

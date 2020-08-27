@@ -1,9 +1,21 @@
 import WebSocketMessageType from "./WebSocketMessageType";
+import MWRecentChange from "../objects/MWRecentChange";
 
 interface WebSocketMessage {
 
     type : WebSocketMessageType;
     payload : any;
+
+}
+
+export interface WSServerHandshakeMessage extends WebSocketMessage {
+
+    type: WebSocketMessageType.Handshake;
+    payload: {
+        serverVersion: string,
+        serverIdentifier: string,
+        serverCommitHash: string
+    };
 
 }
 
@@ -56,6 +68,15 @@ export interface WSWikiSwitchMessage extends WebSocketMessage {
     type: WebSocketMessageType.WikiSwitch;
     payload: {
         wiki: string
+    };
+
+}
+
+export interface WSRecentChangeMessage extends WebSocketMessage {
+
+    type: WebSocketMessageType.RecentChange;
+    payload: {
+        change: MWRecentChange
     };
 
 }

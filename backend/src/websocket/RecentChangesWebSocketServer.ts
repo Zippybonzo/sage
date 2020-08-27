@@ -7,25 +7,34 @@ import Logger from "bunyan";
 import {
     WSClientHandshakeMessage, WSErrorMessage,
     WSHandshakeVersionMismatchMessage,
-    WSHanshakeFinishMessage
+    WSHanshakeFinishMessage, WSServerHandshakeMessage, WSWikiSwitchMessage
 } from "../../../common/src/ws/WebSocketMessage";
 
-export default class RecentChangesWebsocket {
+export interface WebSocketInfo {
+     // Might add token info, etc. related to socket here
+    authenticated: boolean; // Turn this into steps later.
+    socket: WebSocket;
+    wiki: string;
+}
+
+export default class RecentChangesWebSocketServer {
+
+    websockets : WebSocketInfo[] = [];
+
+    private _activeWikis : string[] = [];
+
+    get activeWikis() : string[] {
+        return this._activeWikis;
+    }
 
     private readonly log : Logger;
-
-    private websocketServer : WebSocket.Server;
-    websockets : ({ // Might add token info, etc. related to socket here
-        authenticated: boolean, // Turn this into steps later.
-        socket: WebSocket,
-        wiki: string
-    })[] = [];
+    private wss : WebSocket.Server;
 
     constructor(log : Logger, options : ServerOptions) {
         this.log = log;
-        this.websocketServer = new WebSocket.Server(options);
+        this.wss = new WebSocket.Server(options);
 
-        this.websocketServer.on("connection", (ws: WebSocket) => {
+        this.wss.on("connection", (ws: WebSocket) => {
             ws.on("message", (message: string) => {
                 this.wsConnectionMessage(ws, message);
             });
@@ -33,21 +42,41 @@ export default class RecentChangesWebsocket {
             // and follow the same format.
             this.wsConnectionOpen(ws);
         });
-        this.websocketServer.on("close", (ws: WebSocket)=> {
+        this.wss.on("close", (ws: WebSocket)=> {
             this.wsConnectionClose(ws);
         });
     }
 
+    /**
+     * Asynchronously broadcasts a message to all shards.
+     * @param message The message to send.
+     * @param filter A filter to test against the websocket before sending.
+     */
+    async wsBroadcast(message : string, filter? : (wsi : WebSocketInfo) => boolean) : Promise<void> {
+        this.log.trace("Broadcasting message...", {
+            message: message,
+            targets: this.websockets.filter(filter).length
+        });
+        for (const socketInfo of this.websockets) {
+            // noinspection ES6MissingAwait
+            (async () => {
+                if (socketInfo.authenticated && (filter == null || filter(socketInfo))) {
+                    socketInfo.socket.send(message);
+                }
+            })();
+        }
+    }
+
     wsConnectionOpen(ws : WebSocket) : void {
-        this.log.info(`Connection established from ${ws.url}`);
+        this.log.info(`Connection established with ${ws.url}`);
         ws.send(WSMS.serialize({
             type: WebSocketMessageType.Handshake,
             payload: {
                 serverVersion: RW_BACKEND_VERSION,
                 serverIdentifier: RW_BACKEND_IDENTIFIER,
-                serverCommitVersion: RW_GIT_HASH
+                serverCommitHash: RW_GIT_HASH
             }
-        }));
+        } as WSServerHandshakeMessage));
         // Await return handshake before acknowledging other messages. Like a start codon (biology).
         // After acknowledging the connection:
         this.websockets.push({
@@ -58,15 +87,14 @@ export default class RecentChangesWebsocket {
     }
 
     wsConnectionClose(ws : WebSocket) : void {
-        this.log.info("Connection closed.");
+        this.log.info(`Connection closed with "${ws.url}".`);
         this.websockets = this.websockets.filter(s => s.socket !== ws); // remove our closed socket from the list
-        // Await return handshake before acknowledging other messages. Like a start codon (biology).
     }
 
     wsConnectionMessage(ws : WebSocket, rawMessage : string) : void {
         // When a connection is made, the socket needs to select a Wiki for filtering, this is done by sending it, if none is defined then traffic from all Wikis will be sent
         // Below matches our socket in the array and swaps its wiki
-        const socketInfo = this.websockets[this.websockets.findIndex(s=>s.socket===ws)];
+        const socketInfo = this.websockets[this.websockets.findIndex(s => s.socket === ws)];
         const message = WSMS.deserialize(rawMessage);
 
         if (!socketInfo.authenticated && message.type !== WebSocketMessageType.Handshake) {
@@ -78,6 +106,7 @@ export default class RecentChangesWebsocket {
                 }
             } as WSErrorMessage));
             ws.terminate();
+            return;
         }
 
         switch (message.type) {
@@ -97,20 +126,27 @@ export default class RecentChangesWebsocket {
                     ws.close();
                 } else {
                     socketInfo.authenticated = true;
-                    ws.send(WSMS.serialize({
-                        type: WebSocketMessageType.FinishHandshake,
-                        payload: {
-                            warnings: (handshakeMessage.payload.clientCommitHash !== RW_GIT_HASH ? [
-                                "Git hash mismatch. Connection may be unstable."
-                            ] : [])
-                        }
-                    } as WSHanshakeFinishMessage));
+                    if (handshakeMessage.payload.clientCommitHash !== RW_GIT_HASH) {
+                        this.log.debug(`Git commit hash mismatch for "${ws.url}". Connection possibly unstable.`);
+                        ws.send(WSMS.serialize({
+                            type: WebSocketMessageType.FinishHandshake,
+                            payload: {
+                                warnings: (handshakeMessage.payload.clientCommitHash !== RW_GIT_HASH ? [
+                                    "Git hash mismatch. Connection may be unstable."
+                                ] : [])
+                            }
+                        } as WSHanshakeFinishMessage));
+                    }
                 }
                 break;
             }
             case WebSocketMessageType.WikiSwitch: {
-                socketInfo.wiki = message.payload.wiki;
-                this.log.info(`Socket changed wiki to: ${socketInfo.wiki}`);
+                socketInfo.wiki = (message as WSWikiSwitchMessage).payload.wiki;
+                this.log.info(`Websocket "${ws}" changed wiki to: ${socketInfo.wiki}`);
+
+                // Update active wikis
+                this._activeWikis = [...new Set(this.websockets.map(ws => ws.wiki))];
+
                 break;
             }
         }
