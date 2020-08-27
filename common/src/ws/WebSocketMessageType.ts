@@ -12,7 +12,9 @@ enum WebSocketMessageType {
     // RecentChange,
     // UpdateChange
     Talkback,
-    WikiSwitch
+    WikiSwitch,
+
+    RecentChange
 
 }
 
