@@ -41,9 +41,6 @@
                 }
             }
         ],
-        "linebreak-style": [
-            "error"
-        ],
         "quotes": [
             "error",
             "double"
