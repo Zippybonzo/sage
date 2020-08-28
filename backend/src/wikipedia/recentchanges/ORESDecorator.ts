@@ -42,10 +42,9 @@ export default class ORESDecorator extends ResolvingRecentChangesDecorator<ORESE
 
     protected async resolveQueue(): Promise<void> {
         this.log.trace("Resolving...", { decorator: ORESDecorator.decoratorName });
-        for (const [wiki, rawRevs] of Object.entries(this.resolutionQueue)) {
-            if (Object.keys(rawRevs).length === 0) continue;
-
-            const revisions = rawRevs;
+        for (const wiki of Object.keys(this.resolutionQueue)) {
+            const revisions = this.resolutionQueue[wiki];
+            if (Object.keys(revisions).length === 0) continue;
             this.resolutionQueue[wiki] = {};
             const idsForORES = Object.values(revisions).map(rev => rev.change.revision.new);
             try {
