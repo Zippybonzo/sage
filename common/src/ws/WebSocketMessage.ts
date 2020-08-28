@@ -1,84 +1,97 @@
-import WebSocketMessageType from "./WebSocketMessageType";
 import MWRecentChange from "../objects/MWRecentChange";
 
-interface WebSocketMessage {
 
-    type : WebSocketMessageType;
-    payload : any;
+// to add a new message, just define it and add to this list:
+type Message = ServerHandshake | ClientHandshake | ServerError | ServerHandshakeDone | ClientWikiSwitch | ClientWikiSwitch;
 
-}
+export interface ServerHandshake extends ServerToClientMessage {
 
-export interface WSServerHandshakeMessage extends WebSocketMessage {
-
-    type: WebSocketMessageType.Handshake;
-    payload: {
-        serverVersion: string,
-        serverIdentifier: string,
-        serverCommitHash: string
-    };
+    type: "handshake";
+    serverVersion: string;
+    serverIdentifier: string;
+    serverCommitHash: string;
 
 }
 
-export interface WSClientHandshakeMessage extends WebSocketMessage {
+export interface ClientHandshake extends ClientToServerMessage {
 
-    type: WebSocketMessageType.Handshake;
-    payload: {
-        clientVersion: string,
-        clientIdentifier: string,
-        clientCommitHash: string
-    };
+    type: "handshake";
+    clientVersion: string;
+    clientIdentifier: string;
+    clientCommitHash: string;
 
 }
 
-export interface WSErrorMessage extends WebSocketMessage {
 
-    type: WebSocketMessageType.Error;
-    payload: {
-        fatal: boolean,
-        reason: string | Error
-    };
 
-}
+export interface ServerError extends ServerToClientMessage {
 
-export interface WSHandshakeVersionMismatchMessage extends WSErrorMessage {
-
-    type: WebSocketMessageType.Error;
-    payload: {
-        fatal: true,
-        reason: "Client and server version mismatch.",
-        clientVersion: string,
-        serverVersion: string,
-        serverIdentifier: string,
-        serverCommitHash: string
-    };
+    type: "error";
+    fatal: boolean;
+    reason: string;
+    extra?: any;
 
 }
 
-export interface WSHanshakeFinishMessage extends WebSocketMessage {
+export interface ServerHandshakeDone extends ServerToClientMessage {
 
-    type: WebSocketMessageType.FinishHandshake;
-    payload: {
-        warnings: string[]
-    };
+    type: "handshakedone";
+    warnings: string[];
 
 }
 
-export interface WSWikiSwitchMessage extends WebSocketMessage {
+export interface ClientWikiSwitch extends ClientToServerMessage {
 
-    type: WebSocketMessageType.WikiSwitch;
-    payload: {
-        wiki: string
-    };
+    type: "wikiswitch";
+    wiki: string;
 
 }
 
-export interface WSRecentChangeMessage extends WebSocketMessage {
+export interface ServerRecentChange extends ServerToClientMessage {
 
-    type: WebSocketMessageType.RecentChange;
-    payload: {
-        change: MWRecentChange
-    };
+    type: "recentchange";
+    change: MWRecentChange;
 
 }
 
-export default WebSocketMessage;
+
+// no need to scroll down any lower than this :)
+
+
+
+// no, really, i promise
+
+
+
+
+
+type Filter<T, U> = T extends U ? T : never;
+export type DirectedMessage<Dir> = Filter<Message, Dir>;
+type MessageType<Dir> = DirectedMessage<Dir>["type"];
+type MessageMap<Dir, V> = { [K in MessageType<Dir>]: V extends { type: K } ? V : never};
+type MessageTypeMap<Dir> = MessageMap<Dir, DirectedMessage<Dir>>;
+type ServerClientPattern<Output> = { [K in keyof MessageTypeMap<ServerToClientMessage>]: (msg: MessageTypeMap<ServerToClientMessage>[K]) => Output};
+type ClientServerPattern<Output> = { [K in keyof MessageTypeMap<ClientToServerMessage>]: (msg: MessageTypeMap<ClientToServerMessage>[K]) => Output};
+
+export function messageMatcherServerToClient<Output>(pattern: ServerClientPattern<Output>): (msg: DirectedMessage<ServerToClientMessage>) => Output {
+    return msg => pattern[msg.type](msg as any)
+}
+export function messageMatcherClientToServer<Output>(pattern: ClientServerPattern<Output>): (msg: DirectedMessage<ClientToServerMessage>) => Output {
+    return msg => pattern[msg.type](msg as any)
+}
+
+interface TypedMessage {
+    type: string;
+}
+
+export enum Direction {
+    ClientToServer,
+    ServerToClient
+}
+
+export interface ClientToServerMessage extends TypedMessage {
+    direction: Direction.ClientToServer;
+}
+export interface ServerToClientMessage extends TypedMessage {
+    direction: Direction.ServerToClient;
+}

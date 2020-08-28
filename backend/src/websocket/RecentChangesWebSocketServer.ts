@@ -1,13 +1,13 @@
 import WebSocket, {ServerOptions} from "ws";
 import WSMS from "../../../common/src/ws/WebSocketMessageSerializer";
-import WebSocketMessageType from "../../../common/src/ws/WebSocketMessageType";
 import {RW_BACKEND_IDENTIFIER, RW_BACKEND_VERSION, RW_FRONTEND_VERSION} from "../../../common/src/Constants";
 import {RW_GIT_HASH} from "../../../common/src/DynamicConstants";
 import Logger from "bunyan";
+
 import {
-    WSClientHandshakeMessage, WSErrorMessage,
-    WSHandshakeVersionMismatchMessage,
-    WSHanshakeFinishMessage, WSServerHandshakeMessage, WSWikiSwitchMessage
+    messageMatcherClientToServer,
+    Direction,
+    ServerHandshake
 } from "../../../common/src/ws/WebSocketMessage";
 
 export interface WebSocketInfo {
@@ -69,14 +69,13 @@ export default class RecentChangesWebSocketServer {
 
     wsConnectionOpen(ws : WebSocket) : void {
         this.log.info(`Connection established with ${ws.url}`);
-        ws.send(WSMS.serialize({
-            type: WebSocketMessageType.Handshake,
-            payload: {
-                serverVersion: RW_BACKEND_VERSION,
-                serverIdentifier: RW_BACKEND_IDENTIFIER,
-                serverCommitHash: RW_GIT_HASH
-            }
-        } as WSServerHandshakeMessage));
+        ws.send(WSMS.serializeServer({
+            direction: Direction.ServerToClient,
+            type: "handshake",
+            serverVersion: RW_BACKEND_VERSION,
+            serverIdentifier: RW_BACKEND_IDENTIFIER,
+            serverCommitHash: RW_GIT_HASH,
+        }));
         // Await return handshake before acknowledging other messages. Like a start codon (biology).
         // After acknowledging the connection:
         this.websockets.push({
@@ -95,61 +94,58 @@ export default class RecentChangesWebSocketServer {
         // When a connection is made, the socket needs to select a Wiki for filtering, this is done by sending it, if none is defined then traffic from all Wikis will be sent
         // Below matches our socket in the array and swaps its wiki
         const socketInfo = this.websockets[this.websockets.findIndex(s => s.socket === ws)];
-        const message = WSMS.deserialize(rawMessage);
+        const message = WSMS.deserializeServer(rawMessage);
 
-        if (!socketInfo.authenticated && message.type !== WebSocketMessageType.Handshake) {
-            ws.send(WSMS.serialize({
-                type: WebSocketMessageType.Error,
-                payload: {
-                    fatal: true,
-                    reason: "Non-handshake message received before authentication."
-                }
-            } as WSErrorMessage));
+        if (!socketInfo.authenticated && message.type !== "handshake") {
+            ws.send(WSMS.serializeServer({
+                direction: Direction.ServerToClient,
+                type: "error",
+                fatal: true,
+                reason: "Non-handshake message received before authentication."
+            }));
             ws.terminate();
             return;
         }
 
-        switch (message.type) {
-            case WebSocketMessageType.Handshake: {
-                const handshakeMessage : WSClientHandshakeMessage = (message as WSClientHandshakeMessage);
-                if (handshakeMessage.payload.clientVersion !== RW_FRONTEND_VERSION) {
-                    ws.send(WSMS.serialize({
-                        type: WebSocketMessageType.Error,
-                        payload: {
-                            fatal: true,
-                            clientVersion: handshakeMessage.payload.clientVersion,
+        
+        messageMatcherClientToServer<void>({
+            handshake: message => {
+                if (message.clientVersion !== RW_FRONTEND_VERSION) {
+                    ws.send(WSMS.serializeServer({
+                        direction: Direction.ServerToClient,
+                        type: "error",
+                        fatal: true,
+                        reason: "Version mismatch",
+                        extra: {
+                            clientVersion: message.clientVersion,
                             serverVersion: RW_BACKEND_VERSION,
                             serverIdentifier: RW_BACKEND_IDENTIFIER,
-                            serverCommitHash: RW_GIT_HASH,
+                            serverCommitHash: RW_GIT_HASH
                         }
-                    } as WSHandshakeVersionMismatchMessage));
+                    }));
                     ws.close();
-                } else {
-                    socketInfo.authenticated = true;
-                    if (handshakeMessage.payload.clientCommitHash !== RW_GIT_HASH) {
-                        this.log.debug(`Git commit hash mismatch for "${ws.url}". Connection possibly unstable.`);
-                        ws.send(WSMS.serialize({
-                            type: WebSocketMessageType.FinishHandshake,
-                            payload: {
-                                warnings: (handshakeMessage.payload.clientCommitHash !== RW_GIT_HASH ? [
-                                    "Git hash mismatch. Connection may be unstable."
-                                ] : [])
-                            }
-                        } as WSHanshakeFinishMessage));
-                    }
+                    return;
                 }
-                break;
-            }
-            case WebSocketMessageType.WikiSwitch: {
-                socketInfo.wiki = (message as WSWikiSwitchMessage).payload.wiki;
+                socketInfo.authenticated = true;
+                if (message.clientCommitHash !== RW_GIT_HASH) {
+                    this.log.debug(`Git commit hash mismatch for "${ws.url}". Connection possibly unstable.`);
+                }
+                ws.send(WSMS.serializeServer({
+                    direction: Direction.ServerToClient,
+                    type: "handshakedone",
+                    warnings: (message.clientCommitHash !== RW_GIT_HASH ? [
+                        "Git hash mismatch. Connection may be unstable."
+                    ] : [])
+                }));
+            },
+            wikiswitch: message => {
+                socketInfo.wiki = message.wiki;
                 this.log.info(`Websocket "${ws}" changed wiki to: ${socketInfo.wiki}`);
 
                 // Update active wikis
                 this._activeWikis = [...new Set(this.websockets.map(ws => ws.wiki))];
-
-                break;
             }
-        }
+        })(message);
     }
 
 }
