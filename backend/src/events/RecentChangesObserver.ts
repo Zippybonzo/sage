@@ -1,8 +1,7 @@
 import RecentChangesWebSocketServer, {WebSocketInfo} from "../websocket/RecentChangesWebSocketServer";
 import MWRecentChange from "../../../common/src/objects/MWRecentChange";
 import WSMS from "../../../common/src/ws/WebSocketMessageSerializer";
-import WebSocketMessageType from "../../../common/src/ws/WebSocketMessageType";
-import {WSRecentChangeMessage} from "../../../common/src/ws/WebSocketMessage";
+import {Direction} from "../../../common/src/ws/WebSocketMessage";
 import Logger from "bunyan";
 import {RW_RC_SOURCE_URL} from "../../../common/src/Constants";
 import RecentChangesDecorator from "../wikipedia/recentchanges/RecentChangesDecorator";
@@ -108,12 +107,11 @@ export default class RecentChangesObserver {
             }
 
             await this.wss.wsBroadcast(
-                WSMS.serialize({
-                    type: WebSocketMessageType.RecentChange,
-                    payload: {
-                        change: decoratedInfo
-                    }
-                } as WSRecentChangeMessage),
+                WSMS.serializeServer({
+                    direction: Direction.ServerToClient,
+                    type: "recentchange",
+                    change: decoratedInfo
+                }),
                 (wsi : WebSocketInfo) => wsi.wiki === decoratedInfo.wiki
             );
         });
