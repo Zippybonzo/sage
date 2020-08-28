@@ -1,6 +1,6 @@
 import * as React from "react";
 import {IRWWindowProps} from "../../App";
-import RecentChangesPatrolManager, {RecentChangesPatrolEntry} from "../../patrol/RecentChangesPatrolManager";
+import RecentChangesPatrolManager from "../../patrol/RecentChangesPatrolManager";
 import {UIPatrolRCPanel} from "./UIPatrolRecentChanges";
 import {UIPatrolReviewPanel} from "./UIPatrolReview";
 import { UIPatrolHeader } from "./UIPatrolHeader";
@@ -10,6 +10,7 @@ import "../style/global.css";
 import "../style/patrol.css";
 import "../style/patrol-review.css";
 import "../style/patrol-recentchanges.css";
+import ExpandedMWRecentChange from "../../../../common/src/objects/ExpandedMWRecentChange";
 
 /**
  * RedWarn Patrol Window State.
@@ -18,7 +19,7 @@ interface IUIPatrolWindowState {
 
     recentChangesDrawerOpen: boolean;
     extraPageInfoDrawerOpen: boolean;
-    activeEntry : RecentChangesPatrolEntry;
+    activeEntry : ExpandedMWRecentChange;
 
 }
 

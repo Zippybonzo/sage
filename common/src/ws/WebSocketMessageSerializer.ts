@@ -1,14 +1,20 @@
-import WebSocketMessage from "./WebSocketMessage";
+import { ServerToClientMessage, ClientToServerMessage, DirectedMessage } from "./WebSocketMessage";
 
 export default class WebSocketMessageSerializer {
 
-    // basically just JSON.stringify with extra steps.
-    static serialize(message : WebSocketMessage) : string{
+    static serializeServer(message : DirectedMessage<ServerToClientMessage>) : string{
         return JSON.stringify(message);
     }
 
-    static deserialize?(message : string) : WebSocketMessage {
-        // todo type checking
+    static deserializeServer(message : string) : DirectedMessage<ClientToServerMessage> {
+        return JSON.parse(message);
+    }
+
+    static serializeClient(message : DirectedMessage<ClientToServerMessage>) : string{
+        return JSON.stringify(message);
+    }
+
+    static deserializeClient(message : string) : DirectedMessage<ServerToClientMessage> {
         return JSON.parse(message);
     }
 

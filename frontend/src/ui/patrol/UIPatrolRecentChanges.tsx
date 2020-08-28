@@ -1,11 +1,10 @@
 import * as React from "react";
-import {RecentChangesPatrolEntry} from "../../patrol/RecentChangesPatrolManager";
 import {Drawer} from "@material-ui/core";
 import Paper from "@material-ui/core/Paper";
 import DynamicFeed from "@material-ui/icons/DynamicFeed";
 import Typography from "@material-ui/core/Typography";
 import {UIPatrolContext} from "./Contexts";
-
+import ExpandedMWRecentChange from "../../../../common/src/objects/ExpandedMWRecentChange";
 
 /**
  * The recent changes panel for the {@link UIPatrolBody}.
@@ -27,8 +26,8 @@ export class UIPatrolRCPanel extends React.Component {
 
     render() : JSX.Element {
         const entries = this.context.rcPatrolManager.enumerate().map(
-            (entry : RecentChangesPatrolEntry) =>
-                <UIPatrolRCEntry key={entry.revisionId} patrolEntry={entry}/>
+            (entry : ExpandedMWRecentChange) =>
+                <UIPatrolRCEntry key={entry.revision.new} patrolEntry={entry}/>
         );
         return <Drawer
             PaperProps={{
@@ -62,10 +61,12 @@ export class UIPatrolRCPanel extends React.Component {
 }
 
 /**
- * An entry for the recent changes panel. This takes in a {@link RecentChangesPatrolEntry} for its
+ * An entry for the recent changes panel. This takes in a {@link ExpandedMWRecentChange} for its
  * information.
  **/
-export class UIPatrolRCEntry extends React.Component<{patrolEntry : RecentChangesPatrolEntry}> {
+export class UIPatrolRCEntry extends React.Component<{
+    patrolEntry : ExpandedMWRecentChange
+}> {
 
     static contextType = UIPatrolContext;
 
@@ -83,14 +84,14 @@ export class UIPatrolRCEntry extends React.Component<{patrolEntry : RecentChange
         return <Paper
             elevation={
                 this.context.patrolWindow.state.activeEntry == null ? 0 :
-                    (this.context.patrolWindow.state.activeEntry.revisionId === this.props.patrolEntry.revisionId
+                    (this.context.patrolWindow.state.activeEntry.revision.new === this.props.patrolEntry.revision.new
                         ? 8 : 0)
             }
             square={true}
             className={"rw-patrol-recentchanges-entry"}
             data-rw-rev-active={
                 this.context.patrolWindow.state.activeEntry != null ?
-                    (this.context.patrolWindow.state.activeEntry.revisionId === this.props.patrolEntry.revisionId ?
+                    (this.context.patrolWindow.state.activeEntry.revision.new === this.props.patrolEntry.revision.new ?
                         "true" : "false") : undefined
             }
             onClick={() => {
@@ -102,7 +103,7 @@ export class UIPatrolRCEntry extends React.Component<{patrolEntry : RecentChange
             <Typography
                 variant="h6"
                 className={"rw-patrol-recentchanges-pagename"}>
-                <div>{this.props.patrolEntry.page}</div>
+                <div>{this.props.patrolEntry.title}</div>
             </Typography>
             <div className={"rw-patrol-recentchanges-metainfo"}>
                 <small>
@@ -119,7 +120,7 @@ export class UIPatrolRCEntry extends React.Component<{patrolEntry : RecentChange
                     </span>
                     |
                     <span className={"rw-patrol-recentchanges-editor-username"}>
-                        {this.props.patrolEntry.editor}
+                        {this.props.patrolEntry.user}
                     </span>
                 </small>
             </div>
@@ -128,7 +129,7 @@ export class UIPatrolRCEntry extends React.Component<{patrolEntry : RecentChange
                 style={{
                     fontStyle: "italic"
                 }}>
-                <div dangerouslySetInnerHTML={{__html: this.props.patrolEntry.summary}}/>
+                <div dangerouslySetInnerHTML={{__html: this.props.patrolEntry.comment}}/>
             </Typography>
         </Paper>;
     }

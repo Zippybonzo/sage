@@ -16,7 +16,18 @@ RedWarn's build scripts are written in JavaScript for maximum cross-platform com
    # From "redwarn/"
    node scripts/setup.js
    ```
-4. You can now begin developing using RedWarn
+4. You can now begin developing using RedWarn.
+
+In case you want to read the logs of the RedWarn Backend (which uses `bunyan` for logging), you'll also have to install `bunyan` globally and pipe the output there.
+1. Install `bunyan` globally with the following:
+   ```shell script
+   npm install -g bunyan
+   ```
+2. Pipe the output of the running backend server to `bunyan`.
+   ```shell script
+   # This works on Windows too.
+   npm run dev-start | bunyan
+   ```
 
 ## Building RedWarn
 1. If you're done making changes, the next step is to build RedWarn. There are three paths to take here.

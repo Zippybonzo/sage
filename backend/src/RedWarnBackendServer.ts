@@ -4,21 +4,30 @@ import Logger from "bunyan";
 import moment from "moment";
 import * as http from "http";
 import { AddressInfo } from "net";
-
-import {RW_BACKEND_IDENTIFIER, RW_DEBUG} from "../../common/src/Constants";
+import {
+    RW_BACKEND_IDENTIFIER,
+    RW_DEBUG
+} from "../../common/src/Constants";
 import {RW_ROOT_PATH} from "../../common/src/backend/BackendConstants";
-import RecentChangesWebsocket from "./websocket/RecentChangesWebsocket";
+import RecentChangesWebSocketServer from "./websocket/RecentChangesWebSocketServer";
+import ORESDecorator from "./wikipedia/recentchanges/ORESDecorator";
+import RecentChangesObserver from "./events/RecentChangesObserver";
+import UserDecorator from "./wikipedia/recentchanges/UserDecorator";
+import ByteDiffDecorator from "./wikipedia/recentchanges/ByteDiffDecorator";
 
 /**
  * The RedWarn Backend server. This is where the magic happens.
  */
 export default class RedWarnBackendServer {
 
-    log : Logger;
-    app : express.Express;
+    public log : Logger;
     startTime : number;
 
-    recentChangesWebsocket : RecentChangesWebsocket;
+    private app : express.Express;
+
+    private recentChangesWebsocketServer : RecentChangesWebSocketServer;
+
+    private observers: Record<string, any> = {}; // No parent class for observers yet.
 
     private httpListener? : http.Server;
     private routers : { [key : string] : express.Router } = {};
@@ -81,11 +90,26 @@ export default class RedWarnBackendServer {
 
     async initializeWebsocketServer() : Promise<void> {
 
-        this.recentChangesWebsocket = new RecentChangesWebsocket(this.log, {
+        this.recentChangesWebsocketServer = new RecentChangesWebSocketServer(this.log, {
             server: this.httpListener,
             path: "/ws/recent_changes"
         });
 
+    }
+
+    async initializeWikipediaObservers() : Promise<void> {
+        this.observers["recent_changes"] =
+            new RecentChangesObserver(
+                this.log,
+                this.recentChangesWebsocketServer,
+                [
+                    new ByteDiffDecorator(this.log),
+                    new ORESDecorator(this.log),
+                    new UserDecorator(this.log)
+                ]
+            );
+
+        this.observers["recent_changes"].beginListening();
     }
 
     /**
@@ -108,9 +132,9 @@ export default class RedWarnBackendServer {
         // Wikimedia Cloud will automatically encrypt internet requests, so we
         // don't need to worry about running HTTPS. This is a HTTP server that
         // only runs locally and is normally firewalled anyway
-        this.log.info(`Running HTTP listener on port ${process.env.PORT}...`);
+        this.log.info(`Running HTTP listener on port ${process.env.PORT ?? 45990}...`);
         this.httpListener = http.createServer(this.app);
-        this.httpListener.listen(process.env.PORT, async () => {
+        this.httpListener.listen(process.env.PORT ?? 45990, async () => {
             this.log.info(`HTTP is listening on port ${
                 (this.httpListener.address() as AddressInfo).port
             }.`);
@@ -118,6 +142,9 @@ export default class RedWarnBackendServer {
 
         // Create the WSS after the thing initializes.
         await this.initializeWebsocketServer();
+
+        // Create all Wikipedia-related listeners and the like.
+        await this.initializeWikipediaObservers();
     }
 
     /**
@@ -141,5 +168,6 @@ export default class RedWarnBackendServer {
 
 }
 
+// main code
 const rwBackendServer = new RedWarnBackendServer();
 rwBackendServer.startup();

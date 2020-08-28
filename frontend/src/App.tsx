@@ -6,6 +6,7 @@ import {createMuiTheme, ThemeProvider} from "@material-ui/core/styles";
 import Theme, {DefaultTheme, getTheme} from "./ui/Themes";
 import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
 import { RW_FRONTEND_SPLASH_DELAY } from "../../common/src/Constants"; // constants
+import SettingsManager from "./settings/SettingsManager";
 
 // Interfaces
 /**
@@ -82,6 +83,10 @@ class RedWarn extends React.Component<IRWProps, IRWState> {
 
     // Application components.
 
+    /**
+     * Grabs all Material UI theme values, and drops them into the CSS as usable
+     * CSS variables.
+     **/
     injectTheme() {
         const muiTheme = createMuiTheme(getTheme(this.state.theme));
         const getValues = (prefix : string, object : Record<string, any>, options : {
@@ -139,8 +144,12 @@ class RedWarn extends React.Component<IRWProps, IRWState> {
 
 // Actual rendering bit (epic swag)
 (async () => {
-    // timeout is to have the "RedWarn" logo as a splash screen - if issues occur, we can remove this. Delay tied to RW_FRONTEND_SPLASH_DELAY
+    // timeout is to have the "RedWarn" logo as a splash screen - if issues occur,
+    // we can remove this. Delay tied to RW_FRONTEND_SPLASH_DELAY
     await new Promise(r => { setTimeout(r, RW_FRONTEND_SPLASH_DELAY); });
+
+    // Check for settings here.
+    await SettingsManager.loadSettings();
 
     ReactDOM.render(
         <RedWarn/>,

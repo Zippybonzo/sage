@@ -135,11 +135,11 @@ export class UIPatrolHeaderPageInfo extends React.Component<{className? : string
         return <div className={`rw-patrol-pageinfo ${this.props.className ?? ""}`}>
             <Typography variant="h6">
                 {this.context.patrolWindow.state.activeEntry != null ?
-                    this.context.patrolWindow.state.activeEntry.page : ""}
+                    this.context.patrolWindow.state.activeEntry.title : ""}
             </Typography>
             <Typography variant="caption">
                 {this.context.patrolWindow.state.activeEntry != null ?
-                    this.context.patrolWindow.state.activeEntry.editor.username : ""}
+                    this.context.patrolWindow.state.activeEntry.user : ""}
             </Typography>
         </div>;
     }

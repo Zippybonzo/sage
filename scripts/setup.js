@@ -94,6 +94,11 @@ const fs = require("fs");
     console.log("Licensed under the Apache License 2.0 - read more at https://gitlab.com/redwarn");
     console.log();
 
+    // Determine git commit
+    const gitHash = (await runProcess("git rev-parse HEAD", {}, {
+        silent: true
+    })).stdout.toString("utf-8").trim();
+
     console.log("Setting constants...");
     console.log();
 
@@ -102,15 +107,14 @@ const fs = require("fs");
         `export const RW_GIT_HASH = "${gitHash}";`
     );
 
+    console.log("Downloading common dependencies...");
+    await runProcess("npm i --no-progress", { cwd: path.resolve(srcDir, "common") });
+
     console.log("Downloading frontend dependencies...");
-    console.log("=".repeat(60));
     await runProcess("npm i --no-progress", { cwd: path.resolve(srcDir, "frontend") });
-    console.log("=".repeat(60));
 
     console.log("Downloading backend dependencies...");
-    console.log("=".repeat(60));
     await runProcess("npm i --no-progress", { cwd: path.resolve(srcDir, "backend") });
-    console.log("=".repeat(60));
 
     for (let i = 0; i < 10; i++) console.log();
 
