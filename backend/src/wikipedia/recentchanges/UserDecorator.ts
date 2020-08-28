@@ -1,11 +1,10 @@
-import RecentChangesDecorator, {RecentChangePromiseSet} from "./RecentChangesDecorator";
+import ResolvingRecentChangesDecorator, {RecentChangePromiseSet} from "./ResolvingRecentChangesDecorator";
 import MWRecentChange from "../../../../common/src/objects/MWRecentChange";
 import Axios from "axios";
 import UserData from "../../../../common/src/objects/UserData";
+import {UserExpansion} from "../../../../common/src/objects/ExpandedMWRecentChange";
 
-export interface UserExpansion { userInfo: UserData }
-
-export default class UserDecorator extends RecentChangesDecorator<UserExpansion> {
+export default class UserDecorator extends ResolvingRecentChangesDecorator<UserExpansion> {
 
     public static decoratorName = "dec_user";
 

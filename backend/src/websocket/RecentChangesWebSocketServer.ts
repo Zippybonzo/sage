@@ -6,8 +6,7 @@ import Logger from "bunyan";
 
 import {
     messageMatcherClientToServer,
-    Direction,
-    ServerHandshake
+    Direction
 } from "../../../common/src/ws/WebSocketMessage";
 
 export interface WebSocketInfo {
@@ -27,15 +26,19 @@ export default class RecentChangesWebSocketServer {
         return this._activeWikis;
     }
 
-    private readonly log : Logger;
+    private log : Logger;
     private wss : WebSocket.Server;
 
     constructor(log : Logger, options : ServerOptions) {
         this.log = log;
         this.wss = new WebSocket.Server(options);
 
-        this.wss.on("connection", this.wsConnectionRegister);
-        this.wss.on("close", this.wsConnectionClose);
+        this.wss.on("connection", (ws) => {
+            this.wsConnectionRegister(ws);
+        });
+        this.wss.on("close", () => {
+            this.log.error("RC WebSocket Server closed.");
+        });
     }
 
     /**
@@ -60,10 +63,10 @@ export default class RecentChangesWebSocketServer {
 
     wsConnectionRegister(ws : WebSocket) : void {
         this.log.info(`Connection established with ${ws.url}`);
-        
+
         // Await return handshake before acknowledging other messages. Like a start codon (biology).
         // After acknowledging the connection:
-        let socketInfo : WebSocketInfo = {
+        const socketInfo : WebSocketInfo = {
             authenticated: false,
             "socket": ws,
             "wiki": "all"
@@ -74,6 +77,10 @@ export default class RecentChangesWebSocketServer {
         // and follow the same format.
         ws.on("message", (message: string) => {
             this.wsConnectionMessage(ws, message, socketInfo);
+        });
+
+        ws.on("close", () => {
+            this.wsConnectionClose(ws);
         });
 
         ws.send(WSMS.serializeServer({
@@ -91,7 +98,9 @@ export default class RecentChangesWebSocketServer {
     }
 
     wsConnectionMessage(ws : WebSocket, rawMessage : string, socketInfo : WebSocketInfo) : void {
-        // When a connection is made, the socket needs to select a Wiki for filtering, this is done by sending it, if none is defined then traffic from all Wikis will be sent
+        // When a connection is made, the socket needs to select a Wiki for filtering,
+        // this is done by sending it, if none is defined then traffic from all Wikis will be sent
+
         // Below matches our socket in the array and swaps its wiki
         const message = WSMS.deserializeServer(rawMessage);
 
@@ -106,9 +115,8 @@ export default class RecentChangesWebSocketServer {
             return;
         }
 
-        
         messageMatcherClientToServer<void>({
-            handshake: message => {
+            handshake: (message) => {
                 if (message.clientVersion !== RW_FRONTEND_VERSION) {
                     ws.send(WSMS.serializeServer({
                         direction: Direction.ServerToClient,
@@ -137,7 +145,7 @@ export default class RecentChangesWebSocketServer {
                     ] : [])
                 }));
             },
-            wikiswitch: message => {
+            wikiswitch: (message) => {
                 socketInfo.wiki = message.wiki;
                 this.log.info(`Websocket "${ws}" changed wiki to: ${socketInfo.wiki}`);
 

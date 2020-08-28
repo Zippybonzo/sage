@@ -1,12 +1,11 @@
-import RecentChangesDecorator, {RecentChangePromiseSet} from "./RecentChangesDecorator";
+import ResolvingRecentChangesDecorator, {RecentChangePromiseSet} from "./ResolvingRecentChangesDecorator";
 import MWRecentChange from "../../../../common/src/objects/MWRecentChange";
 import ORESData from "../../../../common/src/objects/ORESData";
 import Axios from "axios";
 import {RW_ORES_SUPPORTED_WIKIS} from "../../../../common/src/Constants";
+import {ORESExpansion} from "../../../../common/src/objects/ExpandedMWRecentChange";
 
-export interface ORESExpansion { ores: ORESData | false }
-
-export default class ORESDecorator extends RecentChangesDecorator<ORESExpansion> {
+export default class ORESDecorator extends ResolvingRecentChangesDecorator<ORESExpansion> {
 
     public static decoratorName = "dec_ores";
 

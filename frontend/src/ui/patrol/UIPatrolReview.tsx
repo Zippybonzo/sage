@@ -2,10 +2,10 @@ import * as React from "react";
 import Paper from "@material-ui/core/Paper";
 import {UIPatrolContext} from "./Contexts";
 import {Typography, Chip} from "@material-ui/core";
-import {RecentChangesPatrolEntry} from "../../patrol/RecentChangesPatrolManager";
 import Avatar from "@material-ui/core/Avatar";
 import ReactDOM = require("react-dom");
 import EditorInfoCard from "../components/EditorInfoCard";
+import ExpandedMWRecentChange from "../../../../common/src/objects/ExpandedMWRecentChange";
 
 /**
  * The review and reversion panel for the {@link UIPatrolBody}.
@@ -50,7 +50,7 @@ export class UIPatrolReviewRevisionPanel extends React.Component {
     }
 
     render() : JSX.Element {
-        const activeEntry : RecentChangesPatrolEntry = this.context.patrolWindow.state.activeEntry;
+        const activeEntry : ExpandedMWRecentChange = this.context.patrolWindow.state.activeEntry;
 
         const entryBytesClasses = ["rw-patrol-bytes"];
 
@@ -69,7 +69,7 @@ export class UIPatrolReviewRevisionPanel extends React.Component {
                     noWrap={true}
                     className={"rw-patrol-review-rev-pagetitle"}
                     variant={"h4"}>
-                    {activeEntry.page}
+                    {activeEntry.title}
                 </Typography>
 
                 <Typography
@@ -88,16 +88,16 @@ export class UIPatrolReviewRevisionPanel extends React.Component {
 
                 <div className={"rw-patrol-review-rev-editor"}>
                     <Chip
-                        avatar={<Avatar>{activeEntry.editor.username[0]}</Avatar>}
-                        label={activeEntry.editor}
+                        avatar={<Avatar>{activeEntry.user[0]}</Avatar>}
+                        label={activeEntry.user}
                         onClick={() => {
-                            if (document.getElementById(`editorinfo-${activeEntry.editor.username}`) == null) {
+                            if (document.getElementById(`editorinfo-${activeEntry.user}`) == null) {
                                 const anchor = document.createElement("div");
 
                                 anchor.classList.add("rw-anchor");
 
                                 ReactDOM.render(
-                                    <EditorInfoCard editor={activeEntry.editor.username} />,
+                                    <EditorInfoCard editor={activeEntry.user} />,
                                     document.body.appendChild(anchor)
                                 );
                             }
@@ -107,7 +107,7 @@ export class UIPatrolReviewRevisionPanel extends React.Component {
                 <Typography
                     className={"rw-patrol-review-rev-editsummary"}
                     variant={"body1"}>
-                    {activeEntry.summary}
+                    {activeEntry.comment}
                 </Typography>
             </div>
         </div>;

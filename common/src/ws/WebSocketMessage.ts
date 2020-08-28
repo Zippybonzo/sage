@@ -1,8 +1,7 @@
 import MWRecentChange from "../objects/MWRecentChange";
 
-
 // to add a new message, just define it and add to this list:
-type Message = ServerHandshake | ClientHandshake | ServerError | ServerHandshakeDone | ClientWikiSwitch | ClientWikiSwitch | ServerRecentChange;
+type Message = ServerHandshake | ClientHandshake | ServerError | ServerHandshakeDone | ClientWikiSwitch | ServerRecentChange;
 
 export interface ServerHandshake extends ServerToClientMessage {
 
@@ -21,8 +20,6 @@ export interface ClientHandshake extends ClientToServerMessage {
     clientCommitHash: string;
 
 }
-
-
 
 export interface ServerError extends ServerToClientMessage {
 
@@ -54,16 +51,9 @@ export interface ServerRecentChange extends ServerToClientMessage {
 
 }
 
-
-// no need to scroll down any lower than this :)
-
-
-
-// no, really, i promise
-
-
-
-
+// Type checking and management.
+// Courtesy of Leijurv - who wrote this moments after learning TypeScript
+// What a madlad...
 
 type Filter<T, U> = T extends U ? T : never;
 export type DirectedMessage<Dir> = Filter<Message, Dir>;
@@ -74,10 +64,10 @@ type ServerClientPattern<Output> = { [K in keyof MessageTypeMap<ServerToClientMe
 type ClientServerPattern<Output> = { [K in keyof MessageTypeMap<ClientToServerMessage>]: (msg: MessageTypeMap<ClientToServerMessage>[K]) => Output};
 
 export function messageMatcherServerToClient<Output>(pattern: ServerClientPattern<Output>): (msg: DirectedMessage<ServerToClientMessage>) => Output {
-    return msg => pattern[msg.type](msg as any)
+    return msg => pattern[msg.type](msg as any);
 }
 export function messageMatcherClientToServer<Output>(pattern: ClientServerPattern<Output>): (msg: DirectedMessage<ClientToServerMessage>) => Output {
-    return msg => pattern[msg.type](msg as any)
+    return msg => pattern[msg.type](msg as any);
 }
 
 interface TypedMessage {

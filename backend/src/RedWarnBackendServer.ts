@@ -13,13 +13,14 @@ import RecentChangesWebSocketServer from "./websocket/RecentChangesWebSocketServ
 import ORESDecorator from "./wikipedia/recentchanges/ORESDecorator";
 import RecentChangesObserver from "./events/RecentChangesObserver";
 import UserDecorator from "./wikipedia/recentchanges/UserDecorator";
+import ByteDiffDecorator from "./wikipedia/recentchanges/ByteDiffDecorator";
 
 /**
  * The RedWarn Backend server. This is where the magic happens.
  */
 export default class RedWarnBackendServer {
 
-    log : Logger;
+    public log : Logger;
     startTime : number;
 
     private app : express.Express;
@@ -102,6 +103,7 @@ export default class RedWarnBackendServer {
                 this.log,
                 this.recentChangesWebsocketServer,
                 [
+                    new ByteDiffDecorator(this.log),
                     new ORESDecorator(this.log),
                     new UserDecorator(this.log)
                 ]

@@ -4,9 +4,10 @@ import WSMS from "../../../common/src/ws/WebSocketMessageSerializer";
 import {Direction} from "../../../common/src/ws/WebSocketMessage";
 import Logger from "bunyan";
 import {RW_RC_SOURCE_URL} from "../../../common/src/Constants";
-import RecentChangesDecorator from "../wikipedia/recentchanges/RecentChangesDecorator";
 import EventSource from "eventsource";
+import RecentChangesDecorator from "../wikipedia/recentchanges/RecentChangesDecorator";
 
+// This is in sync with standard EventSource ready states.
 enum RecentChangesObserverStatus {
     Pending = -1,
     Connecting,
