@@ -7,6 +7,9 @@ import Theme, {DefaultTheme, getTheme} from "./ui/Themes";
 import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
 import { RW_FRONTEND_SPLASH_DELAY } from "../../common/src/Constants"; // constants
 import SettingsManager from "./settings/SettingsManager";
+import { SnackbarProvider } from "notistack";
+import SnackbarHandler from "./ui/components/SnackbarHandler";
+import {Component} from "react";
 
 // Interfaces
 /**
@@ -47,7 +50,7 @@ export interface IRedWarnContext {
 
 // RedWarn main class
 
-const RedWarnContext = React.createContext(({
+export const RedWarnContext = React.createContext(({
     rw: null
 } as IRedWarnContext));
 
@@ -55,10 +58,26 @@ const RedWarnContext = React.createContext(({
  * The main RedWarn class. This class represents the entire RedWarn app as a
  * whole, and manages renders to the browser screen.
  **/
-class RedWarn extends React.Component<IRWProps, IRWState> {
+export default class RedWarn extends React.Component<IRWProps, IRWState> {
 
-    constructor(props : any, context : any) {
+    static rw : RedWarn;
+
+    snackbarHandler : Component;
+
+    private dead : boolean;
+
+    constructor(props : IRWProps, context : unknown) {
         super(props, context);
+
+        if (RedWarn.rw != null && !RedWarn.rw.dead) {
+            console.error("Two RedWarns?!?! That's not allowed!");
+            this.dead = true;
+        } else if (RedWarn.rw != null) {
+            console.error("Old but dead RedWarn instance detected. That instance will be replaced.");
+            RedWarn.rw = this;
+        } else {
+            RedWarn.rw = this;
+        }
 
         this.state = {
             theme: DefaultTheme,
@@ -87,7 +106,7 @@ class RedWarn extends React.Component<IRWProps, IRWState> {
      * Grabs all Material UI theme values, and drops them into the CSS as usable
      * CSS variables.
      **/
-    injectTheme() {
+    injectTheme() : void {
         const muiTheme = createMuiTheme(getTheme(this.state.theme));
         const getValues = (prefix : string, object : Record<string, any>, options : {
             numberUnits: "raw" | "ms" | "s" | "px" | "vh" | "vw" | "vmin" | "vmax" | "em" | "rem"
@@ -124,18 +143,24 @@ class RedWarn extends React.Component<IRWProps, IRWState> {
      **/
     public render() : JSX.Element {
         // Planned actions:
-        // 1. Load/generate user settings
-        // 2. Download required cached materials
-        // 3. Setup interface
-        // 4. Render!
+        // 1. [ ] Load/generate user settings
+        // 2. [ ] Download required cached materials
+        //    a. [ ] Download misc. cached materials
+        //    b. [X] Inject MUI theme into DOM.
+        // 3. [X] Setup interface
+        // 4. [X] Render!
         //
         // Loading screen will be removed after render (see below).
         this.injectTheme();
+
         return <ThemeProvider theme={getTheme(this.state.theme)}>
             <RedWarnContext.Provider value={({
                 rw: this
             } as IRedWarnContext)}>
-                {this.state.activeWindow}
+                <SnackbarProvider maxSnack={3}>
+                    <SnackbarHandler/>
+                    {this.state.activeWindow}
+                </SnackbarProvider>
             </RedWarnContext.Provider>
         </ThemeProvider>;
     }
@@ -152,7 +177,7 @@ class RedWarn extends React.Component<IRWProps, IRWState> {
     await SettingsManager.loadSettings();
 
     ReactDOM.render(
-        <RedWarn/>,
+        <RedWarn />,
         document.getElementById("app")
     );
     document.getElementById("loading").addEventListener("transitionend", function () {

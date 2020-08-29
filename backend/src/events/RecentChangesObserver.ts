@@ -92,20 +92,27 @@ export default class RecentChangesObserver {
                 user: editInfo.user
             });
 
-            // If you want to insert data into the recent change, do it as a Decorator.
-            // Otherwise, we'll just have a large pool of `any`, and TypeScript would have
-            // been useless.
+            /*
+             * If you want to insert data into the recent change, do it as a Decorator.
+             * Otherwise, we'll just have a large pool of `any`, and TypeScript would have
+             * been useless.
+             */
+
+            const decorationPromises = [];
             let decoratedInfo = editInfo;
+
+            // Execute all decoration promises asynchronously.
             for (const decorator of this.decorators) {
-                decoratedInfo = Object.assign(
-                    decoratedInfo,
-                    await decorator.decorateChange(decoratedInfo)
-                        .catch((error) => {
-                            this.log.debug(error, "Promise rejected with an error. Change will be untouched.");
-                            return decoratedInfo;
-                        })
-                );
+                decorationPromises.push(decorator.decorateChange(decoratedInfo)
+                    .catch((error) => {
+                        this.log.debug(error, "Promise rejected with an error. Change will be untouched.");
+                        return decoratedInfo;
+                    }));
             }
+
+            decoratedInfo = Object.assign((await Promise.all(
+                decorationPromises
+            )).reduce((prev, next) => { return {...prev, ...next}; }, {}));
 
             await this.wss.wsBroadcast(
                 WSMS.serializeServer({

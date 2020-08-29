@@ -4,6 +4,8 @@ import {RW_FRONTEND_IDENTIFIER, RW_FRONTEND_VERSION} from "../../../common/src/C
 import {RW_GIT_HASH} from "../../../common/src/DynamicConstants";
 import SettingsManager from "../settings/SettingsManager";
 import RecentChangesPatrolManager from "../patrol/RecentChangesPatrolManager";
+import RedWarn from "../App";
+import {SnackbarHandler} from "../ui/components/SnackbarHandler";
 
 export default class RecentChangesWebSocketClient {
 
@@ -16,6 +18,14 @@ export default class RecentChangesWebSocketClient {
 
         this.ws.addEventListener("message", (messageEvent) => {
             this.wsConnectionMessage(messageEvent);
+        });
+
+        this.ws.addEventListener("close", () => {
+            (RedWarn.rw.snackbarHandler as SnackbarHandler)
+                .showSnackbar(
+                    "The RedWarn connection was been closed.",
+                    { variant: "error" }
+                );
         });
 
         this.ws.addEventListener("open", () => {
@@ -35,7 +45,8 @@ export default class RecentChangesWebSocketClient {
     messageMatcher = messageMatcherServerToClient<void>({
         handshake: (message) => {
             console.log(`Connected to RedWarn Backend v${message.serverIdentifier}`);
-            // TODO Show connection success toast/snackbar.
+            (RedWarn.rw.snackbarHandler as SnackbarHandler)
+                .showSnackbar("Established connection with RedWarn.", { variant: "success" });
         },
         handshakedone: (message) => {
             if (message.warnings.length !== 0) {
@@ -57,7 +68,11 @@ export default class RecentChangesWebSocketClient {
             } else {
                 console.error(message.reason);
                 console.dir(message.extra);
-                // TODO Show snackbar to user.
+                (RedWarn.rw.snackbarHandler as SnackbarHandler)
+                    .showSnackbar(
+                        "The RedWarn connection reported an error.",
+                        { variant: "error" }
+                    );
             }
         },
         recentchange: (message) => {
