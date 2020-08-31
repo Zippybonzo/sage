@@ -1,22 +1,37 @@
 import * as React from "react";
-import { RedWarnContext } from "../../App";
 import {OptionsObject, ProviderContext, withSnackbar} from "notistack";
+import RedWarn from "../../App";
 
+/**
+ * The `SnackbarHandler` is a non-rendering component responsible for enqueuing
+ * Snackbar messages from other classes.
+ *
+ * There should only be one SnackbarHandler, but whichever handler was last
+ * rendered will be the active SnackbarHandler.
+ **/
 export class SnackbarHandler extends React.Component<ProviderContext, any, any> {
 
+    /**
+     * Shows a Snackbar to RedWarn's SnackbarProvider.
+     *
+     * @param text The text to show in the snackbar.
+     * @param options Additional snackbar options.
+     */
     showSnackbar(text : string, options : OptionsObject) : void {
         this.props.enqueueSnackbar(text, options);
     }
 
-    render() : JSX.Element {
-        return <RedWarnContext.Consumer>
-            {context => {
-                context.rw.snackbarHandler = this;
-                return "";
-            }}
-        </RedWarnContext.Consumer>;
+    /**
+     * Renders the SnackbarHandler.
+     **/
+    render() : false {
+        RedWarn.rw.snackbarHandler = this;
+        return false;
     }
 
 }
 
+/**
+ * See {@link SnackbarHandler}.
+ **/
 export default withSnackbar(SnackbarHandler);

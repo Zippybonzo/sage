@@ -17,5 +17,5 @@ export interface RedWarnPatrolContext {
  */
 export const UIPatrolContext = React.createContext(({
     patrolWindow: null,
-    rcPatrolManager: new RecentChangesPatrolManager()
+    rcPatrolManager: null
 } as RedWarnPatrolContext));

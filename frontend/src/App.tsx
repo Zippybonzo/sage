@@ -12,6 +12,7 @@ import SnackbarHandler from "./ui/components/SnackbarHandler";
 import {Component} from "react";
 
 // Interfaces
+
 /**
  *  The properties interface used by the {@link RedWarn} component.
  **/
@@ -35,24 +36,8 @@ interface IRWState {
 export interface IRWWindowProps {
 
     className? : string;
-    rw : RedWarn;
 
 }
-
-/**
- * RedWarn context.
- **/
-export interface IRedWarnContext {
-
-    rw : RedWarn;
-
-}
-
-// RedWarn main class
-
-export const RedWarnContext = React.createContext(({
-    rw: null
-} as IRedWarnContext));
 
 /**
  * The main RedWarn class. This class represents the entire RedWarn app as a
@@ -69,6 +54,7 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
     constructor(props : IRWProps, context : unknown) {
         super(props, context);
 
+        // There can only be one RedWarn.
         if (RedWarn.rw != null && !RedWarn.rw.dead) {
             console.error("Two RedWarns?!?! That's not allowed!");
             this.dead = true;
@@ -79,6 +65,7 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
             RedWarn.rw = this;
         }
 
+        // Set the state.
         this.state = {
             theme: DefaultTheme,
             activeWindow: this.determineFirstWindow()
@@ -95,9 +82,9 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
     determineFirstWindow() : JSX.Element {
         const authorizationManager = new AuthorizationManager();
         if (!authorizationManager.isAuthorized())
-            return <UILoginWindow rw={this} />;
+            return <UILoginWindow />;
         else
-            return <UIPatrolWindow rw={this} />;
+            return <UIPatrolWindow />;
     }
 
     // Application components.
@@ -151,17 +138,16 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
         // 4. [X] Render!
         //
         // Loading screen will be removed after render (see below).
+
+        // Inject the MUI theme into DOM.
         this.injectTheme();
 
+        // Show RedWarn!
         return <ThemeProvider theme={getTheme(this.state.theme)}>
-            <RedWarnContext.Provider value={({
-                rw: this
-            } as IRedWarnContext)}>
-                <SnackbarProvider maxSnack={3}>
-                    <SnackbarHandler/>
-                    {this.state.activeWindow}
-                </SnackbarProvider>
-            </RedWarnContext.Provider>
+            <SnackbarProvider maxSnack={3}>
+                <SnackbarHandler/>
+                {this.state.activeWindow}
+            </SnackbarProvider>
         </ThemeProvider>;
     }
 
@@ -169,10 +155,6 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
 
 // Actual rendering bit (epic swag)
 (async () => {
-    // timeout is to have the "RedWarn" logo as a splash screen - if issues occur,
-    // we can remove this. Delay tied to RW_FRONTEND_SPLASH_DELAY
-    await new Promise(r => { setTimeout(r, RW_FRONTEND_SPLASH_DELAY); });
-
     // Check for settings here.
     await SettingsManager.loadSettings();
 
@@ -180,8 +162,13 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
         <RedWarn />,
         document.getElementById("app")
     );
-    document.getElementById("loading").addEventListener("transitionend", function () {
-        this.parentElement.removeChild(this);
-    });
-    document.getElementById("loading").classList.remove("active");
+
+    // Show the splash screen for a set amount of time.
+    setTimeout(() => {
+        document.getElementById("loading")
+            .addEventListener("transitionend", function () {
+                this.parentElement.removeChild(this);
+            });
+        document.getElementById("loading").classList.remove("active");
+    }, RW_FRONTEND_SPLASH_DELAY);
 })();

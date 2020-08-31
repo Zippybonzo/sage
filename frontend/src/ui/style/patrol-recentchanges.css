@@ -34,6 +34,7 @@
 
 .rw-patrol .rw-patrol-recentchanges-metainfo span {
     margin: 0 4px;
+    font-size: 0.8em;
 }
 
 .rw-patrol .rw-patrol-recentchanges-metainfo span:first-child {
