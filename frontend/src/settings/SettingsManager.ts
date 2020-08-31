@@ -18,7 +18,7 @@ export default class SettingsManager {
         // Load settings from WP or the database.
 
         // For now, we'll use the defaults.
-        this.settings = RW_DEFAULT_SETTINGS;
+        SettingsManager.settings = RW_DEFAULT_SETTINGS;
     }
 
 }

@@ -34,10 +34,9 @@ export default class UserDecorator extends ResolvingRecentChangesDecorator<UserE
 
     protected async resolveQueue(): Promise<void> {
         this.log.trace("Resolving...", { decorator: UserDecorator.decoratorName });
-        for (const [wiki, rawRevs] of Object.entries(this.resolutionQueue)) {
-            if (Object.keys(rawRevs).length === 0) continue;
-
-            const revisions : Record<string, RecentChangePromiseSet<UserExpansion>> = rawRevs;
+        for (const wiki of Object.keys(this.resolutionQueue)) {
+            const revisions = this.resolutionQueue[wiki];
+            if (Object.keys(revisions).length === 0) continue;
             this.resolutionQueue[wiki] = {};
             // `Set` will remove all duplicates from the array.
             const userNames = [...new Set(

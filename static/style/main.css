@@ -29,6 +29,12 @@
     width: auto;
 }
 
+#loading hahabottomtext { /* "Powered by WMCS" text */
+    position: absolute;
+    bottom: 20px;
+    color: gray;
+}
+
 /* Loading logo animation - we only need to animate while active */
 #loading.active img {
     animation-name: rwLogo_pulse_animation;

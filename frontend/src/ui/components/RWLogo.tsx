@@ -36,6 +36,8 @@ export function RWWordmarkAuto() : JSX.Element {
 
 /**
  * An image element containing the RedWarn wordmark (switches depending on theme type).
+ *
+ * Haven't actually tested this wordmark yet.
  **/
 export function RWWordmarkPrimaryContrasted() : JSX.Element {
     const classes = useTheme();

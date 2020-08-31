@@ -21,54 +21,56 @@ import Info from "@material-ui/icons/Info";
  **/
 export class UIPatrolHeader extends React.Component<{hotdog? : boolean}> {
 
-    static contextType = UIPatrolContext;
-
     render() : JSX.Element {
-        return <AppBar position="static" className={"rw-patrol-header"}>
-            <Toolbar
-                disableGutters={true}
-                className={"rw-patrol-header-toolbar"}
-                color="primary">
-                <div className={"rw-patrol-header-left"}>
-                    <IconButton
-                        onClick={() => {
-                            this.context.patrolWindow.setRecentChangesDrawerState();
-                        }}
-                        color="inherit">
-                        {
-                            this.props.hotdog == true ?
-                                <img src={"images/hotdog.svg"} alt={"Hot Dog"}/> : <Menu />
-                        }
-                    </IconButton>
-                    <RWWordmarkPrimaryContrasted />
-                </div>
-                <UIPatrolHeaderTools
-                    className={"rw-patrol-header-center"}/>
-                <div className={"rw-patrol-header-right"}>
-                    <UIPatrolHeaderPageInfo />
-                    {
-                        this.context.patrolWindow.state.activeEntry != null ?
+        return <UIPatrolContext.Consumer>
+            {
+                context => <AppBar position="static" className={"rw-patrol-header"}>
+                    <Toolbar
+                        disableGutters={true}
+                        className={"rw-patrol-header-toolbar"}
+                        color="primary">
+                        <div className={"rw-patrol-header-left"}>
                             <IconButton
                                 onClick={() => {
-                                    this.context.patrolWindow.setExtraPageInfoState();
+                                    context.patrolWindow.setRecentChangesDrawerState();
                                 }}
                                 color="inherit">
-                                <Info />
-                            </IconButton> : undefined
-                    }
-                    <IconButton color="inherit">
-                        <Avatar>RW</Avatar>
-                    </IconButton>
-                </div>
-            </Toolbar>
-        </AppBar>;
+                                {
+                                    this.props.hotdog == true ?
+                                        <img src={"images/hotdog.svg"} alt={"Hot Dog"}/> : <Menu />
+                                }
+                            </IconButton>
+                            <RWWordmarkPrimaryContrasted />
+                        </div>
+                        <UIPatrolHeaderTools
+                            className={"rw-patrol-header-center"}/>
+                        <div className={"rw-patrol-header-right"}>
+                            <UIPatrolHeaderPageInfo />
+                            {
+                                context.patrolWindow.state.activeEntry != null ?
+                                    <IconButton
+                                        onClick={() => {
+                                            context.patrolWindow.setExtraPageInfoState();
+                                        }}
+                                        color="inherit">
+                                        <Info />
+                                    </IconButton> : undefined
+                            }
+                            <IconButton color="inherit">
+                                <Avatar>RW</Avatar>
+                            </IconButton>
+                        </div>
+                    </Toolbar>
+                </AppBar>
+            }
+        </UIPatrolContext.Consumer>;
     }
 
 }
 
 /**
- * The tools found at the center of the {@link UIPatrolHeader}. If an article is not selected, this component
- * needs to be hidden.
+ * The tools found at the center of the {@link UIPatrolHeader}. If an article is
+ * not selected, this component needs to be hidden.
  **/
 export class UIPatrolHeaderTools extends React.Component<{className? : string}> {
 
@@ -124,24 +126,26 @@ export class UIPatrolHeaderTools extends React.Component<{className? : string}> 
 }
 
 /**
- * The page info found at the right of the {@link UIPatrolHeader}. If an article is not selected, this
- * component needs to be hidden.
+ * The page info found at the right of the {@link UIPatrolHeader}. If an article is
+ * not selected, this component needs to be hidden.
  **/
 export class UIPatrolHeaderPageInfo extends React.Component<{className? : string}> {
 
-    static contextType = UIPatrolContext;
-
     render() : JSX.Element {
-        return <div className={`rw-patrol-pageinfo ${this.props.className ?? ""}`}>
-            <Typography variant="h6">
-                {this.context.patrolWindow.state.activeEntry != null ?
-                    this.context.patrolWindow.state.activeEntry.title : ""}
-            </Typography>
-            <Typography variant="caption">
-                {this.context.patrolWindow.state.activeEntry != null ?
-                    this.context.patrolWindow.state.activeEntry.user : ""}
-            </Typography>
-        </div>;
+        return <UIPatrolContext.Consumer>
+            {
+                context => <div className={`rw-patrol-pageinfo ${this.props.className ?? ""}`}>
+                    <Typography variant="h6">
+                        {context.patrolWindow.state.activeEntry != null ?
+                            context.patrolWindow.state.activeEntry.title : ""}
+                    </Typography>
+                    <Typography variant="caption">
+                        {context.patrolWindow.state.activeEntry != null ?
+                            context.patrolWindow.state.activeEntry.user : ""}
+                    </Typography>
+                </div>
+            }
+        </UIPatrolContext.Consumer>;
     }
 
 }
