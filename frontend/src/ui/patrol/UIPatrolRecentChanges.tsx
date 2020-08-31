@@ -19,9 +19,6 @@ export class UIPatrolRCPanel extends React.Component {
         this.context.rcPatrolManager.registerCallback("add", () => {
             this.setState({});
         });
-        this.context.rcPatrolManager.registerCallback("update", () => {
-            this.setState({});
-        });
     }
 
     render() : JSX.Element {
@@ -35,8 +32,8 @@ export class UIPatrolRCPanel extends React.Component {
                     PaperProps={{
                         className: "rw-patrol-recentchanges scroll-left"
                     }}
-                    className={"rw-patrol-recentchanges-container" + (
-                        context.patrolWindow.state.recentChangesDrawerOpen && " inactive"
+                    className={"rw-patrol-recentchanges-container " + (
+                        context.patrolWindow.state.recentChangesDrawerOpen ? "" : " inactive"
                     )}
                     variant="persistent"
                     anchor="left"
