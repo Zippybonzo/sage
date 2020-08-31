@@ -42,7 +42,7 @@ export default class RecentChangesWebSocketClient {
         this.ws.addEventListener("close", () => {
             (RedWarn.rw.snackbarHandler as SnackbarHandler)
                 .showSnackbar(
-                    "The RedWarn connection was been closed.",
+                    "The RedWarn connection was closed.",
                     { variant: "error" }
                 );
         });
