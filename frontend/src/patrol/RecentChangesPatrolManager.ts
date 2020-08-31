@@ -6,7 +6,7 @@ export default class RecentChangesPatrolManager {
     /** The WebSocket client **/
     recentChangeSocketClient : RecentChangesWebSocketClient;
     /** The recent change entries **/
-    entries : ExpandedMWRecentChange[];
+    entries : ExpandedMWRecentChange[] = [];
 
     private entryAddedCallbacks : ((entry : ExpandedMWRecentChange) => void)[] = [];
     private entryRemovedCallbacks : ((entry : ExpandedMWRecentChange) => void)[] = [];
@@ -21,7 +21,7 @@ export default class RecentChangesPatrolManager {
     }
 
     enumerate() : ExpandedMWRecentChange[] {
-        return Object.values(this.entries);
+        return this.entries;
     }
 
     addEntry(entry : ExpandedMWRecentChange) : void {

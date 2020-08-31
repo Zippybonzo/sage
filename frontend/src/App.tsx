@@ -163,12 +163,13 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
         document.getElementById("app")
     );
 
+    document.getElementById("loading")
+        .addEventListener("transitionend", function () {
+            this.parentElement.removeChild(this);
+        });
+
     // Show the splash screen for a set amount of time.
     setTimeout(() => {
-        document.getElementById("loading")
-            .addEventListener("transitionend", function () {
-                this.parentElement.removeChild(this);
-            });
         document.getElementById("loading").classList.remove("active");
     }, RW_FRONTEND_SPLASH_DELAY);
 })();
