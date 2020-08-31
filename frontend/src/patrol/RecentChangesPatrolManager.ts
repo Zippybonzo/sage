@@ -26,10 +26,16 @@ export default class RecentChangesPatrolManager {
 
     addEntry(entry : ExpandedMWRecentChange) : void {
         this.entries.splice(0, 0, entry);
+        this.entryAddedCallbacks.forEach(v => {
+            v(entry);
+        });
     }
 
     removeEntry(entry : ExpandedMWRecentChange) : void {
         this.entries.filter(e => e !== entry);
+        this.entryRemovedCallbacks.forEach(v => {
+            v(entry);
+        });
     }
 
     registerCallback(
