@@ -3,9 +3,8 @@ import Paper from "@material-ui/core/Paper";
 import {UIPatrolContext} from "./Contexts";
 import {Typography, Chip} from "@material-ui/core";
 import Avatar from "@material-ui/core/Avatar";
-import ReactDOM = require("react-dom");
-import EditorInfoCard from "../components/EditorInfoCard";
 import ExpandedMWRecentChange from "../../../../common/src/objects/ExpandedMWRecentChange";
+import {UIPatrolRCEntryBytes} from "./UIPatrolRecentChanges";
 
 /**
  * The review and reversion panel for the {@link UIPatrolBody}.
@@ -20,20 +19,22 @@ export class UIPatrolReviewPanel extends React.Component {
     }
 
     render() : JSX.Element {
-        return <Paper
-            className={"rw-patrol-review"}
-            elevation={this.context.patrolWindow.state.activeEntry == null ? 0 : 8}
-            square={true}>
+        return <UIPatrolContext.Consumer>
             {
-                this.context.patrolWindow.state.activeEntry == null ?
-                    [
-
-                    ] : [
-                        <UIPatrolReviewRevisionPanel key={"revPanel"}/>,
-                        <UIPatrolReviewPageInfoPanel key={"infoPanel"} />
-                    ]
+                context => <Paper
+                    className={"rw-patrol-review"}
+                    elevation={this.context.patrolWindow.state.activeEntry == null ? 0 : 8}
+                    square={true}>
+                    {
+                        // TODO Please add a placeholder here soon.
+                        context.patrolWindow.state.activeEntry && [
+                            <UIPatrolReviewRevisionPanel key={"revPanel"}/>,
+                            <UIPatrolReviewPageInfoPanel key={"infoPanel"} />
+                        ]
+                    }
+                </Paper>
             }
-        </Paper>;
+        </UIPatrolContext.Consumer>;
     }
 }
 
@@ -42,76 +43,69 @@ export class UIPatrolReviewPanel extends React.Component {
  **/
 export class UIPatrolReviewRevisionPanel extends React.Component {
 
-    static contextType = UIPatrolContext;
-
     // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
     constructor(props : any, state : any) {
         super(props, state);
     }
 
     render() : JSX.Element {
-        const activeEntry : ExpandedMWRecentChange = this.context.patrolWindow.state.activeEntry;
-
-        const entryBytesClasses = ["rw-patrol-bytes"];
-
-        if (activeEntry.bytes > 0)
-            entryBytesClasses.push("rw-patrol-bytes-positive");
-        else if (activeEntry.bytes != 0)
-            entryBytesClasses.push("rw-patrol-bytes-negative");
-
-        if (Math.abs(activeEntry.bytes) >= 1000)
-            entryBytesClasses.push("rw-patrol-bytes-large");
-
         return <div
             className={"rw-patrol-review-rev"}>
-            <div className={"rw-patrol-review-rev-pageinfo"}>
-                <Typography
-                    noWrap={true}
-                    className={"rw-patrol-review-rev-pagetitle"}
-                    variant={"h4"}>
-                    {activeEntry.title}
-                </Typography>
-
-                <Typography
-                    className={
-                        [...entryBytesClasses, "rw-patrol-review-rev-editinfo"].join(" ")
-                    }
-                    variant={"caption"}>
-                    {
-                        Math.abs(activeEntry.bytes).toLocaleString()
-                    } {
-                        Math.abs(activeEntry.bytes) !== 1 ? "bytes" : "byte"
-                    } {
-                        Math.sign(activeEntry.bytes) === -1 ? "removed" : "added"
-                    }
-                </Typography>
-
-                <div className={"rw-patrol-review-rev-editor"}>
-                    <Chip
-                        avatar={<Avatar>{activeEntry.user[0]}</Avatar>}
-                        label={activeEntry.user}
-                        onClick={() => {
-                            if (document.getElementById(`editorinfo-${activeEntry.user}`) == null) {
-                                const anchor = document.createElement("div");
-
-                                anchor.classList.add("rw-anchor");
-
-                                ReactDOM.render(
-                                    <EditorInfoCard editor={activeEntry.user} />,
-                                    document.body.appendChild(anchor)
-                                );
-                            }
-                        }} />
-                </div>
-
-                <Typography
-                    className={"rw-patrol-review-rev-editsummary"}
-                    variant={"body1"}>
-                    {activeEntry.comment}
-                </Typography>
-            </div>
+            <UIPatrolReviewRevisionInfo />
+            {/* TODO Reversion actions */}
+            {/* TODO Diff viewer */}
+            {/* TODO Diff preview panel */}
         </div>;
     }
+}
+
+export class UIPatrolReviewRevisionInfo extends React.Component {
+
+    render() : JSX.Element {
+        return <UIPatrolContext.Consumer>
+            {
+                context => {
+                    const activeEntry : ExpandedMWRecentChange
+                        = context.patrolWindow.state.activeEntry;
+
+                    return <div className={"rw-patrol-review-rev-pageinfo"}>
+                        {/* Page title */}
+                        <Typography
+                            noWrap={true}
+                            className={"rw-patrol-review-rev-pagetitle"}
+                            variant={"h4"}>
+                            {activeEntry.title}
+                        </Typography>
+
+                        {/* Byte difference */}
+                        <Typography variant={"caption"}>
+                            <UIPatrolRCEntryBytes bytes={activeEntry.bytes} />
+                        </Typography>
+
+                        {/* Editing user */}
+                        <div className={"rw-patrol-review-rev-editor"}>
+                            <Chip
+                                avatar={<Avatar>{activeEntry.user[0]}</Avatar>}
+                                label={activeEntry.user}
+                                onClick={() => {
+                                    // Show the editor card.
+                                }} />
+                        </div>
+
+                        {/* Edit summary */}
+                        <Typography
+                            className={"rw-patrol-review-rev-editsummary"}
+                            variant={"body1"}>
+                            {activeEntry.comment}
+                        </Typography>
+
+                        {/* TODO Edit Tags */}
+                    </div>;
+                }
+            }
+        </UIPatrolContext.Consumer>;
+    }
+
 }
 
 /**

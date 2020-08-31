@@ -29,34 +29,38 @@ export class UIPatrolRCPanel extends React.Component {
             (entry : ExpandedMWRecentChange) =>
                 <UIPatrolRCEntry key={entry.revision.new} patrolEntry={entry}/>
         );
-        return <Drawer
-            PaperProps={{
-                className: "rw-patrol-recentchanges scroll-left"
-            }}
-            className={"rw-patrol-recentchanges-container" + (
-                this.context.patrolWindow.state.recentChangesDrawerOpen ? "" : " inactive"
-            )}
-            variant="persistent"
-            anchor="left"
-            open={this.context.patrolWindow.state.recentChangesDrawerOpen}>
-            <div>
-                {entries}
-                <Paper
-                    elevation={0}
-                    square={true}
-                    className={"rw-patrol-recentchanges-end"}
-                    onClick={() => {
-                        this.context.patrolWindow.setState({
-                            activeEntry: null
-                        });
-                    }}>
-                    <DynamicFeed/><br/>
-                    <Typography variant={"caption"}>
-                        It looks like that&apos;s the end.
-                    </Typography>
-                </Paper>
-            </div>
-        </Drawer>;
+        return <UIPatrolContext.Consumer>
+            {
+                context => <Drawer
+                    PaperProps={{
+                        className: "rw-patrol-recentchanges scroll-left"
+                    }}
+                    className={"rw-patrol-recentchanges-container" + (
+                        context.patrolWindow.state.recentChangesDrawerOpen && " inactive"
+                    )}
+                    variant="persistent"
+                    anchor="left"
+                    open={context.patrolWindow.state.recentChangesDrawerOpen}>
+                    <div>
+                        {entries}
+                        <Paper
+                            elevation={0}
+                            square={true}
+                            className={"rw-patrol-recentchanges-end"}
+                            onClick={() => {
+                                context.patrolWindow.setState({
+                                    activeEntry: null
+                                });
+                            }}>
+                            <DynamicFeed/><br/>
+                            <Typography variant={"caption"}>
+                                It looks like that&apos;s the end.
+                            </Typography>
+                        </Paper>
+                    </div>
+                </Drawer>
+            }
+        </UIPatrolContext.Consumer>;
     }
 }
 
@@ -68,70 +72,96 @@ export class UIPatrolRCEntry extends React.Component<{
     patrolEntry : ExpandedMWRecentChange
 }> {
 
-    static contextType = UIPatrolContext;
+    render() : JSX.Element {
+        const patrolEntry = this.props.patrolEntry;
+
+        return <UIPatrolContext.Consumer>
+            {
+                context => {
+                    const activeEntry = context.patrolWindow.state.activeEntry;
+
+                    return <Paper
+                        elevation={
+                            activeEntry == null ? 0 :
+                                (activeEntry.revision.new === patrolEntry.revision.new
+                                    ? 8 : 0)
+                        }
+                        square={true}
+                        className={"rw-patrol-recentchanges-entry"}
+                        data-rw-rev-active={
+                            activeEntry != null ?
+                                (activeEntry.revision.new === patrolEntry.revision.new ?
+                                    "true" : "false") : undefined
+                        }
+                        onClick={() => {
+                            this.context.patrolWindow.setState({
+                                activeEntry: patrolEntry
+                            });
+                        }}>
+
+                        { /* To darken the entry if another entry is active. */ }
+                        <div className={"rw-patrol-recentchanges-overlay"} />
+
+                        { /* First row - page title */ }
+                        <Typography
+                            variant="h6"
+                            className={"rw-patrol-recentchanges-pagename"}>
+                            <div>{patrolEntry.title}</div>
+                        </Typography>
+
+                        { /* Second row - bytes changed and responsible user */ }
+                        <div className={"rw-patrol-recentchanges-metainfo"}>
+                            <UIPatrolRCEntryBytes bytes={patrolEntry.bytes}/>
+                            |
+                            <span className={"rw-patrol-recentchanges-editor-username"}>
+                                {patrolEntry.user}
+                            </span>
+                        </div>
+
+                        { /* Third row - User comment */ }
+                        <Typography
+                            variant="caption"
+                            style={{
+                                fontStyle: "italic"
+                            }}>
+                            <div dangerouslySetInnerHTML={{__html: patrolEntry.parsedcomment}}/>
+                        </Typography>
+                    </Paper>;
+                }
+            }
+        </UIPatrolContext.Consumer>;
+    }
+
+}
+
+export class UIPatrolRCEntryBytes extends React.Component<{bytes : number, short? : boolean}, any> {
 
     render() : JSX.Element {
-        const entryBytesClasses = ["rw-patrol-bytes"];
+        const classes = ["rw-patrol-bytes"];
 
-        if (this.props.patrolEntry.bytes > 0)
-            entryBytesClasses.push("rw-patrol-bytes-positive");
-        else if (this.props.patrolEntry.bytes != 0)
-            entryBytesClasses.push("rw-patrol-bytes-negative");
+        // Highlight the bytes by color depending on sign.
+        // If the number is 0, the element is colored gray.
+        if (this.props.bytes < 0)
+            classes.push("rw-patrol-bytes-negative");
+        else if (this.props.bytes > 0)
+            classes.push("rw-patrol-bytes-positive");
 
-        if (Math.abs(this.props.patrolEntry.bytes) >= 1000)
-            entryBytesClasses.push("rw-patrol-bytes-large");
+        // Makes the element bold if the edit is larger than 1 kB.
+        if (Math.abs(this.props.bytes) > 1000)
+            classes.push("rw-patrol-bytes-large");
 
-        return <Paper
-            elevation={
-                this.context.patrolWindow.state.activeEntry == null ? 0 :
-                    (this.context.patrolWindow.state.activeEntry.revision.new === this.props.patrolEntry.revision.new
-                        ? 8 : 0)
+        return <span className={classes.join(" ")}>
+            {
+                this.props.short === true ? [
+                    Math.sign(this.props.bytes) === -1 ? "-" : "+",
+                    Math.abs(this.props.bytes).toLocaleString(),
+                ].join(" ") : [
+                    Math.abs(this.props.bytes).toLocaleString(),
+                    Math.abs(this.props.bytes) !== 1 ? "bytes" : "byte",
+                    Math.sign(this.props.bytes) === -1 ? "removed" : "added"
+                ].join(" ")
             }
-            square={true}
-            className={"rw-patrol-recentchanges-entry"}
-            data-rw-rev-active={
-                this.context.patrolWindow.state.activeEntry != null ?
-                    (this.context.patrolWindow.state.activeEntry.revision.new === this.props.patrolEntry.revision.new ?
-                        "true" : "false") : undefined
-            }
-            onClick={() => {
-                this.context.patrolWindow.setState({
-                    activeEntry: this.props.patrolEntry
-                });
-            }}>
-            <div className={"rw-patrol-recentchanges-overlay"} />
-            <Typography
-                variant="h6"
-                className={"rw-patrol-recentchanges-pagename"}>
-                <div>{this.props.patrolEntry.title}</div>
-            </Typography>
-            <div className={"rw-patrol-recentchanges-metainfo"}>
-                <small>
-                    <span className={
-                        entryBytesClasses.join(" ") // x byte(s if != 1)
-                    }>
-                        {
-                            Math.abs(this.props.patrolEntry.bytes).toLocaleString()
-                        } {
-                            Math.abs(this.props.patrolEntry.bytes) !== 1 ? "bytes" : "byte"
-                        } {
-                            Math.sign(this.props.patrolEntry.bytes) === -1 ? "removed" : "added"
-                        }
-                    </span>
-                    |
-                    <span className={"rw-patrol-recentchanges-editor-username"}>
-                        {this.props.patrolEntry.user}
-                    </span>
-                </small>
-            </div>
-            <Typography
-                variant="caption"
-                style={{
-                    fontStyle: "italic"
-                }}>
-                <div dangerouslySetInnerHTML={{__html: this.props.patrolEntry.comment}}/>
-            </Typography>
-        </Paper>;
+        </span>;
     }
 
 }

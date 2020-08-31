@@ -3,12 +3,13 @@ import RecentChangesWebSocketClient from "../ws/RecentChangesWebSocketClient";
 
 export default class RecentChangesPatrolManager {
 
+    /** The WebSocket client **/
     recentChangeSocketClient : RecentChangesWebSocketClient;
-    entries : { [key : string] : ExpandedMWRecentChange } = {};
+    /** The recent change entries **/
+    entries : ExpandedMWRecentChange[];
 
     private entryAddedCallbacks : ((entry : ExpandedMWRecentChange) => void)[] = [];
     private entryRemovedCallbacks : ((entry : ExpandedMWRecentChange) => void)[] = [];
-    private entryUpdatedCallbacks : ((entry : ExpandedMWRecentChange) => void)[] = [];
 
     constructor() {
         const websocketURL =
@@ -20,11 +21,19 @@ export default class RecentChangesPatrolManager {
     }
 
     enumerate() : ExpandedMWRecentChange[] {
-        return Object.values(this.entries).sort((a, b) => b.timestamp - a.timestamp);
+        return Object.values(this.entries);
+    }
+
+    addEntry(entry : ExpandedMWRecentChange) : void {
+        this.entries.splice(0, 0, entry);
+    }
+
+    removeEntry(entry : ExpandedMWRecentChange) : void {
+        this.entries.filter(e => e !== entry);
     }
 
     registerCallback(
-        action : "add" | "remove" | "update",
+        action : "add" | "remove",
         callback : ((entry : ExpandedMWRecentChange) => void)) : void {
         switch(action) {
             case "add":
@@ -33,16 +42,13 @@ export default class RecentChangesPatrolManager {
             case "remove":
                 this.entryRemovedCallbacks.push(callback);
                 break;
-            case "update":
-                this.entryUpdatedCallbacks.push(callback);
-                break;
         }
     }
 
     // Leijurv, save me from this hell.
 
     deregisterCallback(
-        action : "add" | "remove" | "update",
+        action : "add" | "remove",
         callback : ((entry : ExpandedMWRecentChange) => void)) : void {
         switch(action) {
             case "add":
@@ -51,26 +57,6 @@ export default class RecentChangesPatrolManager {
             case "remove":
                 this.entryRemovedCallbacks = this.entryRemovedCallbacks.filter(c => c !== callback);
                 break;
-            case "update":
-                this.entryUpdatedCallbacks = this.entryUpdatedCallbacks.filter(c => c !== callback);
-                break;
-        }
-    }
-
-    addEntry(entry : ExpandedMWRecentChange) : void {
-        if (this.entries[entry.revision.new] !== entry) {
-            const oldEntry = this.entries[entry.revision.new];
-            this.entries[entry.revision.new] = entry;
-            if (oldEntry != null)
-                for (const e of this.entryUpdatedCallbacks) e(entry);
-        }
-        for (const e of this.entryAddedCallbacks) e(entry);
-    }
-
-    removeEntry(entry : ExpandedMWRecentChange) : void {
-        if (this.entries[entry.revision.new] != null) {
-            delete this.entries[entry.revision.new];
-            for (const e of this.entryRemovedCallbacks) e(entry);
         }
     }
 

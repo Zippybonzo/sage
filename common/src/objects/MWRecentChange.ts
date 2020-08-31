@@ -14,6 +14,7 @@ interface MWRecentChange {
 
     title : string;
     comment : string;
+    parsedcomment : string;
 
     timestamp : number; /* API provides a non-Node second-based unix timestamp. */
 
