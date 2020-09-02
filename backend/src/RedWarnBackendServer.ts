@@ -20,19 +20,48 @@ import ByteDiffDecorator from "./wikipedia/recentchanges/ByteDiffDecorator";
  */
 export default class RedWarnBackendServer {
 
+    /** The `bunyan` logger. **/
     public log : Logger;
+    /** The timestamp when the RWB Server started. **/
     startTime : number;
 
+    /** The Express application **/
     private app : express.Express;
 
+    /** The {@link RecentChangesWebSocketServer} for this RedWarn Backend server. **/
     private recentChangesWebsocketServer : RecentChangesWebSocketServer;
 
+    /**
+     *  A collection of observers mapped by name.
+     *
+     *  An observer is a class which either listens to events or regularly checks an
+     *  endpoint, and updates whatever components need updating when the observer
+     *  detects a change.
+     **/
     private observers: Record<string, any> = {}; // No parent class for observers yet.
 
+    /**
+     *  The HTTP listener.
+     *
+     *  Note to homebrew RedWarn operators: If you want RedWarn to use HTTPS,
+     *  you can do that by using {@link https.Server} instead.
+     **/
     private httpListener? : http.Server;
+    /**
+     * The RedWarn routers.
+     *
+     * Each router is responsible for an action on a certain group of endpoints. For
+     * exaple, all request in the `/api` path will be passed to the API router. This
+     * way, certain middleware can be isolated to specific parts of the server.
+     **/
     private routers : { [key : string] : express.Router } = {};
 
+    /**
+     * Creates a new RedWarnBackendServer.
+     */
     constructor() {
+        // Set the `bunyan` log.
+        // Still debating whether a filestream log is required.
         this.log = Logger.createLogger({
             name: "RedWarn Backend",
             src: true,

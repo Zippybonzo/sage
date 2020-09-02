@@ -2,14 +2,14 @@ import * as React from "react";
 import * as ReactDOM from "react-dom";
 import UILoginWindow from "./ui/auth/UILoginWindow";
 import AuthorizationManager from "./auth/AuthorizationManager";
-import {createMuiTheme, ThemeProvider} from "@material-ui/core/styles";
+import {ThemeProvider} from "@material-ui/core/styles";
 import Theme, {DefaultTheme, getTheme} from "./ui/Themes";
 import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
 import { RW_FRONTEND_SPLASH_DELAY } from "../../common/src/Constants"; // constants
 import SettingsManager from "./settings/SettingsManager";
 import { SnackbarProvider } from "notistack";
 import SnackbarHandler from "./ui/components/SnackbarHandler";
-import {Component} from "react";
+import RedWarnUI from "./ui/RedWarnUI";
 
 // Interfaces
 
@@ -47,9 +47,11 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
 
     static rw : RedWarn;
 
-    snackbarHandler : Component;
-
     private dead : boolean;
+
+    static setRedWarnGlobal(rw : RedWarn) : void {
+        RedWarn.rw = rw;
+    }
 
     constructor(props : IRWProps, context : unknown) {
         super(props, context);
@@ -60,9 +62,9 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
             this.dead = true;
         } else if (RedWarn.rw != null) {
             console.error("Old but dead RedWarn instance detected. That instance will be replaced.");
-            RedWarn.rw = this;
+            RedWarn.setRedWarnGlobal(this);
         } else {
-            RedWarn.rw = this;
+            RedWarn.setRedWarnGlobal(this);
         }
 
         // Set the state.
@@ -90,42 +92,6 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
     // Application components.
 
     /**
-     * Grabs all Material UI theme values, and drops them into the CSS as usable
-     * CSS variables.
-     **/
-    injectTheme() : void {
-        const muiTheme = createMuiTheme(getTheme(this.state.theme));
-        const getValues = (prefix : string, object : Record<string, any>, options : {
-            numberUnits: "raw" | "ms" | "s" | "px" | "vh" | "vw" | "vmin" | "vmax" | "em" | "rem"
-        } = {
-            numberUnits: "raw"
-        }) : Record<string, any> => {
-            let foundValues : Record<string, any> = {};
-            for (const [key, value] of Object.entries(object)) {
-                if (typeof value === "object") {
-                    foundValues = Object.assign(
-                        foundValues,
-                        getValues(prefix + "-" + key, value, options)
-                    );
-                } else if (typeof value === "number") {
-                    foundValues[prefix + "-" + key] =
-                        (options.numberUnits === "raw" ? value : `${value}${options.numberUnits}`);
-                } else if (typeof value === "string") {
-                    foundValues[prefix + "-" + key] = value;
-                }
-            }
-            return foundValues;
-        };
-        let styleVariables = "";
-        for (const [key, value] of Object.entries(getValues("--rw", muiTheme.palette)))
-            styleVariables = styleVariables + `${key}: ${value};`;
-        for (const [key, value] of
-            Object.entries(getValues("--rw-transition", muiTheme.transitions, {numberUnits: "ms"})))
-            styleVariables = styleVariables + `${key}: ${value};`;
-        document.getElementById("redwarn-style").innerHTML = `:root{${styleVariables}}`;
-    }
-
-    /**
      * Renders the current active element.
      **/
     public render() : JSX.Element {
@@ -140,7 +106,7 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
         // Loading screen will be removed after render (see below).
 
         // Inject the MUI theme into DOM.
-        this.injectTheme();
+        RedWarnUI.injectTheme();
 
         // Show RedWarn!
         return <ThemeProvider theme={getTheme(this.state.theme)}>

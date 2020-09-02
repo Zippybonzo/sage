@@ -1,6 +1,6 @@
 import * as React from "react";
 import {OptionsObject, ProviderContext, withSnackbar} from "notistack";
-import RedWarn from "../../App";
+import RedWarnUI from "../RedWarnUI";
 
 /**
  * The `SnackbarHandler` is a non-rendering component responsible for enqueuing
@@ -25,7 +25,7 @@ export class SnackbarHandler extends React.Component<ProviderContext, any, any> 
      * Renders the SnackbarHandler.
      **/
     render() : false {
-        RedWarn.rw.snackbarHandler = this;
+        RedWarnUI.snackbarHandler = this;
         return false;
     }
 

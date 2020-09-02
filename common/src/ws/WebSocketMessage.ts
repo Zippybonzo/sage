@@ -1,7 +1,16 @@
 import MWRecentChange from "../objects/MWRecentChange";
 
 // to add a new message, just define it and add to this list:
-type Message = ServerHandshake | ClientHandshake | ServerError | ServerHandshakeDone | ClientWikiSwitch | ServerRecentChange;
+type Message =
+    /* Server to Client messages */
+    ServerHandshake
+    | ServerError
+    | ServerHandshakeDone
+    | ServerRecentChange
+
+    /* Client to Server messages */
+    | ClientHandshake
+    | ClientWikiSwitch;
 
 export interface ServerHandshake extends ServerToClientMessage {
 
