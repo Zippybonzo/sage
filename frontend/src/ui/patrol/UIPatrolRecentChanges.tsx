@@ -91,7 +91,7 @@ export class UIPatrolRCEntry extends React.Component<{
                                     "true" : "false") : undefined
                         }
                         onClick={() => {
-                            this.context.patrolWindow.setState({
+                            context.patrolWindow.setState({
                                 activeEntry: patrolEntry
                             });
                         }}>

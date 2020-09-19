@@ -4,8 +4,7 @@ import {RW_FRONTEND_IDENTIFIER, RW_FRONTEND_VERSION} from "../../../common/src/C
 import {RW_GIT_HASH} from "../../../common/src/DynamicConstants";
 import SettingsManager from "../settings/SettingsManager";
 import RecentChangesPatrolManager from "../patrol/RecentChangesPatrolManager";
-import RedWarn from "../App";
-import {SnackbarHandler} from "../ui/components/SnackbarHandler";
+import RedWarnUI from "../ui/RedWarnUI";
 
 /**
  * This class handles all WebSocket communication with the RedWarn Backend (RWB).
@@ -40,11 +39,10 @@ export default class RecentChangesWebSocketClient {
 
         /* When the connection is closed unexpectedly, */
         this.ws.addEventListener("close", () => {
-            (RedWarn.rw.snackbarHandler as SnackbarHandler)
-                .showSnackbar(
-                    "The RedWarn connection was been closed.",
-                    { variant: "error" }
-                );
+            RedWarnUI.showSnackbar(
+                "The RedWarn connection was closed.",
+                { variant: "error" }
+            );
         });
 
         /* When the socket opens, */
@@ -68,11 +66,10 @@ export default class RecentChangesWebSocketClient {
     messageMatcher = messageMatcherServerToClient<void>({
         handshake: (message) => {
             console.log(`Connected to RedWarn Backend v${message.serverIdentifier}`);
-            (RedWarn.rw.snackbarHandler as SnackbarHandler)
-                .showSnackbar(
-                    "Established connection with RedWarn.",
-                    { variant: "success" }
-                );
+            RedWarnUI.showSnackbar(
+                "Established connection with RedWarn.",
+                { variant: "success" }
+            );
         },
 
         handshakedone: (message) => {
@@ -96,11 +93,10 @@ export default class RecentChangesWebSocketClient {
             } else {
                 console.error(message.reason);
                 console.dir(message.extra);
-                (RedWarn.rw.snackbarHandler as SnackbarHandler)
-                    .showSnackbar(
-                        "The RedWarn connection reported an error.",
-                        { variant: "error" }
-                    );
+                RedWarnUI.showSnackbar(
+                    "The RedWarn connection reported an error.",
+                    { variant: "error" }
+                );
             }
         },
 

@@ -74,8 +74,6 @@ export class UIPatrolHeader extends React.Component<{hotdog? : boolean}> {
  **/
 export class UIPatrolHeaderTools extends React.Component<{className? : string}> {
 
-    static contextType = UIPatrolContext;
-
     render() : JSX.Element {
         return <div className={`rw-patrol-tools ${this.props.className ?? ""}`}>
             <Tooltip
@@ -110,15 +108,19 @@ export class UIPatrolHeaderTools extends React.Component<{className? : string}> 
             </Tooltip>
             <Tooltip
                 title={"Exit Revision"}>
-                <IconButton
-                    color={"inherit"}
-                    onClick={() => {
-                        this.context.patrolWindow.setState({
-                            activeEntry: null
-                        });
-                    }}>
-                    <Cancel />
-                </IconButton>
+                <UIPatrolContext.Consumer>
+                    {
+                        context => <IconButton
+                            color={"inherit"}
+                            onClick={() => {
+                                context.patrolWindow.setState({
+                                    activeEntry: null
+                                });
+                            }}>
+                            <Cancel />
+                        </IconButton>
+                    }
+                </UIPatrolContext.Consumer>
             </Tooltip>
         </div>;
     }

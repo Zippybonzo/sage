@@ -23,7 +23,7 @@ export class UIPatrolReviewPanel extends React.Component {
             {
                 context => <Paper
                     className={"rw-patrol-review"}
-                    elevation={this.context.patrolWindow.state.activeEntry == null ? 0 : 8}
+                    elevation={context.patrolWindow.state.activeEntry == null ? 0 : 8}
                     square={true}>
                     {
                         // TODO Please add a placeholder here soon.
@@ -121,12 +121,19 @@ export class UIPatrolReviewPageInfoPanel extends React.Component {
     }
 
     render() : JSX.Element {
-        return <Paper
-            className={"rw-patrol-review-pageinfo" + (
-                this.context.patrolWindow.state.extraPageInfoDrawerOpen ? " open" : ""
-            )}
-            elevation={10}
-            square>
-        </Paper>;
+        return <UIPatrolContext.Consumer>
+            {
+                context => <Paper
+                    className={"rw-patrol-review-pageinfo" + (
+                        context.patrolWindow.state.extraPageInfoDrawerOpen ? " open" : ""
+                    )}
+                    elevation={10}
+                    square>
+                    {/* TODO xtools Page info */}
+                    {/* TODO User info */}
+                    {/* page revision history */}
+                </Paper>
+            }
+        </UIPatrolContext.Consumer>;
     }
 }
