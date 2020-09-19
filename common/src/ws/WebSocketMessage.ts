@@ -1,64 +1,9 @@
-import MWRecentChange from "../objects/MWRecentChange";
+import {RCWebSocketMessages} from "./RCWebSocketMessages";
+import {TechnicalWebSocketMessages} from "./TechnicalWebSocketMessages";
 
-// to add a new message, just define it and add to this list:
 type Message =
-    /* Server to Client messages */
-    ServerHandshake
-    | ServerError
-    | ServerHandshakeDone
-    | ServerRecentChange
-
-    /* Client to Server messages */
-    | ClientHandshake
-    | ClientWikiSwitch;
-
-export interface ServerHandshake extends ServerToClientMessage {
-
-    type: "handshake";
-    serverVersion: string;
-    serverIdentifier: string;
-    serverCommitHash: string;
-
-}
-
-export interface ClientHandshake extends ClientToServerMessage {
-
-    type: "handshake";
-    clientVersion: string;
-    clientIdentifier: string;
-    clientCommitHash: string;
-
-}
-
-export interface ServerError extends ServerToClientMessage {
-
-    type: "error";
-    fatal: boolean;
-    reason: string;
-    extra?: any;
-
-}
-
-export interface ServerHandshakeDone extends ServerToClientMessage {
-
-    type: "handshakedone";
-    warnings: string[];
-
-}
-
-export interface ClientWikiSwitch extends ClientToServerMessage {
-
-    type: "wikiswitch";
-    wiki: string;
-
-}
-
-export interface ServerRecentChange extends ServerToClientMessage {
-
-    type: "recentchange";
-    change: MWRecentChange;
-
-}
+    RCWebSocketMessages
+    | TechnicalWebSocketMessages;
 
 // Type checking and management.
 // Courtesy of Leijurv - who wrote this moments after learning TypeScript

@@ -1,4 +1,4 @@
-import RecentChangesWebSocketServer, {WebSocketInfo} from "../websocket/RecentChangesWebSocketServer";
+import WebSocketServer, {WebSocketInfo} from "../websocket/WebSocketServer";
 import MWRecentChange from "../../../common/src/objects/MWRecentChange";
 import WSMS from "../../../common/src/ws/WebSocketMessageSerializer";
 import {Direction} from "../../../common/src/ws/WebSocketMessage";
@@ -23,7 +23,7 @@ export default class RecentChangesObserver {
     private callbacks : ((change : MWRecentChange) => void)[] = [];
     private readonly decorators : RecentChangesDecorator<any>[] = [];
 
-    private wss : RecentChangesWebSocketServer;
+    private wss : WebSocketServer;
 
     get status() : RecentChangesObserverStatus {
         return this.eventSource == null ? -1 : this.eventSource.readyState;
@@ -31,7 +31,7 @@ export default class RecentChangesObserver {
 
     constructor(
         log: Logger,
-        wss: RecentChangesWebSocketServer,
+        wss: WebSocketServer,
         decorators: RecentChangesDecorator<any>[],
         autoListen = false
     ) {

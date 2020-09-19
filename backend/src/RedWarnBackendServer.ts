@@ -9,7 +9,7 @@ import {
     RW_DEBUG
 } from "../../common/src/Constants";
 import {RW_ROOT_PATH} from "../../common/src/backend/BackendConstants";
-import RecentChangesWebSocketServer from "./websocket/RecentChangesWebSocketServer";
+import WebSocketServer from "./websocket/WebSocketServer";
 import ORESDecorator from "./wikipedia/recentchanges/ORESDecorator";
 import RecentChangesObserver from "./events/RecentChangesObserver";
 import UserDecorator from "./wikipedia/recentchanges/UserDecorator";
@@ -28,8 +28,8 @@ export default class RedWarnBackendServer {
     /** The Express application **/
     private app : express.Express;
 
-    /** The {@link RecentChangesWebSocketServer} for this RedWarn Backend server. **/
-    private recentChangesWebsocketServer : RecentChangesWebSocketServer;
+    /** The {@link WebSocketServer} for this RedWarn Backend server. **/
+    private recentChangesWebsocketServer : WebSocketServer;
 
     /**
      *  A collection of observers mapped by name.
@@ -119,7 +119,7 @@ export default class RedWarnBackendServer {
 
     async initializeWebsocketServer() : Promise<void> {
 
-        this.recentChangesWebsocketServer = new RecentChangesWebSocketServer(this.log, {
+        this.recentChangesWebsocketServer = new WebSocketServer(this.log, {
             server: this.httpListener,
             path: "/ws/recent_changes"
         });

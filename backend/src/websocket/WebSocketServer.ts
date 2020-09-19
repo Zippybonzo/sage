@@ -8,15 +8,9 @@ import {
     messageMatcherClientToServer,
     Direction
 } from "../../../common/src/ws/WebSocketMessage";
+import {WebSocketInfo} from "./WebSocketInfo";
 
-export interface WebSocketInfo {
-     // Might add token info, etc. related to socket here
-    authenticated: boolean; // Turn this into steps later.
-    socket: WebSocket;
-    wiki: string;
-}
-
-export default class RecentChangesWebSocketServer {
+export default class WebSocketServer {
 
     websockets : WebSocketInfo[] = [];
 
@@ -47,10 +41,10 @@ export default class RecentChangesWebSocketServer {
      * @param filter A filter to test against the websocket before sending.
      */
     async wsBroadcast(message : string, filter? : (wsi : WebSocketInfo) => boolean) : Promise<void> {
-        this.log.trace("Broadcasting message...", {
-            message: message,
-            targets: this.websockets.filter(filter).length
-        });
+        // this.log.trace("Broadcasting message...", {
+        //    message: message,
+        //    targets: this.websockets.filter(filter).length
+        // });
         for (const socketInfo of this.websockets) {
             // noinspection ES6MissingAwait
             (async () => {
@@ -68,8 +62,7 @@ export default class RecentChangesWebSocketServer {
         // After acknowledging the connection:
         const socketInfo : WebSocketInfo = {
             authenticated: false,
-            "socket": ws,
-            "wiki": "all"
+            "socket": ws
         };
         this.websockets.push(socketInfo);
 
@@ -145,7 +138,7 @@ export default class RecentChangesWebSocketServer {
                     ] : [])
                 }));
             },
-            wikiswitch: (message) => {
+            setRCFilters: (message) => {
                 socketInfo.wiki = message.wiki;
                 this.log.info(`Websocket "${ws}" changed wiki to: ${socketInfo.wiki}`);
 
