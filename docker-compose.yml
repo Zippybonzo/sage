@@ -1,8 +1,0 @@
-version: '3.8'
-services:
-  app:
-    image: redwarn
-    ports:
-      - "45990:45990"
-    expose:
-      - "45990"

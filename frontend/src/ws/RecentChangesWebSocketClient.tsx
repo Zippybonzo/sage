@@ -2,7 +2,6 @@ import WSMS from "../../../common/src/ws/WebSocketMessageSerializer";
 import {Direction, messageMatcherServerToClient} from "../../../common/src/ws/WebSocketMessage";
 import {RW_FRONTEND_IDENTIFIER, RW_FRONTEND_VERSION} from "../../../common/src/Constants";
 import {RW_GIT_HASH} from "../../../common/src/DynamicConstants";
-import SettingsManager from "../settings/SettingsManager";
 import RecentChangesPatrolManager from "../patrol/RecentChangesPatrolManager";
 import RedWarnUI from "../ui/RedWarnUI";
 
@@ -80,8 +79,10 @@ export default class RecentChangesWebSocketClient {
 
             this.ws.send(WSMS.serializeClient({
                 direction: Direction.ClientToServer,
-                type: "wikiswitch",
-                wiki: SettingsManager.settings.activeWikis
+                type: "setRCFilters",
+                filters: [
+                    { type: "wiki", wikis: [ "enwiki" ] } // temporary
+                ]
             }));
         },
 
@@ -100,7 +101,7 @@ export default class RecentChangesWebSocketClient {
             }
         },
 
-        recentchange: (message) => {
+        recentChange: (message) => {
             this.patrolManager.addEntry(message.change);
         }
     });
