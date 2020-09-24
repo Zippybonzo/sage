@@ -139,11 +139,18 @@ export default class WebSocketServer {
                 }));
             },
             setRCFilters: (message) => {
-                socketInfo.wiki = message.wiki;
-                this.log.info(`Websocket "${ws}" changed wiki to: ${socketInfo.wiki}`);
+                socketInfo.rcFilters = message.filters;
 
                 // Update active wikis
-                this._activeWikis = [...new Set(this.websockets.map(ws => ws.wiki))];
+                // TODO - Avoid race conditions
+                this._activeWikis = [];
+                for (const socket of this.websockets) {
+                    for (const filter of socket.rcFilters) {
+                        if (filter.type === "wiki")
+                            this._activeWikis.push(...filter.wikis);
+                    }
+                }
+                this._activeWikis = [...new Set(this._activeWikis)];
             }
         })(message);
     }

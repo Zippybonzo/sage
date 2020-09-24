@@ -1,5 +1,6 @@
 import MWRecentChange from "../objects/MWRecentChange";
 import {ClientToServerMessage, ServerToClientMessage} from "./WebSocketMessage";
+import {RCFilters} from "../../../backend/src/websocket/WebSocketInfo";
 
 export type RCWebSocketMessages =
     /* Server to Client messages */
@@ -13,7 +14,7 @@ export type RCWebSocketMessages =
 export interface ClientSetRCFilters extends ClientToServerMessage {
 
     type: "setRCFilters";
-    wiki: string;
+    filters: RCFilters[];
 
 }
 
