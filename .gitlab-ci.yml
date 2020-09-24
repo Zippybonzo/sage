@@ -1,7 +1,17 @@
 image: node:12.18.3
 
 stages:
+  - build
   - test
+
+build_backend:
+  stage: build
+  artifacts:
+    paths:
+      - backend/node_modules
+  script:
+    - "cd backend"
+    - "npm i"
 
 test_backend:
   stage: test
