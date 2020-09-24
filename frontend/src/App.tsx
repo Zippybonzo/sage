@@ -121,6 +121,10 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
 
 // Actual rendering bit (epic swag)
 (async () => {
+    if (!location.protocol.includes("http")) {
+        throw Error("Protocol must be http(s)! Aborting.");
+    }
+
     // Check for settings here.
     await SettingsManager.loadSettings();
 
