@@ -1,7 +1,7 @@
 import ResolvingRecentChangesDecorator, {RecentChangePromiseSet} from "./ResolvingRecentChangesDecorator";
 import MWRecentChange from "../../../../common/src/objects/MWRecentChange";
 import ORESData from "../../../../common/src/objects/ORESData";
-import Axios from "axios";
+import Axios, {AxiosError} from "axios";
 import {RW_ORES_SUPPORTED_WIKIS} from "../../../../common/src/Constants";
 import {ORESExpansion} from "../../../../common/src/objects/ExpandedMWRecentChange";
 
@@ -64,6 +64,9 @@ export default class ORESDecorator extends ResolvingRecentChangesDecorator<ORESE
                 }
             } catch (e) {
                 this.log.error(e, "An error occurred in attempting to get ORES scores for revisions.");
+                if (e.isAxiosError) {
+                    this.log.error((e as AxiosError).response.data);
+                }
                 for (const change of Object.values(revisions)) {
                     change.rejector({
                         isDecoratorError: true,

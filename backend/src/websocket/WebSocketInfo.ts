@@ -9,6 +9,12 @@ interface AndRCFilter extends TypedRCFilter { type: "and", subfilters: RCFilters
 interface OrRCFilter extends TypedRCFilter { type: "or", subfilters: RCFilters[] }
 interface XorRCFilter extends TypedRCFilter { type: "xor", subfilters: RCFilters[] }
 interface WikiRCFilter extends TypedRCFilter { type: "wiki", wikis: string[] }
+interface DiffSizeRCFilter extends TypedRCFilter {
+    type: "diffsize",
+    min?: number,
+    max?: number
+    inclusive?: boolean
+}
 
 export type RCFilters =
     AlwaysRCFilter
@@ -16,7 +22,8 @@ export type RCFilters =
     | AndRCFilter
     | OrRCFilter
     | XorRCFilter
-    | WikiRCFilter;
+    | WikiRCFilter
+    | DiffSizeRCFilter;
 
 type RCFilterTypes = RCFilters["type"];
 type RCFilterResolversMap = {
@@ -26,7 +33,7 @@ type RCFilterResolversMap = {
 
 export const RCFilterResolvers : RCFilterResolversMap = {
     always(): boolean {
-        return false;
+        return true;
     },
     never(): boolean {
         return false;
@@ -61,8 +68,24 @@ export const RCFilterResolvers : RCFilterResolversMap = {
                 return true;
         }
         return false;
+    },
+    diffsize(change : MWRecentChange, args : DiffSizeRCFilter) : boolean {
+        if (args.inclusive == null) args.inclusive = true;
+        const bytes = Math.abs(change.length.new - change.length.old);
+        if (args.min != null && args.max != null) {
+            return (
+                ((args.inclusive ?? true) ? bytes >= args.min : bytes > args.min)
+                &&
+                ((args.inclusive ?? true) ? bytes <= args.max : bytes < args.max)
+            );
+        } else if (args.min != null) {
+            return ((args.inclusive ?? true) ? bytes >= args.min : bytes > args.min);
+        } else if (args.max != null) {
+            return ((args.inclusive ?? true) ? bytes <= args.max : bytes < args.max);
+        } else {
+            return true;
+        }
     }
-
 };
 
 export interface WebSocketInfo {
