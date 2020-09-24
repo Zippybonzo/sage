@@ -1,15 +1,10 @@
 image: node:12.18.3
 
-services:
-  - docker:dind
-
-before_script:
-  - docker info
-
 stages:
   - test
 
-test:
+test_backend:
   stage: test
   script:
+    - "cd backend"
     - "npm test"
