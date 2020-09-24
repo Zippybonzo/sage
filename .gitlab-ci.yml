@@ -1,4 +1,4 @@
-image: docker:latest
+image: node:12.18.3
 
 services:
   - docker:dind
@@ -7,39 +7,9 @@ before_script:
   - docker info
 
 stages:
-  - build
   - test
-  - deploy
 
-build_image:
-  except:
-    - tags
-    - master
-  stage: build
+test:
+  stage: test
   script:
-    - "docker build -t redwarn-test-img ."
-    - "docker image rm redwarn-test-img"
-
-build_image_prod:
-  only:
-    - tags
-    - master
-  stage: build
-  environment:
-    name: redwarn-production
-    url: https://redwarn.wmcloud.org
-  script:
-    - "docker build -t redwarn ."
-
-deploy_to_prod:
-  only:
-    refs:
-      - tags
-      - master
-  stage: deploy
-  environment:
-    name: redwarn-production
-    url: https://redwarn.wmcloud.org
-  script:
-    - "docker stop redwarn-production || true && docker rm redwarn-production || true"
-    - "docker run -p 45990:45990 --detach --name redwarn-production redwarn"
+    - "npm test"
