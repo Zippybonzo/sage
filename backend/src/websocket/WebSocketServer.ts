@@ -8,7 +8,7 @@ import {
     messageMatcherClientToServer,
     Direction
 } from "../../../common/src/ws/WebSocketMessage";
-import {WebSocketInfo} from "./WebSocketInfo";
+import WebSocketInfo from "./WebSocketInfo";
 
 export default class WebSocketServer {
 

@@ -6,7 +6,7 @@ import Logger from "bunyan";
 import {RW_RC_SOURCE_URL} from "../../../common/src/Constants";
 import EventSource from "eventsource";
 import RecentChangesDecorator from "../wikipedia/recentchanges/RecentChangesDecorator";
-import processWebSocketRCFilters  from "../websocket/WebSocketInfo";
+import processWebSocketRCFilters from "../wikipedia/recentchanges/RecentChangesFilters";
 
 // This is in sync with standard EventSource ready states.
 enum RecentChangesObserverStatus {
