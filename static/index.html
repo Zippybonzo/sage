@@ -27,12 +27,26 @@
         <!-- Page-specific stylesheets -->
         <link rel="stylesheet" type="text/css" href="style/main.css">
 
+        <!-- Browser Checks -->
+        <script>
+            // Test if ES6 is supported to test for incompatible browsers
+            function browserCheck() {
+                try {
+                eval("(()=>console.log('Browser check successful.'))();");
+                } catch (error) {
+                    document.getElementById("loading").innerHTML = 
+                    "<img src='images/loadError.svg'>" +
+                    "<span style='color:red'>RedWarn doesn't support this browser. Please try using a newer browser, such as Chrome or Firefox.</span>";
+                }
+            }
+        </script>
+
         <!-- The RedWarn Bundle Script and Style Container. -->
 		<!-- Both of these are autopopulated by build script. Please don't touch them. -->
-		<style id="redwarn-style">/* Autopopulated. */</style>
+        <style id="redwarn-style">/* Autopopulated. */</style>
         <script id="redwarn-script" src="scripts/redwarn.js" defer></script>
     </head>
-    <body>
+    <body onload="browserCheck();">
         <!-- JavaScript requirement -->
         <noscript>
             <div>

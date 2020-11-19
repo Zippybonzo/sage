@@ -27,8 +27,6 @@ export class UIPatrolRCPanel extends React.Component {
                 <UIPatrolRCEntry key={entry.revision.new} patrolEntry={entry}/>
         );
 
-        console.log(entries.length); // debug
-
         return <UIPatrolContext.Consumer>
             {
                 context => <Drawer
