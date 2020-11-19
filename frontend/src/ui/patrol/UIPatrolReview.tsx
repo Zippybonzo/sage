@@ -89,6 +89,7 @@ export class UIPatrolReviewRevisionInfo extends React.Component {
                                 label={activeEntry.user}
                                 onClick={() => {
                                     // Show the editor card.
+                                    alert("Epic editor card moment");
                                 }} />
                         </div>
 

@@ -38,8 +38,9 @@ export default class RecentChangesWebSocketClient {
 
         /* When the connection is closed unexpectedly, */
         this.ws.addEventListener("close", () => {
+            // This might be critical, so we may want to turn this into an error dialog
             RedWarnUI.showSnackbar(
-                "The RedWarn connection was closed.",
+                "There was a problem communicating with the RedWarn server.",
                 { variant: "error" }
             );
         });
@@ -66,7 +67,7 @@ export default class RecentChangesWebSocketClient {
         handshake: (message) => {
             console.log(`Connected to RedWarn Backend v${message.serverIdentifier}`);
             RedWarnUI.showSnackbar(
-                "Established connection with RedWarn.",
+                "Welcome, you're logged in and connected to RedWarn.",
                 { variant: "success" }
             );
         },

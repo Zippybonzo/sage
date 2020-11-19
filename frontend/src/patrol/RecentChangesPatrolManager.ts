@@ -25,6 +25,9 @@ export default class RecentChangesPatrolManager {
     }
 
     addEntry(entry : ExpandedMWRecentChange) : void {
+        // If entries list is too long (50 edits), pop the last item
+        if (this.entries.length > 49) this.entries.pop();
+        
         this.entries.splice(0, 0, entry);
         this.entryAddedCallbacks.forEach(v => {
             v(entry);
