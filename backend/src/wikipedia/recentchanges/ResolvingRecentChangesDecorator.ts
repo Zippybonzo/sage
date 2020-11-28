@@ -42,13 +42,13 @@ export default abstract class ResolvingRecentChangesDecorator<T> extends RecentC
      * @param rawChange A raw Wikimedia change for resolution.
      * @returns A promise of the fully-resolved change.
      **/
-    protected abstract async addChangeToResolutionQueue(rawChange: MWRecentChange) : Promise<T>;
+    protected abstract addChangeToResolutionQueue(rawChange: MWRecentChange) : Promise<T>;
 
     /**
      * Repeatedly called by a timer function - the resolution function is responsible
      * for assigning data into one or multiple recent changes.
      **/
-    protected abstract async resolveQueue() : Promise<void>;
+    protected abstract resolveQueue() : Promise<void>;
 
     /**
      * Creates a promise that can either be resolved, rejected, or timed out internally.
