@@ -41,13 +41,13 @@ export default class ORESDecorator extends ResolvingRecentChangesDecorator<ORESE
     }
 
     protected async resolveQueue(): Promise<void> {
-        this.log.trace("Resolving...", { decorator: ORESDecorator.decoratorName });
         for (const wiki of Object.keys(this.resolutionQueue)) {
             const revisions = this.resolutionQueue[wiki];
             if (Object.keys(revisions).length === 0) continue;
             this.resolutionQueue[wiki] = {};
             const idsForORES = Object.values(revisions).map(rev => rev.change.revision.new);
             try {
+                this.log.trace("Resolving...", { decorator: ORESDecorator.decoratorName });
                 const oresScores : Record<string, ORESData> =
                     (await Axios.get(`https://ores.wikimedia.org/v3/scores/${wiki}`, {
                         params: {

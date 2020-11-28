@@ -33,7 +33,6 @@ export default class UserDecorator extends ResolvingRecentChangesDecorator<UserE
     }
 
     protected async resolveQueue(): Promise<void> {
-        this.log.trace("Resolving...", { decorator: UserDecorator.decoratorName });
         for (const wiki of Object.keys(this.resolutionQueue)) {
             const revisions = this.resolutionQueue[wiki];
             if (Object.keys(revisions).length === 0) continue;
@@ -44,6 +43,7 @@ export default class UserDecorator extends ResolvingRecentChangesDecorator<UserE
                     .map((v : { change: MWRecentChange }) => v.change.user)
             )];
             try {
+                this.log.trace("Resolving...", { decorator: UserDecorator.decoratorName });
                 // We can assume that all of the server URLs are the same since they
                 // all use the same WMF database name.
                 const wikiAPIURL =
