@@ -135,7 +135,9 @@ module.exports = (async () => {
 
     console.log("Compiling with tsc...");
 
-    const tsc = (await runProcess("tsc")).code;
+    const tsc = (await runProcess("npx tsc", {
+        cwd: srcDir
+    })).code;
 
     if (tsc !== 0) {
         console.error(`tsc finished with code: \`${tsc}\`.`);

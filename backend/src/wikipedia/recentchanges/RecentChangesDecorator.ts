@@ -15,6 +15,6 @@ export default abstract class RecentChangesDecorator<T> {
      * @param rawChange A raw Wikimedia change for resolution.
      * @returns A promise of the fully-resolved change.
      **/
-    abstract async decorateChange(rawChange: MWRecentChange): Promise<T>;
+    abstract decorateChange(rawChange: MWRecentChange): Promise<T>;
 
 }
