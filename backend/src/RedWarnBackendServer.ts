@@ -1,6 +1,7 @@
 import path from "path";
 import express from "express";
 import Logger from "bunyan";
+import bformat from "bunyan-format";
 import moment from "moment";
 import * as http from "http";
 import { AddressInfo } from "net";
@@ -62,13 +63,14 @@ export default class RedWarnBackendServer {
     constructor() {
         // Set the `bunyan` log.
         // Still debating whether a filestream log is required.
+        const formatOut = bformat({ outputMode: "short" });
         this.log = Logger.createLogger({
             name: "RedWarn Backend",
             src: true,
             streams: [
                 {
-                    level: RW_DEBUG ? "trace" : "info",
-                    stream: process.stdout
+                    level: RW_DEBUG ? "debug" : "info",
+                    stream: formatOut
                 }
             ]
         });
