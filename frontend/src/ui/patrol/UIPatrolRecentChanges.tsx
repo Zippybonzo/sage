@@ -50,9 +50,18 @@ export class UIPatrolRCPanel extends React.Component {
                                     activeEntry: null
                                 });
                             }}>
+
+                            {/* TODO: Active edit card holding area */}
+
+                            {/* TODO: Pinned Cards */}
+
+                            {/* TODO: Top Feed play/pause button
+                                LIVE (last edit at X time) > || cog
+                            */}
                             <DynamicFeed/><br/>
                             <Typography variant={"caption"}>
-                                It looks like that&apos;s the end.
+                                {/* Tip Location (end of feed) */}
+                                Tip: You can increase your feed limit in your preferences
                             </Typography>
                         </Paper>
                     </div>
@@ -97,7 +106,7 @@ export class UIPatrolRCEntry extends React.Component<{
                             });
                         }}>
 
-                        { /* To darken the entry if another entry is active. */ }
+                        { /* To darken the entry if another entry is active, or it has been reviewed by another editor. */ }
                         <div className={"rw-patrol-recentchanges-overlay"} />
 
                         { /* First row - page title */ }

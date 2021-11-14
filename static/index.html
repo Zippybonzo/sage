@@ -29,14 +29,19 @@
 
         <!-- Browser Checks -->
         <script>
-            // Test if ES6 is supported to test for incompatible browsers
+            // Load error message
+            function loadError(err, code) {
+                document.getElementById("loading").innerHTML = 
+                    "<img src='images/loadError.svg'>" +
+                    "<span style='color:red'>"+ err +" Code: "+ code +"</span>";
+            }
+
+            // Test if ES6 is supported to test for incompatible browsers, other things will be checked in core code
             function browserCheck() {
                 try {
-                eval("(()=>console.log('Browser check successful.'))();");
+                    eval("(()=>console.log('Browser check successful.'))();");
                 } catch (error) {
-                    document.getElementById("loading").innerHTML = 
-                    "<img src='images/loadError.svg'>" +
-                    "<span style='color:red'>RedWarn doesn't support this browser. Please try using a newer browser, such as Chrome or Firefox.</span>";
+                    loadError("This browser isn't supported.", "STATIC/ES6CHECKFAIL");
                 }
             }
         </script>
@@ -44,7 +49,7 @@
         <!-- The RedWarn Bundle Script and Style Container. -->
 		<!-- Both of these are autopopulated by build script. Please don't touch them. -->
         <style id="redwarn-style">/* Autopopulated. */</style>
-        <script id="redwarn-script" src="scripts/redwarn.js" defer></script>
+        <script id="redwarn-script" src="scripts/redwarn.js" defer onerror="loadError('Whoops, something went wrong.', 'STATIC/REDWARN.JS_ONLOADERROR');"></script>
     </head>
     <body onload="browserCheck();">
         <!-- JavaScript requirement -->

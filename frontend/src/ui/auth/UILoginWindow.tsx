@@ -28,10 +28,12 @@ export default class UILoginWindow extends React.Component<IRWWindowProps> {
                 <RWWordmarkAuto />
             </DialogTitle>
             <DialogContent className={"rw-login-content"}>
-                <DialogContentText>Hello, and welcome to RedWarn!</DialogContentText>
-                <DialogContentText>To continue, please log in with your Wikipedia account.</DialogContentText>
+                <DialogContentText>Welcome to RedWarn!</DialogContentText>
+                <DialogContentText>To continue, please log in with your Wikipedia account.
+                    By continuing, you agree to our Terms of Service and Privacy Policy.
+                </DialogContentText>
                 <Button>
-                    Log in with Wikipedia
+                    Log in with Wikimedia
                 </Button>
             </DialogContent>
         </Dialog>;

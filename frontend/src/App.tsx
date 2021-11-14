@@ -10,6 +10,7 @@ import SettingsManager from "./settings/SettingsManager";
 import { SnackbarProvider } from "notistack";
 import SnackbarHandler from "./ui/components/SnackbarHandler";
 import RedWarnUI from "./ui/RedWarnUI";
+import UIAccountSuspendedWindow from "./ui/auth/UIAccountSuspendedWindow";
 
 // Interfaces
 
@@ -32,10 +33,14 @@ interface IRWState {
 /**
  * The properties interface used by RedWarn windows. This allows windows the opportunity to
  * grab properties from the main RedWarn "app".
+ * 
+ * className
+ * message (some dialogs only)
  **/
 export interface IRWWindowProps {
 
     className? : string;
+    message? : string;
 
 }
 
@@ -83,10 +88,16 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
      **/
     determineFirstWindow() : JSX.Element {
         const authorizationManager = new AuthorizationManager();
-        if (!authorizationManager.isAuthorized())
-            return <UILoginWindow />;
-        else
-            return <UIPatrolWindow />;
+
+        // If not logged in, show login window
+        if (!authorizationManager.isAuthorized()) return <UILoginWindow />;
+        
+        // If account suspended
+        if (authorizationManager.hasAccountSuspended()) return <UIAccountSuspendedWindow message={authorizationManager.getRightsState()} />;
+        return <UIPatrolWindow />;
+            
+        
+            
     }
 
     // Application components.
