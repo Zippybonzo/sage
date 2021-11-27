@@ -6,7 +6,7 @@ module.exports = {
     entry: ["./src/App.tsx"],
     output: {
         path: path.resolve(__dirname, "build"),
-        filename: "redwarn.js"
+        filename: "Teyora.js"
     },
     resolve: {
         extensions: [".ts", ".tsx", ".js"]

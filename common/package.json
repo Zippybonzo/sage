@@ -1,14 +1,14 @@
 {
-    "name": "redwarn-common",
+    "name": "Teyora-common",
     "version": "1.0.0",
-    "description": "Common definitions used by both RedWarn Frontend and Backend.",
+    "description": "Common definitions used by both Teyora Frontend and Backend.",
     "main": "src/App.js",
     "scripts": {},
     "repository": {
         "type": "git",
-        "url": "git+https://gitlab.com/redwarn/redwarn.git"
+        "url": "git+https://gitlab.com/Teyora/Teyora.git"
     },
-    "author": "The RedWarn contributors",
+    "author": "The Teyora contributors",
     "license": "Apache-2.0",
     "devDependencies": {
         "@types/node": "^14.6.0",

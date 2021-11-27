@@ -2,22 +2,22 @@
 <html lang="en_US">
     <head>
         <meta charset="utf-8">
-        <title>RedWarn</title>
+        <title>Teyora</title>
 
 		<!-- NO VIEWPORT TAG! We don't support mobile. -->
-		<!-- Plus, having RedWarn work on mobile would be utter HELL. -->
+		<!-- Plus, having Teyora work on mobile would be utter HELL. -->
 
 		<!-- Meta -->
 		<meta name="twitter:card" content="summary"/>
-		<meta name="twitter:creator" content="WP_RedWarn"/>
-		<meta name="twitter:image" content="images/RW_Logo_OnWhite.png"/>
+		<meta name="twitter:creator" content="WP_Teyora"/>
+		<meta name="twitter:image" content="images/TY_Logo_OnWhite.png"/>
 
-		<meta name="og:title" property="og:title" content="RedWarn" />
+		<meta name="og:title" property="og:title" content="Teyora" />
 		<meta name="og:description" property="og:description" content="A counter-vandalism tool for Wikimedia projects" />
 		<meta name="description" content="A counter-vandalism tool for Wikimedia projects">
-		<meta name="og:image" property="og:image" content="images/RW_Logo_OnWhite.png"/>
+		<meta name="og:image" property="og:image" content="images/TY_Logo_OnWhite.png"/>
 
-		<link rel="shortcut" type="image/png" href="images/RW_Logo_OnWhite.png">
+		<link rel="shortcut" type="image/png" href="images/TY_Logo_OnWhite.png">
 		<link rel="icon" type="image/ico" href="favicon.ico">
 
         <!-- Required stylesheets -->
@@ -29,39 +29,44 @@
 
         <!-- Browser Checks -->
         <script>
-            // Test if ES6 is supported to test for incompatible browsers
+            // Load error message
+            function loadError(err, code) {
+                document.getElementById("loading").innerHTML = 
+                    "<img src='images/loadError.svg'>" +
+                    "<span style='color:red'>"+ err +" Code: "+ code +"</span>";
+            }
+
+            // Test if ES6 is supported to test for incompatible browsers, other things will be checked in core code
             function browserCheck() {
                 try {
-                eval("(()=>console.log('Browser check successful.'))();");
+                    eval("(()=>console.log('Browser check successful.'))();");
                 } catch (error) {
-                    document.getElementById("loading").innerHTML = 
-                    "<img src='images/loadError.svg'>" +
-                    "<span style='color:red'>RedWarn doesn't support this browser. Please try using a newer browser, such as Chrome or Firefox.</span>";
+                    loadError("This browser isn't supported.", "STATIC/ES6CHECKFAIL");
                 }
             }
         </script>
 
-        <!-- The RedWarn Bundle Script and Style Container. -->
+        <!-- The Teyora Bundle Script and Style Container. -->
 		<!-- Both of these are autopopulated by build script. Please don't touch them. -->
-        <style id="redwarn-style">/* Autopopulated. */</style>
-        <script id="redwarn-script" src="scripts/redwarn.js" defer></script>
+        <style id="Teyora-style">/* Autopopulated. */</style>
+        <script id="Teyora-script" src="scripts/Teyora.js" defer onerror="loadError('Whoops, something went wrong.', 'STATIC/Teyora.JS_ONLOADERROR');"></script>
     </head>
     <body onload="browserCheck();">
         <!-- JavaScript requirement -->
         <noscript>
             <div>
-                <img src="images/RW_Wordmark.svg" alt="RedWarn logo">
+                <img src="images/TY_Wordmark.svg" alt="Teyora logo">
                 <h1>JavaScript Required</h1>
-                <p>Unfortunately, JavaScript is required for RedWarn to operate. Please enable it for this website. If you need help, please ask on RedWarn's talk page.</p>
+                <p>Unfortunately, JavaScript is required for Teyora to operate. Please enable it for this website. If you need help, please ask on Teyora's talk page.</p>
             </div>
         </noscript>
 
         <div id="loading" class="active">
-            <img src="images/RW_Wordmark_Dark.svg" alt="RedWarn logo"> <!-- Logo only, minimal. If error occurs, we can redirect elsewhere or use scripts to handle -->
+            <img src="images/TY_Wordmark_Dark.svg" alt="Teyora logo"> <!-- Logo only, minimal. If error occurs, we can redirect elsewhere or use scripts to handle -->
             <span>Powered by Wikimedia Cloud Services</span>
         </div>
-        <div id="app" class="redwarn-app">
-            <!-- RedWarn React goes here. -->
+        <div id="app" class="Teyora-app">
+            <!-- Teyora React goes here. -->
         </div>
     </body>
 </html>

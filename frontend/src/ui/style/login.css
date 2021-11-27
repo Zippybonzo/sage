@@ -1,13 +1,13 @@
-.rw-login {
+.TY-login {
     padding: 32px 0;
 }
 
-.rw-login .rw-logo {
+.TY-login .TY-logo {
     width: 50%;
     height: auto;
 }
 
-.rw-login .rw-login-content {
+.TY-login .TY-login-content {
     display: flex;
     align-items: center;
     justify-content: center;

@@ -1,14 +1,14 @@
 import WSMS from "../../../common/src/ws/WebSocketMessageSerializer";
 import {Direction, messageMatcherServerToClient} from "../../../common/src/ws/WebSocketMessage";
-import {RW_FRONTEND_IDENTIFIER, RW_FRONTEND_VERSION} from "../../../common/src/Constants";
-import {RW_GIT_HASH} from "../../../common/src/DynamicConstants";
+import {TY_FRONTEND_IDENTIFIER, TY_FRONTEND_VERSION} from "../../../common/src/Constants";
+import {TY_GIT_HASH} from "../../../common/src/DynamicConstants";
 import RecentChangesPatrolManager from "../patrol/RecentChangesPatrolManager";
-import RedWarnUI from "../ui/RedWarnUI";
+import TeyoraUI from "../ui/TeyoraUI";
 
 /**
- * This class handles all WebSocket communication with the RedWarn Backend (RWB).
+ * This class handles all WebSocket communication with the Teyora Backend (TYB).
  *
- * All of the messages serialized and deserialized here are defined the in RW
+ * All of the messages serialized and deserialized here are defined the in TY
  * Common files. This makes standardization between client and server easy.
  *
  * This should be loaded in as soon as the page is loaded, since there are
@@ -16,7 +16,7 @@ import RedWarnUI from "../ui/RedWarnUI";
  */
 export default class RecentChangesWebSocketClient {
 
-    /** The websocket connection with RWB. **/
+    /** The websocket connection with TYB. **/
     ws : WebSocket;
     /** The RecentChangesPatrolManger handling the recent changes. **/
     patrolManager : RecentChangesPatrolManager;
@@ -39,8 +39,8 @@ export default class RecentChangesWebSocketClient {
         /* When the connection is closed unexpectedly, */
         this.ws.addEventListener("close", () => {
             // This might be critical, so we may want to turn this into an error dialog
-            RedWarnUI.showSnackbar(
-                "There was a problem communicating with the RedWarn server.",
+            TeyoraUI.showSnackbar(
+                "There was a problem communicating with the Teyora server.",
                 { variant: "error" }
             );
         });
@@ -50,14 +50,14 @@ export default class RecentChangesWebSocketClient {
             console.log("Opened websocket connection.");
             console.log("Sending handshake...");
 
-            // Send a handshake to ensure compatibility between the RWB and
+            // Send a handshake to ensure compatibility between the TYB and
             // the client.
             ws.send(WSMS.serializeClient({
                 direction: Direction.ClientToServer,
                 type: "handshake",
-                clientVersion: RW_FRONTEND_VERSION,
-                clientIdentifier: RW_FRONTEND_IDENTIFIER,
-                clientCommitHash: RW_GIT_HASH
+                clientVersion: TY_FRONTEND_VERSION,
+                clientIdentifier: TY_FRONTEND_IDENTIFIER,
+                clientCommitHash: TY_GIT_HASH
             }));
         });
     }
@@ -65,9 +65,9 @@ export default class RecentChangesWebSocketClient {
     /** The message matcher used to handle messages to the WebSocket. **/
     messageMatcher = messageMatcherServerToClient<void>({
         handshake: (message) => {
-            console.log(`Connected to RedWarn Backend v${message.serverIdentifier}`);
-            RedWarnUI.showSnackbar(
-                "Welcome, you're logged in and connected to RedWarn.",
+            console.log(`Connected to Teyora Backend v${message.serverIdentifier}`);
+            TeyoraUI.showSnackbar(
+                "Welcome, you're logged in and connected to Teyora.",
                 { variant: "success" }
             );
         },
@@ -95,8 +95,8 @@ export default class RecentChangesWebSocketClient {
             } else {
                 console.error(message.reason);
                 console.dir(message.extra);
-                RedWarnUI.showSnackbar(
-                    "The RedWarn connection reported an error.",
+                TeyoraUI.showSnackbar(
+                    "The Teyora connection reported an error.",
                     { variant: "error" }
                 );
             }

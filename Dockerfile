@@ -1,6 +1,6 @@
 FROM node:12
 # Please inform us if there's any issues with this Dockerfile, either in
-# the RedWarn Discord server or on the RedWarn talk page on Wikipedia.
+# the Teyora Discord server or on the Teyora talk page on Wikipedia.
 
 # Resolve dependencies
 RUN npm i -g typescript
@@ -21,7 +21,7 @@ RUN cd /app/backend && npm i
 COPY . /app
 RUN cd /app && node scripts/build.js
 
-# Expose RedWarn port
+# Expose Teyora port
 ENV PORT 45990
 EXPOSE 45990
 

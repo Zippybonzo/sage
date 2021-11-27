@@ -12,7 +12,7 @@ const fs = require("fs");
         const root = path.resolve("/");
         let currentPath = path.resolve(__dirname);
 
-        while (!fs.existsSync(path.join(currentPath, ".redwarn-anchor"))) {
+        while (!fs.existsSync(path.join(currentPath, ".Teyora-anchor"))) {
             if (currentPath === root)
                 return null;
             else
@@ -75,17 +75,17 @@ const fs = require("fs");
 
     // Introduction
     console.log();
-    console.log(" ---------------------------- RedWarn Build Script  ---------------------------- ");
+    console.log(" ---------------------------- Teyora Build Script  ---------------------------- ");
     console.log();
-    console.log("(c) 2020 The RedWarn contributors.");
-    console.log("Licensed under the Apache License 2.0 - read more at https://gitlab.com/redwarn");
+    console.log("(c) 2020 The Teyora contributors.");
+    console.log("Licensed under the Apache License 2.0 - read more at https://gitlab.com/Teyora");
     console.log();
 
-    // Determine RedWarn version
+    // Determine Teyora version
     const rwConstants = fs.readFileSync(path.resolve(commonsDir, "src", "Constants.ts")).toString("utf-8");
-    const rwbVersion = (/RW_BACKEND_VERSION\s?=\s?"(.*)";/g
+    const rwbVersion = (/TY_BACKEND_VERSION\s?=\s?"(.*)";/g
         .exec(rwConstants))[1];
-    const rwfVersion = (/RW_FRONTEND_VERSION\s?=\s?"(.*)";/g
+    const rwfVersion = (/TY_FRONTEND_VERSION\s?=\s?"(.*)";/g
         .exec(rwConstants))[1];
 
     // Determine git commit
@@ -101,8 +101,8 @@ const fs = require("fs");
     }-${gitHash.substr(0, 6)}`;
 
     console.log(`Building for commit: ${gitHash.trim()}...`);
-    console.log(`RedWarn (Frontend) v${rwfIdentifier}`);
-    console.log(`RedWarn (Backend) v${rwbIdentifier}`);
+    console.log(`Teyora (Frontend) v${rwfIdentifier}`);
+    console.log(`Teyora (Backend) v${rwbIdentifier}`);
     console.log();
 
     console.log("Updating constants...");
@@ -110,7 +110,7 @@ const fs = require("fs");
 
     fs.writeFileSync(
         path.resolve(commonsDir, "src", "DynamicConstants.ts"),
-        `export const RW_GIT_HASH = "${gitHash}";`
+        `export const TY_GIT_HASH = "${gitHash}";`
     );
 
     console.log("Executing frontend build script...");

@@ -3,7 +3,7 @@ import MWRecentChange from "../../../common/src/objects/MWRecentChange";
 import WSMS from "../../../common/src/ws/WebSocketMessageSerializer";
 import {Direction} from "../../../common/src/ws/WebSocketMessage";
 import Logger from "bunyan";
-import {RW_RC_SOURCE_URL} from "../../../common/src/Constants";
+import {TY_RC_SOURCE_URL} from "../../../common/src/Constants";
 import EventSource from "eventsource";
 import RecentChangesDecorator from "../wikipedia/recentchanges/RecentChangesDecorator";
 import processWebSocketRCFilters from "../wikipedia/recentchanges/RecentChangesFilters";
@@ -54,7 +54,7 @@ export default class RecentChangesObserver {
     }
 
     beginListening() : void {
-        this.eventSource = new EventSource(RW_RC_SOURCE_URL);
+        this.eventSource = new EventSource(TY_RC_SOURCE_URL);
 
         this.eventSource.addEventListener("open", () => {
             this.log.info("Wikimedia Recent Changes feed opened.");

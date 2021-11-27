@@ -1,19 +1,19 @@
 import {Component} from "react";
 import {createMuiTheme} from "@material-ui/core/styles";
 import {getTheme} from "./Themes";
-import RedWarn from "../App";
+import Teyora from "../App";
 import {SnackbarHandler} from "./components/SnackbarHandler";
 import {OptionsObject} from "notistack";
 
 /**
- * The RedWarn UI controller. Just a container class for a lot of UI features.
+ * The Teyora UI controller. Just a container class for a lot of UI features.
  **/
-export default class RedWarnUI {
+export default class TeyoraUI {
 
     static snackbarHandler : Component;
 
     static showSnackbar(text : string, options: OptionsObject) : void {
-        (RedWarnUI.snackbarHandler as SnackbarHandler)
+        (TeyoraUI.snackbarHandler as SnackbarHandler)
             .showSnackbar(text, options);
     }
 
@@ -22,7 +22,7 @@ export default class RedWarnUI {
      * CSS variables.
      **/
     static injectTheme() : void {
-        const muiTheme = createMuiTheme(getTheme(RedWarn.rw.state.theme));
+        const muiTheme = createMuiTheme(getTheme(Teyora.TY.state.theme));
         const getValues = (prefix : string, object : Record<string, any>, options : {
             numberUnits: "raw" | "ms" | "s" | "px" | "vh" | "vw" | "vmin" | "vmax" | "em" | "rem"
         } = {
@@ -45,12 +45,12 @@ export default class RedWarnUI {
             return foundValues;
         };
         let styleVariables = "";
-        for (const [key, value] of Object.entries(getValues("--rw", muiTheme.palette)))
+        for (const [key, value] of Object.entries(getValues("--TY", muiTheme.palette)))
             styleVariables = styleVariables + `${key}: ${value};`;
         for (const [key, value] of
-            Object.entries(getValues("--rw-transition", muiTheme.transitions, {numberUnits: "ms"})))
+            Object.entries(getValues("--TY-transition", muiTheme.transitions, {numberUnits: "ms"})))
             styleVariables = styleVariables + `${key}: ${value};`;
-        document.getElementById("redwarn-style").innerHTML = `:root{${styleVariables}}`;
+        document.getElementById("Teyora-style").innerHTML = `:root{${styleVariables}}`;
     }
 
 }

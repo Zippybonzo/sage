@@ -3,7 +3,7 @@ import AppBar from "@material-ui/core/AppBar";
 import Toolbar from "@material-ui/core/Toolbar";
 import {Avatar, IconButton} from "@material-ui/core";
 import Menu from "@material-ui/icons/Menu";
-import {RWWordmarkPrimaryContrasted} from "../components/RWLogo";
+import {TYWordmarkPrimaryContrasted} from "../components/TYLogo";
 import Tooltip from "@material-ui/core/Tooltip";
 import Lock from "@material-ui/icons/Lock";
 import NotificationImportant from "@material-ui/icons/NotificationImportant";
@@ -17,19 +17,19 @@ import Info from "@material-ui/icons/Info";
 
 
 /**
- * The header for the {@link UIPatrolWindow}. This includes the RW logo, and the user account menu.
+ * The header for the {@link UIPatrolWindow}. This includes the TY logo, and the user account menu.
  **/
 export class UIPatrolHeader extends React.Component<{hotdog? : boolean}> {
 
     render() : JSX.Element {
         return <UIPatrolContext.Consumer>
             {
-                context => <AppBar position="static" className={"rw-patrol-header"}>
+                context => <AppBar position="static" className={"TY-patrol-header"}>
                     <Toolbar
                         disableGutters={true}
-                        className={"rw-patrol-header-toolbar"}
+                        className={"TY-patrol-header-toolbar"}
                         color="primary">
-                        <div className={"rw-patrol-header-left"}>
+                        <div className={"TY-patrol-header-left"}>
                             <IconButton
                                 onClick={() => {
                                     context.patrolWindow.setRecentChangesDrawerState();
@@ -40,11 +40,11 @@ export class UIPatrolHeader extends React.Component<{hotdog? : boolean}> {
                                         <img src={"images/hotdog.svg"} alt={"Hot Dog"}/> : <Menu />
                                 }
                             </IconButton>
-                            <RWWordmarkPrimaryContrasted />
+                            <TYWordmarkPrimaryContrasted />
                         </div>
                         <UIPatrolHeaderTools
-                            className={"rw-patrol-header-center"}/>
-                        <div className={"rw-patrol-header-right"}>
+                            className={"TY-patrol-header-center"}/>
+                        <div className={"TY-patrol-header-right"}>
                             <UIPatrolHeaderPageInfo />
                             {
                                 context.patrolWindow.state.activeEntry != null ?
@@ -57,7 +57,7 @@ export class UIPatrolHeader extends React.Component<{hotdog? : boolean}> {
                                     </IconButton> : undefined
                             }
                             <IconButton color="inherit">
-                                <Avatar>RW</Avatar>
+                                <Avatar>TY</Avatar>
                             </IconButton>
                         </div>
                     </Toolbar>
@@ -75,7 +75,7 @@ export class UIPatrolHeader extends React.Component<{hotdog? : boolean}> {
 export class UIPatrolHeaderTools extends React.Component<{className? : string}> {
 
     render() : JSX.Element {
-        return <div className={`rw-patrol-tools ${this.props.className ?? ""}`}>
+        return <div className={`TY-patrol-tools ${this.props.className ?? ""}`}>
             <Tooltip
                 title={"Manage Page Protection"}>
                 <IconButton color="inherit">
@@ -136,7 +136,7 @@ export class UIPatrolHeaderPageInfo extends React.Component<{className? : string
     render() : JSX.Element {
         return <UIPatrolContext.Consumer>
             {
-                context => <div className={`rw-patrol-pageinfo ${this.props.className ?? ""}`}>
+                context => <div className={`TY-patrol-pageinfo ${this.props.className ?? ""}`}>
                     <Typography variant="h6">
                         {context.patrolWindow.state.activeEntry != null ?
                             context.patrolWindow.state.activeEntry.title : ""}

@@ -1,7 +1,7 @@
 import MWRecentChange from "../../../../common/src/objects/MWRecentChange";
 import Logger from "bunyan";
 import Timeout = NodeJS.Timeout;
-import {RW_RC_DELAY} from "../../../../common/src/Constants";
+import {TY_RC_DELAY} from "../../../../common/src/Constants";
 import RecentChangesDecorator from "./RecentChangesDecorator";
 
 export interface RecentChangePromiseSet<T> {
@@ -33,7 +33,7 @@ export default abstract class ResolvingRecentChangesDecorator<T> extends RecentC
         this.resolutionLoop = setInterval(() => {
             // Because "this".
             this.resolveQueue();
-        }, RW_RC_DELAY);
+        }, TY_RC_DELAY);
     }
 
     /**

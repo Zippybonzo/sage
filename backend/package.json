@@ -1,19 +1,19 @@
 {
-    "name": "redwarn-backend",
+    "name": "Teyora-backend",
     "version": "0.1.0",
-    "description": "The backend for RedWarn (recent edits patrol and warning tool), a Wikipedia patrol and counter-vandalism tool, designed to be a user-friendly way to perform common moderation tasks.",
-    "main": "src/RedWarnBackendServer.js",
+    "description": "The backend for Teyora (recent edits patrol and warning tool), a Wikipedia patrol and counter-vandalism tool, designed to be a user-friendly way to perform common moderation tasks.",
+    "main": "src/teyoraBackendServer.js",
     "scripts": {
-        "dev-start": "node --require ts-node/register src/RedWarnBackendServer.ts",
-        "start": "node build/backend/src/RedWarnBackendServer.js",
+        "dev-start": "node --require ts-node/register src/teyoraBackendServer.ts",
+        "start": "node build/backend/src/teyoraBackendServer.js",
         "build": "node scripts/build.js",
         "test": "jest"
     },
     "repository": {
         "type": "git",
-        "url": "git+https://gitlab.com/redwarn/redwarn.git"
+        "url": "git+https://gitlab.com/teyora/teyora.git"
     },
-    "author": "The RedWarn contributors",
+    "author": "The Teyora contributors",
     "license": "Apache-2.0",
     "devDependencies": {
         "@types/eventsource": "^1.1.3",

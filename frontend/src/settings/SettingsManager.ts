@@ -1,10 +1,10 @@
-export interface RedWarnSettings {
+export interface TeyoraSettings {
 
     activeWikis: string;
 
 }
 
-export const RW_DEFAULT_SETTINGS : RedWarnSettings = {
+export const TY_DEFAULT_SETTINGS : TeyoraSettings = {
 
     activeWikis: "enwiki"
 
@@ -12,13 +12,13 @@ export const RW_DEFAULT_SETTINGS : RedWarnSettings = {
 
 export default class SettingsManager {
 
-    public static settings : RedWarnSettings;
+    public static settings : TeyoraSettings;
 
     static async loadSettings() : Promise<void> {
         // Load settings from WP or the database.
 
         // For now, we'll use the defaults.
-        SettingsManager.settings = RW_DEFAULT_SETTINGS;
+        SettingsManager.settings = TY_DEFAULT_SETTINGS;
     }
 
 }

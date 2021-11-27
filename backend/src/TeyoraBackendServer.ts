@@ -6,10 +6,10 @@ import moment from "moment";
 import * as http from "http";
 import { AddressInfo } from "net";
 import {
-    RW_BACKEND_IDENTIFIER,
-    RW_DEBUG
+    TY_BACKEND_IDENTIFIER,
+    TY_DEBUG
 } from "../../common/src/Constants";
-import {RW_ROOT_PATH} from "../../common/src/backend/BackendConstants";
+import {TY_ROOT_PATH} from "../../common/src/backend/BackendConstants";
 import WebSocketServer from "./websocket/WebSocketServer";
 import ORESDecorator from "./wikipedia/recentchanges/ORESDecorator";
 import RecentChangesObserver from "./events/RecentChangesObserver";
@@ -17,19 +17,19 @@ import UserDecorator from "./wikipedia/recentchanges/UserDecorator";
 import ByteDiffDecorator from "./wikipedia/recentchanges/ByteDiffDecorator";
 
 /**
- * The RedWarn Backend server. This is where the magic happens.
+ * The Teyora Backend server. This is where the magic happens.
  */
-export default class RedWarnBackendServer {
+export default class TeyoraBackendServer {
 
     /** The `bunyan` logger. **/
     public log : Logger;
-    /** The timestamp when the RWB Server started. **/
+    /** The timestamp when the TYB Server started. **/
     startTime : number;
 
     /** The Express application **/
     private app : express.Express;
 
-    /** The {@link WebSocketServer} for this RedWarn Backend server. **/
+    /** The {@link WebSocketServer} for this Teyora Backend server. **/
     private recentChangesWebsocketServer : WebSocketServer;
 
     /**
@@ -44,12 +44,12 @@ export default class RedWarnBackendServer {
     /**
      *  The HTTP listener.
      *
-     *  Note to homebrew RedWarn operators: If you want RedWarn to use HTTPS,
+     *  Note to homebrew Teyora operators: If you want Teyora to use HTTPS,
      *  you can do that by using {@link https.Server} instead.
      **/
     private httpListener? : http.Server;
     /**
-     * The RedWarn routers.
+     * The Teyora routers.
      *
      * Each router is responsible for an action on a certain group of endpoints. For
      * exaple, all request in the `/api` path will be passed to the API router. This
@@ -58,18 +58,18 @@ export default class RedWarnBackendServer {
     private routers : { [key : string] : express.Router } = {};
 
     /**
-     * Creates a new RedWarnBackendServer.
+     * Creates a new TeyoraBackendServer.
      */
     constructor() {
         // Set the `bunyan` log.
         // Still debating whether a filestream log is required.
         const formatOut = bformat({ outputMode: "short" });
         this.log = Logger.createLogger({
-            name: "RedWarn Backend",
+            name: "Teyora Backend",
             src: true,
             streams: [
                 {
-                    level: RW_DEBUG ? "debug" : "info",
+                    level: TY_DEBUG ? "debug" : "info",
                     stream: formatOut
                 }
             ]
@@ -82,8 +82,8 @@ export default class RedWarnBackendServer {
      * @returns `true` on success, `string` with reason on failure.
      */
     verifyEnvironment() : true | string {
-        if (RW_ROOT_PATH == null)
-            return "RedWarn root path cannot be found. Is RedWarn in the right directory, or is the anchor file present?";
+        if (TY_ROOT_PATH == null)
+            return "Teyora root path cannot be found. Is Teyora in the right directory, or is the anchor file present?";
         return true;
     }
 
@@ -116,7 +116,7 @@ export default class RedWarnBackendServer {
         for (const router of (await this.initializeExpressRouters()))
             this.app.use(router);
 
-        this.app.use("/", express.static(path.resolve(RW_ROOT_PATH, "static")));
+        this.app.use("/", express.static(path.resolve(TY_ROOT_PATH, "static")));
     }
 
     async initializeWebsocketServer() : Promise<void> {
@@ -144,12 +144,12 @@ export default class RedWarnBackendServer {
     }
 
     /**
-     * Starts the RedWarn Backend Server.
+     * Starts the Teyora Backend Server.
      */
     async startup() : Promise<void> {
         this.startTime = Date.now();
-        this.log.info(`[!] RedWarn Backend Server started on ${moment().format()}.`);
-        this.log.info(`RedWarn Backend v${RW_BACKEND_IDENTIFIER}`);
+        this.log.info(`[!] Teyora Backend Server started on ${moment().format()}.`);
+        this.log.info(`Teyora Backend v${TY_BACKEND_IDENTIFIER}`);
 
         let environmentOK;
         if ((environmentOK = this.verifyEnvironment()) !== true) {
@@ -179,7 +179,7 @@ export default class RedWarnBackendServer {
     }
 
     /**
-     * Stops the RedWarn Backend Server.
+     * Stops the Teyora Backend Server.
      */
     async shutdown() : Promise<void> {
         if (this.httpListener != null && this.httpListener.listening) {
@@ -200,5 +200,5 @@ export default class RedWarnBackendServer {
 }
 
 // main code
-const rwBackendServer = new RedWarnBackendServer();
+const rwBackendServer = new TeyoraBackendServer();
 rwBackendServer.startup();

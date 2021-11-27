@@ -3,9 +3,9 @@ import RecentChangesPatrolManager from "../../patrol/RecentChangesPatrolManager"
 import UIPatrolWindow from "./UIPatrolWindow";
 
 /**
- * RedWarn Patrol Window Context interface.
+ * Teyora Patrol Window Context interface.
  */
-export interface RedWarnPatrolContext {
+export interface TeyoraPatrolContext {
 
     patrolWindow : UIPatrolWindow;
     rcPatrolManager : RecentChangesPatrolManager;
@@ -13,9 +13,9 @@ export interface RedWarnPatrolContext {
 }
 
 /**
- * RedWarn Patrol Window Context.
+ * Teyora Patrol Window Context.
  */
 export const UIPatrolContext = React.createContext(({
     patrolWindow: null,
     rcPatrolManager: null
-} as RedWarnPatrolContext));
+} as TeyoraPatrolContext));

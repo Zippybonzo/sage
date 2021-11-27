@@ -12,7 +12,7 @@ module.exports = (async () => {
         const root = path.resolve("/");
         let currentPath = path.resolve(__dirname);
 
-        while (!fs.existsSync(path.join(currentPath, ".redwarn-anchor"))) {
+        while (!fs.existsSync(path.join(currentPath, ".Teyora-anchor"))) {
             if (currentPath === root)
                 return null;
             else
@@ -78,14 +78,14 @@ module.exports = (async () => {
     // Introduction
     if (require.main === module) {
         console.log();
-        console.log(" ---- RedWarn Build Script ---- ");
+        console.log(" ---- Teyora Build Script ---- ");
         console.log("         (for frontend)         ");
         console.log(" ------------------------------ ");
         console.log();
     }
 
-    // Determine RedWarn version
-    const rwVersion = (/RW_FRONTEND_VERSION\s?=\s?"(.*)";/g
+    // Determine Teyora version
+    const rwVersion = (/TY_FRONTEND_VERSION\s?=\s?"(.*)";/g
         .exec(fs.readFileSync(path.resolve(commonsDir, "src", "Constants.ts")).toString("utf-8")))[1];
 
     // Determine git commit
@@ -98,7 +98,7 @@ module.exports = (async () => {
     }-${gitHash.substr(0, 6)}`;
 
     console.log(`Building for commit: ${gitHash.trim()}...`);
-    console.log(`RedWarn (frontend) v${rwIdentifier}`);
+    console.log(`Teyora (frontend) v${rwIdentifier}`);
     console.log();
 
     if (require.main === module) {
@@ -107,7 +107,7 @@ module.exports = (async () => {
 
         fs.writeFileSync(
             path.resolve(commonsDir, "src", "DynamicConstants.ts"),
-            `export const RW_GIT_HASH = "${gitHash}";`
+            `export const TY_GIT_HASH = "${gitHash}";`
         );
     }
 
@@ -148,20 +148,20 @@ module.exports = (async () => {
     }
 
     console.log();
-    console.log("Artifacts created. Swapping out old RedWarn on static...");
+    console.log("Artifacts created. Swapping out old Teyora on static...");
     console.log();
 
-    // Create new RedWarn file.
+    // Create new Teyora file.
     const rwJsHeader = Buffer.from(
         [
             "/**",
             " * ",
-            " * RedWarn - the modern counter-vandalism tool for Wikipedians.",
+            " * Teyora - the modern counter-vandalism tool for Wikipedians.",
             " * ",
-            ` * rw-version = ${rwIdentifier}`,
+            ` * TY-version = ${rwIdentifier}`,
             " * ",
-            " * (c) 2020 The RedWarn contributors.",
-            " * Licensed under the Apache License 2.0 - read more at https://gitlab.com/redwarn",
+            " * (c) 2020 The Teyora contributors.",
+            " * Licensed under the Apache License 2.0 - read more at https://gitlab.com/Teyora",
             " * ",
             "**/",
             ""
@@ -171,51 +171,51 @@ module.exports = (async () => {
     if (!fs.existsSync(rwStaticScripts))
         fs.mkdirSync(rwStaticScripts);
 
-    const rwStaticJsPath = path.resolve(rwStaticScripts, `redwarn-v${rwIdentifier}.js`);
+    const rwStaticJsPath = path.resolve(rwStaticScripts, `Teyora-v${rwIdentifier}.js`);
     fs.writeFileSync(rwStaticJsPath,
         Buffer.concat([rwJsHeader, fs.readFileSync(
-            path.resolve(srcDir, "build", "redwarn.js")
+            path.resolve(srcDir, "build", "Teyora.js")
         )]),
         { encoding: "utf-8" }
     );
 
-    // Swap out RedWarn file in static.
-    const rwScriptLoader = path.resolve(rwStaticScripts, "redwarn.js");
+    // Swap out Teyora file in static.
+    const rwScriptLoader = path.resolve(rwStaticScripts, "Teyora.js");
     fs.writeFileSync(rwScriptLoader,
         [
             "/**",
             " *",
-            " * RedWarn - the modern counter-vandalism tool for Wikipedians.",
+            " * Teyora - the modern counter-vandalism tool for Wikipedians.",
             " *",
-            " * Loading Script. This script will automatically load the latest RedWarn version.",
+            " * Loading Script. This script will automatically load the latest Teyora version.",
             " *",
-            " * (c) 2020 The RedWarn contributors.",
-            " * Licensed under the Apache License 2.0 - read more at https://gitlab.com/redwarn",
+            " * (c) 2020 The Teyora contributors.",
+            " * Licensed under the Apache License 2.0 - read more at https://gitlab.com/Teyora",
             " *",
             " **/",
             "",
             "(() => {",
-            "    const rw_script = document.getElementById(\"redwarn-script\");",
+            "    const rw_script = document.getElementById(\"Teyora-script\");",
             "",
             "    rw_script.id = undefined;",
             "    rw_script.parentElement.removeChild(rw_script);",
             "",
-            "    const redwarn = document.createElement(\"script\");",
-            `    redwarn.src = "scripts/redwarn-v${rwIdentifier}.js";`,
-            `    redwarn.setAttribute("data-rw-commit", "${gitHash}");`,
-            "    document.getElementsByTagName(\"head\")[0].appendChild(redwarn);",
+            "    const Teyora = document.createElement(\"script\");",
+            `    Teyora.src = "scripts/Teyora-v${rwIdentifier}.js";`,
+            `    Teyora.setAttribute("data-TY-commit", "${gitHash}");`,
+            "    document.getElementsByTagName(\"head\")[0].appendChild(Teyora);",
             "})();"
         ].join("\n")
     );
 
-    // Delete other RedWarn JS files.
+    // Delete other Teyora JS files.
     //
     // This is performed after creating the file so if anyone reloads so we can
-    // avoid the infinitesimal chance that someone would load RedWarn while the
-    // old RedWarn had just been deleted.
+    // avoid the infinitesimal chance that someone would load Teyora while the
+    // old Teyora had just been deleted.
     fs.readdirSync(rwStaticScripts).forEach(v => {
-        if (v !== `redwarn-v${rwIdentifier}.js`
-            && /redwarn-v[0-9.dp]+?-[a-f0-9]+?.js/.test(v))
+        if (v !== `Teyora-v${rwIdentifier}.js`
+            && /Teyora-v[0-9.dp]+?-[a-f0-9]+?.js/.test(v))
             fs.unlinkSync(path.resolve(rwStaticScripts, v));
     });
 
