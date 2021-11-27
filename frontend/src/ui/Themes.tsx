@@ -1,19 +1,19 @@
 import {createMuiTheme, ThemeOptions, Theme as MUITheme} from "@material-ui/core/styles";
 
 export const LightTheme : ThemeOptions = {
-    /* haven't done anything yet. so... */
+    /* YellowxGrey Teyora themes (default) - see https://material.io/resources/color */
     palette: {
         type: "light",
-        primary: {
-            light: "#ff5131",
-            main: "#d50000",
-            dark: "#9b0000",
-            contrastText: "#fff"
+        primary: { // Yellow
+            light: "#fffd61",
+            main: "#ffca28",
+            dark: "#c79a00",
+            contrastText: "#000"
         },
-        secondary: {
-            light: "#67daff",
-            main: "#01a9f4",
-            dark: "#007ac1",
+        secondary: { // Blue-grey
+            light: "#718792",
+            main: "#455a64",
+            dark: "#1c313a",
             contrastText: "#fff"
         }
     }
@@ -22,10 +22,16 @@ export const LightTheme : ThemeOptions = {
 export const DarkTheme : ThemeOptions = {
     palette: {
         type: "dark",
-        primary: {
-            light: "#6d6d6d",
-            main: "#424242",
-            dark: "#1b1b1b",
+        primary: { // Yellow
+            light: "#fffd61",
+            main: "#ffca28",
+            dark: "#c79a00",
+            contrastText: "#000"
+        },
+        secondary: { // Blue-grey
+            light: "#718792",
+            main: "#455a64",
+            dark: "#1c313a",
             contrastText: "#fff"
         }
     }
@@ -36,7 +42,7 @@ enum Theme {
     DarkTheme
 }
 
-export const DefaultTheme = Theme.LightTheme;
+export const DefaultTheme = Theme.DarkTheme;
 
 export default Theme;
 

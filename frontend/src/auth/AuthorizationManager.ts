@@ -14,7 +14,7 @@ export default class AuthorizationManager {
      * @returns `true` if the current user is authorized, `false` if not.
      **/
     public isAuthorized() : boolean {
-        return false; // Testing value.
+        return true; // Testing value.
     }
 
     /**
@@ -34,7 +34,7 @@ export default class AuthorizationManager {
      * @memberof AuthorizationManager
      */
     public hasAccountSuspended() : boolean {
-        return true;
+        return false;
     }
 
     /**
