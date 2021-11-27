@@ -17,7 +17,7 @@ const exampleChange : MWRecentChange = {
     timestamp: 1600953668,
     title: "Bob the Builder (character)",
     type: "edit",
-    user: "RedWarn",
+    user: "Teyora",
     wiki: "enwiki"
 };
 

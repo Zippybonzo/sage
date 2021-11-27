@@ -1,5 +1,5 @@
 import * as React from "react";
-import {IRWWindowProps} from "../../App";
+import {ITYWindowProps} from "../../App";
 import RecentChangesPatrolManager from "../../patrol/RecentChangesPatrolManager";
 import {UIPatrolRCPanel} from "./UIPatrolRecentChanges";
 import {UIPatrolReviewPanel} from "./UIPatrolReview";
@@ -13,7 +13,7 @@ import "../style/patrol-recentchanges.css";
 import ExpandedMWRecentChange from "../../../../common/src/objects/ExpandedMWRecentChange";
 
 /**
- * RedWarn Patrol Window State.
+ * Teyora Patrol Window State.
  */
 interface IUIPatrolWindowState {
 
@@ -24,14 +24,14 @@ interface IUIPatrolWindowState {
 }
 
 /**
- * The actual "RedWarn" part of "RedWarn", the UIPatrolWindow is where recent changes are patrolled and
+ * The actual "Teyora" part of "Teyora", the UIPatrolWindow is where recent changes are patrolled and
  * reverted.
  **/
-export default class UIPatrolWindow extends React.Component<IRWWindowProps, IUIPatrolWindowState> {
+export default class UIPatrolWindow extends React.Component<ITYWindowProps, IUIPatrolWindowState> {
 
     rcPatrolManager = new RecentChangesPatrolManager();
 
-    constructor(props : IRWWindowProps, state : IUIPatrolWindowState) {
+    constructor(props : ITYWindowProps, state : IUIPatrolWindowState) {
         super(props, state);
 
         this.state = {
@@ -42,7 +42,7 @@ export default class UIPatrolWindow extends React.Component<IRWWindowProps, IUIP
     }
 
     render() : JSX.Element {
-        return <div className={"rw-patrol"}>
+        return <div className={"TY-patrol"}>
             <UIPatrolContext.Provider value={{
                 patrolWindow: this,
                 rcPatrolManager: this.rcPatrolManager
@@ -86,7 +86,7 @@ export class UIPatrolBody extends React.Component {
     static contextType = UIPatrolContext;
 
     render() : JSX.Element {
-        return <div className={"rw-patrol-body"}>
+        return <div className={"TY-patrol-body"}>
             <UIPatrolRCPanel />
             <UIPatrolReviewPanel />
         </div>;

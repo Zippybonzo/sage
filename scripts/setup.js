@@ -88,10 +88,10 @@ const fs = require("fs");
 
     // Introduction
     console.log();
-    console.log(" ---------------------------- RedWarn Setup Script  ---------------------------- ");
+    console.log(" ---------------------------- Teyora Setup Script  ---------------------------- ");
     console.log();
-    console.log("(c) 2020 The RedWarn contributors.");
-    console.log("Licensed under the Apache License 2.0 - read more at https://gitlab.com/redwarn");
+    console.log("(c) 2020 The Teyora contributors.");
+    console.log("Licensed under the Apache License 2.0 - read more at https://gitlab.com/Teyora");
     console.log();
 
     // Determine git commit
@@ -104,7 +104,7 @@ const fs = require("fs");
 
     fs.writeFileSync(
         path.resolve(commonsDir, "src", "DynamicConstants.ts"),
-        `export const RW_GIT_HASH = "${gitHash}";`
+        `export const TY_GIT_HASH = "${gitHash}";`
     );
 
     console.log("Downloading common dependencies...");

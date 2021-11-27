@@ -12,7 +12,7 @@ const fs = require("fs");
         const root = path.resolve("/");
         let currentPath = path.resolve(__dirname);
 
-        while (!fs.existsSync(path.join(currentPath, ".redwarn-anchor"))) {
+        while (!fs.existsSync(path.join(currentPath, ".Teyora-anchor"))) {
             if (currentPath === root)
                 return null;
             else
@@ -89,10 +89,10 @@ const fs = require("fs");
 
     // Introduction
     console.log();
-    console.log(" ---------------------------- RedWarn Clean Script  ---------------------------- ");
+    console.log(" ---------------------------- Teyora Clean Script  ---------------------------- ");
     console.log();
-    console.log("(c) 2020 The RedWarn contributors.");
-    console.log("Licensed under the Apache License 2.0 - read more at https://gitlab.com/redwarn");
+    console.log("(c) 2020 The Teyora contributors.");
+    console.log("Licensed under the Apache License 2.0 - read more at https://gitlab.com/Teyora");
     console.log();
     console.log("This will clean up all build files and articles. If you want a full reset,");
     console.log("which includes wiping all downloaded packages, you should just re-clone the repo.");
@@ -108,7 +108,7 @@ const fs = require("fs");
 
     fs.writeFileSync(
         path.resolve(commonsDir, "src", "DynamicConstants.ts"),
-        `export const RW_GIT_HASH = "${gitHash}";`
+        `export const TY_GIT_HASH = "${gitHash}";`
     );
 
     console.log("Deleting build artifacts...");
@@ -118,10 +118,10 @@ const fs = require("fs");
     deleteFolderRecursive(path.resolve(rootDir, "frontend", "build"));
     const rwStaticScripts = path.resolve(rootDir, "static", "scripts");
     fs.readdirSync(rwStaticScripts).forEach(v => {
-        if (/redwarn-v[0-9.dp]+?-[a-f0-9]+?.js/.test(v))
+        if (/Teyora-v[0-9.dp]+?-[a-f0-9]+?.js/.test(v))
             fs.unlinkSync(path.resolve(rwStaticScripts, v));
     });
-    fs.unlinkSync(path.resolve(rootDir, "static", "scripts", "redwarn.js"));
+    fs.unlinkSync(path.resolve(rootDir, "static", "scripts", "Teyora.js"));
 
     console.log();
     console.log();

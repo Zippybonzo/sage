@@ -12,7 +12,7 @@ module.exports = (async () => {
         const root = path.resolve("/");
         let currentPath = path.resolve(__dirname);
 
-        while (!fs.existsSync(path.join(currentPath, ".redwarn-anchor"))) {
+        while (!fs.existsSync(path.join(currentPath, ".teyora-anchor"))) {
             if (currentPath === root)
                 return null;
             else
@@ -78,14 +78,14 @@ module.exports = (async () => {
 
     if (require.main === module) {
         console.log();
-        console.log(" ---- RedWarn Build Script ---- ");
+        console.log(" ---- Teyora Build Script ---- ");
         console.log("          (for backend)         ");
         console.log(" ------------------------------ ");
         console.log();
     }
 
-    // Determine RedWarn version
-    const rwVersion = (/RW_BACKEND_VERSION\s?=\s?"(.*)";/g
+    // Determine Teyora version
+    const rwVersion = (/TY_BACKEND_VERSION\s?=\s?"(.*)";/g
         .exec(fs.readFileSync(path.resolve(commonsDir, "src", "Constants.ts")).toString("utf-8")))[1];
 
     // Determine git commit
@@ -98,7 +98,7 @@ module.exports = (async () => {
     }-${gitHash.substr(0, 6)}`;
 
     console.log(`Building for commit: ${gitHash.trim()}...`);
-    console.log(`RedWarn (Backend) v${rwIdentifier}`);
+    console.log(`Teyora (Backend) v${rwIdentifier}`);
     console.log();
 
     if (require.main === module) {
@@ -107,7 +107,7 @@ module.exports = (async () => {
 
         fs.writeFileSync(
             path.resolve(commonsDir, "src", "DynamicConstants.ts"),
-            `export const RW_GIT_HASH = "${gitHash}";`
+            `export const TY_GIT_HASH = "${gitHash}";`
         );
     }
 

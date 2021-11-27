@@ -7,11 +7,11 @@ import fs from "fs";
  * something that we don't want to happen.
  */
 
-export const RW_ROOT_PATH = (() => {
+export const TY_ROOT_PATH = (() => {
     const root = path.resolve("/");
     let currentPath = path.resolve(__dirname);
 
-    while (!fs.existsSync(path.join(currentPath, ".redwarn-anchor"))) {
+    while (!fs.existsSync(path.join(currentPath, ".Teyora-anchor"))) {
         if (currentPath === root)
             return null;
         else

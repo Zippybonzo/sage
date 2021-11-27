@@ -1,20 +1,20 @@
 a {
-    color: var(--rw-primary-main)
+    color: var(--TY-primary-main)
 }
 
 a:focus {
-    color: var(--rw-primary-light)
+    color: var(--TY-primary-light)
 }
 
 a:visited {
-    color: var(--rw-primary-dark)
+    color: var(--TY-primary-dark)
 }
 
 .body {
     overflow: hidden;
 }
 
-.rw-anchor {
+.TY-anchor {
     position: absolute;
     top: 0;
     left: 0;

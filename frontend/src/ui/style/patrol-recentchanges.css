@@ -1,17 +1,17 @@
-.rw-patrol .rw-patrol-body .rw-patrol-recentchanges-container {
+.TY-patrol .TY-patrol-body .TY-patrol-recentchanges-container {
     height: 100%;
     max-width: 25%;
     width: 100%;
     flex: initial;
 
-    transition: max-width var(--rw-transition-duration-standard) var(--rw-transition-easing-easeInOut);
+    transition: max-width var(--TY-transition-duration-standard) var(--TY-transition-easing-easeInOut);
 }
 
-.rw-patrol .rw-patrol-body .rw-patrol-recentchanges-container.inactive {
+.TY-patrol .TY-patrol-body .TY-patrol-recentchanges-container.inactive {
     max-width: 0;
 }
 
-.rw-patrol .rw-patrol-body .rw-patrol-recentchanges {
+.TY-patrol .TY-patrol-body .TY-patrol-recentchanges {
     position: unset;
     width: 100%;
 
@@ -19,55 +19,55 @@
     border: 0;
 }
 
-.rw-patrol-recentchanges::-webkit-scrollbar {
+.TY-patrol-recentchanges::-webkit-scrollbar {
     width: 0;
     background: transparent;
 }
 
-.rw-patrol .rw-patrol-body .rw-patrol-recentchanges .rw-patrol-recentchanges-entry {
+.TY-patrol .TY-patrol-body .TY-patrol-recentchanges .TY-patrol-recentchanges-entry {
     cursor: pointer;
 
     padding: 8px;
-    background-color: var(--rw-background-default);
+    background-color: var(--TY-background-default);
     border-bottom: 1px solid rgba(0, 0, 0, 0.2);
 }
 
-.rw-patrol .rw-patrol-recentchanges-metainfo span {
+.TY-patrol .TY-patrol-recentchanges-metainfo span {
     margin: 0 4px;
     font-size: 0.9em;
 }
 
-.rw-patrol .rw-patrol-recentchanges-metainfo span:first-child {
+.TY-patrol .TY-patrol-recentchanges-metainfo span:first-child {
     margin-left: 0;
 }
 
-.rw-patrol .rw-patrol-bytes {
+.TY-patrol .TY-patrol-bytes {
     font-weight: normal;
     text-transform: uppercase;
-    color: var(--rw-grey-600);
+    color: var(--TY-grey-600);
 }
 
-.rw-patrol .rw-patrol-bytes-positive {
+.TY-patrol .TY-patrol-bytes-positive {
     color: #006400;
 }
 
-.rw-patrol .rw-patrol-bytes-negative {
+.TY-patrol .TY-patrol-bytes-negative {
     color: #8b0000;
 }
 
-.rw-patrol .rw-patrol-bytes-large {
+.TY-patrol .TY-patrol-bytes-large {
     font-weight: bold;
 }
 
-.rw-patrol .rw-patrol-recentchanges-pagename {
+.TY-patrol .TY-patrol-recentchanges-pagename {
     white-space: nowrap;
     overflow: hidden;
     position: relative;
 }
 
-.rw-patrol .rw-patrol-recentchanges-pagename > div::before {
+.TY-patrol .TY-patrol-recentchanges-pagename > div::before {
     content: "";
-    background: linear-gradient(to right, transparent, var(--rw-background-default));
+    background: linear-gradient(to right, transparent, var(--TY-background-default));
     width: 32px;
     position: absolute;
     display: block;
@@ -75,39 +75,39 @@
     height: 100%;
 }
 
-.rw-patrol .rw-patrol-recentchanges-overlay {
+.TY-patrol .TY-patrol-recentchanges-overlay {
     position: absolute;
     width: 100%;
     height: 100%;
     top: 0;
     left: 0;
-    background: var(--rw-grey-400);
+    background: var(--TY-grey-400);
     z-index: 10;
     pointer-events: none;
     opacity: 0;
 
-    transition: opacity var(--rw-transition-duration-standard) var(--rw-transition-easing-easeInOut);
+    transition: opacity var(--TY-transition-duration-standard) var(--TY-transition-easing-easeInOut);
 }
 
-.rw-patrol .rw-patrol-recentchanges-entry:not([data-rw-rev-active]),
-.rw-patrol .rw-patrol-recentchanges-entry[data-rw-rev-active="false"] {
-    border-right: 1px solid rgba(0, 0, 0, 0.2); /* not using --rw-divider, since it's too light */
+.TY-patrol .TY-patrol-recentchanges-entry:not([data-TY-rev-active]),
+.TY-patrol .TY-patrol-recentchanges-entry[data-TY-rev-active="false"] {
+    border-right: 1px solid rgba(0, 0, 0, 0.2); /* not using --TY-divider, since it's too light */
 }
 
-.rw-patrol .rw-patrol-recentchanges-entry[data-rw-rev-active="false"] .rw-patrol-recentchanges-overlay {
+.TY-patrol .TY-patrol-recentchanges-entry[data-TY-rev-active="false"] .TY-patrol-recentchanges-overlay {
     opacity: 0.5;
 }
 
-.rw-patrol .rw-patrol-recentchanges-entry[data-rw-rev-active="true"] {
+.TY-patrol .TY-patrol-recentchanges-entry[data-TY-rev-active="true"] {
     z-index: 91;
 }
 
-.rw-patrol .rw-patrol-recentchanges-end {
+.TY-patrol .TY-patrol-recentchanges-end {
     text-align: center;
     padding: 16px 0;
     background-color: transparent;
 }
 
-.rw-patrol .rw-patrol-recentchanges-end > * {
+.TY-patrol .TY-patrol-recentchanges-end > * {
     display: inline-block;
 }

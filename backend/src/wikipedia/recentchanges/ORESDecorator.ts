@@ -2,7 +2,7 @@ import ResolvingRecentChangesDecorator, {RecentChangePromiseSet} from "./Resolvi
 import MWRecentChange from "../../../../common/src/objects/MWRecentChange";
 import ORESData from "../../../../common/src/objects/ORESData";
 import Axios, {AxiosError} from "axios";
-import {RW_ORES_SUPPORTED_WIKIS} from "../../../../common/src/Constants";
+import {TY_ORES_SUPPORTED_WIKIS} from "../../../../common/src/Constants";
 import {ORESExpansion} from "../../../../common/src/objects/ExpandedMWRecentChange";
 
 export default class ORESDecorator extends ResolvingRecentChangesDecorator<ORESExpansion> {
@@ -13,7 +13,7 @@ export default class ORESDecorator extends ResolvingRecentChangesDecorator<ORESE
     protected resolutionQueue: Record<string, Record<string, RecentChangePromiseSet<ORESExpansion>>> = {};
 
     async decorateChange(rawChange: MWRecentChange): Promise<ORESExpansion> {
-        if (RW_ORES_SUPPORTED_WIKIS.includes(rawChange.wiki))
+        if (TY_ORES_SUPPORTED_WIKIS.includes(rawChange.wiki))
             return this.addChangeToResolutionQueue(rawChange);
         else {
             return {

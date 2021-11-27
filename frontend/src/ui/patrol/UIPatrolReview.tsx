@@ -22,7 +22,7 @@ export class UIPatrolReviewPanel extends React.Component {
         return <UIPatrolContext.Consumer>
             {
                 context => <Paper
-                    className={"rw-patrol-review"}
+                    className={"TY-patrol-review"}
                     elevation={context.patrolWindow.state.activeEntry == null ? 0 : 8}
                     square={true}>
                     {
@@ -50,7 +50,7 @@ export class UIPatrolReviewRevisionPanel extends React.Component {
 
     render() : JSX.Element {
         return <div
-            className={"rw-patrol-review-rev"}>
+            className={"TY-patrol-review-rev"}>
             <UIPatrolReviewRevisionInfo />
             {/* TODO Reversion actions */}
             {/* TODO Diff viewer */}
@@ -68,11 +68,11 @@ export class UIPatrolReviewRevisionInfo extends React.Component {
                     const activeEntry : ExpandedMWRecentChange
                         = context.patrolWindow.state.activeEntry;
 
-                    return <div className={"rw-patrol-review-rev-pageinfo"}>
+                    return <div className={"TY-patrol-review-rev-pageinfo"}>
                         {/* Page title */}
                         <Typography
                             noWrap={true}
-                            className={"rw-patrol-review-rev-pagetitle"}
+                            className={"TY-patrol-review-rev-pagetitle"}
                             variant={"h4"}>
                             {activeEntry.title}
                         </Typography>
@@ -83,7 +83,7 @@ export class UIPatrolReviewRevisionInfo extends React.Component {
                         </Typography>
 
                         {/* Editing user */}
-                        <div className={"rw-patrol-review-rev-editor"}>
+                        <div className={"TY-patrol-review-rev-editor"}>
                             <Chip
                                 avatar={<Avatar>{activeEntry.user[0]}</Avatar>}
                                 label={activeEntry.user}
@@ -95,7 +95,7 @@ export class UIPatrolReviewRevisionInfo extends React.Component {
 
                         {/* Edit summary */}
                         <Typography
-                            className={"rw-patrol-review-rev-editsummary"}
+                            className={"TY-patrol-review-rev-editsummary"}
                             variant={"body1"}>
                             {activeEntry.comment}
                         </Typography>
@@ -125,7 +125,7 @@ export class UIPatrolReviewPageInfoPanel extends React.Component {
         return <UIPatrolContext.Consumer>
             {
                 context => <Paper
-                    className={"rw-patrol-review-pageinfo" + (
+                    className={"TY-patrol-review-pageinfo" + (
                         context.patrolWindow.state.extraPageInfoDrawerOpen ? " open" : ""
                     )}
                     elevation={10}

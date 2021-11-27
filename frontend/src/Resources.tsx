@@ -1,6 +1,6 @@
-/** The RedWarn wordmark. **/
-export const RedWarnWordmark = "images/RW_Wordmark.svg";
-/** The RedWarn wordmark, but for dark backgrounds. **/
-export const RedWarnWordmarkDark = "images/RW_Wordmark_Dark.svg";
-/** The RedWarn wordmark, but completely white. **/
-export const RedWarnWordmarkWhite = "images/RW_Wordmark_White.svg";
+/** The Teyora wordmark. **/
+export const TeyoraWordmark = "images/TY_Wordmark.svg";
+/** The Teyora wordmark, but for dark backgrounds. **/
+export const TeyoraWordmarkDark = "images/TY_Wordmark_Dark.svg";
+/** The Teyora wordmark, but completely white. **/
+export const TeyoraWordmarkWhite = "images/TY_Wordmark_White.svg";

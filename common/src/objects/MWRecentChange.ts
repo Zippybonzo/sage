@@ -2,7 +2,7 @@
  * Interface dervied from schema at https://www.mediawiki.org/wiki/Manual:RCFeed.
  *
  * Anything that has more information (e.g. user can be an UserInfo) will return
- * its respective interface. If RW is still getting said information, it will be
+ * its respective interface. If TY is still getting said information, it will be
  * provided as a promise.
  **/
 interface MWRecentChange {

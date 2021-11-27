@@ -31,9 +31,9 @@ export class UIPatrolRCPanel extends React.Component {
             {
                 context => <Drawer
                     PaperProps={{
-                        className: "rw-patrol-recentchanges scroll-left"
+                        className: "TY-patrol-recentchanges scroll-left"
                     }}
-                    className={"rw-patrol-recentchanges-container " + (
+                    className={"TY-patrol-recentchanges-container " + (
                         context.patrolWindow.state.recentChangesDrawerOpen ? "" : " inactive"
                     )}
                     variant="persistent"
@@ -44,7 +44,7 @@ export class UIPatrolRCPanel extends React.Component {
                         <Paper
                             elevation={0}
                             square={true}
-                            className={"rw-patrol-recentchanges-end"}
+                            className={"TY-patrol-recentchanges-end"}
                             onClick={() => {
                                 context.patrolWindow.setState({
                                     activeEntry: null
@@ -94,8 +94,8 @@ export class UIPatrolRCEntry extends React.Component<{
                                     ? 8 : 0)
                         }
                         square={true}
-                        className={"rw-patrol-recentchanges-entry"}
-                        data-rw-rev-active={
+                        className={"TY-patrol-recentchanges-entry"}
+                        data-TY-rev-active={
                             activeEntry != null ?
                                 (activeEntry.revision.new === patrolEntry.revision.new ?
                                     "true" : "false") : undefined
@@ -107,20 +107,20 @@ export class UIPatrolRCEntry extends React.Component<{
                         }}>
 
                         { /* To darken the entry if another entry is active, or it has been reviewed by another editor. */ }
-                        <div className={"rw-patrol-recentchanges-overlay"} />
+                        <div className={"TY-patrol-recentchanges-overlay"} />
 
                         { /* First row - page title */ }
                         <Typography
                             variant="h6"
-                            className={"rw-patrol-recentchanges-pagename"}>
+                            className={"TY-patrol-recentchanges-pagename"}>
                             <div>{patrolEntry.title}</div>
                         </Typography>
 
                         { /* Second row - bytes changed and responsible user */ }
-                        <div className={"rw-patrol-recentchanges-metainfo"}>
+                        <div className={"TY-patrol-recentchanges-metainfo"}>
                             <UIPatrolRCEntryBytes bytes={patrolEntry.bytes}/>
                             |
-                            <span className={"rw-patrol-recentchanges-editor-username"}>
+                            <span className={"TY-patrol-recentchanges-editor-username"}>
                                 {patrolEntry.user}
                             </span>
                         </div>
@@ -144,18 +144,18 @@ export class UIPatrolRCEntry extends React.Component<{
 export class UIPatrolRCEntryBytes extends React.Component<{bytes : number, short? : boolean}, any> {
 
     render() : JSX.Element {
-        const classes = ["rw-patrol-bytes"];
+        const classes = ["TY-patrol-bytes"];
 
         // Highlight the bytes by color depending on sign.
         // If the number is 0, the element is colored gray.
         if (this.props.bytes < 0)
-            classes.push("rw-patrol-bytes-negative");
+            classes.push("TY-patrol-bytes-negative");
         else if (this.props.bytes > 0)
-            classes.push("rw-patrol-bytes-positive");
+            classes.push("TY-patrol-bytes-positive");
 
         // Makes the element bold if the edit is larger than 1 kB.
         if (Math.abs(this.props.bytes) > 1000)
-            classes.push("rw-patrol-bytes-large");
+            classes.push("TY-patrol-bytes-large");
 
         return <span className={classes.join(" ")}>
             {

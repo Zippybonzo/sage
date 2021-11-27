@@ -5,25 +5,25 @@ import AuthorizationManager from "./auth/AuthorizationManager";
 import {ThemeProvider} from "@material-ui/core/styles";
 import Theme, {DefaultTheme, getTheme} from "./ui/Themes";
 import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
-import { RW_FRONTEND_SPLASH_DELAY } from "../../common/src/Constants"; // constants
+import { TY_FRONTEND_SPLASH_DELAY } from "../../common/src/Constants"; // constants
 import SettingsManager from "./settings/SettingsManager";
 import { SnackbarProvider } from "notistack";
 import SnackbarHandler from "./ui/components/SnackbarHandler";
-import RedWarnUI from "./ui/RedWarnUI";
+import TeyoraUI from "./ui/TeyoraUI";
 import UIAccountSuspendedWindow from "./ui/auth/UIAccountSuspendedWindow";
 
 // Interfaces
 
 /**
- *  The properties interface used by the {@link RedWarn} component.
+ *  The properties interface used by the {@link Teyora} component.
  **/
 // eslint-disable-next-line @typescript-eslint/no-empty-interface
-interface IRWProps {}
+interface ITYProps {}
 
 /**
- * The state interface used by the {@link RedWarn} component.
+ * The state interface used by the {@link Teyora} component.
  **/
-interface IRWState {
+interface ITYState {
 
     theme : Theme;
     activeWindow : JSX.Element;
@@ -31,13 +31,13 @@ interface IRWState {
 }
 
 /**
- * The properties interface used by RedWarn windows. This allows windows the opportunity to
- * grab properties from the main RedWarn "app".
+ * The properties interface used by Teyora windows. This allows windows the opportunity to
+ * grab properties from the main Teyora "app".
  * 
  * className
  * message (some dialogs only)
  **/
-export interface IRWWindowProps {
+export interface ITYWindowProps {
 
     className? : string;
     message? : string;
@@ -45,31 +45,31 @@ export interface IRWWindowProps {
 }
 
 /**
- * The main RedWarn class. This class represents the entire RedWarn app as a
+ * The main Teyora class. This class represents the entire Teyora app as a
  * whole, and manages renders to the browser screen.
  **/
-export default class RedWarn extends React.Component<IRWProps, IRWState> {
+export default class Teyora extends React.Component<ITYProps, ITYState> {
 
-    static rw : RedWarn;
+    static TY : Teyora;
 
     private dead : boolean;
 
-    static setRedWarnGlobal(rw : RedWarn) : void {
-        RedWarn.rw = rw;
+    static setTeyoraGlobal(TY : Teyora) : void {
+        Teyora.TY = TY;
     }
 
-    constructor(props : IRWProps, context : unknown) {
+    constructor(props : ITYProps, context : unknown) {
         super(props, context);
 
-        // There can only be one RedWarn.
-        if (RedWarn.rw != null && !RedWarn.rw.dead) {
-            console.error("Two RedWarns?!?! That's not allowed!");
+        // There can only be one Teyora.
+        if (Teyora.TY != null && !Teyora.TY.dead) {
+            console.error("Two Teyoras?!?! That's not allowed!");
             this.dead = true;
-        } else if (RedWarn.rw != null) {
-            console.error("Old but dead RedWarn instance detected. That instance will be replaced.");
-            RedWarn.setRedWarnGlobal(this);
+        } else if (Teyora.TY != null) {
+            console.error("Old but dead Teyora instance detected. That instance will be replaced.");
+            Teyora.setTeyoraGlobal(this);
         } else {
-            RedWarn.setRedWarnGlobal(this);
+            Teyora.setTeyoraGlobal(this);
         }
 
         // Set the state.
@@ -80,7 +80,7 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
     }
 
     /**
-     * Determines the first window that RedWarn will show the user. If the user is already
+     * Determines the first window that Teyora will show the user. If the user is already
      * authorized (a.k.a. they have logged in with their Wikipedia account), then they should
      * be automatically forwarded to the patrol screen.
      *
@@ -117,9 +117,9 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
         // Loading screen will be removed after render (see below).
 
         // Inject the MUI theme into DOM.
-        RedWarnUI.injectTheme();
+        TeyoraUI.injectTheme();
 
-        // Show RedWarn!
+        // Show Teyora!
         return <ThemeProvider theme={getTheme(this.state.theme)}>
             <SnackbarProvider maxSnack={3}>
                 <SnackbarHandler/>
@@ -140,7 +140,7 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
     await SettingsManager.loadSettings();
 
     ReactDOM.render(
-        <RedWarn />,
+        <Teyora />,
         document.getElementById("app")
     );
 
@@ -152,5 +152,5 @@ export default class RedWarn extends React.Component<IRWProps, IRWState> {
     // Show the splash screen for a set amount of time.
     setTimeout(() => {
         document.getElementById("loading").classList.remove("active");
-    }, RW_FRONTEND_SPLASH_DELAY);
+    }, TY_FRONTEND_SPLASH_DELAY);
 })();

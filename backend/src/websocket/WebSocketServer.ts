@@ -1,7 +1,7 @@
 import WebSocket, {ServerOptions} from "ws";
 import WSMS from "../../../common/src/ws/WebSocketMessageSerializer";
-import {RW_BACKEND_IDENTIFIER, RW_BACKEND_VERSION, RW_FRONTEND_VERSION} from "../../../common/src/Constants";
-import {RW_GIT_HASH} from "../../../common/src/DynamicConstants";
+import {TY_BACKEND_IDENTIFIER, TY_BACKEND_VERSION, TY_FRONTEND_VERSION} from "../../../common/src/Constants";
+import {TY_GIT_HASH} from "../../../common/src/DynamicConstants";
 import Logger from "bunyan";
 
 import {
@@ -79,9 +79,9 @@ export default class WebSocketServer {
         ws.send(WSMS.serializeServer({
             direction: Direction.ServerToClient,
             type: "handshake",
-            serverVersion: RW_BACKEND_VERSION,
-            serverIdentifier: RW_BACKEND_IDENTIFIER,
-            serverCommitHash: RW_GIT_HASH,
+            serverVersion: TY_BACKEND_VERSION,
+            serverIdentifier: TY_BACKEND_IDENTIFIER,
+            serverCommitHash: TY_GIT_HASH,
         }));
     }
 
@@ -110,7 +110,7 @@ export default class WebSocketServer {
 
         messageMatcherClientToServer<void>({
             handshake: (message) => {
-                if (message.clientVersion !== RW_FRONTEND_VERSION) {
+                if (message.clientVersion !== TY_FRONTEND_VERSION) {
                     ws.send(WSMS.serializeServer({
                         direction: Direction.ServerToClient,
                         type: "error",
@@ -118,22 +118,22 @@ export default class WebSocketServer {
                         reason: "Version mismatch",
                         extra: {
                             clientVersion: message.clientVersion,
-                            serverVersion: RW_BACKEND_VERSION,
-                            serverIdentifier: RW_BACKEND_IDENTIFIER,
-                            serverCommitHash: RW_GIT_HASH
+                            serverVersion: TY_BACKEND_VERSION,
+                            serverIdentifier: TY_BACKEND_IDENTIFIER,
+                            serverCommitHash: TY_GIT_HASH
                         }
                     }));
                     ws.close();
                     return;
                 }
                 socketInfo.authenticated = true;
-                if (message.clientCommitHash !== RW_GIT_HASH) {
+                if (message.clientCommitHash !== TY_GIT_HASH) {
                     this.log.debug(`Git commit hash mismatch for "${ws.url}". Connection possibly unstable.`);
                 }
                 ws.send(WSMS.serializeServer({
                     direction: Direction.ServerToClient,
                     type: "handshakedone",
-                    warnings: (message.clientCommitHash !== RW_GIT_HASH ? [
+                    warnings: (message.clientCommitHash !== TY_GIT_HASH ? [
                         "Git hash mismatch. Connection may be unstable."
                     ] : [])
                 }));

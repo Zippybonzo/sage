@@ -13,5 +13,5 @@ node_modules/
 build/
 */build/
 tsconfig.tsbuildinfo
-static/scripts/redwarn*.js
+static/scripts/teyora*.js
 common/src/DynamicConstants.ts
