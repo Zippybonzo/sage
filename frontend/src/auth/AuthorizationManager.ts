@@ -14,7 +14,7 @@ export default class AuthorizationManager {
      * @returns `true` if the current user is authorized, `false` if not.
      **/
     public isAuthorized() : boolean {
-        return true; // Testing value.
+        return false; // Testing value.
     }
 
     /**
