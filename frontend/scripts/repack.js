@@ -152,7 +152,7 @@ const fs = require("fs");
             "    const Teyora = document.createElement(\"script\");",
             "    Teyora.id = \"Teyora-script\";",
             `    Teyora.src = "scripts/Teyora-v${rwIdentifier}.js";`,
-            `    Teyora.setAttribute("data-TY-commit", "${gitHash}");`,
+            `    Teyora.setAttribute("data-ty-commit", "${gitHash}");`,
             "    document.getElementsByTagName(\"head\")[0].appendChild(Teyora);",
             "})();"
         ].join("\n")

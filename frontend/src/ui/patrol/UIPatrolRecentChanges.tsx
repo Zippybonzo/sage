@@ -95,7 +95,7 @@ export class UIPatrolRCEntry extends React.Component<{
                         }
                         square={true}
                         className={"TY-patrol-recentchanges-entry"}
-                        data-TY-rev-active={
+                        data-ty-rev-active={
                             activeEntry != null ?
                                 (activeEntry.revision.new === patrolEntry.revision.new ?
                                     "true" : "false") : undefined

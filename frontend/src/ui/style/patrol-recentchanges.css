@@ -89,16 +89,16 @@
     transition: opacity var(--TY-transition-duration-standard) var(--TY-transition-easing-easeInOut);
 }
 
-.TY-patrol .TY-patrol-recentchanges-entry:not([data-TY-rev-active]),
-.TY-patrol .TY-patrol-recentchanges-entry[data-TY-rev-active="false"] {
+.TY-patrol .TY-patrol-recentchanges-entry:not([data-ty-rev-active]),
+.TY-patrol .TY-patrol-recentchanges-entry[data-ty-rev-active="false"] {
     border-right: 1px solid rgba(0, 0, 0, 0.2); /* not using --TY-divider, since it's too light */
 }
 
-.TY-patrol .TY-patrol-recentchanges-entry[data-TY-rev-active="false"] .TY-patrol-recentchanges-overlay {
+.TY-patrol .TY-patrol-recentchanges-entry[data-ty-rev-active="false"] .TY-patrol-recentchanges-overlay {
     opacity: 0.5;
 }
 
-.TY-patrol .TY-patrol-recentchanges-entry[data-TY-rev-active="true"] {
+.TY-patrol .TY-patrol-recentchanges-entry[data-ty-rev-active="true"] {
     z-index: 91;
 }
 

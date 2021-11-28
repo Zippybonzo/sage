@@ -17,11 +17,12 @@
     z-index: 400;
 }
 
+/* Top logo */
 .TY-patrol .TY-patrol-header img {
-    height: 40px;
+    height: 60px;
     width: auto;
-
     margin: 8px;
+    padding-top: 6px;
 }
 
 .TY-patrol .TY-patrol-header .TY-patrol-header-toolbar {

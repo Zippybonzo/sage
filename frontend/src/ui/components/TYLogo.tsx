@@ -29,7 +29,7 @@ export function TYWordmarkWhite() : JSX.Element {
 export function TYWordmarkAuto() : JSX.Element {
     const classes = useTheme();
     if (classes.palette.type === "dark")
-        return TYWordmark();
+        return TYWordmarkWhite(); // Don't use the colored logo in UI, it looks terrible
     else
         return TYWordmarkDark();
 }
@@ -55,7 +55,7 @@ export function TYWordmarkPrimaryContrasted() : JSX.Element {
         return ((0.2126 * +(parseInt(result[1], 16)))
             + (0.7152 * +(parseInt(result[2], 16)))
             + (0.0722 * +(parseInt(result[3], 16)))) > 128 ?
-            TYWordmark() : TYWordmarkWhite();
+            TYWordmarkDark() : TYWordmarkWhite();
     } else
-        return TYWordmark();
+        return TYWordmarkDark();
 }

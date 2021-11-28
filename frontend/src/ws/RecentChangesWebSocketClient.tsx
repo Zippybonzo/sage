@@ -40,7 +40,7 @@ export default class RecentChangesWebSocketClient {
         this.ws.addEventListener("close", () => {
             // This might be critical, so we may want to turn this into an error dialog
             TeyoraUI.showSnackbar(
-                "There was a problem communicating with the Teyora server.",
+                "The Teyora live feed connection has been closed. Click the play button to try and reconnect.",
                 { variant: "error" }
             );
         });
@@ -96,7 +96,7 @@ export default class RecentChangesWebSocketClient {
                 console.error(message.reason);
                 console.dir(message.extra);
                 TeyoraUI.showSnackbar(
-                    "The Teyora connection reported an error.",
+                    "The Teyora live feed connection reported an error. Click the play button to try and reconnect.",
                     { variant: "error" }
                 );
             }

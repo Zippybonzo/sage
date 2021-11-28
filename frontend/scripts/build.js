@@ -202,7 +202,7 @@ module.exports = (async () => {
             "",
             "    const Teyora = document.createElement(\"script\");",
             `    Teyora.src = "scripts/Teyora-v${rwIdentifier}.js";`,
-            `    Teyora.setAttribute("data-TY-commit", "${gitHash}");`,
+            `    Teyora.setAttribute("data-ty-commit", "${gitHash}");`,
             "    document.getElementsByTagName(\"head\")[0].appendChild(Teyora);",
             "})();"
         ].join("\n")
