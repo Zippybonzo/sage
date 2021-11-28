@@ -6,21 +6,21 @@ import useTheme from "@material-ui/core/styles/useTheme";
  * An image element containing the Teyora wordmark.
  **/
 export function TYWordmark() : JSX.Element {
-    return <img className={"TY-logo"} src={TeyoraWordmark} alt={"Teyora logo"}/>;
+    return <img className={"TY-logo TY-logo-increasedSize"} src={TeyoraWordmark} alt={"Teyora logo"}/>;
 }
 
 /**
  * An image element containing the Teyora wordmark (for dark backgrounds).
  **/
 export function TYWordmarkDark() : JSX.Element {
-    return <img className={"TY-logo"} src={TeyoraWordmarkDark} alt={"Teyora logo"}/>;
+    return <img className={"TY-logo TY-logo-dark"} src={TeyoraWordmarkDark} alt={"Teyora logo"}/>;
 }
 
 /**
  * An image element containing the Teyora wordmark (for dark backgrounds).
  **/
 export function TYWordmarkWhite() : JSX.Element {
-    return <img className={"TY-logo"} src={TeyoraWordmarkWhite} alt={"Teyora logo"}/>;
+    return <img className={"TY-logo TY-logo-increasedSize"} src={TeyoraWordmarkWhite} alt={"Teyora logo"}/>;
 }
 
 /**

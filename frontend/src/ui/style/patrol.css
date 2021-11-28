@@ -18,7 +18,14 @@
 }
 
 /* Top logo */
-.TY-patrol .TY-patrol-header img {
+.TY-patrol .TY-patrol-header img.TY-logo-dark {
+    height: 40px;
+    width: auto;
+    margin: 8px;
+    padding-top: 6px;
+}
+
+.TY-patrol .TY-patrol-header img.TY-logo-increasedSize {
     height: 60px;
     width: auto;
     margin: 8px;
