@@ -80,7 +80,7 @@ enum Theme {
     DarkTheme
 }
 
-export const DefaultTheme = Theme.LightTheme;
+export const DefaultTheme = Theme.DarkTheme;
 
 export default Theme;
 
