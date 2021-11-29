@@ -1,9 +1,11 @@
 # Contributing to Teyora
 
+This guide is outdated - Teyora now relies on a working Supabase instance for both its database and authentication
+
 We've made the general setup process easy. The only catch is that everything runs with Node, since it's a hassle to have to work with 
 
 ## Preparing the Environment
-1. Ensure that you have [Node 12.8.2](https://nodejs.org/en/download/) (or later) and `npm` installed.
+1. Ensure that you have the latest version and `npm` installed.
 2. **(recommended)** Make sure that you have a GPG key set up alongside your Git client so you can sign your commits.
 
 ## Setting Up
