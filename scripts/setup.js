@@ -107,6 +107,9 @@ const fs = require("fs");
         `export const TY_GIT_HASH = "${gitHash}";`
     );
 
+    console.log("Downloading development script dependencies...");
+    await runProcess("npm i --no-progress", { cwd: path.resolve(srcDir, "scripts") });
+
     console.log("Downloading common dependencies...");
     await runProcess("npm i --no-progress", { cwd: path.resolve(srcDir, "common") });
 

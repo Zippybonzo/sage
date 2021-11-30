@@ -15,3 +15,7 @@ build/
 tsconfig.tsbuildinfo
 static/scripts/teyora*.js
 common/src/DynamicConstants.ts
+
+# Database logs and data
+mongo.log
+backend/db/data/*

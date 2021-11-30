@@ -12,5 +12,7 @@ However, it wouldn't have been possible without:
 * **[@ChlodAlejandro](https://gitlab.com/ChlodAlejandro)** - ([\[\[User:Chlod\]\]](https://en.wikipedia.org/wiki/User:Chlod)) - additional development and design
 * leijurv
 
+Development has been assisted by GitHub Copilot.
+
 ## Development
 External contributions aren't being taken at this time as Teyora is still being planned. Check back soon.

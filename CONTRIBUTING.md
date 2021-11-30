@@ -7,6 +7,7 @@ We've made the general setup process easy. The only catch is that everything run
 ## Preparing the Environment
 1. Ensure that you have the latest version and `npm` installed.
 2. **(recommended)** Make sure that you have a GPG key set up alongside your Git client so you can sign your commits.
+3. Have a mongoDB instance set up and active - you can read how to at https://docs.mongodb.com/
 
 ## Setting Up
 Teyora's build scripts are written in JavaScript for maximum cross-platform compatibility. This means all scripts are executed using Node. No need to worry about packages, since the build scripts rely only on Node modules. 
@@ -19,6 +20,19 @@ Teyora's build scripts are written in JavaScript for maximum cross-platform comp
    node scripts/setup.js
    ```
 4. You can now begin developing using Teyora.
+
+## Setting up database
+0. Ensure no other mongoDB instances are running on your system and that the backend/db/data directory exists
+1. From the **root** of your project, run
+   ```shell script
+   mongod --config ./backend/db/mongod.conf
+   ```
+2. With the mongoDB running, run:
+   ```shell script
+   # From "teyora/"
+   node scripts/mongoSetup.js
+   ```
+3. Follow the prompts to set a database password. The script will then set up your database with the correct structure.
 
 In case you want to read the logs of the Teyora Backend (which uses `bunyan` for logging), you'll also have to install `bunyan` globally and pipe the output there.
 1. Install `bunyan` globally with the following:

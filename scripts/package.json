@@ -1,0 +1,15 @@
+{
+  "name": "teyorascripts",
+  "version": "1.0.0",
+  "description": "Scripts to facilitate the setup of Teyora",
+  "main": "build.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Teyora",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "mongoose": "^6.0.14",
+    "prompt-sync": "^4.1.6"
+  }
+}
