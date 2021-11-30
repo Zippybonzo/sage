@@ -1,6 +1,6 @@
 # Contributing to Teyora
 
-This guide is outdated - Teyora now relies on a working Supabase instance for both its database and authentication
+Teyora uses MongoDB - this doc will be updated shortly
 
 We've made the general setup process easy. The only catch is that everything runs with Node, since it's a hassle to have to work with 
 
