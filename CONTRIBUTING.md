@@ -7,7 +7,7 @@ We've made the general setup process easy. The only catch is that everything run
 ## Preparing the Environment
 1. Ensure that you have the latest version and `npm` installed.
 2. **(recommended)** Make sure that you have a GPG key set up alongside your Git client so you can sign your commits.
-3. Have a mongoDB instance set up and active - you can read how to at https://docs.mongodb.com/
+3. Have a mongoDB installed - you can read how to at https://docs.mongodb.com/
 
 ## Setting Up
 Teyora's build scripts are written in JavaScript for maximum cross-platform compatibility. This means all scripts are executed using Node. No need to worry about packages, since the build scripts rely only on Node modules. 
@@ -27,12 +27,35 @@ Teyora's build scripts are written in JavaScript for maximum cross-platform comp
    ```shell script
    mongod --config ./backend/db/mongod.conf
    ```
-2. With the mongoDB running, run:
+   This will create and start a mongoDB server so that you may create a username and password for the database.
+2. Create an admin username and password for your database using `mongosh`:
+   ```shell script
+   $ mongosh
+   test> use admin
+   admin> db.createUser(
+               {
+                  user: "teyoraUser",
+                  pwd: passwordPrompt(),
+                  roles: [
+                     { role: "userAdminAnyDatabase", db: "admin" },
+                     { role: "readWriteAnyDatabase", db: "admin" }
+                  ]
+               }
+            )
+   ```
+   The password for the Teyora database should be at least 30 characters long and not containing any colons or other character that may mess with URL formatting.
+
+   Note that at present Teyora only uses one admin user, access control is performed by the backend, this may be changed to a
+   multi-user system in future.
+
+3. Restart your mongoDB server, using the same command
+   
+4. With the mongoDB running, run:
    ```shell script
    # From "teyora/"
    node scripts/mongoSetup.js
    ```
-3. Follow the prompts to set a database password. The script will then set up your database with the correct structure.
+5. Follow the prompts to enter your authenication details and create an owner account and set up the database
 
 In case you want to read the logs of the Teyora Backend (which uses `bunyan` for logging), you'll also have to install `bunyan` globally and pipe the output there.
 1. Install `bunyan` globally with the following:

@@ -19,3 +19,4 @@ common/src/DynamicConstants.ts
 # Database logs and data
 mongo.log
 backend/db/data/*
+databaseCredentials.json

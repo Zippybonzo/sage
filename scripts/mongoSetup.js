@@ -1,11 +1,12 @@
 // Sets up mongoDB for this Teyora project
 
 console.log(`NOTE: Run this script ONLY once on an empty mongoDB to set up the Teyora database.
-This will create the database and collections, and some basic data.
+This will create the database and models, and some basic data.
 If you have already set up the database, then this script will probably fail.`);
 
-// Get mongoose
+// Get required things
 const mongoose = require('mongoose');
+const fs = require('fs');
 const prompt = require('prompt-sync')();
 
 main().catch(err => console.log(err));
@@ -38,16 +39,35 @@ This is not related to your database security, which we will set up later.
 Enter a username (e.g. "WMF:Ed6767"): `);
         console.log("The admin user: " + adminUsername);
 
+        // Prompt the user to enter the admin username and password
+        const databaseUsername = await prompt(`
+Great, now let's set up database security.
+Enter the username for the database as configured in the mongoDB shell (e.g. "teyoraUser"): `);
+        const databasePassword = await prompt(`Enter the password for the database: `);
 
-        await mongoose.connect('mongodb://localhost:27017/teyora');
+        // Detect password length or if it contains a colon
+        if (databasePassword.length < 30 || databasePassword.indexOf(":") !== -1) {
+            console.log("That password is too short or contains invalid characters. Follow the instructions again, and set a password that is at least 30 characters long and doesn't contain a colon.");
+            process.exit();
+            return;
+        }
+
+        const uri = `mongodb://${databaseUsername}:${databasePassword}@localhost:27017`;
+        console.log(`Attempting connection to ${uri}`);
+        const adminDB = await mongoose.connect(uri);
         console.log('Connected to mongoDB');
-        console.log("Creating collections...");
-        // Now that we are connected, create the user collection - this will also create the DB
-        const User = mongoose.model('User', {
+        
+        // Switch to the teyora database
+        const teyoraDB = await adminDB.connection.useDb('teyora');
+        console.log('Switched to teyora database');
+
+        console.log("Creating models...");
+        // Now that we are connected, create the user model - this will also create the DB
+        const User = teyoraDB.model('User', {
             username: String, // The username of the user, used by those who don't know UID i.e. (WMF:Ed6767)
             userID: String, // A random userID, used to identify the user, for configs etc.
             userSource: String, // The source of the user, e.g. WMF, Fandom, etc.
-            // Don't put any profile or config info here, as it is stored in the profile/config collection
+            // Don't put any profile or config info here, as it is stored in the profile/config model
             preferredLocale: String, // For translations: the preferred locale of the user, e.g. "en-US"
             lastOnline: Date, // The last time the server knew the user was online
             isAdmin: Boolean, // Whether the user is an admin - this grants super access so be careful!
@@ -60,7 +80,7 @@ Enter a username (e.g. "WMF:Ed6767"): `);
             creationDate: Date, // The date the user was created
             creationSource: String, // The source of the user's creation, e.g. Teyora Website or manually added
         });
-        console.log("Established User collection");
+        console.log("Established User model");
         console.log(`Creating overlord user "${adminUsername}"`);
         // Create the overlord user
         const newUser = new User({
@@ -80,29 +100,49 @@ Enter a username (e.g. "WMF:Ed6767"): `);
         });
         await newUser.save();
         console.log(newUser);
-        console.log("Created overlord user - you will need to log in later and create a profile.");
+        console.log("Created overlord user - you will need to log in later and edit your profile to set up your account.");
 
-        // Create the profile collection
-        const Profile = mongoose.model('Profile', {
+        // Create the profile model
+        const Profile = teyoraDB.model('Profile', {
             username: String, // The username of the user, used by those who don't know UID i.e. (WMF:Ed6767)
             userID: String, // The userID of the user, used to identify the user
             profile: Object // The profile of the user, e.g. their name, pronouns, bio, etc.
         });
 
-        console.log("Established Profile collection");
+        const newProfile = new Profile({
+            username: adminUsername,
+            userID: "SuperOverlord", // Indicates that this user was created during setup
+            profile: {
+                name: "Teyora Owner",
+                pronouns: "they/them",
+                isComplete: false
+            }
+        });
+        await newProfile.save();
 
-        // Create the config collection
-        const Config = mongoose.model('Config', {
+        console.log("Established Profile model");
+
+        // Create the config model
+        const Config = teyoraDB.model('Config', {
             userID: String, // The userID of the user, used to identify the user here as configs are not public
             config: Object, // The config object
             lastModified: Date, // The last time the config was modified
             previousConfig: Object, // The previous config object (for undoing)
         });
 
-        console.log("Established Config collection");
+        const newConfig = new Config({
+            userID: "SuperOverlord", // Indicates that this user was created during setup
+            config: {}, // Default config
+            lastModified: new Date(),
+            previousConfig: {} // Default previous config
+        });
+        await newConfig.save();
 
-        // Create the admin log collection
-        const AdminLog = mongoose.model('AdminLog', {
+        console.log("Established Config model");
+
+        // Create the admin log model
+        const AdminLog = teyoraDB.model('AdminLog', {
+            teyoraActionID: String, // The ID of the action, used to identify the action
             username: String, // The username of the admin
             userID: String, // The userID of the admin who completed the action
             action: String, // The action that was completed
@@ -113,12 +153,26 @@ Enter a username (e.g. "WMF:Ed6767"): `);
             isPublic: Boolean // Whether the action is public or not, only admins can change this
         });
 
-        console.log("Established AdminLog collection");
+        const newAdminLog = new AdminLog({
+            teyoraActionID: "start", // Indicates that this action was created during setup
+            username: adminUsername,
+            userID: "SuperOverlord", // Indicates that this user was created during setup
+            action: "Created the Teyora database",
+            actionSource: "Teyora Development Tools",
+            actionDate: new Date(),
+            actionTarget: "",
+            actionDetails: {},
+            isPublic: false
+        });
 
-        // Create the revisions collection which stores revisions and the actions taken and by who, and who may be reviewing
+        await newAdminLog.save();
+
+        console.log("Established AdminLog model");
+
+        // Create the revisions model which stores revisions and the actions taken and by who, and who may be reviewing
         // a revision.
 
-        const Revision = mongoose.model('Revision', {
+        const Revision = teyoraDB.model('Revision', {
             teyoraRevisionID: String, // The revision ID, used to identify the revision on Teyora
             informationPublic: Boolean, // Whether the revision is public or not, only admins can change this, may be automatically set
             wikiID: String, // The wikiID of the revision, e.g. enwiki
@@ -131,10 +185,24 @@ Enter a username (e.g. "WMF:Ed6767"): `);
             reviewSource: String, // The source of the review, e.g. Teyora Website or manually added
         });
 
-        console.log("Established Revision collection");
+        const newRevision = new Revision({
+            teyoraRevisionID: "start", // Indicates that this revision was created during setup
+            informationPublic: false,
+            wikiID: "genericwiki",
+            revisionID: "start", // Indicates that this revision was created during setup
+            reviewedBy: [],
+            reviewStatus: 1,
+            reviewInfo: {},
+            reviewDate: new Date(),
+            reviewSource: "Teyora Development Tools"
+        });
 
-        // Discussions collection - stores discussions, participants, and the messages in the discussion
-        const Discussion = mongoose.model('Discussion', {
+        await newRevision.save();
+
+        console.log("Established Revision model");
+
+        // Discussions model - stores discussions, participants, and the messages in the discussion
+        const Discussion = teyoraDB.model('Discussion', {
             teyoraDiscussionID: String, // The discussion ID, used to identify the discussion on Teyora
             discussionPrivacy: Number, // The privacy of the discussion, e.g. 0 = public, 1 = participants only, 2 = hidden except for admins
             discussionOwner: String, // The userID of the user who created the discussion
@@ -147,10 +215,24 @@ Enter a username (e.g. "WMF:Ed6767"): `);
             isLocked: Boolean, // Whether the discussion is locked or not
         });
 
-        console.log("Established Discussion collection");
+        const newDiscussion = new Discussion({
+            teyoraDiscussionID: "start", // Indicates that this discussion was created during setup
+            discussionPrivacy: 0,
+            discussionOwner: "SuperOverlord", // Indicates that this user was created during setup
+            discussionCategory: "General",
+            discussionTitle: "Welcome to Teyora Discussions!",
+            discussionParticipants: ["SuperOverlord"],
+            discussionMessages: [],
+            lastActive: new Date(),
+            isLocked: false
+        });
+
+        await newDiscussion.save();
+
+        console.log("Established Discussion model");
 
         // Warning log - stores warnings submitted through Teyora, and the associated revisions
-        const WarningLog = mongoose.model('WarningLog', {
+        const WarningLog = teyoraDB.model('WarningLog', {
             teyoraWarningID: String, // The warning ID, used to identify the warning on Teyora
             warningType: String, // The type of warning, e.g. "Spam"
             warningActor: String, // The userID of the user who submitted the warning
@@ -162,10 +244,23 @@ Enter a username (e.g. "WMF:Ed6767"): `);
             undoInfo: Object, // The information about the undo, e.g. the user who undid the warning
         });
 
-        console.log("Established WarningLog collection");
+        const newWarningLog = new WarningLog({
+            teyoraWarningID: "start", // Indicates that this warning was created during setup
+            warningType: "Test",
+            warningActor: "SuperOverlord", // Indicates that this user was created during setup
+            associatedRevisions: ["start"],
+            warningInfo: {},
+            warningDate: new Date(),
+            undone: false,
+            undoDate: null,
+            undoInfo: {}
+        });
+        await newWarningLog.save();
 
-        // Workspace collection - stores workspaces
-        const Workspace = mongoose.model('Workspace', {
+        console.log("Established WarningLog model");
+
+        // Workspace model - stores workspaces
+        const Workspace = teyoraDB.model('Workspace', {
             teyoraWorkspaceID: String, // The workspace ID, used to identify the workspace on Teyora
             workspaceOwner: String, // The userID of the user who owns the workspace
             workspaceName: String, // The name of the workspace
@@ -182,10 +277,29 @@ Enter a username (e.g. "WMF:Ed6767"): `);
             workspaceIsJoinable: Boolean, // Whether the workspace is joinable or invite only
         });
 
-        console.log("Established Workspace collection");
+        const newWorkspace = new Workspace({
+            teyoraWorkspaceID: "start", // Indicates that this workspace was created during setup
+            workspaceOwner: "SuperOverlord",
+            workspaceName: "Teyora Development Tools",
+            workspaceDescription: "The example workspace for Teyora - you should delete this.",
+            workspaceParticipants: ["SuperOverlord"],
+            workspaceIcon: "",
+            workspaceConfig: {},
+            workspaceCreationDate: new Date(),
+            workspaceLastModified: new Date(),
+            workspaceLastActive: new Date(),
+            workspaceIsLocked: false,
+            workspaceIsPublic: true,
+            workspaceIsDeleted: false,
+            workspaceIsJoinable: false
+        });
 
-        // Shared Watchlist collection - stores shared watchlists
-        const SharedWatchlist = mongoose.model('SharedWatchlist', {
+        await newWorkspace.save();
+
+        console.log("Established Workspace model");
+
+        // Shared Watchlist model - stores shared watchlists
+        const SharedWatchlist = teyoraDB.model('SharedWatchlist', {
             teyoraSharedWatchlistID: String, // The shared watchlist ID, used to identify the shared watchlist on Teyora
             sharedWatchlistOwner: String, // The userID of the user who owns the shared watchlist
             sharedWatchlistName: String, // The name of the shared watchlist
@@ -202,15 +316,60 @@ Enter a username (e.g. "WMF:Ed6767"): `);
             sharedWatchlistIsJoinable: Boolean, // Whether the shared watchlist is joinable or invite only
         });
 
-        console.log("Established SharedWatchlist collection");
+        const newSharedWatchlist = new SharedWatchlist({
+            teyoraSharedWatchlistID: "start", // Indicates that this shared watchlist was created during setup
+            sharedWatchlistOwner: "SuperOverlord",
+            sharedWatchlistName: "Teyora Development Tools",
+            sharedWatchlistDescription: "The example shared watchlist for Teyora - you should delete this.",
+            sharedWatchlistParticipants: ["SuperOverlord"],
+            sharedWatchlistIcon: "",
+            sharedWatchlistConfig: {},
+            sharedWatchlistCreationDate: new Date(),
+            sharedWatchlistLastModified: new Date(),
+            sharedWatchlistLastActive: new Date(),
+            sharedWatchlistIsLocked: false,
+            sharedWatchlistIsPublic: true,
+            sharedWatchlistIsDeleted: false,
+            sharedWatchlistIsJoinable: false
+        });
+        await newSharedWatchlist.save();
 
-        // All the collections have been created, move to auth
-        console.log("All collections created! Now moving to database auth...");
+        console.log("Established SharedWatchlist model");
+
+        // All the models have been created, we're done!
+        console.log(`All models created!
+--------------------------------------------------
+Teyora's database is ready to go!
+
+REMEMBER: Practice good security and ensure user data is protected.
+--------------------------------------------------`);
+
+        console.log("Disconnecting from database...");
+
+        await mongoose.disconnect();
+
+        console.log("Disconnected from database!");
+
+        console.log("Saving database credentials...");
+
+        // Save the username and password to a JSON file
+        fs.writeFileSync("./backend/db/databaseCredentials.json", JSON.stringify({
+            username: databaseUsername,
+            password: databasePassword
+        }));
+
 
     } catch (err) {
         console.error(err);
-        console.log('Error connecting to mongoDB');
-        console.log('Please make sure mongoDB is running and try again');
-        return;
+        console.log(`\n\n\n-----------------\n\n\n`);
+        // If error code name is unauthorized, show the user the error message
+        if (err.codeName === "Unauthorized") {
+            console.log("Hmmm, it looks like you're not authorized to create the database. Make sure you gave the correct username and password, then run the script again.\n\n");
+        }
+        console.log('Uh oh... there was an error connecting to mongoDB :(');
+        console.log('Please make sure mongoDB is running with the correct config and try again');
+        console.log('If the error persists, please contact the developer');
+        console.log('\n\n\n-----------------\n\n\n');
+        process.exit();
     }
 }
