@@ -30,7 +30,7 @@ export default class TeyoraBackendServer {
     private app : express.Express;
 
     /** The {@link WebSocketServer} for this Teyora Backend server. **/
-    private recentChangesWebsocketServer : WebSocketServer;
+    private TeyoraWebsocketServer : WebSocketServer;
 
     /**
      *  A collection of observers mapped by name.
@@ -121,9 +121,9 @@ export default class TeyoraBackendServer {
 
     async initializeWebsocketServer() : Promise<void> {
 
-        this.recentChangesWebsocketServer = new WebSocketServer(this.log, {
+        this.TeyoraWebsocketServer = new WebSocketServer(this.log, {
             server: this.httpListener,
-            path: "/ws/recent_changes"
+            path: "/ws/teyora"
         });
 
     }
@@ -132,7 +132,7 @@ export default class TeyoraBackendServer {
         this.observers["recent_changes"] =
             new RecentChangesObserver(
                 this.log,
-                this.recentChangesWebsocketServer,
+                this.TeyoraWebsocketServer,
                 [
                     new ByteDiffDecorator(this.log),
                     new ORESDecorator(this.log),
