@@ -175,7 +175,6 @@ export default class WMFFeedObserver {
                     delete pendingORESEdits[keys[i]];
                 }
             }
-            console.log("30 second clear cycle done");
         }, 30000);
 
 
