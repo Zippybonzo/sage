@@ -1,7 +1,6 @@
 "use strict";
-// A test for a new recent changes driver - used in development, but this
-// file may be useful for other people.
-// Thanks to Chlod for WikimediaStreams.
+// A test for a new recent changes driver - used in development as a test to base WMFFeedOvserver on, but this
+// file may be useful for other people. Thanks to Chlod for WikimediaStreams.
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {

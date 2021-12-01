@@ -11,10 +11,7 @@ import {
 } from "../../common/src/Constants";
 import {TY_ROOT_PATH} from "../../common/src/backend/BackendConstants";
 import WebSocketServer from "./websocket/WebSocketServer";
-import ORESDecorator from "./wikipedia/recentchanges/ORESDecorator";
 import WMFFeedObserver from "./events/WMFFeedObserver";
-import UserDecorator from "./wikipedia/recentchanges/UserDecorator";
-import ByteDiffDecorator from "./wikipedia/recentchanges/ByteDiffDecorator";
 
 /**
  * The Teyora Backend server. This is where the magic happens.
@@ -129,18 +126,13 @@ export default class TeyoraBackendServer {
     }
 
     async initializeWikipediaObservers() : Promise<void> {
-        this.observers["recent_changes"] =
+        this.observers["wmf_feed"] =
             new WMFFeedObserver(
                 this.log,
                 this.TeyoraWebsocketServer,
-                [
-                    new ByteDiffDecorator(this.log),
-                    new ORESDecorator(this.log),
-                    new UserDecorator(this.log)
-                ]
             );
 
-        this.observers["recent_changes"].beginListening();
+        this.observers["wmf_feed"].beginListening();
     }
 
     /**

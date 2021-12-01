@@ -62,7 +62,8 @@ export default class WebSocketServer {
         // After acknowledging the connection:
         const socketInfo : WebSocketInfo = {
             authenticated: false,
-            "socket": ws
+            socket: ws,
+            targetWikis: [],
         };
         this.websockets.push(socketInfo);
 
@@ -97,6 +98,9 @@ export default class WebSocketServer {
         // Below matches our socket in the array and swaps its wiki
         const message = WSMS.deserializeServer(rawMessage);
 
+        // message should also contain: activeWiki array and token to authorise connection
+        // See ClientHandshake in TechnicalWebSocketMessages.ts for more details
+
         if (!socketInfo.authenticated && message.type !== "handshake") {
             ws.send(WSMS.serializeServer({
                 direction: Direction.ServerToClient,
@@ -126,7 +130,28 @@ export default class WebSocketServer {
                     ws.close();
                     return;
                 }
+
+                // TODO: Authentication using token
+                // Requirements: Account not suspended
+
                 socketInfo.authenticated = true;
+                
+                // Now add target wikis
+                socketInfo.targetWikis = message.targetWikis;
+
+                // Exit if no target wikis
+                if (socketInfo.targetWikis.length === 0) {
+                    ws.send(WSMS.serializeServer({
+                        direction: Direction.ServerToClient,
+                        type: "error",
+                        fatal: true,
+                        reason: "No target wikis specified."
+                    }));
+                    ws.close();
+                    return;
+                }
+
+                // Finally, warnings sent to the client for debugging:
                 if (message.clientCommitHash !== TY_GIT_HASH) {
                     this.log.debug(`Git commit hash mismatch for "${ws.url}". Connection possibly unstable.`);
                 }
@@ -138,20 +163,7 @@ export default class WebSocketServer {
                     ] : [])
                 }));
             },
-            setRCFilters: (message) => {
-                socketInfo.rcFilters = message.filters;
-
-                // Update active wikis
-                // TODO - Avoid race conditions
-                this._activeWikis = [];
-                for (const socket of this.websockets) {
-                    for (const filter of socket.rcFilters) {
-                        if (filter.type === "wiki")
-                            this._activeWikis.push(...filter.wikis);
-                    }
-                }
-                this._activeWikis = [...new Set(this._activeWikis)];
-            }
+            // Active wikis are set on connection. Change by disconnecting and reconnecting.
         })(message);
     }
 

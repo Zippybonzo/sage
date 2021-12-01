@@ -13,7 +13,7 @@ export default class RecentChangesPatrolManager {
 
     constructor() {
         const websocketURL =
-            `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.host}/ws/recent_changes`;
+            `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.host}/ws/wmf_feed`;
         this.recentChangeSocketClient = new RecentChangesWebSocketClient(
             new WebSocket(websocketURL),
             this

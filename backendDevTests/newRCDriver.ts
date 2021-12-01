@@ -1,6 +1,5 @@
-// A test for a new recent changes driver - used in development, but this
-// file may be useful for other people.
-// Thanks to Chlod for WikimediaStreams.
+// A test for a new recent changes driver - used in development as a test to base WMFFeedOvserver on, but this
+// file may be useful for other people. Thanks to Chlod for WikimediaStreams.
 
 import WikimediaStream from "wikimedia-streams";
 
@@ -92,7 +91,7 @@ stream.on("revision-create", async (data) => {
         }
     };
     console.log(`New ORES supported edit on ${data.database}: ${data.page_title} ${data.rev_id}
-    Que length: ${Object.keys(pendingORESEdits).length}`);
+    Queue length: ${Object.keys(pendingORESEdits).length}`);
 });
 
 // ORES
@@ -111,9 +110,9 @@ stream.on("revision-score", async (data) => {
     // Set the ORES info in the edit info
     pendingORESEdits[teyoraRevID].editInfo.oresInfo = data;
 
-    // Console log the que length
+    // Console log the Queue length
     console.log(`ORES score for ${teyoraRevID} recieved after ${Date.now() - pendingORESEdits[teyoraRevID].waitingSince}ms
-    Que length: ${Object.keys(pendingORESEdits).length}`);
+    Queue length: ${Object.keys(pendingORESEdits).length}`);
 
     //TODO: Dispatch the edit
     // Remove the revision from the pending ORES edits

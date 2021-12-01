@@ -24,6 +24,8 @@ export interface ClientHandshake extends ClientToServerMessage {
     clientVersion: string;
     clientIdentifier: string;
     clientCommitHash: string;
+    targetWikis: string[]; // Should be a list of wiki identifiers to recieve updates from
+    token: string; // The token to use for authentication
 
 }
 

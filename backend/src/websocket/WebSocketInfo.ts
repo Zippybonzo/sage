@@ -1,5 +1,4 @@
 import WebSocket from "ws";
-import {RCFilters} from "../wikipedia/recentchanges/RecentChangesFilters";
 
 interface WebSocketInfo {
 
@@ -7,7 +6,8 @@ interface WebSocketInfo {
     authenticated: boolean;
     socket: WebSocket;
 
-    rcFilters?: RCFilters[];
+    targetWikis?: string[];
+    associatedUser?: string; // User ID logged into the socket
 
 }
 
