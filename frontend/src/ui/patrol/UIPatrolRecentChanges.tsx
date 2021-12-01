@@ -121,7 +121,7 @@ export class UIPatrolRCEntry extends React.Component<{
                             <UIPatrolRCEntryBytes bytes={patrolEntry.byteDifference}/>
                             |
                             <span className={"TY-patrol-recentchanges-editor-username"}>
-                                {patrolEntry.user}
+                                {patrolEntry.user.user_text}
                             </span>
                         </div>
 

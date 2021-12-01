@@ -61,7 +61,7 @@ export default class RecentChangesWebSocketClient {
 
                 // TODO: Authentication here.
                 token: "",
-                targetWikis:[ "testwiki"], // use only testwiki or enwiki
+                targetWikis:[ "enwiki" ], // use only testwiki or enwiki
             }));
         });
     }

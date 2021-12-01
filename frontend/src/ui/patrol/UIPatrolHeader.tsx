@@ -144,7 +144,7 @@ export class UIPatrolHeaderPageInfo extends React.Component<{className? : string
                     <Typography variant="caption">
                         {/* TODO: Add user cards and things */}
                         {context.patrolWindow.state.activeEntry != null ?
-                            context.patrolWindow.state.activeEntry.user : ""}
+                            context.patrolWindow.state.activeEntry.user.user_text : ""}
                     </Typography>
                 </div>
             }

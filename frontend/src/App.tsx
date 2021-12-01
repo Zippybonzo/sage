@@ -1,5 +1,7 @@
 import * as React from "react";
 import * as ReactDOM from "react-dom";
+import { ErrorBoundary } from "react-error-boundary";
+import AppCrash from "./ui/dialogs/AppCrash";
 import UILoginWindow from "./ui/auth/UILoginWindow";
 import AuthorizationManager from "./auth/AuthorizationManager";
 import {ThemeProvider} from "@material-ui/core/styles";
@@ -139,8 +141,13 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     // Check for settings here.
     await SettingsManager.loadSettings();
 
+    // Render Teyora wrapped in an error handler
     ReactDOM.render(
-        <Teyora />,
+        (   
+            <ErrorBoundary FallbackComponent={(error)=><AppCrash message={error.error.message}></AppCrash>}>
+                <Teyora />
+            </ErrorBoundary>
+        ),
         document.getElementById("app")
     );
 

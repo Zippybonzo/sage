@@ -85,8 +85,8 @@ export class UIPatrolReviewRevisionInfo extends React.Component {
                         {/* Editing user */}
                         <div className={"TY-patrol-review-rev-editor"}>
                             <Chip
-                                avatar={<Avatar>{activeEntry.user}</Avatar>}
-                                label={activeEntry.user}
+                                avatar={<Avatar>{activeEntry.user.user_text}</Avatar>}
+                                label={activeEntry.user.user_text}
                                 onClick={() => {
                                     // Show the editor card.
                                     alert("Epic editor card moment");
