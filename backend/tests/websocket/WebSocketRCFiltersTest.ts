@@ -1,7 +1,7 @@
 import processWebSocketRCFilters from "../../src/websocket/WebSocketInfo";
-import MWRecentChange from "../../../common/src/objects/MWRecentChange";
+import TeyoraEditInfo from "../../../common/src/objects/TeyoraEditInfo";
 
-const exampleChange : MWRecentChange = {
+const exampleChange : TeyoraEditInfo = {
     id: "0",
     bot: false,
     comment: "/* Career */ Added information",

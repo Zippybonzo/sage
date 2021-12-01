@@ -34,13 +34,5 @@ export const TY_FRONTEND_WIKI = "enwiki";
 
 /** Wikipedia-related constants **/
 
-// The cache delay between ORES API checks.
-// WARNING: Setting this too high means very slow UI updating and
-// maybe even overload the request with too many arguments.
-export const TY_RC_DELAY = 1000;
-
-// RC Feed Event Source
-export const TY_RC_SOURCE_URL = "https://stream.wikimedia.org/v2/stream/recentchange";
-
 // ORES supported Wikis - Taken from "https://ores.wikimedia.org/v3/scores/"
 export const TY_ORES_SUPPORTED_WIKIS = ["arwiki", "bnwiki", "bswiki", "cawiki", "cswiki", "dewiki", "elwiki", "enwiki", "enwiktionary", "eswiki", "eswikibooks", "eswikiquote", "etwiki", "euwiki", "fakewiki", "fawiki", "fiwiki", "frwiki", "frwikisource", "glwiki", "hewiki", "hrwiki", "huwiki", "idwiki", "iswiki", "itwiki", "jawiki", "kowiki", "lvwiki", "nlwiki", "nowiki", "plwiki", "ptwiki", "rowiki", "ruwiki", "simplewiki", "sqwiki", "srwiki", "svwiki", "tawiki", "testwiki", "trwiki", "ukwiki", "viwiki", "wikidatawiki", "zhwiki"];

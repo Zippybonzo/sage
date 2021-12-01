@@ -39,6 +39,8 @@ var TeyoraEditType;
     TeyoraEditType["Undelete"] = "undelete";
     TeyoraEditType["Protect"] = "protect";
     TeyoraEditType["Unprotect"] = "unprotect";
+    TeyoraEditType["Hide"] = "hide";
+    TeyoraEditType["Unhide"] = "unhide";
     TeyoraEditType["Block"] = "block";
     TeyoraEditType["Unblock"] = "unblock";
 })(TeyoraEditType || (TeyoraEditType = {}));
@@ -70,6 +72,7 @@ stream.on("revision-create", (data) => __awaiter(void 0, void 0, void 0, functio
             oresInfo: null,
             minor: data.rev_minor_edit,
             other: null,
+            live: true
         }
     };
     console.log(`New ORES supported edit on ${data.database}: ${data.page_title} ${data.rev_id}

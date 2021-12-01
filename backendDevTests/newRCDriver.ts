@@ -29,6 +29,8 @@ enum TeyoraEditType {
     Undelete = "undelete",
     Protect = "protect",
     Unprotect = "unprotect",
+    Hide = "hide",
+    Unhide = "unhide",
     Block = "block",
     Unblock = "unblock",
 }
@@ -47,6 +49,7 @@ interface TeyoraEditInfo {
     byteDifference: number; // The difference in bytes between the edit and the previous revision
     oresInfo: object; // The ORES info
     minor: boolean; // Whether the edit was minor
+    live: boolean; // Whether this came from a live (true) or static (false) feed
     other: object; // Other info for different types of edits
 }
 
@@ -85,6 +88,7 @@ stream.on("revision-create", async (data) => {
             oresInfo: null,
             minor: data.rev_minor_edit,
             other: null,
+            live: true
         }
     };
     console.log(`New ORES supported edit on ${data.database}: ${data.page_title} ${data.rev_id}

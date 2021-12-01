@@ -1,26 +1,17 @@
-import MWRecentChange from "../objects/MWRecentChange";
-import {ClientToServerMessage, ServerToClientMessage} from "./WebSocketMessage";
-import { RCFilters } from "../../../backend/src/wikipedia/recentchanges/RecentChangesFilters";
+import { TeyoraEditInfo } from "../objects/TeyoraEditInfo";
+import { ServerToClientMessage } from "./WebSocketMessage";
 
 export type RCWebSocketMessages =
     /* Server to Client messages */
     ServerRecentChange
 
     /* Client to Server messages */
-    | ClientSetRCFilters;
+    // n/a atm - todo: maybe subscribe/remove wiki? or just disconnect and reconnect
 
-
-
-export interface ClientSetRCFilters extends ClientToServerMessage {
-
-    type: "setRCFilters";
-    filters: RCFilters[];
-
-}
 
 export interface ServerRecentChange extends ServerToClientMessage {
 
-    type: "recentChange";
-    change: MWRecentChange;
+    type: "liveEdit";
+    change: TeyoraEditInfo;
 
 }

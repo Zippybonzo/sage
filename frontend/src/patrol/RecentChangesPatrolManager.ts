@@ -1,4 +1,4 @@
-import ExpandedMWRecentChange from "../../../common/src/objects/ExpandedMWRecentChange";
+import ExpandedTeyoraEditInfo from "../../../common/src/objects/ExpandedTeyoraEditInfo";
 import RecentChangesWebSocketClient from "../ws/RecentChangesWebSocketClient";
 
 export default class RecentChangesPatrolManager {
@@ -6,10 +6,10 @@ export default class RecentChangesPatrolManager {
     /** The WebSocket client **/
     recentChangeSocketClient : RecentChangesWebSocketClient;
     /** The recent change entries **/
-    entries : ExpandedMWRecentChange[] = [];
+    entries : ExpandedTeyoraEditInfo[] = [];
 
-    private entryAddedCallbacks : ((entry : ExpandedMWRecentChange) => void)[] = [];
-    private entryRemovedCallbacks : ((entry : ExpandedMWRecentChange) => void)[] = [];
+    private entryAddedCallbacks : ((entry : ExpandedTeyoraEditInfo) => void)[] = [];
+    private entryRemovedCallbacks : ((entry : ExpandedTeyoraEditInfo) => void)[] = [];
 
     constructor() {
         const websocketURL =
@@ -20,11 +20,11 @@ export default class RecentChangesPatrolManager {
         );
     }
 
-    enumerate() : ExpandedMWRecentChange[] {
+    enumerate() : ExpandedTeyoraEditInfo[] {
         return this.entries;
     }
 
-    addEntry(entry : ExpandedMWRecentChange) : void {
+    addEntry(entry : ExpandedTeyoraEditInfo) : void {
         // If entries list is too long (50 edits), pop the last item
         if (this.entries.length > 49) this.entries.pop();
         
@@ -34,7 +34,7 @@ export default class RecentChangesPatrolManager {
         });
     }
 
-    removeEntry(entry : ExpandedMWRecentChange) : void {
+    removeEntry(entry : ExpandedTeyoraEditInfo) : void {
         this.entries.filter(e => e !== entry);
         this.entryRemovedCallbacks.forEach(v => {
             v(entry);
@@ -43,7 +43,7 @@ export default class RecentChangesPatrolManager {
 
     registerCallback(
         action : "add" | "remove",
-        callback : ((entry : ExpandedMWRecentChange) => void)) : void {
+        callback : ((entry : ExpandedTeyoraEditInfo) => void)) : void {
         switch(action) {
             case "add":
                 this.entryAddedCallbacks.push(callback);
@@ -58,7 +58,7 @@ export default class RecentChangesPatrolManager {
 
     deregisterCallback(
         action : "add" | "remove",
-        callback : ((entry : ExpandedMWRecentChange) => void)) : void {
+        callback : ((entry : ExpandedTeyoraEditInfo) => void)) : void {
         switch(action) {
             case "add":
                 this.entryAddedCallbacks = this.entryAddedCallbacks.filter(c => c !== callback);

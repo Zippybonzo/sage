@@ -10,7 +10,7 @@ import "../style/global.css";
 import "../style/patrol.css";
 import "../style/patrol-review.css";
 import "../style/patrol-recentchanges.css";
-import ExpandedMWRecentChange from "../../../../common/src/objects/ExpandedMWRecentChange";
+import ExpandedTeyoraEditInfo from "../../../../common/src/objects/ExpandedTeyoraEditInfo";
 
 /**
  * Teyora Patrol Window State.
@@ -19,7 +19,7 @@ interface IUIPatrolWindowState {
 
     recentChangesDrawerOpen: boolean;
     extraPageInfoDrawerOpen: boolean;
-    activeEntry : ExpandedMWRecentChange;
+    activeEntry : ExpandedTeyoraEditInfo;
 
 }
 

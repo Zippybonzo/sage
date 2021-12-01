@@ -4,7 +4,7 @@ import Paper from "@material-ui/core/Paper";
 import DynamicFeed from "@material-ui/icons/DynamicFeed";
 import Typography from "@material-ui/core/Typography";
 import {UIPatrolContext} from "./Contexts";
-import ExpandedMWRecentChange from "../../../../common/src/objects/ExpandedMWRecentChange";
+import ExpandedTeyoraEditInfo from "../../../../common/src/objects/ExpandedTeyoraEditInfo";
 
 /**
  * The recent changes panel for the {@link UIPatrolBody}.
@@ -23,7 +23,7 @@ export class UIPatrolRCPanel extends React.Component {
 
     render() : JSX.Element {
         const entries = this.context.rcPatrolManager.enumerate().map(
-            (entry : ExpandedMWRecentChange) =>
+            (entry : ExpandedTeyoraEditInfo) =>
                 <UIPatrolRCEntry key={entry.revision.new} patrolEntry={entry}/>
         );
 
@@ -72,11 +72,11 @@ export class UIPatrolRCPanel extends React.Component {
 }
 
 /**
- * An entry for the recent changes panel. This takes in a {@link ExpandedMWRecentChange} for its
+ * An entry for the recent changes panel. This takes in a {@link ExpandedTeyoraEditInfo} for its
  * information.
  **/
 export class UIPatrolRCEntry extends React.Component<{
-    patrolEntry : ExpandedMWRecentChange
+    patrolEntry : ExpandedTeyoraEditInfo
 }> {
 
     render() : JSX.Element {

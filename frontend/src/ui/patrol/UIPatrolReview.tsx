@@ -3,7 +3,7 @@ import Paper from "@material-ui/core/Paper";
 import {UIPatrolContext} from "./Contexts";
 import {Typography, Chip} from "@material-ui/core";
 import Avatar from "@material-ui/core/Avatar";
-import ExpandedMWRecentChange from "../../../../common/src/objects/ExpandedMWRecentChange";
+import ExpandedTeyoraEditInfo from "../../../../common/src/objects/ExpandedTeyoraEditInfo";
 import {UIPatrolRCEntryBytes} from "./UIPatrolRecentChanges";
 
 /**
@@ -65,7 +65,7 @@ export class UIPatrolReviewRevisionInfo extends React.Component {
         return <UIPatrolContext.Consumer>
             {
                 context => {
-                    const activeEntry : ExpandedMWRecentChange
+                    const activeEntry : ExpandedTeyoraEditInfo
                         = context.patrolWindow.state.activeEntry;
 
                     return <div className={"TY-patrol-review-rev-pageinfo"}>
