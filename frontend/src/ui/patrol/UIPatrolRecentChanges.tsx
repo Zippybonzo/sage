@@ -4,7 +4,7 @@ import Paper from "@material-ui/core/Paper";
 import DynamicFeed from "@material-ui/icons/DynamicFeed";
 import Typography from "@material-ui/core/Typography";
 import {UIPatrolContext} from "./Contexts";
-import ExpandedTeyoraEditInfo from "../../../../common/src/objects/ExpandedTeyoraEditInfo";
+import { TeyoraEditInfo } from "../../../../common/src/objects/TeyoraEditInfo";
 
 /**
  * The recent changes panel for the {@link UIPatrolBody}.
@@ -23,8 +23,8 @@ export class UIPatrolRCPanel extends React.Component {
 
     render() : JSX.Element {
         const entries = this.context.rcPatrolManager.enumerate().map(
-            (entry : ExpandedTeyoraEditInfo) =>
-                <UIPatrolRCEntry key={entry.revision.new} patrolEntry={entry}/>
+            (entry : TeyoraEditInfo) =>
+                <UIPatrolRCEntry key={entry.teyoraRevID} patrolEntry={entry}/>
         );
 
         return <UIPatrolContext.Consumer>
@@ -72,11 +72,11 @@ export class UIPatrolRCPanel extends React.Component {
 }
 
 /**
- * An entry for the recent changes panel. This takes in a {@link ExpandedTeyoraEditInfo} for its
+ * An entry for the recent changes panel. This takes in a {@link TeyoraEditInfo} for its
  * information.
  **/
 export class UIPatrolRCEntry extends React.Component<{
-    patrolEntry : ExpandedTeyoraEditInfo
+    patrolEntry : TeyoraEditInfo
 }> {
 
     render() : JSX.Element {
@@ -90,14 +90,14 @@ export class UIPatrolRCEntry extends React.Component<{
                     return <Paper
                         elevation={
                             activeEntry == null ? 0 :
-                                (activeEntry.revision.new === patrolEntry.revision.new
+                                (activeEntry.teyoraRevID === patrolEntry.teyoraRevID
                                     ? 8 : 0)
                         }
                         square={true}
                         className={"TY-patrol-recentchanges-entry"}
                         data-ty-rev-active={
                             activeEntry != null ?
-                                (activeEntry.revision.new === patrolEntry.revision.new ?
+                                (activeEntry.teyoraRevID === patrolEntry.teyoraRevID ?
                                     "true" : "false") : undefined
                         }
                         onClick={() => {
@@ -113,25 +113,25 @@ export class UIPatrolRCEntry extends React.Component<{
                         <Typography
                             variant="h6"
                             className={"TY-patrol-recentchanges-pagename"}>
-                            <div>{patrolEntry.title}</div>
+                            <div>{patrolEntry.page}</div>
                         </Typography>
 
                         { /* Second row - bytes changed and responsible user */ }
                         <div className={"TY-patrol-recentchanges-metainfo"}>
-                            <UIPatrolRCEntryBytes bytes={patrolEntry.bytes}/>
+                            <UIPatrolRCEntryBytes bytes={patrolEntry.byteDifference}/>
                             |
                             <span className={"TY-patrol-recentchanges-editor-username"}>
                                 {patrolEntry.user}
                             </span>
                         </div>
 
-                        { /* Third row - User comment */ }
+                        { /* Third row - User comment - TODO: security and links! */ }
                         <Typography
                             variant="caption"
                             style={{
                                 fontStyle: "italic"
                             }}>
-                            <div dangerouslySetInnerHTML={{__html: patrolEntry.parsedcomment}}/>
+                            <div dangerouslySetInnerHTML={{__html: patrolEntry.editSummaryFormatted}}/>
                         </Typography>
                     </Paper>;
                 }

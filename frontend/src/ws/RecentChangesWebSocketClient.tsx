@@ -57,7 +57,11 @@ export default class RecentChangesWebSocketClient {
                 type: "handshake",
                 clientVersion: TY_FRONTEND_VERSION,
                 clientIdentifier: TY_FRONTEND_IDENTIFIER,
-                clientCommitHash: TY_GIT_HASH
+                clientCommitHash: TY_GIT_HASH,
+
+                // TODO: Authentication here.
+                token: "",
+                targetWikis:[ "testwiki"], // use only testwiki or enwiki
             }));
         });
     }
@@ -77,14 +81,6 @@ export default class RecentChangesWebSocketClient {
                 console.warn("Handshake warnings caught.");
                 console.dir(message.warnings);
             }
-
-            this.ws.send(WSMS.serializeClient({
-                direction: Direction.ClientToServer,
-                type: "setRCFilters",
-                filters: [
-                    { type: "wiki", wikis: [ "enwiki" ] } // temporary
-                ]
-            }));
         },
 
         error: (message) => {
@@ -102,7 +98,9 @@ export default class RecentChangesWebSocketClient {
             }
         },
 
-        recentChange: (message) => {
+        // For live edit feeds
+        liveEdit: (message) => {
+            // TODO: handle hiding edits here and also logging out requests
             this.patrolManager.addEntry(message.change);
         }
     });

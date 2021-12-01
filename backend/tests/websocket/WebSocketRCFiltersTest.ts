@@ -1,5 +1,5 @@
 import processWebSocketRCFilters from "../../src/websocket/WebSocketInfo";
-import TeyoraEditInfo from "../../../common/src/objects/TeyoraEditInfo";
+import { TeyoraEditInfo } from "../../../common/src/objects/TeyoraEditInfo";
 
 const exampleChange : TeyoraEditInfo = {
     id: "0",

@@ -3,7 +3,7 @@ import Paper from "@material-ui/core/Paper";
 import {UIPatrolContext} from "./Contexts";
 import {Typography, Chip} from "@material-ui/core";
 import Avatar from "@material-ui/core/Avatar";
-import ExpandedTeyoraEditInfo from "../../../../common/src/objects/ExpandedTeyoraEditInfo";
+import { TeyoraEditInfo } from "../../../../common/src/objects/TeyoraEditInfo";
 import {UIPatrolRCEntryBytes} from "./UIPatrolRecentChanges";
 
 /**
@@ -65,7 +65,7 @@ export class UIPatrolReviewRevisionInfo extends React.Component {
         return <UIPatrolContext.Consumer>
             {
                 context => {
-                    const activeEntry : ExpandedTeyoraEditInfo
+                    const activeEntry : TeyoraEditInfo
                         = context.patrolWindow.state.activeEntry;
 
                     return <div className={"TY-patrol-review-rev-pageinfo"}>
@@ -74,18 +74,18 @@ export class UIPatrolReviewRevisionInfo extends React.Component {
                             noWrap={true}
                             className={"TY-patrol-review-rev-pagetitle"}
                             variant={"h4"}>
-                            {activeEntry.title}
+                            {activeEntry.page}
                         </Typography>
 
                         {/* Byte difference */}
                         <Typography variant={"caption"}>
-                            <UIPatrolRCEntryBytes bytes={activeEntry.bytes} />
+                            <UIPatrolRCEntryBytes bytes={activeEntry.byteDifference} />
                         </Typography>
 
                         {/* Editing user */}
                         <div className={"TY-patrol-review-rev-editor"}>
                             <Chip
-                                avatar={<Avatar>{activeEntry.user[0]}</Avatar>}
+                                avatar={<Avatar>{activeEntry.user}</Avatar>}
                                 label={activeEntry.user}
                                 onClick={() => {
                                     // Show the editor card.
@@ -97,7 +97,7 @@ export class UIPatrolReviewRevisionInfo extends React.Component {
                         <Typography
                             className={"TY-patrol-review-rev-editsummary"}
                             variant={"body1"}>
-                            {activeEntry.comment}
+                            {activeEntry.editSummary}
                         </Typography>
 
                         {/* TODO Edit Tags */}

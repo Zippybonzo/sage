@@ -139,9 +139,10 @@ export class UIPatrolHeaderPageInfo extends React.Component<{className? : string
                 context => <div className={`TY-patrol-pageinfo ${this.props.className ?? ""}`}>
                     <Typography variant="h6">
                         {context.patrolWindow.state.activeEntry != null ?
-                            context.patrolWindow.state.activeEntry.title : ""}
+                            context.patrolWindow.state.activeEntry.page : ""}
                     </Typography>
                     <Typography variant="caption">
+                        {/* TODO: Add user cards and things */}
                         {context.patrolWindow.state.activeEntry != null ?
                             context.patrolWindow.state.activeEntry.user : ""}
                     </Typography>
