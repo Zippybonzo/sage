@@ -1,0 +1,16 @@
+{
+    "compilerOptions": {
+        "noImplicitAny": true,
+        "module": "CommonJS",
+        "target": "es6",
+        "outDir": ".",
+        "rootDir": ".",
+        "esModuleInterop": true
+    },
+    "include": [
+        "./newRCDriver.ts",
+    ],
+    "exclude": [
+        "./node_modules"
+    ]
+}

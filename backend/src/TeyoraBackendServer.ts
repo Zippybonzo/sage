@@ -12,7 +12,7 @@ import {
 import {TY_ROOT_PATH} from "../../common/src/backend/BackendConstants";
 import WebSocketServer from "./websocket/WebSocketServer";
 import ORESDecorator from "./wikipedia/recentchanges/ORESDecorator";
-import RecentChangesObserver from "./events/RecentChangesObserver";
+import WMFFeedObserver from "./events/WMFFeedObserver";
 import UserDecorator from "./wikipedia/recentchanges/UserDecorator";
 import ByteDiffDecorator from "./wikipedia/recentchanges/ByteDiffDecorator";
 
@@ -130,7 +130,7 @@ export default class TeyoraBackendServer {
 
     async initializeWikipediaObservers() : Promise<void> {
         this.observers["recent_changes"] =
-            new RecentChangesObserver(
+            new WMFFeedObserver(
                 this.log,
                 this.TeyoraWebsocketServer,
                 [
