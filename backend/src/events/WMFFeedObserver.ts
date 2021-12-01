@@ -1,12 +1,9 @@
 import WebSocketServer from "../websocket/WebSocketServer";
-import MWRecentChange from "../../../common/src/objects/MWRecentChange";
+import {TeyoraEditType, TeyoraEditInfo} from "../../../common/src/objects/TeyoraEditInfo";
 import WSMS from "../../../common/src/ws/WebSocketMessageSerializer";
 import {Direction} from "../../../common/src/ws/WebSocketMessage";
 import Logger from "bunyan";
-import {TY_RC_SOURCE_URL} from "../../../common/src/Constants";
 import EventSource from "eventsource";
-import RecentChangesDecorator from "../wikipedia/recentchanges/RecentChangesDecorator";
-import processWebSocketRCFilters from "../wikipedia/recentchanges/RecentChangesFilters";
 
 // This is in sync with standard EventSource ready states.
 enum RecentChangesObserverStatus {
@@ -21,8 +18,7 @@ export default class RecentChangesObserver {
     eventSource : EventSource;
 
     private log : Logger;
-    private callbacks : ((change : MWRecentChange) => void)[] = [];
-    private readonly decorators : RecentChangesDecorator<any>[] = [];
+    private callbacks : ((change : TeyoraEditInfo) => void)[] = [];
 
     private wss : WebSocketServer;
 
@@ -33,23 +29,21 @@ export default class RecentChangesObserver {
     constructor(
         log: Logger,
         wss: WebSocketServer,
-        decorators: RecentChangesDecorator<any>[],
         autoListen = false
     ) {
         this.log = log;
         this.wss = wss;
-        this.decorators = decorators;
 
         if (autoListen) {
             this.beginListening();
         }
     }
 
-    public addObserverCallback(callback : (change : MWRecentChange) => void) : number {
+    public addObserverCallback(callback : (change : TeyoraEditInfo) => void) : number {
         return this.callbacks.push(callback);
     }
 
-    public removeObserverCallback(callback : (change : MWRecentChange) => void) : void {
+    public removeObserverCallback(callback : (change : TeyoraEditInfo) => void) : void {
         this.callbacks = this.callbacks.filter(c => c !== callback);
     }
 
@@ -70,7 +64,7 @@ export default class RecentChangesObserver {
         // In summary: We wait until we have all extra data injected into the change, and
         // then we push it to the user.
         this.eventSource.addEventListener("message", async (event : MessageEvent) => {
-            let editInfo : MWRecentChange;
+            let editInfo : TeyoraEditInfo;
             try {
                 editInfo = JSON.parse(event.data);
             } catch (e) {
