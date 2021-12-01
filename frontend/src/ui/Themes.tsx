@@ -1,4 +1,4 @@
-import {createMuiTheme, ThemeOptions, Theme as MUITheme} from "@material-ui/core/styles";
+import {createTheme, ThemeOptions, Theme as MUITheme} from "@material-ui/core/styles";
 
 export const LightTheme : ThemeOptions = {
     /* YellowxGrey Teyora themes (default) - see https://material.io/resources/color */
@@ -88,8 +88,8 @@ export default Theme;
 export function getTheme(theme : Theme) : MUITheme {
     switch (theme) {
         case Theme.LightTheme:
-            return createMuiTheme(LightTheme);
+            return createTheme(LightTheme);
         case Theme.DarkTheme:
-            return createMuiTheme(DarkTheme);
+            return createTheme(DarkTheme);
     }
 } 
