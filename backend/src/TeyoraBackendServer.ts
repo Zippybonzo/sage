@@ -15,6 +15,7 @@ import WebSocketServer from "./websocket/WebSocketServer";
 import WMFFeedObserver from "./events/WMFFeedObserver";
 import APIRouter from "./api/APIRouter";
 import TeyoraDB from "./db/TeyoraDB";
+import {i as dbUser } from "./db/dbcollections/user";
 
 /**
  * The Teyora Backend server. This is where the magic happens.
@@ -165,20 +166,17 @@ export default class TeyoraBackendServer {
 
         // Log into the database
         this.log.info("Connecting to database...");
-        const uri = `mongodb://${mongoDBCreds.username}:${mongoDBCreds.password}@localhost:27017`;
-        const adminDB = await mongoose.connect(uri); // We don't store this globablly as this is the admin DB.
-        this.db = adminDB.connection.useDb("teyora"); // Use the Teyora DB.
+        this.db = new TeyoraDB();
+        await this.db.connect();
 
-        // Verify the DB is set up correctly by finding the SuperOverlord
-        
-        const SuperOverlord:User = await UserModel.findOne({ userID: "SuperOverlord" });
+        // Find superoverlord
+        const SuperOverlord: dbUser = await this.db.user.findOne({"userID": "SuperOverlord"});
 
         if (SuperOverlord == null) {
-            this.log.fatal("Cannot continue startup. SuperOverlord not found in database. Try setting up the database again.");
+            this.log.warn("Database connection successful, however the SuperOverlord was not found. The first user to log in will be made the SuperOverlord.");
+        } else {
+            this.log.info("Database connection successful. SuperOverlord is: " + SuperOverlord.username);
         }
-
-        this.log.info("Database connection successful. SuperOverlord is: " + SuperOverlord.username);
-
 
         // Create the Express app and respective routers.
         this.log.info("Creating the Express server...");
