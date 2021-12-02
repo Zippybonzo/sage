@@ -2,6 +2,8 @@ import path from "path";
 import express from "express";
 import Logger from "bunyan";
 import bformat from "bunyan-format";
+import mongoose from "mongoose";
+import * as mongoDBCreds from "../db/databaseCredentials.json";
 import moment from "moment";
 import * as http from "http";
 import { AddressInfo } from "net";
@@ -10,6 +12,7 @@ import {
     TY_DEBUG
 } from "../../common/src/Constants";
 import {TY_ROOT_PATH} from "../../common/src/backend/BackendConstants";
+import { User } from "./DBTypes";
 import WebSocketServer from "./websocket/WebSocketServer";
 import WMFFeedObserver from "./events/WMFFeedObserver";
 import APIRouter from "./api/APIRouter";
@@ -26,6 +29,9 @@ export default class TeyoraBackendServer {
 
     /** The Express application **/
     private app : express.Express;
+
+    /** The mongoose database connection. **/
+    private db : mongoose.Connection;
 
     /** The {@link WebSocketServer} for this Teyora Backend server. **/
     private TeyoraWebsocketServer : WebSocketServer;
@@ -157,6 +163,27 @@ export default class TeyoraBackendServer {
         if ((environmentOK = this.verifyEnvironment()) !== true) {
             this.log.fatal(`Cannot continue startup. Reason: ${environmentOK}`);
         }
+
+        // Log into the database
+        this.log.info("Connecting to database...");
+        const uri = `mongodb://${mongoDBCreds.username}:${mongoDBCreds.password}@localhost:27017`;
+        const adminDB = await mongoose.connect(uri); // We don't store this globablly as this is the admin DB.
+        this.db = adminDB.connection.useDb("teyora"); // Use the Teyora DB.
+
+        // Verify the DB is set up correctly by finding the SuperOverlord
+        const UserModel = this.db.model<User>("users", new Schema({
+            username: String,
+            password: String,
+            isAdmin: Boolean
+            }));
+        const SuperOverlord:User = await UserModel.findOne({ userID: "SuperOverlord" });
+
+        if (SuperOverlord == null) {
+            this.log.fatal("Cannot continue startup. SuperOverlord not found in database. Try setting up the database again.");
+        }
+
+        this.log.info("Database connection successful. SuperOverlord is: " + SuperOverlord.username);
+
 
         // Create the Express app and respective routers.
         this.log.info("Creating the Express server...");
