@@ -57,6 +57,14 @@ Teyora's build scripts are written in JavaScript for maximum cross-platform comp
    ```
 5. Follow the prompts to enter your authenication details and create an owner account and set up the database
 
+## Fill in constants
+Ensure you fill in all constants in teyora/common, this will make sure that the build scripts work correctly
+for your environment.
+1. src/backend/BackendConstants.ts
+2. Constants.ts
+3. Follow the instructions in src/backend/DEMOBackendSecretConstants.ts to add relevant keys
+
+## Backend Logging
 In case you want to read the logs of the Teyora Backend (which uses `bunyan` for logging), you'll also have to install `bunyan` globally and pipe the output there.
 1. Install `bunyan` globally with the following:
    ```shell script
@@ -108,6 +116,7 @@ Since having to Dockerize everything is slow, you can just run Teyora's backend 
     * The user has JavaScript disabled.
     * The user's connection drops while loading the Teyora React script.
 * The scripts were made without Docker in mind, which means users who don't want to use Docker can just run everything as is (but that's not recommended, of course).
+* A security warning: Teyora uses JWTs (JSON Web Tokens) to authenticate the client and ensure Oauth tokens aren't stored on server to reduce the risk of external account takeover if your instance is compromised. That being said, DO NOT share your private JWT tokens EVER. Doing so will put your users at risk of token forgery.
     
 ## Directory Tree
 An explainer of files and directories.

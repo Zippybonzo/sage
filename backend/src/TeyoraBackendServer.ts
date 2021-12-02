@@ -12,6 +12,7 @@ import {
 import {TY_ROOT_PATH} from "../../common/src/backend/BackendConstants";
 import WebSocketServer from "./websocket/WebSocketServer";
 import WMFFeedObserver from "./events/WMFFeedObserver";
+import APIRouter from "./api/APIRouter";
 
 /**
  * The Teyora Backend server. This is where the magic happens.
@@ -88,14 +89,22 @@ export default class TeyoraBackendServer {
      * Start up the Express routers to be used.
      */
     async initializeExpressRouters() : Promise<express.Router[]> {
+
+        // Socket fallback router, for when the client is not using WebSockets
+        // on a websocket API.
         this.routers["socket_fallback"] = express.Router();
 
         this.routers["socket_fallback"]
             .get("/ws", (req, res) => {
-                res.status(503);
+                // Send an invalid request status
+                res.status(400);
                 res.send();
             });
-
+        
+        
+        // API router
+        this.routers["api"] = new APIRouter().getRouter();
+        
         return Object.values(this.routers);
     }
 
@@ -103,6 +112,7 @@ export default class TeyoraBackendServer {
      * Creates an Express app and assigns the proper middleware.
      */
     async initializeExpressServer() : Promise<void> {
+        // This starts the express server
         this.app = express();
 
         //this.app.use(expressUserAgent.express());

@@ -20,3 +20,4 @@ common/src/DynamicConstants.ts
 mongo.log
 backend/db/data/*
 databaseCredentials.json
+BackendSecretConstants.ts
