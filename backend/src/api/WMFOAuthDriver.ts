@@ -1,5 +1,5 @@
 // The WMF OAuth2 driver
-import { ClientCredentials, ResourceOwnerPassword, AuthorizationCode } from "simple-oauth2";
+import { AccessToken, AuthorizationCode } from "simple-oauth2";
 import { TY_BACKEND_OAUTH2_CLIENT_ID, TY_BACKEND_OAUTH2_CLIENT_SECRET } from "../../../common/src/backend/BackendSecretConstants";
 
 export default class WMFOAuthDriver {
@@ -28,4 +28,14 @@ export default class WMFOAuthDriver {
         // Return URL needs to be defined in OAuth config on metawiki
         return this.client.authorizeURL();
     }
+
+    public verifyToken(token: string): Promise<AccessToken> {
+        // Verify the token using the provided client ID and secret
+        return this.client.getToken({
+            code: token,
+            // TODO
+            // eslint-disable-next-line camelcase
+            redirect_uri: "http://localhost:45990/api/oauth/wmf/auth",
+        });
+    }   
 }

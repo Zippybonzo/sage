@@ -38,5 +38,33 @@ export default class APIRouter {
             // URL https://meta.wikimedia.org/w/rest.php/oauth2/authorize
             res.redirect(this.wmfOAuth.getAuthURL());
         });
+
+        // WMF OAuth callback, this includes making a new account etc.
+        this.router.get("/api/oauth/wmf/auth", (req, res) => {
+            
+            if (TY_BACKEND_OAUTH2_ACCESS_TOKEN.length > 0) {
+                // For self use tokens
+
+                const token = TY_BACKEND_OAUTH2_ACCESS_TOKEN;
+
+                // No need to verify the token, it should work
+
+                // Set a new HttpOnly cookie
+                res.cookie("DONOTSHARE_teyoraJWT", token, {
+                    httpOnly: true,
+                });
+
+                res.status(200).json({
+                    message: "Successfully authenticated with self token, head back to the client.",
+                });
+                
+                return;
+            }
+
+            // TODO: From OAuth2 returned data rather than fixed token
+            res.status(500).json({
+                message: "Not implemented yet",
+            });
+        });
     }
 }

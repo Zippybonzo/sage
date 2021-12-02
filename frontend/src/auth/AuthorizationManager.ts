@@ -14,7 +14,8 @@ export default class AuthorizationManager {
      * @returns `true` if the current user is authorized, `false` if not.
      **/
     public isAuthorized() : boolean {
-        return true; // Testing value.
+        // Todo: Check if token present, if so try to get profile and if this fails reauth is needed.
+        return false; // Testing value.
     }
 
     /**

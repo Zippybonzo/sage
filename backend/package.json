@@ -41,6 +41,7 @@
         "express": "^4.17.1",
         "fs-jetpack": "^4.3.0",
         "moment": "^2.29.1",
+        "mongoose": "^6.0.14",
         "simple-oauth2": "^4.2.0",
         "typescript": "^4.5.2",
         "wikimedia-streams": "^0.1.6",

@@ -121,38 +121,6 @@ Enter the username for the database as configured in the mongoDB shell (e.g. "te
         await newProfile.save();
 
         console.log("Established Profile model");
-
-        // Create the token model
-        const Token = teyoraDB.model('Token', {
-            username: String, // The username of the user, used by those who don't know UID i.e. (WMF:Ed6767)
-            userID: String, // The userID of the user, used to identify the user
-            token: String, // The current token, used to authorise requests
-            oauthToken: String, // The OAuth token, used to authorise requests
-            oauthSecret: String, // The OAuth secret, used to authorise requests
-            oauthSource: String, // Where the OAuth token was obtained from, e.g. Fandom, WMF, etc.
-            creationDate: Date, // The date the token was created
-            expirationDate: Date, // The date the token expires
-            creationIPHASH: String, // The hashed IP address of the user when the token was created
-                                    // used to prevent abuse in cases where IP hashes are blocked
-                                    // and ensure that terms of service are followed
-        });
-
-        // Create new token
-        const newToken = new Token({
-            username: adminUsername,
-            userID: "SuperOverlord", // Indicates that this user was created during setup
-            token: "SuperOverlordToken", // Indicates that this token was created during setup
-            oauthToken: "SuperOverlordOAuthToken", // Indicates that this token was created during setup
-            oauthSecret: "SuperOverlordOAuthSecret", // Indicates that this token was created during setup
-            oauthSource: "SuperOverlordOAuthSource", // Indicates that this token was created during setup
-            creationDate: new Date(),
-            expirationDate: new Date(),
-            creationIPHASH: "SuperOverlordIPHASH" // Indicates that this token was created during setup
-        });
-
-        await newToken.save();
-
-        console.log("Established Token model");
         
 
         // Create the config model
@@ -216,6 +184,7 @@ Enter the username for the database as configured in the mongoDB shell (e.g. "te
             reviewInfo: Object, // The information about the review, e.g. the user who approved/reverted/concerned/reported
             reviewDate: Date, // The date the revision was reviewed last
             reviewSource: String, // The source of the review, e.g. Teyora Website or manually added
+            lastReviewed: Date, // The last time the server knew the revision was reviewed
         });
 
         const newRevision = new Revision({
