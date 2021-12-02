@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-export interface Workspace extends mongoose.Document {
+export interface i extends mongoose.Document {
     teyoraWorkspaceID: string, // The workspace ID, used to identify the workspace on Teyora
     workspaceOwner: string, // The userID of the user who owns the workspace
     workspaceName: string, // The name of the workspace
@@ -16,7 +16,7 @@ export interface Workspace extends mongoose.Document {
     workspaceIsJoinable: boolean, // Whether the workspace is joinable or invite only
 }
 
-export const WorkspaceSchema = new mongoose.Schema({
+export const s = new mongoose.Schema({
     teyoraWorkspaceID: {
         type: String,
         required: true,

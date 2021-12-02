@@ -18,3 +18,7 @@ export const TY_BACKEND_OAUTH2_CLIENT_SECRET = "YOUR_OAUTH2_CLIENT_SECRET";
 // Make sure this doesn't get out as it allows for direct account access.
 // Otherwise, leave it empty.
 export const TY_BACKEND_OAUTH2_ACCESS_TOKEN = "";
+
+// Your MongoDB username and password
+export const TY_BACKEND_MONGO_USERNAME = "YOUR_MONGO_USERNAME";
+export const TY_BACKEND_MONGO_PASSWORD = "YOUR_MONGO_PASSWORD";

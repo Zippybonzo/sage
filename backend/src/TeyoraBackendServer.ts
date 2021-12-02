@@ -3,7 +3,6 @@ import express from "express";
 import Logger from "bunyan";
 import bformat from "bunyan-format";
 import mongoose from "mongoose";
-import * as mongoDBCreds from "../db/databaseCredentials.json";
 import moment from "moment";
 import * as http from "http";
 import { AddressInfo } from "net";
@@ -12,10 +11,10 @@ import {
     TY_DEBUG
 } from "../../common/src/Constants";
 import {TY_ROOT_PATH} from "../../common/src/backend/BackendConstants";
-import { User } from "./DBTypes";
 import WebSocketServer from "./websocket/WebSocketServer";
 import WMFFeedObserver from "./events/WMFFeedObserver";
 import APIRouter from "./api/APIRouter";
+import TeyoraDB from "./db/TeyoraDB";
 
 /**
  * The Teyora Backend server. This is where the magic happens.
@@ -30,8 +29,8 @@ export default class TeyoraBackendServer {
     /** The Express application **/
     private app : express.Express;
 
-    /** The mongoose database connection. **/
-    private db : mongoose.Connection;
+    /** The current TeyoraDB **/
+    private db : TeyoraDB;
 
     /** The {@link WebSocketServer} for this Teyora Backend server. **/
     private TeyoraWebsocketServer : WebSocketServer;
@@ -171,11 +170,7 @@ export default class TeyoraBackendServer {
         this.db = adminDB.connection.useDb("teyora"); // Use the Teyora DB.
 
         // Verify the DB is set up correctly by finding the SuperOverlord
-        const UserModel = this.db.model<User>("users", new Schema({
-            username: String,
-            password: String,
-            isAdmin: Boolean
-            }));
+        
         const SuperOverlord:User = await UserModel.findOne({ userID: "SuperOverlord" });
 
         if (SuperOverlord == null) {

@@ -13,7 +13,7 @@ export interface i extends mongoose.Document {
     lastReviewed: Date, // The last time the revision was reviewed
 }
 
-export const RevisionSchema = new mongoose.Schema({
+export const s = new mongoose.Schema({
     teyoraRevisionID: {
         type: String,
         required: true,
