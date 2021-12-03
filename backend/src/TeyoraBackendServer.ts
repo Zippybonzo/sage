@@ -1,8 +1,8 @@
 import path from "path";
 import express from "express";
+import cookieParser from "cookie-parser";
 import Logger from "bunyan";
 import bformat from "bunyan-format";
-import mongoose from "mongoose";
 import moment from "moment";
 import * as http from "http";
 import { AddressInfo } from "net";
@@ -31,7 +31,7 @@ export default class TeyoraBackendServer {
     private app : express.Express;
 
     /** The current TeyoraDB **/
-    private db : TeyoraDB;
+    public db : TeyoraDB;
 
     /** The {@link WebSocketServer} for this Teyora Backend server. **/
     private TeyoraWebsocketServer : WebSocketServer;
@@ -109,7 +109,7 @@ export default class TeyoraBackendServer {
         
         
         // API router
-        this.routers["api"] = new APIRouter().getRouter();
+        this.routers["api"] = new APIRouter(this.db).getRouter();
         
         return Object.values(this.routers);
     }
@@ -120,9 +120,8 @@ export default class TeyoraBackendServer {
     async initializeExpressServer() : Promise<void> {
         // This starts the express server
         this.app = express();
-
+        this.app.use(cookieParser());
         //this.app.use(expressUserAgent.express());
-        //this.app.use(cookieParser());
         this.app.use(express.json());
         this.app.use(express.urlencoded({ extended: true }));
 

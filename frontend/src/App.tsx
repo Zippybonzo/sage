@@ -12,6 +12,7 @@ import SettingsManager from "./settings/SettingsManager";
 import { SnackbarProvider } from "notistack";
 import SnackbarHandler from "./ui/components/SnackbarHandler";
 import TeyoraUI from "./ui/TeyoraUI";
+import { i as dbUser } from "../../backend/src/db/dbcollections/user";
 import UIAccountSuspendedWindow from "./ui/auth/UIAccountSuspendedWindow";
 
 // Interfaces
@@ -77,7 +78,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         // Set the state.
         this.state = {
             theme: DefaultTheme,
-            activeWindow: this.determineFirstWindow()
+            activeWindow: this.determineFirstWindow() 
         };
     }
 
@@ -88,15 +89,16 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
      *
      * @returns The first window to show the user (a JSX Element).
      **/
-    determineFirstWindow() : JSX.Element {
-        const authorizationManager = new AuthorizationManager();
-
-        // If not logged in, show login window
-        if (!authorizationManager.isAuthorized()) return <UILoginWindow />;
+    public determineFirstWindow() : JSX.Element {
         
-        // If account suspended
-        if (authorizationManager.hasAccountSuspended()) return <UIAccountSuspendedWindow message={authorizationManager.getRightsState()} />;
-        return <UIPatrolWindow />;
+        return <UILoginWindow />;
+
+        // // If not logged in, show login window
+        // if (!authorizationManager.getUser()) return <UILoginWindow />;
+        
+        // // If account suspended
+        // if (authorizationManager.hasAccountSuspended()) return <UIAccountSuspendedWindow message={authorizationManager.getRightsState()} />;
+        // return <UIPatrolWindow />;
             
         
             
@@ -132,11 +134,24 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
 }
 
+// Important global variables.
+declare global {
+    let CurrentUser: dbUser;
+    let authorizationManager : AuthorizationManager;
+}
+  
+
 // Actual rendering bit (epic swag)
 (async () => {
     if (!location.protocol.includes("http")) {
         throw Error("Protocol must be http(s)! Aborting.");
     }
+
+    // Loader Authorisation Manager
+    const loaderAuthManager = new AuthorizationManager();
+
+    // Get the current user
+    CurrentUser = await loaderAuthManager.getUser();
 
     // Check for settings here.
     await SettingsManager.loadSettings();

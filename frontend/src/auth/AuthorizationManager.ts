@@ -1,21 +1,21 @@
+import { i as dbUser } from "../../../backend/src/db/dbcollections/user";
+
 export default class AuthorizationManager {
 
-    // Once we're done with OAuth, modify this class.
-    //
-    // I'm also gonna have to ask the other developers to work on this, as I obviously have no access
-    // to the OAuth keys for Teyora.
-    //
-    // Also, don't forget the do's and don'ts of saving OAuth keys.
-    // - CA
-
     /**
-     * Checks if the current user is authorized and has an available access key in storage.
-     *
-     * @returns `true` if the current user is authorized, `false` if not.
+     * Gets the current user (also checks if logged in)
      **/
-    public isAuthorized() : boolean {
+    public async getUser() : Promise<dbUser | any> {
         // Todo: Check if token present, if so try to get profile and if this fails reauth is needed.
-        return false; // Testing value.
+        
+        // Send a request to the server to get the user
+        fetch("/api/user/info").then(response => { 
+            console.log(response);
+        }).catch(err => {
+            // Probably just unauthed, they'll deal with this later
+            return err;
+        });
+
     }
 
     /**

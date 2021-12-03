@@ -12,7 +12,6 @@ export interface i extends mongoose.Document {
     isApproved: boolean, // Whether the user has full access following approval, this may be automatically set
     isLocked: boolean, // Whether the user is locked - this prevents them from logging in
     isOverlord: boolean, // Whether the user is an overlord - this grants super access to all users and to add/remove admins
-    isLoggedIn: boolean, // Whether the user is logged in - this is used to prevent multiple logins
     creationDate: Date, // The date the user was created
     creationSource: string, // The source of the user's creation, e.g. Teyora Website or manually added
 }
@@ -29,7 +28,6 @@ export const s = new mongoose.Schema({
     isApproved: { type: Boolean, required: true },
     isLocked: { type: Boolean, required: true },
     isOverlord: { type: Boolean, required: true },
-    isLoggedIn: { type: Boolean, required: true },
     creationDate: { type: Date, required: true },
     creationSource: { type: String, required: true },
 });

@@ -1,5 +1,6 @@
 import path from "path";
 import fs from "fs";
+import { TY_DEBUG } from "../Constants";
 
 /*
  * These constants are kept separate from Constants.ts, since
@@ -20,3 +21,12 @@ export const TY_ROOT_PATH = (() => {
 
     return currentPath;
 })();
+
+// The current domain, used for security and other things
+export const TY_CURRENT_DOMAIN = TY_DEBUG ? `localhost:${process.env.PORT ?? 45990}` : "teyora.wmflabs.org";
+
+// The current domain security policy (should ALWAYS be HTTPS for production)
+export const TY_CURRENT_DOMAIN_POLICY = TY_DEBUG ? "http" : "https";
+
+// Base URL, a combination of the current domain and the current domain policy
+export const TY_CURRENT_BASE_URL = `${TY_CURRENT_DOMAIN_POLICY}://${TY_CURRENT_DOMAIN}`;

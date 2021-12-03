@@ -20,9 +20,6 @@ export const TY_BACKEND_IDENTIFIER = `${TY_BACKEND_VERSION}${
 
 /** Backend constants **/
 
-export const TY_MONGO_URI = "mongodb://localhost:27017/teyora";
-export const TY_MONGO_CONFIG = "/opt/homebrew/etc/mongod.conf";
-
 /** Frontend constants **/
 
 // How long to forcefully delay the rendering of the Teyora app for - this is utilised to add the "Teyora" splash screen when loading is fast.

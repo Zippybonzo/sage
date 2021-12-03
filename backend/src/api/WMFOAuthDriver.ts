@@ -1,6 +1,7 @@
 // The WMF OAuth2 driver
 import { AccessToken, AuthorizationCode } from "simple-oauth2";
 import { TY_BACKEND_OAUTH2_CLIENT_ID, TY_BACKEND_OAUTH2_CLIENT_SECRET } from "../../../common/src/backend/BackendSecretConstants";
+import { TY_CURRENT_BASE_URL } from "../../../common/src/backend/BackendConstants";
 
 export default class WMFOAuthDriver {
 
@@ -35,7 +36,7 @@ export default class WMFOAuthDriver {
             code: token,
             // TODO
             // eslint-disable-next-line camelcase
-            redirect_uri: "http://localhost:45990/api/oauth/wmf/auth",
+            redirect_uri: `${TY_CURRENT_BASE_URL}/api/oauth/wmf/auth`,
         });
     }   
 }
