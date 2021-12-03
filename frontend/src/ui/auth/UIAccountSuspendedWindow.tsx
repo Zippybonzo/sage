@@ -37,7 +37,7 @@ export default class UIAccountSuspendedWindow extends React.Component<ITYWindowP
                 </DialogContentText>
             </DialogContent>
             <DialogActions>
-                <Button>LOG OUT</Button>
+                <Button onClick={()=>window.location.replace("/api/logout")}>LOG OUT</Button>
             </DialogActions>
         </Dialog>;
     }

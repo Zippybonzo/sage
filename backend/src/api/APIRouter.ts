@@ -31,6 +31,13 @@ export default class APIRouter {
             });
         });
 
+        // Logout API
+        this.router.get("/api/logout", (req, res) => {
+            // TODO: Establish auth first
+            res.clearCookie("DONOTSHARE_teyoraJWT");
+            res.redirect(`${TY_CURRENT_BASE_URL}`);
+        });
+
         // WMF OAuth redirect (doesn't work on self token)
         this.router.get("/api/oauth/wmf/redirect", (req, res) => {
             // This won't work on self tokens, so we head straight to the OAuth callback
@@ -142,7 +149,7 @@ export default class APIRouter {
                         preferredLocale: "en",
                         lastOnline: new Date().toISOString(),
                         isAdmin: false,
-                        isSuspended: false,
+                        isSuspended: true,
                         isVerified: false,
                         isApproved: false,
                         isLocked: false,
@@ -154,5 +161,6 @@ export default class APIRouter {
                 res.status(200).json(userInfo);
             });
         });
+
     }
 }

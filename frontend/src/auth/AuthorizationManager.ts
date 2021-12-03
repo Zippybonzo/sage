@@ -7,15 +7,21 @@ export default class AuthorizationManager {
      **/
     public async getUser() : Promise<dbUser | any> {
         // Todo: Check if token present, if so try to get profile and if this fails reauth is needed.
-        
-        // Send a request to the server to get the user
-        fetch("/api/user/info").then(response => { 
-            console.log(response);
-        }).catch(err => {
-            // Probably just unauthed, they'll deal with this later
-            return err;
+        // TODO: Restructure needed
+        return new Promise((resolve, reject) => {
+            // Send a request to the server to get the user
+            fetch("/api/user/info").then(response => { 
+                // If not authed don't send user info
+                if (response.status === 401) resolve(null); else response.json().then(data => {
+                    console.log(data);
+                    resolve(data);
+                });
+            }).catch(err => {
+                // Request error that should be handled
+                console.error(err);
+                reject(err);
+            });
         });
-
     }
 
     /**

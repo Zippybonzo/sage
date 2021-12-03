@@ -21,7 +21,10 @@ import UIAccountSuspendedWindow from "./ui/auth/UIAccountSuspendedWindow";
  *  The properties interface used by the {@link Teyora} component.
  **/
 // eslint-disable-next-line @typescript-eslint/no-empty-interface
-interface ITYProps {}
+interface ITYProps {
+    authManager: AuthorizationManager,
+    currentUser: dbUser,
+}
 
 /**
  * The state interface used by the {@link Teyora} component.
@@ -55,14 +58,22 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     static TY : Teyora;
 
+    static authManager : AuthorizationManager;
+
     private dead : boolean;
 
     static setTeyoraGlobal(TY : Teyora) : void {
         Teyora.TY = TY;
     }
 
+    static setAuthenticationManager(authManager : AuthorizationManager) : void {
+        Teyora.authManager = authManager;
+    }
+
     constructor(props : ITYProps, context : unknown) {
         super(props, context);
+
+        
 
         // There can only be one Teyora.
         if (Teyora.TY != null && !Teyora.TY.dead) {
@@ -90,16 +101,23 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
      * @returns The first window to show the user (a JSX Element).
      **/
     public determineFirstWindow() : JSX.Element {
-        
-        return <UILoginWindow />;
+        // If not authorized, show the login window.
+        // DON'T USE CURRENTUSER EXCEPT FOR THIS CHECK!
+        if (this.props.currentUser == null) {
+            return <UILoginWindow />;
+        }
 
-        // // If not logged in, show login window
-        // if (!authorizationManager.getUser()) return <UILoginWindow />;
+        // Check if this user is suspended.
+        if (this.props.currentUser.isSuspended) {
+            return <UIAccountSuspendedWindow message={`
+            Current user ${this.props.currentUser.username} (${this.props.currentUser.userID}) is suspended.
+            A reason may be found in the admin log.
+            `}/>;
+        }
+
+        // We're logged in
         
-        // // If account suspended
-        // if (authorizationManager.hasAccountSuspended()) return <UIAccountSuspendedWindow message={authorizationManager.getRightsState()} />;
-        // return <UIPatrolWindow />;
-            
+        return <UIPatrolWindow />;
         
             
     }
@@ -133,12 +151,6 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     }
 
 }
-
-// Important global variables.
-declare global {
-    let CurrentUser: dbUser;
-    let authorizationManager : AuthorizationManager;
-}
   
 
 // Actual rendering bit (epic swag)
@@ -151,7 +163,7 @@ declare global {
     const loaderAuthManager = new AuthorizationManager();
 
     // Get the current user
-    CurrentUser = await loaderAuthManager.getUser();
+    const CurrentUser = await loaderAuthManager.getUser();
 
     // Check for settings here.
     await SettingsManager.loadSettings();
@@ -160,7 +172,7 @@ declare global {
     ReactDOM.render(
         (   
             <ErrorBoundary FallbackComponent={(error)=><AppCrash message={error.error.message}></AppCrash>}>
-                <Teyora />
+                <Teyora authManager={loaderAuthManager} currentUser={CurrentUser} />
             </ErrorBoundary>
         ),
         document.getElementById("app")
