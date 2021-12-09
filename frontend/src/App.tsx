@@ -165,6 +165,8 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     // Get the current user
     const CurrentUser = await loaderAuthManager.getUser();
 
+    if (CurrentUser && CurrentUser.userID == "SuperOverlord") alert("You're the super overlord! Please use permissions carefully.");
+
     // Check for settings here.
     await SettingsManager.loadSettings();
 

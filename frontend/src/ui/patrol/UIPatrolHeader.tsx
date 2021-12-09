@@ -101,8 +101,8 @@ export class UIPatrolHeaderTools extends React.Component<{className? : string}> 
                 </IconButton>
             </Tooltip>
             <Tooltip
-                title={"Editor Assistance"}>
-                <IconButton color="inherit">
+                title={"Log out temp"}>
+                <IconButton color="inherit" onClick={()=>window.location.replace("/api/logout")}>
                     <SupervisedUserCircle />
                 </IconButton>
             </Tooltip>
