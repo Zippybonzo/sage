@@ -5,6 +5,8 @@ import WMFOAuthDriver from "./WMFOAuthDriver";
 import jwt from "jsonwebtoken";
 import axios from "axios";
 import TeyoraDB from "../db/TeyoraDB";
+import UserAuth from "../helpers/UserAuth";
+import JWTVerify, { CurrentRequestInfo } from "../helpers/JWTVerify";
 
 // This is the main API router, it handles all API points and what they do.
 export default class APIRouter {
@@ -78,20 +80,16 @@ export default class APIRouter {
                     return;
                 }
 
-                // Make the JWT
-                const jwtToken = jwt.sign({
-                    hello: "This JWT was made using a Teyora instance",
-                    tokenID: Math.random().toString(36).substring(2, 12), // for token blacklisting
-                    authSource: "wmf",
-                    user: `WMF:${profileRequest.data.username}`,
-                    WMFOAuthToken: token,
-                    domain: TY_CURRENT_DOMAIN,
-                    dateIssued: new Date().toISOString(),
-                    issuedTo: "SuperOverlord"
-                }, TY_BACKEND_JWT_SECRET, {
-                    expiresIn: "1h",
-                });
+                // Get the user info
+                let userInfo = await UserAuth.getUserNPVByUsername(this.db,`WMF:${profileRequest.data.username}`);
 
+                // If the user doesn't exist, create it
+                if (!userInfo) {
+                    userInfo = await UserAuth.createUser(this.db, `WMF:${profileRequest.data.username}`, "Teyora WMF Callback API", "WMF");
+                }
+                
+                // Make the JWT
+                const jwtToken = await JWTVerify.newJWT(this.db, userInfo, token);
 
                 // Set a new HttpOnly cookie
                 res.cookie("DONOTSHARE_teyoraJWT", jwtToken, {
@@ -113,31 +111,21 @@ export default class APIRouter {
         // Get the user info for the current user
         this.router.get("/api/user/info", async (req, res) => {
             // First we need to verify the JWT that should be in request cookies
-            const jwtToken = req.cookies.DONOTSHARE_teyoraJWT;
-            if (jwtToken == null) {
-                // No JWT, no user
+            const jwtToken = JWTVerify.pullJWT(req, res);
+            if (jwtToken === "ERROR") return; // A response has already been sent
+
+            try {
+                // Now verify the JWT
+                const CurrentRequestInfo: CurrentRequestInfo = await JWTVerify.verify(this.db, req);
+
+                // Return the user info from the current request
+                res.status(200).json(CurrentRequestInfo.user);
+            } catch (error) {
                 res.status(401).json({
-                    message: "No JWT found, please login",
+                    message: "Failed to verify JWT",
+                    error: error.message,
                 });
-                return;
             }
-
-            // not sure on the types here, but we shouldn't have issues
-            jwt.verify(jwtToken, TY_BACKEND_JWT_SECRET, async (err: any, decoded: any) => {
-                if (err) {
-                    // JWT is invalid, no user
-                    res.status(401).json({
-                        message: "Token invalid: "+ err.message,
-                    });
-                    return;
-                }
-
-                // JWT is valid, get the user info
-                
-
-                // Return the user info
-                res.status(200).json(userInfo);
-            });
         });
 
     }

@@ -11,7 +11,7 @@ export default class UserAuth {
     // Create a user in the database, will create a SuperOverlord if one doesn't exist
     // DO NOT ALLOW USERS TO CALL THIS, it's for internal use only
     // No permissions here, users may be upgraded later
-    public createUser(
+    public static createUser(
             db: TeyoraDB,
             username: string,
             creationSource: string,
@@ -49,10 +49,23 @@ export default class UserAuth {
             });
 
             // Now log the creation
-            AdminLog.createLogEvent(db, userInfo, "User created", "User created");
+
+            await AdminLog.createLogEvent(db, userInfo, userInfo, true, "Teyora", "CreateUser", "User created");
 
             resolve(userInfo);
             
         });
     }
+
+    // Get a user without checking if they can
+    // Internal Use only (No Permission Verification)
+    public static async getUserNPV(db: TeyoraDB, userID: string): Promise<User> {
+        return await db.user.findOne({userID: userID});
+    }
+
+    // Same as above, but with a username
+    public static async getUserNPVByUsername(db: TeyoraDB, username: string): Promise<User> {
+        return await db.user.findOne({username: username});
+    }
+
 }

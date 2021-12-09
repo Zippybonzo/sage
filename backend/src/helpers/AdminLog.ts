@@ -4,18 +4,15 @@ import { i as AdminLogEvent } from "../db/dbcollections/adminlog";
 import { i as User } from "../db/dbcollections/user";
 
 export default class AdminLog {
-    // Generates action IDs
-    private generateID(): string {
-        return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
-    }
 
     // Create a new log event
     // Special perms aren't required for log events, but they shouldn't
     // be called directly to prevent abuse and use generic terms for internationalization
-    public createLogEvent(db: TeyoraDB, actor: User, target: User, isPublic: boolean, source: string, action: string, reason?: string): Promise<AdminLogEvent> {
+    public static createLogEvent(db: TeyoraDB, actor: User, target: User, isPublic: boolean, source: string, action: string, reason?: string): Promise<AdminLogEvent> {
         return new Promise((resolve, reject) => {
+            const newID = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
             db.adminLog.create({
-                teyoraActionID: this.generateID(),
+                teyoraActionID: newID,
                 username: actor.username,
                 userID: actor.userID,
                 action: action,
