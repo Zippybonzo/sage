@@ -133,29 +133,7 @@ export default class APIRouter {
                 }
 
                 // JWT is valid, get the user info
-                let userInfo = await this.db.user.findOne({username: decoded.user});
-                if (userInfo == null) {
-                    // User not found, create a new user
-
-                    // Generate a random 16 string for user ID
-                    const userID = Math.random().toString(36).substring(2, 18);
-                    
-                    userInfo = await this.db.user.create({
-                        username: decoded.user,
-                        userID: userID,
-                        creationDate: new Date().toISOString(),
-                        creationSource: "Teyora API/WebApp",
-                        userSource: decoded.authSource,
-                        preferredLocale: "en",
-                        lastOnline: new Date().toISOString(),
-                        isAdmin: false,
-                        isSuspended: true,
-                        isVerified: false,
-                        isApproved: false,
-                        isLocked: false,
-                        isOverlord: false,
-                    });
-                }
+                
 
                 // Return the user info
                 res.status(200).json(userInfo);

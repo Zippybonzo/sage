@@ -108,12 +108,12 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         }
 
         // Check if this user is suspended.
-        if (this.props.currentUser.isSuspended) {
-            return <UIAccountSuspendedWindow message={`
-            Current user ${this.props.currentUser.username} (${this.props.currentUser.userID}) is suspended.
-            A reason may be found in the admin log.
-            `}/>;
-        }
+        // if (this.props.currentUser.isSuspended) {
+        //     return <UIAccountSuspendedWindow message={`
+        //     Current user ${this.props.currentUser.username} (${this.props.currentUser.userID}) is suspended.
+        //     A reason may be found in the admin log.
+        //     `}/>;
+        // }
 
         // We're logged in
         
