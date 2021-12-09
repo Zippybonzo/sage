@@ -4,6 +4,7 @@ import {getTheme} from "./Themes";
 import Teyora from "../App";
 import {SnackbarHandler} from "./components/SnackbarHandler";
 import {OptionsObject} from "notistack";
+import { MessageBoxProps } from "./dialogs/MessageBox";
 
 /**
  * The Teyora UI controller. Just a container class for a lot of UI features.
@@ -15,6 +16,11 @@ export default class TeyoraUI {
     static showSnackbar(text : string, options: OptionsObject) : void {
         (TeyoraUI.snackbarHandler as SnackbarHandler)
             .showSnackbar(text, options);
+    }
+
+    /* A static function which opens a new MessageBox with the given properties */
+    static openMessageBox(props: MessageBoxProps) : void {
+        Teyora.
     }
 
     /**
