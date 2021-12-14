@@ -14,6 +14,7 @@ import Cancel from "@material-ui/icons/Cancel";
 import Typography from "@material-ui/core/Typography";
 import {UIPatrolContext} from "./Contexts";
 import Info from "@material-ui/icons/Info";
+import Teyora from "../../App";
 
 
 /**
@@ -95,8 +96,8 @@ export class UIPatrolHeaderTools extends React.Component<{className? : string}> 
                 </IconButton>
             </Tooltip>
             <Tooltip
-                title={"Latest Revision"}>
-                <IconButton color="inherit">
+                title={"Test block screen"}>
+                <IconButton color="inherit" onClick={()=>Teyora.TY.setState({activeWindow: Teyora.TY.testsuspend()})}>
                     <WatchLater />
                 </IconButton>
             </Tooltip>

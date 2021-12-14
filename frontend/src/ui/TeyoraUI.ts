@@ -4,7 +4,7 @@ import {getTheme} from "./Themes";
 import Teyora from "../App";
 import {SnackbarHandler} from "./components/SnackbarHandler";
 import {OptionsObject} from "notistack";
-import { MessageBoxProps } from "./dialogs/MessageBox";
+import MessageBox, { MessageBoxProps } from "./dialogs/MessageBox";
 
 /**
  * The Teyora UI controller. Just a container class for a lot of UI features.
@@ -18,9 +18,29 @@ export default class TeyoraUI {
             .showSnackbar(text, options);
     }
 
+    static messageBoxQueue : MessageBoxProps[] = [];
+
     /* A static function which opens a new MessageBox with the given properties */
     static openMessageBox(props: MessageBoxProps) : void {
-        Teyora.
+        // Add message box to the queue
+        TeyoraUI.messageBoxQueue.push(props);
+        // If there is only one message box in the queue, show it
+        if (TeyoraUI.messageBoxQueue.length === 1)
+            TeyoraUI.showMessageBox();
+        
+    }
+
+    // Shows the next message box in the queue
+    static showMessageBox() : void {
+        // If there is no message box in the queue, do nothing
+        if (TeyoraUI.messageBoxQueue.length === 0)
+            return;
+        // Get the first message box in the queue
+        const props = TeyoraUI.messageBoxQueue[0];
+        // Remove the message box from the queue
+        TeyoraUI.messageBoxQueue.shift();
+        // Show the message box
+        // todo
     }
 
     /**

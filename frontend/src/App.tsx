@@ -14,6 +14,7 @@ import SnackbarHandler from "./ui/components/SnackbarHandler";
 import TeyoraUI from "./ui/TeyoraUI";
 import { i as dbUser } from "../../backend/src/db/dbcollections/user";
 import UIAccountSuspendedWindow from "./ui/auth/UIAccountSuspendedWindow";
+import MessageBox, { defaultMessageBox } from "./ui/dialogs/MessageBox";
 
 // Interfaces
 
@@ -60,6 +61,9 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     static authManager : AuthorizationManager;
 
+    public MessageBox: MessageBox;
+
+
     private dead : boolean;
 
     static setTeyoraGlobal(TY : Teyora) : void {
@@ -77,7 +81,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
         // There can only be one Teyora.
         if (Teyora.TY != null && !Teyora.TY.dead) {
-            console.error("Two Teyoras?!?! That's not allowed!");
+            console.error("Two Teyora instances cannot exist at the same time!");
             this.dead = true;
         } else if (Teyora.TY != null) {
             console.error("Old but dead Teyora instance detected. That instance will be replaced.");
@@ -122,6 +126,13 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
             
     }
 
+    public testsuspend() : JSX.Element {
+        return <UIAccountSuspendedWindow message={`
+        Current user ${this.props.currentUser.username} (${this.props.currentUser.userID}) is suspended.
+        A reason may be found in the admin log.
+        `} />;
+    }
+
     // Application components.
 
     /**
@@ -140,6 +151,14 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
         // Inject the MUI theme into DOM.
         TeyoraUI.injectTheme();
+
+        // Set messagebox to new messagebox.
+        this.MessageBox = defaultMessageBox();
+
+        // Open the MessageBox after 10 seconds
+        setTimeout(() => {
+            this.MessageBox.setOpen();
+        }, 10000);
 
         // Show Teyora!
         return <ThemeProvider theme={getTheme(this.state.theme)}>
@@ -164,8 +183,6 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     // Get the current user
     const CurrentUser = await loaderAuthManager.getUser();
-
-    if (CurrentUser && CurrentUser.userID == "SuperOverlord") alert("You're the super overlord! Please use permissions carefully.");
 
     // Check for settings here.
     await SettingsManager.loadSettings();
