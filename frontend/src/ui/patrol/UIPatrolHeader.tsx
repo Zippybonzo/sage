@@ -59,7 +59,8 @@ export class UIPatrolHeader extends React.Component<{hotdog? : boolean}> {
                                     </IconButton> : undefined
                             }
                             <IconButton color="inherit">
-                                <Avatar>{Teyora.TY.CurrentUser.username.split(":")[1].substring(0,2)}</Avatar>
+                                {/* Todo: Replace with actual profile icon */}
+                                <Avatar alt={Teyora.TY.CurrentUser.username} src="/images/profilePictures/ACoolTower.jpg"></Avatar>
                             </IconButton>
                         </div>
                     </Toolbar>
