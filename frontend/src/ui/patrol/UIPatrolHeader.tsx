@@ -59,7 +59,7 @@ export class UIPatrolHeader extends React.Component<{hotdog? : boolean}> {
                                     </IconButton> : undefined
                             }
                             <IconButton color="inherit">
-                                <Avatar>TY</Avatar>
+                                <Avatar>{Teyora.TY.CurrentUser.username.split(":")[1].substring(0,2)}</Avatar>
                             </IconButton>
                         </div>
                     </Toolbar>
@@ -104,7 +104,11 @@ export class UIPatrolHeaderTools extends React.Component<{className? : string}> 
             </Tooltip>
             <Tooltip
                 title={"Log out temp"}>
-                <IconButton color="inherit" onClick={()=>window.location.replace("/api/logout")}>
+                <IconButton color="inherit" onClick={async ()=>{
+                    // Show an alert box asking if the user is sure they want to log out
+                    const result = await TeyoraUI.showAlertBox("Are you sure you want to log out?", `Log out of ${Teyora.TY.CurrentUser.username}`, ["Yes", "No"]);
+                    if (result == "Yes") window.location.replace("/api/logout");
+                }}>
                     <SupervisedUserCircle />
                 </IconButton>
             </Tooltip>

@@ -5,6 +5,7 @@ import {Typography, Chip} from "@material-ui/core";
 import Avatar from "@material-ui/core/Avatar";
 import { TeyoraEditInfo } from "../../../../common/src/objects/TeyoraEditInfo";
 import {UIPatrolRCEntryBytes} from "./UIPatrolRecentChanges";
+import TeyoraUI from "../TeyoraUI";
 
 /**
  * The review and reversion panel for the {@link UIPatrolBody}.
@@ -89,7 +90,7 @@ export class UIPatrolReviewRevisionInfo extends React.Component {
                                 label={activeEntry.user.user_text}
                                 onClick={() => {
                                     // Show the editor card.
-                                    alert("Epic editor card moment");
+                                    TeyoraUI.showAlertBox("Epic editor card moment");
                                 }} />
                         </div>
 

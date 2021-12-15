@@ -18,25 +18,18 @@ export default class TeyoraUI {
             .showSnackbar(text, options);
     }
 
-    // Show a very basic alert box with a message and an OK button
-    static showAlertBox(message : string, title?: string, buttonText?: string) : Promise<void> {
-        return new Promise((resolve) => {
+    // Show a very basic alert box with a message and specifed buttons (just OK if not specified)
+    static showAlertBox(message : string, title?: string, buttonText?: string[]) : Promise<string> {
+        return new Promise(resolve => {
             const props : MessageBoxProps = {
                 title: title || "Alert",
                 message: message,
                 
-                buttons: [
-                    {
-                        label: buttonText || "OK",
-                        onClick: close => {
-                            close();
-                        }
-                    }
-                ],
+                buttons: (buttonText || ["OK"]).map(label => ({ label, onClick: () => resolve(label) })),
 
                 open: true,
                 onClose: () => {
-                    resolve();
+                    // Do nothing
                 }
             };
             Teyora.TY.MsgBoxQueue.enqueueMessageBox(props);

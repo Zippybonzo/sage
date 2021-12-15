@@ -64,6 +64,8 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     public MsgBoxQueue: MessageBoxQueue;
 
+    public CurrentUser: dbUser;
+
 
     private dead : boolean;
 
@@ -78,7 +80,8 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     constructor(props : ITYProps, context : unknown) {
         super(props, context);
 
-        
+        // Set currentuser on props
+        this.CurrentUser = props.currentUser;
 
         // There can only be one Teyora.
         if (Teyora.TY != null && !Teyora.TY.dead) {
@@ -108,14 +111,14 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     public determineFirstWindow() : JSX.Element {
         // If not authorized, show the login window.
         // DON'T USE CURRENTUSER EXCEPT FOR THIS CHECK!
-        if (this.props.currentUser == null) {
+        if (this.CurrentUser == null) {
             return <UILoginWindow />;
         }
 
-        // Check if this user is suspended.
-        // if (this.props.currentUser.isSuspended) {
+        // Check if this user is suspended - need to uncomment this when we have a suspension system.
+        // if (this.CurrentUser.isSuspended) {
         //     return <UIAccountSuspendedWindow message={`
-        //     Current user ${this.props.currentUser.username} (${this.props.currentUser.userID}) is suspended.
+        //     Current user ${this.CurrentUser.username} (${this.CurrentUser.userID}) is suspended.
         //     A reason may be found in the admin log.
         //     `}/>;
         // }
@@ -129,7 +132,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     public testsuspend() : JSX.Element {
         return <UIAccountSuspendedWindow message={`
-        Current user ${this.props.currentUser.username} (${this.props.currentUser.userID}) is suspended.
+        Current user ${this.CurrentUser.username} (${this.CurrentUser.userID}) is suspended.
         A reason may be found in the admin log.
         `} />;
     }
