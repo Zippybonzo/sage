@@ -25,7 +25,7 @@ export default class TeyoraUI {
                 title: title || "Alert",
                 message: message,
                 
-                buttons: (buttonText || ["OK"]).map(label => ({ label, onClick: () => resolve(label) })),
+                buttons: (buttonText || ["OK"]).map(label => ({ label, onClick: () => {close();resolve(label);} })),
 
                 open: true,
                 onClose: () => {
