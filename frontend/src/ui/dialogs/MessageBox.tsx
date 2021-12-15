@@ -6,11 +6,18 @@ import DialogContent from "@material-ui/core/DialogContent";
 import DialogContentText from "@material-ui/core/DialogContentText";
 import Button from "@material-ui/core/Button";
 import { DialogActions } from "@material-ui/core";
+import MessageBoxQueue from "./MessageBoxQueue";
+import { TY_FRONTEND_DIALOG_DELAY } from "../../../../common/src/Constants";
 
 export interface MessageBoxButton {
     label: string;
     // eslint-disable-next-line no-unused-vars
     onClick: (close: ()=>void) => void;
+}
+
+// Used for this component only
+export interface MessageBoxQueueProps {
+    queue: MessageBoxQueue;
 }
 
 export interface MessageBoxProps {
@@ -25,22 +32,23 @@ export interface MessageBoxProps {
 /**
  * A generic message box dialog.
  **/
-export default class MessageBox extends React.Component<MessageBoxProps> {
+export default class MessageBox extends React.Component<MessageBoxQueueProps> {
 
-    state = {
-        open: this.props.open,
-        buttons: this.props.buttons,
-        onClose: this.props.onClose,
-        title: this.props.title,
-        message: this.props.message,
+    state:MessageBoxProps = {
+        open: false,
+        buttons: [],
+        onClose: () => {console.log("Default onClose");},
+        title: "Teyora",
+        message: "This is the default message. If you see it, let us know.",
     };
 
-    constructor(props: MessageBoxProps) {
+    constructor(props: MessageBoxQueueProps) {
         super(props);
     }
 
     // lets the dialog be reused
     public setNewProps(props : MessageBoxProps) : void {
+        if (props == null) return; // This will cause an error if the props are null.
         this.setState({
             open: props.open,
             buttons: props.buttons,
@@ -66,8 +74,20 @@ export default class MessageBox extends React.Component<MessageBoxProps> {
      * Renders the window.
      **/
     render() : JSX.Element {
+        // Handles when a new dialog is added to the queue.
+        this.props.queue.queueUpdate = ()=>{
+            // If a dialog is already open, we don't want to open a new one just yet.
+            if (this.state.open) return;
+
+            // Now set the props to next messagebox in the queue.
+            this.setNewProps(this.props.queue.getNextMessageBox());    
+        };
+
         return <Dialog
-            open={this.state.open}>
+            open={this.state.open}
+            fullWidth={true}
+            maxWidth="sm"
+        >
             <DialogTitle>{this.state.title}</DialogTitle>
             <DialogContent>
                 <DialogContentText>
@@ -81,6 +101,14 @@ export default class MessageBox extends React.Component<MessageBoxProps> {
                         onClick={()=>button.onClick(()=>{
                             // Set state to closed when closed() called
                             this.setState({open: false});
+
+                            // Open the next dialog after the specificed delay.
+                            setTimeout(()=>{
+                                this.props.queue.queueUpdate();
+                            }, TY_FRONTEND_DIALOG_DELAY);
+
+                            // Call onClose()
+                            this.state.onClose();
                         })}>
                         {button.label}
                     </Button>;
@@ -89,17 +117,4 @@ export default class MessageBox extends React.Component<MessageBoxProps> {
         </Dialog>;
     }
 
-}
-
-// Create a messagebox for default
-export function defaultMessageBox() : MessageBox {
-    return new MessageBox({
-        title: "Teyora",
-        message: "This is a Teyora messagebox.",
-        open: false,
-        buttons: [],
-        onClose: () => {
-            console.log("Messagebox closed.");
-        },
-    });
 }

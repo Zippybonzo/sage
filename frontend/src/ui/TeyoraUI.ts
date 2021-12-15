@@ -18,29 +18,29 @@ export default class TeyoraUI {
             .showSnackbar(text, options);
     }
 
-    static messageBoxQueue : MessageBoxProps[] = [];
+    // Show a very basic alert box with a message and an OK button
+    static showAlertBox(message : string, title?: string, buttonText?: string) : Promise<void> {
+        return new Promise((resolve) => {
+            const props : MessageBoxProps = {
+                title: title || "Alert",
+                message: message,
+                
+                buttons: [
+                    {
+                        label: buttonText || "OK",
+                        onClick: close => {
+                            close();
+                        }
+                    }
+                ],
 
-    /* A static function which opens a new MessageBox with the given properties */
-    static openMessageBox(props: MessageBoxProps) : void {
-        // Add message box to the queue
-        TeyoraUI.messageBoxQueue.push(props);
-        // If there is only one message box in the queue, show it
-        if (TeyoraUI.messageBoxQueue.length === 1)
-            TeyoraUI.showMessageBox();
-        
-    }
-
-    // Shows the next message box in the queue
-    static showMessageBox() : void {
-        // If there is no message box in the queue, do nothing
-        if (TeyoraUI.messageBoxQueue.length === 0)
-            return;
-        // Get the first message box in the queue
-        const props = TeyoraUI.messageBoxQueue[0];
-        // Remove the message box from the queue
-        TeyoraUI.messageBoxQueue.shift();
-        // Show the message box
-        // todo
+                open: true,
+                onClose: () => {
+                    resolve();
+                }
+            };
+            Teyora.TY.MsgBoxQueue.enqueueMessageBox(props);
+        });
     }
 
     /**

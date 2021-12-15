@@ -15,6 +15,7 @@ import Typography from "@material-ui/core/Typography";
 import {UIPatrolContext} from "./Contexts";
 import Info from "@material-ui/icons/Info";
 import Teyora from "../../App";
+import TeyoraUI from "../TeyoraUI";
 
 
 /**
@@ -90,8 +91,8 @@ export class UIPatrolHeaderTools extends React.Component<{className? : string}> 
                 </IconButton>
             </Tooltip>
             <Tooltip
-                title={"Inspector"}>
-                <IconButton color="inherit">
+                title={"Test Messagebox"}>
+                <IconButton color="inherit" onClick={()=>TeyoraUI.showAlertBox("Hello")}>
                     <FindInPage />
                 </IconButton>
             </Tooltip>

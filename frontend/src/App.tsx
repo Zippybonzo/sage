@@ -14,7 +14,8 @@ import SnackbarHandler from "./ui/components/SnackbarHandler";
 import TeyoraUI from "./ui/TeyoraUI";
 import { i as dbUser } from "../../backend/src/db/dbcollections/user";
 import UIAccountSuspendedWindow from "./ui/auth/UIAccountSuspendedWindow";
-import MessageBox, { defaultMessageBox } from "./ui/dialogs/MessageBox";
+import MessageBox from "./ui/dialogs/MessageBox";
+import MessageBoxQueue from "./ui/dialogs/MessageBoxQueue";
 
 // Interfaces
 
@@ -61,7 +62,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     static authManager : AuthorizationManager;
 
-    public MessageBox: MessageBox;
+    public MsgBoxQueue: MessageBoxQueue;
 
 
     private dead : boolean;
@@ -152,19 +153,15 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         // Inject the MUI theme into DOM.
         TeyoraUI.injectTheme();
 
-        // Set messagebox to new messagebox.
-        this.MessageBox = defaultMessageBox();
-
-        // Open the MessageBox after 10 seconds
-        setTimeout(() => {
-            this.MessageBox.setOpen();
-        }, 10000);
+        // Create a new messagebox queue
+        this.MsgBoxQueue = new MessageBoxQueue();
 
         // Show Teyora!
         return <ThemeProvider theme={getTheme(this.state.theme)}>
             <SnackbarProvider maxSnack={3}>
                 <SnackbarHandler/>
                 {this.state.activeWindow}
+                <MessageBox queue={this.MsgBoxQueue} />
             </SnackbarProvider>
         </ThemeProvider>;
     }

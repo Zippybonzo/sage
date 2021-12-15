@@ -26,6 +26,9 @@ export const TY_BACKEND_IDENTIFIER = `${TY_BACKEND_VERSION}${
 // This serves no useful purpose outside of being aesthetically pleasing. If loading takes longer, lower this time.
 export const TY_FRONTEND_SPLASH_DELAY = 1000;
 
+// How long to wait between each dialog in a queue
+export const TY_FRONTEND_DIALOG_DELAY = 300;
+
 // The wiki we are currently on. DO NOT KEEP! This must be changed later on!
 export const TY_FRONTEND_WIKI = "enwiki";
 
