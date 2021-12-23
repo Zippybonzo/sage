@@ -49,13 +49,6 @@ Teyora's build scripts are written in JavaScript for maximum cross-platform comp
    multi-user system in future.
 
 3. Restart your mongoDB server, using the same command
-   
-4. With the mongoDB running, run:
-   ```shell script
-   # From "teyora/"
-   node scripts/mongoSetup.js
-   ```
-5. Follow the prompts to enter your authenication details and create an owner account and set up the database
 
 ## Fill in constants
 Ensure you fill in all constants in teyora/common, this will make sure that the build scripts work correctly

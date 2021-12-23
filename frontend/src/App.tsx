@@ -16,6 +16,7 @@ import { i as dbUser } from "../../backend/src/db/dbcollections/user";
 import UIAccountSuspendedWindow from "./ui/auth/UIAccountSuspendedWindow";
 import MessageBox from "./ui/dialogs/MessageBox";
 import MessageBoxQueue from "./ui/dialogs/MessageBoxQueue";
+import i18n, { initLangs } from "./i18n"; // Internationalisation
 
 // Interfaces
 
@@ -49,6 +50,9 @@ export interface ITYWindowProps {
 
     className? : string;
     message? : string;
+    // eslint-disable-next-line no-unused-vars
+    t? : (key : string) => string;
+    i18n?: typeof i18n
 
 }
 
@@ -186,6 +190,9 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     // Check for settings here.
     await SettingsManager.loadSettings();
+
+    // Wait for the current language to load
+    await initLangs();
 
     // Render Teyora wrapped in an error handler
     ReactDOM.render(

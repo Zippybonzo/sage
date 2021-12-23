@@ -10,16 +10,20 @@ import Button from "@material-ui/core/Button";
 import "../style/login.css";
 import FullPageImage from "../components/FullPageImage";
 
+// Internationalisation
+import { withTranslation } from "react-i18next";
+
 /**
  * The UILoginWindow is a Teyora window with a login button that leads to an OAuth verification page,
  * which is used to request access from a Wikipedia user to use their account for Teyora's tools.
  **/
-export default class UILoginWindow extends React.Component<ITYWindowProps> {
+class UILoginWindow extends React.Component<ITYWindowProps> {
 
     /**
      * Renders the window.
      **/
     render() : JSX.Element {
+        const { t } = this.props; // These are filled in by the withTranslation() decorator.
         return (<div>
             <FullPageImage image="/images/backdrops/BigOldDam.jpg" />
             <Dialog
@@ -31,10 +35,9 @@ export default class UILoginWindow extends React.Component<ITYWindowProps> {
                     <TYWordmark />
                 </DialogTitle>
                 <DialogContent className={"TY-login-content"}>
-                    <DialogContentText>Welcome to Teyora!</DialogContentText>
-                    <DialogContentText>To continue, please log in with your Wikipedia account.
-                        This text also needs internationalisation.
-                        By continuing, you agree to our Terms of Service and Privacy Policy.
+                    <DialogContentText>{t("login:welcome")}</DialogContentText>
+                    <DialogContentText>
+                        {t("login:content")}
                     </DialogContentText>
 
                     {/* Log in button redirects to WMF thing, this will generate and store us a JWT */}
@@ -42,11 +45,12 @@ export default class UILoginWindow extends React.Component<ITYWindowProps> {
                         variant={"contained"}
                         onClick={()=>{window.location.href="/api/oauth/wmf/redirect";}}
                     >
-                        Log in with Wikimedia
+                        {t("login:serviceProviders.wikimedia")}
                     </Button>
                 </DialogContent>
             </Dialog>
         </div>);
     }
-
 }
+
+export default withTranslation()(UILoginWindow);

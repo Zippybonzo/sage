@@ -1,0 +1,21 @@
+{
+    "teyora": "Teyora",
+    "ok": "OK",
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No",
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "close": "Close",
+    "search": "Search",
+    "search_placeholder": "Search...",
+    "search_no_results": "No results found",
+    "search_no_results_in_section": "No results found in this section",
+    "search_more": "More results",
+    "search_less": "Less results",
+    "search_filters": "Filters",
+    "search_filters_title": "Search filters",
+    "search_filters_reset": "Reset"
+}

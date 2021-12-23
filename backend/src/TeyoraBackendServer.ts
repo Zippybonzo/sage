@@ -165,6 +165,7 @@ export default class TeyoraBackendServer {
 
         // Log into the database
         this.log.info("Connecting to database...");
+        this.log.info("If this takes too long, press CTRL-C to stop the server, then check your database is online and confirgured correctly and try again.");
         this.db = new TeyoraDB();
         await this.db.connect();
 
