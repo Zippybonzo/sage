@@ -1,0 +1,9 @@
+{
+    "loginDialog" : {
+        "welcome" : "Yarr, welcome aboard $t(ui:teyora)!",
+        "content": "For you to pass, you must pass the test... log in with your Wikipedia account, or face death! Only the brave agree to our Terms of Service and Privacy Policy by crossing me, yarrr.",
+        "serviceProviders" : {
+            "wikimedia" : "I FACE THE CHALLENGE! LOG ME IN!"
+        }
+    }
+}

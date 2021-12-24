@@ -26,6 +26,7 @@
         "print": "Print",
         "export": "Export",
         "import": "Import",
-        "reload": "Reload"
+        "reload": "Reload",
+        "refresh": "Refresh"
     }
 }

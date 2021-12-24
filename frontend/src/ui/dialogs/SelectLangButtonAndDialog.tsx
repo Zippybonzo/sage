@@ -7,8 +7,9 @@ import TranslateIcon from "@material-ui/icons/Translate";
 import FavIcon from "@material-ui/icons/Favorite";
 import { useTranslation, withTranslation } from "react-i18next";
 import { languageList } from "../../i18n";
-import { Avatar, DialogContentText, List, ListItem, ListItemAvatar, ListItemText } from "@material-ui/core";
+import { Avatar, List, ListItem, ListItemAvatar, ListItemText } from "@material-ui/core";
 import TeyoraUI from "../TeyoraUI";
+import { LocalisedButtons } from "../LocalisedButtons";
 
 /**
  * The SelectLangButtonAndDialog is an important component that is used to switch languages.
@@ -16,20 +17,23 @@ import TeyoraUI from "../TeyoraUI";
  **/
 
 function LanguageSelectDialog(): JSX.Element {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [open, setOpen] = React.useState(true);
+    const lB = LocalisedButtons();
     
     const handleListItemClick = async (name: string, code: string) => {
         if (t("name") === name) return; // Don't change language if it's already the current one.
         
         // Confirm dialog example: Change lang a to lang b? (yes/no)
-        const changingLanguage = await TeyoraUI.showAlertBox(t("selectorConfirm.title", {name}), t("selectorConfirm.message"), [
-            t("ui:cancel"),
-            t("ui:ok")
+        const isChangingLang = await TeyoraUI.showAlertBox(t("selectorConfirm.title", {name}), t("selectorConfirm.message"), [
+            lB.CANCEL,
+            lB.OK
         ]);
 
-        alert(changingLanguage);
-        alert(code);
+        if (isChangingLang == lB.OK) {
+            await i18n.changeLanguage(code);
+            // window.location.reload();
+        }
     };
   
     return (
@@ -64,11 +68,12 @@ function LanguageSelectDialog(): JSX.Element {
 class SelectLangButttonAndDialog extends React.Component<ITYWindowProps> {
 
     /**
-     * Renders the window.
+     * Renders the button that opens the window.
      **/
     render() : JSX.Element {
         const { t } = this.props; // These are filled in by the withTranslation() decorator.
         
+        // Translate icon then language name.
         return (<div>
             <Button startIcon={<TranslateIcon />}>
                 {t("name")}

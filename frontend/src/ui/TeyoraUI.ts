@@ -5,25 +5,7 @@ import Teyora from "../App";
 import {SnackbarHandler} from "./components/SnackbarHandler";
 import {OptionsObject} from "notistack";
 import { MessageBoxProps } from "./dialogs/MessageBox";
-
-// Localised button text.
-export enum Buttons{
-    OK = "OK",
-    CANCEL = "Cancel",
-    YES = "Yes",
-    NO = "No",
-    CLOSE = "Close",
-    SAVE = "Save",
-    DELETE = "Delete",
-    CONTINUE = "Continue",
-    BACK = "Back",
-    NEXT = "Next",
-    FINISH = "Finish",
-    REFRESH = "Refresh",
-    RESET = "Reset",
-    ADD = "Add",
-    EDIT = "Edit",
-};
+import { LocalisedButtons } from "./LocalisedButtons";
 
 /**
  * The Teyora UI controller. Just a container class for a lot of UI features.
@@ -39,13 +21,12 @@ export default class TeyoraUI {
 
     // Show a very basic alert box with a message and specifed buttons (just OK if not specified)
     static showAlertBox(message : string, title?: string, buttonText?: string[]) : Promise<string> {
+        const localButtons = LocalisedButtons();
         return new Promise(resolve => {
             const props : MessageBoxProps = {
                 title: title || "Alert",
                 message: message,
-                
-                // Ok here needs i18n
-                buttons: (buttonText || ["OK"]).map(label => ({ label, onClick: close => {close();resolve(label);} })),
+                buttons: (buttonText || [localButtons.OK]).map(label => ({ label, onClick: close => {close();resolve(label);} })),
 
                 open: true,
                 onClose: () => {
