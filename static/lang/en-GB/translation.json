@@ -1,0 +1,10 @@
+{
+    "name": "English (United Kingdom)",
+    "selector": "Select a language",
+    "selectorHelpNote": "Help add translations",
+    "selectorHelpLink": "https://meta.wikimedia.org/wiki/Teyora",
+    "selectorConfirm": {
+        "title": "Change language from $t(name) to {{name}}?",
+        "message": "Changing your language will reload the page, causing you to lose unsaved work. Do you want to continue?"
+    }
+}

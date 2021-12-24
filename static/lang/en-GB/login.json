@@ -1,7 +1,9 @@
 {
-    "welcome" : "Welcome to $t(ui:teyora)!",
-    "content": "To continue, please log in with your Wikipedia account. This text also needs internationalisation. By continuing, you agree to our Terms of Service and Privacy Policy.",
-    "serviceProviders" : {
-        "wikimedia" : "Login with Wikimedia account"
+    "loginDialog" : {
+        "welcome" : "Welcome to $t(ui:teyora)!",
+        "content": "To continue, please log in with your Wikipedia account. By continuing, you agree to our Terms of Service and Privacy Policy.",
+        "serviceProviders" : {
+            "wikimedia" : "Login with Wikimedia account"
+        }
     }
 }

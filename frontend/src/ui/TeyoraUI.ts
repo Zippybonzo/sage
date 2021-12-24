@@ -4,7 +4,26 @@ import {getTheme} from "./Themes";
 import Teyora from "../App";
 import {SnackbarHandler} from "./components/SnackbarHandler";
 import {OptionsObject} from "notistack";
-import MessageBox, { MessageBoxProps } from "./dialogs/MessageBox";
+import { MessageBoxProps } from "./dialogs/MessageBox";
+
+// Localised button text.
+export enum Buttons{
+    OK = "OK",
+    CANCEL = "Cancel",
+    YES = "Yes",
+    NO = "No",
+    CLOSE = "Close",
+    SAVE = "Save",
+    DELETE = "Delete",
+    CONTINUE = "Continue",
+    BACK = "Back",
+    NEXT = "Next",
+    FINISH = "Finish",
+    REFRESH = "Refresh",
+    RESET = "Reset",
+    ADD = "Add",
+    EDIT = "Edit",
+};
 
 /**
  * The Teyora UI controller. Just a container class for a lot of UI features.
@@ -25,6 +44,7 @@ export default class TeyoraUI {
                 title: title || "Alert",
                 message: message,
                 
+                // Ok here needs i18n
                 buttons: (buttonText || ["OK"]).map(label => ({ label, onClick: close => {close();resolve(label);} })),
 
                 open: true,

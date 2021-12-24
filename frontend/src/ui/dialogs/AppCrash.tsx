@@ -8,6 +8,7 @@ import {ITYWindowProps} from "../../App";
 import Button from "@material-ui/core/Button";
 import { DialogActions } from "@material-ui/core";
 import FullPageImage from "../components/FullPageImage";
+import { TY_DEBUG } from "../../../../common/src/Constants";
 
 /**
  * The AppCrash will show if the app has an unexpected error and can't continue.
@@ -22,7 +23,7 @@ export default class AppCrash extends React.Component<ITYWindowProps> {
             <div>
                 <FullPageImage image="/images/backdrops/ColdTower.jpg" />
                 <Dialog open={true}>
-                    <DialogTitle>Whoops</DialogTitle>
+                    <DialogTitle>{(TY_DEBUG === "development") ? "Development Mode: React Element Crash" : "Whoops"}</DialogTitle>
                     <DialogContent>
                         <DialogContentText>
                             Unfortunately, Teyora has crashed. Your work may have been lost if no autosave was made. Here&apos;s what went wrong:

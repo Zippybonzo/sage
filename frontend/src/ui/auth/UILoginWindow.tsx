@@ -6,12 +6,11 @@ import DialogContentText from "@material-ui/core/DialogContentText";
 import {TYWordmark} from "../components/TYLogo";
 import {ITYWindowProps} from "../../App";
 import Button from "@material-ui/core/Button";
-
 import "../style/login.css";
 import FullPageImage from "../components/FullPageImage";
-
-// Internationalisation
 import { withTranslation } from "react-i18next";
+import { Box } from "@material-ui/core";
+import SelectLangButtonAndDialog from "../dialogs/SelectLangButtonAndDialog";
 
 /**
  * The UILoginWindow is a Teyora window with a login button that leads to an OAuth verification page,
@@ -35,9 +34,9 @@ class UILoginWindow extends React.Component<ITYWindowProps> {
                     <TYWordmark />
                 </DialogTitle>
                 <DialogContent className={"TY-login-content"}>
-                    <DialogContentText>{t("login:welcome")}</DialogContentText>
+                    <DialogContentText>{t("login:loginDialog.welcome")}</DialogContentText>
                     <DialogContentText>
-                        {t("login:content")}
+                        {t("login:loginDialog.content")}
                     </DialogContentText>
 
                     {/* Log in button redirects to WMF thing, this will generate and store us a JWT */}
@@ -45,8 +44,14 @@ class UILoginWindow extends React.Component<ITYWindowProps> {
                         variant={"contained"}
                         onClick={()=>{window.location.href="/api/oauth/wmf/redirect";}}
                     >
-                        {t("login:serviceProviders.wikimedia")}
+                        {t("login:loginDialog.serviceProviders.wikimedia")}
                     </Button>
+
+                    {/* Button with icon to switch languages - translations.json is the root and contains metadata about languages */}
+                    <Box sx={{mt: 2}}>
+                        <SelectLangButtonAndDialog />
+                    </Box>
+
                 </DialogContent>
             </Dialog>
         </div>);

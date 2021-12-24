@@ -10,6 +10,23 @@ const namespaces = [
     "login"
 ];
 
+// List of locales/languages available, in order.
+// Don't forget to make sure this matches with translation.json
+export const languageList = [
+    {
+        code: "en-GB",
+        name: "English (United Kingdom)"
+    },
+    {
+        code: "en-US",
+        name: "English (United States)"
+    },
+    {
+        code: "en-PR",
+        name: "English (Pirate)"
+    },
+];
+
 export async function initLangs() {
     await i18n
         .use(LanguageDetector)
