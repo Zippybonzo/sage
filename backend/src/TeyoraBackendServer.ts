@@ -155,7 +155,7 @@ export default class TeyoraBackendServer {
      */
     async startup() : Promise<void> {
         this.startTime = Date.now();
-        this.log.info(`[!] Teyora Backend Server started on ${moment().format()}.`);
+        this.log.info(`[!] Teyora Backend Server started at ${moment().format()}.`);
         this.log.info(`Teyora Backend v${TY_BACKEND_IDENTIFIER}`);
 
         let environmentOK;

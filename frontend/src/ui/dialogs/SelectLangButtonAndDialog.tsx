@@ -15,29 +15,25 @@ import { LocalisedButtons } from "../LocalisedButtons";
  * The SelectLangButtonAndDialog is an important component that is used to switch languages.
  * You should use it sparingly to prevent confusion and duplication.
  **/
+interface LangSelectProps {
+    open: boolean;
+    onClose: () => void;
+  }
 
-function LanguageSelectDialog(): JSX.Element {
+function LanguageSelectDialog(props: LangSelectProps): JSX.Element {
     const { t, i18n } = useTranslation();
-    const [open, setOpen] = React.useState(true);
+    const { open, onClose } = props;
     const lB = LocalisedButtons();
     
     const handleListItemClick = async (name: string, code: string) => {
         if (t("name") === name) return; // Don't change language if it's already the current one.
         
-        // Confirm dialog example: Change lang a to lang b? (yes/no)
-        const isChangingLang = await TeyoraUI.showAlertBox(t("selectorConfirm.title", {name}), t("selectorConfirm.message"), [
-            lB.CANCEL,
-            lB.OK
-        ]);
-
-        if (isChangingLang == lB.OK) {
-            await i18n.changeLanguage(code);
-            // window.location.reload();
-        }
+        // No need to confirm, just go ahead and change the language.
+        await i18n.changeLanguage(code);
     };
   
     return (
-        <Dialog onClose={()=>setOpen(false)} open={open}>
+        <Dialog onClose={onClose} open={open}>
             <DialogTitle>{t("selector")}</DialogTitle>
             <List>
                 {languageList.map((lang) => (
@@ -67,6 +63,11 @@ function LanguageSelectDialog(): JSX.Element {
 
 class SelectLangButttonAndDialog extends React.Component<ITYWindowProps> {
 
+    state: LangSelectProps = {
+        open: false,
+        onClose: () => this.setState({open: false}),
+    };
+
     /**
      * Renders the button that opens the window.
      **/
@@ -75,10 +76,10 @@ class SelectLangButttonAndDialog extends React.Component<ITYWindowProps> {
         
         // Translate icon then language name.
         return (<div>
-            <Button startIcon={<TranslateIcon />}>
+            <Button startIcon={<TranslateIcon />} onClick={()=>this.setState({open: true})}>
                 {t("name")}
             </Button>
-            <LanguageSelectDialog />
+            <LanguageSelectDialog open={this.state.open} onClose={this.state.onClose} />
         </div>);
     }
 }

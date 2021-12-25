@@ -2,9 +2,5 @@
     "name": "English (Pirate)",
     "selector": "Yarrr, select a language ye landlubber!",
     "selectorHelpNote": "Yarr, give us yer language!",
-    "selectorHelpLink": "https://meta.wikimedia.org/wiki/Teyora",
-    "selectorConfirm": {
-        "title": "Had enough of me dialect, landlubber? Ye want to change from $t(name) to {{name}}?",
-        "message": "Beware! If ye change languages, ye'll be lost forever! Ye be on yer own to find yer way back!"
-    }
+    "selectorHelpLink": "https://meta.wikimedia.org/wiki/Teyora"
 }

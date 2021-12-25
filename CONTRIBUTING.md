@@ -1,8 +1,6 @@
 # Contributing to Teyora
 
-Teyora uses MongoDB - this doc will be updated shortly
-
-We've made the general setup process easy. The only catch is that everything runs with Node, since it's a hassle to have to work with 
+We've made the general setup process easy, given you're familiar with the tools and technologies we use.
 
 ## Preparing the Environment
 1. Ensure that you have the latest version and `npm` installed.
