@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 /**
  * Interface that holds the format that Teyora uses for edits and related enumerations.
  **/
@@ -14,7 +15,7 @@ export enum TeyoraEditType {
     Unhide = "unhide",
     Block = "block",
     Unblock = "unblock",
-};
+}
 
 export interface TeyoraEditInfo {
     wiki: string; // The wiki the edit was made on
@@ -23,24 +24,24 @@ export interface TeyoraEditInfo {
     revID: number; // The revision ID of the edit
     previousRevID: number; // The revision ID of the previous edit
     teyoraRevID: string; // The associated Teyora revision ID (i.e. enwiki_12345)
-    user: User;   // The user who made the edit
+    user: MediaWikiUser;   // The user who made the edit
     editSummary: string; // The edit summary
     editSummaryFormatted: string; // The edit summary, formatted
     timestamp: string; // The timestamp of the edit
     byteDifference: number; // The difference in bytes between the edit and the previous revision
-    oresInfo: object; // The ORES info
+    oresInfo: Record<string, any>; // The ORES info - need an actual interface for this
     minor: boolean; // Whether the edit was minor
     live: boolean; // Whether this came from a live (true) or static (false) feed
-    other: object; // Other info for different types of edits
-};
+    other: Record<string, any>; // Other info for different types of edits - an interface for this would be nice
+}
 
 // This user code is courtesy of Chlod's wikimedia-streams package:
 // https://github.com/ChlodAlejandro/wikimedia-streams/blob/master/src/streams/common/User.ts
 // License:
 // https://github.com/ChlodAlejandro/wikimedia-streams/blob/master/LICENSE
 
-export interface User {
-
+export interface MediaWikiUser {
+    // THIS IS A MEDIAWIKI USER, NOT A TEYORA USER
     /**
      * The user id that performed this change. This is optional, and will
      * not be present for anonymous users.
@@ -72,4 +73,4 @@ export interface User {
      */
     user_edit_count?: string;
 
-};
+}
