@@ -35,10 +35,12 @@ export interface TeyoraEditInfo {
     other: Record<string, any>; // Other info for different types of edits - an interface for this would be nice
 }
 
+// IMPORTANT LICENSING INFORMATION:
 // This user code is courtesy of Chlod's wikimedia-streams package:
 // https://github.com/ChlodAlejandro/wikimedia-streams/blob/master/src/streams/common/User.ts
 // License:
 // https://github.com/ChlodAlejandro/wikimedia-streams/blob/master/LICENSE
+// END IMPORTANT LICENSING INFORMATION
 
 export interface MediaWikiUser {
     // THIS IS A MEDIAWIKI USER, NOT A TEYORA USER

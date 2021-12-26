@@ -1,12 +1,12 @@
 import { Router } from "express";
-import { TY_BACKEND_JWT_SECRET, TY_BACKEND_OAUTH2_ACCESS_TOKEN } from "../../../common/src/backend/BackendSecretConstants";
-import { TY_CURRENT_BASE_URL, TY_CURRENT_DOMAIN } from "../../../common/src/backend/BackendConstants";
+import { TY_BACKEND_OAUTH2_ACCESS_TOKEN } from "../../../common/src/backend/BackendSecretConstants";
+import { TY_CURRENT_BASE_URL } from "../../../common/src/backend/BackendConstants";
 import WMFOAuthDriver from "./WMFOAuthDriver";
-import jwt from "jsonwebtoken";
 import axios from "axios";
 import TeyoraDB from "../db/TeyoraDB";
 import UserAuth from "../helpers/UserAuth";
 import JWTVerify, { CurrentRequestInfo } from "../helpers/JWTVerify";
+import { TY_BACKEND_IDENTIFIER } from "../../../common/src/Constants";
 
 // This is the main API router, it handles all API points and what they do.
 export default class APIRouter {
@@ -29,7 +29,8 @@ export default class APIRouter {
         // This is all our API routes :)
         this.router.get("/api", (req, res) => {
             res.json({
-                message: "Welcome to the API!",
+                message: "Welcome to the Teyora API!",
+                version: TY_BACKEND_IDENTIFIER
             });
         });
 

@@ -34,7 +34,7 @@ export default class TeyoraDB {
     // Connection function
     public async connect(): Promise<void> {
         // Connect to the database and establish schemas etc.
-        const adminDB = await mongoose.connect(`mongodb://${TY_BACKEND_MONGO_USERNAME}:${TY_BACKEND_MONGO_PASSWORD}@localhost:27017/admin`);
+        const adminDB = await mongoose.connect(`mongodb://${TY_BACKEND_MONGO_USERNAME}:${TY_BACKEND_MONGO_PASSWORD}@127.0.0.1:27017/admin`);
         // Change to the Teyora database
         this.db = adminDB.connection.useDb("teyora");
 
