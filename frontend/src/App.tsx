@@ -4,7 +4,7 @@ import { ErrorBoundary } from "react-error-boundary";
 import AppCrash from "./ui/dialogs/AppCrash";
 import UILoginWindow from "./ui/auth/UILoginWindow";
 import AuthorizationManager from "./auth/AuthorizationManager";
-import {ThemeProvider} from "@material-ui/core/styles";
+import {ThemeProvider, StyledEngineProvider, CssBaseline } from "@mui/material";
 import Theme, {DefaultTheme, getTheme} from "./ui/Themes";
 import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
 import { TY_FRONTEND_SPLASH_DELAY } from "../../common/src/Constants"; // constants
@@ -16,7 +16,7 @@ import { i as dbUser } from "../../backend/src/db/dbcollections/user";
 import MessageBox from "./ui/dialogs/MessageBox";
 import MessageBoxQueue from "./ui/dialogs/MessageBoxQueue";
 import i18n, { initLangs } from "./i18n"; // Internationalisation
-import FirstTimeSetup from "./ui/auth/FirstTimeSetup";
+import FirstTimeSetup from "./ui/auth/FirstTimeSetup/Main";
 
 // Interfaces
 
@@ -160,13 +160,16 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         this.MsgBoxQueue = new MessageBoxQueue();
 
         // Show Teyora!
-        return <ThemeProvider theme={getTheme(this.state.theme)}>
-            <SnackbarProvider maxSnack={3}>
-                <SnackbarHandler/>
-                {this.state.activeWindow}
-                <MessageBox queue={this.MsgBoxQueue} />
-            </SnackbarProvider>
-        </ThemeProvider>;
+        return <StyledEngineProvider injectFirst>
+            <ThemeProvider theme={getTheme(this.state.theme)}>
+                <SnackbarProvider maxSnack={3}>
+                    <CssBaseline />
+                    <SnackbarHandler/>
+                    {this.state.activeWindow}
+                    <MessageBox queue={this.MsgBoxQueue} />
+                </SnackbarProvider>
+            </ThemeProvider>
+        </StyledEngineProvider>;
     }
 
 }
