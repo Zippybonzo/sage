@@ -1,60 +1,163 @@
 import * as React from "react";
-import DialogTitle from "@material-ui/core/DialogTitle";
-import Dialog from "@material-ui/core/Dialog";
-import DialogContent from "@material-ui/core/DialogContent";
-import DialogContentText from "@material-ui/core/DialogContentText";
-import {TYWordmark} from "../components/TYLogo";
+import {TYWordmarkPrimaryContrasted} from "../components/TYLogo";
 import {ITYWindowProps} from "../../App";
 import Button from "@material-ui/core/Button";
 import "../style/login.css";
-import FullPageImage from "../components/FullPageImage";
 import { withTranslation } from "react-i18next";
-import { Box } from "@material-ui/core";
+import { Box, AppBar, Toolbar, Typography, Container, Grid, Card, CardActions, CardContent } from "@material-ui/core";
+import Alert from "@mui/material/Alert";
 import SelectLangButtonAndDialog from "../dialogs/SelectLangButtonAndDialog";
+import TeyoraUI from "../TeyoraUI";
+import { LocalisedButtons } from "../LocalisedButtons";
+
 
 /**
- * The UILoginWindow is a Teyora window with a login button that leads to an OAuth verification page,
+ * The UILoginWindow is a Teyora's landing page, featuring a login button that leads to an OAuth verification page,
  * which is used to request access from a Wikipedia user to use their account for Teyora's tools.
  **/
-class UILoginWindow extends React.Component<ITYWindowProps> {
+
+export interface UILoginWindowProps extends ITYWindowProps {
+    loginError?: string;
+    hideLoginButton?: boolean;
+}
+
+class UILoginWindow extends React.Component<UILoginWindowProps> {
 
     /**
-     * Renders the window.
+     * Renders the page.
      **/
     render() : JSX.Element {
         const { t } = this.props; // These are filled in by the withTranslation() decorator.
-        return (<div>
-            <FullPageImage image="/images/backdrops/BigOldDam.jpg" />
-            <Dialog
+        const lB = LocalisedButtons();
+        // This is where WMF logins happen, including showing the disclaimer is not already shown
+        const WMFlogin =  async () : Promise<void> => {
+            // Check if the disclaimer has been shown in localStorage
+            if (localStorage.getItem("TYWMFLogindisclaimerShown") === null) {
+                // If not, show it
+                await TeyoraUI.showAlertBox(
+                    t("login:policyNotice") + " " + t("login:wmfDisclaimer"),
+                    t("login:policyNoticeTitle"),
+                    [
+                        lB.OK
+                    ]
+                );
+    
+                // And set the localStorage to true
+                localStorage.setItem("TYWMFLogindisclaimerShown", "true");
+            }
+    
+            window.location.href = "/api/oauth/wmf/redirect";
+        };
+
+        return (
+            <Box
                 className={"TY-login"}
-                open={true}
-                PaperProps={{style: {padding: "64px 0"}}}
-                maxWidth={"xs"}>
-                <DialogTitle style={{textAlign: "center"}}>
-                    <TYWordmark />
-                </DialogTitle>
-                <DialogContent className={"TY-login-content"}>
-                    <DialogContentText>{t("login:loginDialog.welcome")}</DialogContentText>
-                    <DialogContentText>
-                        {t("login:loginDialog.content")}
-                    </DialogContentText>
+                sx={{
+                    bgcolor: "background.default",
+                    color: "text.primary",
+                    height: "100vh",
+                    margin: 0,
+                    padding: 0
+                }}
+            >
+                <AppBar position="static" className={"TY-login-header"}>
+                    <Toolbar
+                        disableGutters={true}
+                        className={"TY-login-header-toolbar"}
+                        color="primary">
+                        <div className={"TY-login-header-left"}>
+                            <TYWordmarkPrimaryContrasted />
+                        </div>
+                        <div className={"TY-login-header-right"}>
+                            <SelectLangButtonAndDialog />
+                        </div>
+                    </Toolbar>
+                </AppBar>
 
-                    {/* Log in button redirects to WMF thing, this will generate and store us a JWT */}
-                    <Button 
-                        variant={"contained"}
-                        onClick={()=>{window.location.href="/api/oauth/wmf/redirect";}}
+                <Container className={"TY-login-container"} maxWidth="lg">
+
+                    {/* Main content */}
+                    <Grid
+                        container
+                        spacing={2}
+                        direction="column"
+                        justifyContent="center"
+                        style={{ minHeight: "90vh" }}
                     >
-                        {t("login:loginDialog.serviceProviders.wikimedia")}
-                    </Button>
 
-                    {/* Button with icon to switch languages - translations.json is the root and contains metadata about languages */}
-                    <Box sx={{mt: 2}}>
-                        <SelectLangButtonAndDialog />
-                    </Box>
+                        {/* Main content (row grid) */}
+                        <Grid item xs={10}>
 
-                </DialogContent>
-            </Dialog>
-        </div>);
+                            <Grid
+                                container
+                                spacing={10}
+                                direction="row"
+                            >
+                                <Grid item xs={8}>
+                                    <Typography variant="h2" color="textPrimary">
+                                        {t("login:title")}
+                                    </Typography>
+                                    <Typography variant="h6" color="textPrimary">
+                                        {t("login:welcome")}
+                                    </Typography>
+                                    <br/>
+                                    <Typography variant="body1" color="textPrimary">
+                                        {t("login:welcome2")}
+                                    </Typography>
+                                    <br/>
+                                    {/* Log in button redirects to WMF thing, this will generate and store us a JWT */}
+                                    <Button 
+                                        variant={"contained"}
+                                        color={"primary"}
+                                        onClick={WMFlogin}
+                                        disabled={this.props.hideLoginButton}
+                                    >
+                                        {t("login:serviceProviders.wikimedia")}
+                                    </Button>
+                                    { this.props.loginError &&
+                                        (
+                                            <span>
+                                                <br/><br/>
+                                                <Alert severity="error" variant="filled">
+                                                    {t(this.props.loginError)}
+                                                </Alert>
+                                            </span>    
+                                        )
+                                    }
+                                    <br/><br/>
+                                    <Typography variant="body2" color="textSecondary">
+                                        {t("login:disclaimer")}
+                                    </Typography>
+                                </Grid>
+
+                                {/* Right side, Teyora stats */}
+                                <Grid item xs={4} alignContent="center">
+                                    {/* Page alerts */}
+                                    <Alert severity="info" variant="filled">{t("login:siteNotices.newVisitor")}</Alert>
+                                    <br/><br/>
+                                    <Card>
+                                        <CardContent>
+                                            <Typography variant="h5" component="div">
+                                                Discord
+                                            </Typography>
+                                            <Typography variant="body2">
+                                                well meaning and kindly.
+                                                <br />
+                                                blah blah blah.
+                                            </Typography>
+                                        </CardContent>
+                                        <CardActions>
+                                            <Button size="small">Learn More</Button>
+                                        </CardActions>
+                                    </Card>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+   
+                    </Grid> 
+                </Container>
+            </Box>
+        );
     }
 }
 

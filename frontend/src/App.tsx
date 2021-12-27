@@ -13,7 +13,6 @@ import { SnackbarProvider } from "notistack";
 import SnackbarHandler from "./ui/components/SnackbarHandler";
 import TeyoraUI from "./ui/TeyoraUI";
 import { i as dbUser } from "../../backend/src/db/dbcollections/user";
-import UIAccountSuspendedWindow from "./ui/auth/UIAccountSuspendedWindow";
 import MessageBox from "./ui/dialogs/MessageBox";
 import MessageBoxQueue from "./ui/dialogs/MessageBoxQueue";
 import i18n, { initLangs } from "./i18n"; // Internationalisation
@@ -135,10 +134,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     }
 
     public testsuspend() : JSX.Element {
-        return <UIAccountSuspendedWindow message={`
-        Current user ${this.CurrentUser.username} (${this.CurrentUser.userID}) is suspended.
-        A reason may be found in the admin log.
-        `} />;
+        return <UILoginWindow loginError="login:siteNotices.suspendedAccount" hideLoginButton={true} />;
     }
 
     // Application components.

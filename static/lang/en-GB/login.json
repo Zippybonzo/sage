@@ -1,9 +1,21 @@
 {
-    "loginDialog" : {
-        "welcome" : "Welcome to $t(ui:teyora)!",
-        "content": "To continue, please log in with your Wikipedia account. By continuing, you agree to our Terms of Service and Privacy Policy.",
-        "serviceProviders" : {
-            "wikimedia" : "Login with Wikimedia account"
-        }
-    }
+    "title" : "Welcome to $t(ui:teyora)",
+    "welcome" : "The web based patrol tool you've always wanted",
+    "welcome2" : "Get started today by logging in with your Wikimedia account. No downloads or special permissions required.",
+    "disclaimer": "You are resposible for all edits you make with $t(ui:teyora). By logging in, you agree to our Terms of Service and Privacy Policy. A restricted mode is available for any editor with auto-confirmed status on any Wikimedia project. Full access can be obtained by request, or by having rollback or administrator rights on any Wikimedia project.",
+    "serviceProviders" : {
+        "wikimedia" : "Login with Wikimedia"
+    },
+
+    "siteNotices" : {
+        "newVisitor": "$t(ui:teyora) is a tool for patrolling Wikimedia projects, such as Wikipedia. Want to get started with content moderation? Click here.",
+        "loginError": "Login failed",
+        "preReleaseNotice": "This is pre-release version of $t(ui:teyora) that is currently available by invitation only.",
+        "suspendedAccount": "Your account is suspended from Teyora. Check your talk page for more information on how to appeal."
+    },
+
+    "policyNoticeTitle" : "Privacy Notice",
+    "policyNotice" : "We are bound by the Wikimedia Cloud Services Terms of Service to display the following notice.",
+    "wmfDisclaimer" : "Do not use the Cloud Services Project (this site) if you do not agree to the following: information shared with the Cloud Services Project will be made available to volunteer administrators and may not be treated confidentially. Volunteers may have full access to the systems hosting the projects, allowing them access to any data or other information you submit. By creating an account in this project and/or using other Wikimedia Cloud Services Services, you agree that the volunteer administrators of this project will have access to any data you submit. Since access to this information by volunteers is fundamental to the operation of Cloud Services, these terms regarding use of your data expressly override the Wikimedia Foundation's Privacy Policy as it relates to the use and access of your personal information."
+    
 }
