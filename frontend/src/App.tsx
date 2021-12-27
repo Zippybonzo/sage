@@ -16,6 +16,7 @@ import { i as dbUser } from "../../backend/src/db/dbcollections/user";
 import MessageBox from "./ui/dialogs/MessageBox";
 import MessageBoxQueue from "./ui/dialogs/MessageBoxQueue";
 import i18n, { initLangs } from "./i18n"; // Internationalisation
+import FirstTimeSetup from "./ui/auth/FirstTimeSetup";
 
 // Interfaces
 
@@ -120,15 +121,15 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
         // Check if this user is suspended - need to uncomment this when we have a suspension system.
         // if (this.CurrentUser.isSuspended) {
-        //     return <UIAccountSuspendedWindow message={`
-        //     Current user ${this.CurrentUser.username} (${this.CurrentUser.userID}) is suspended.
-        //     A reason may be found in the admin log.
-        //     `}/>;
+        //     (see testsuspend method)
         // }
+
+        // Check profile exists
+        return <FirstTimeSetup />;
 
         // We're logged in
         
-        return <UIPatrolWindow />;
+        //return <UIPatrolWindow />;
         
             
     }

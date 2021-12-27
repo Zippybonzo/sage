@@ -1,0 +1,46 @@
+.TY-FirstTimeSetup .TY-logo {
+    width: 50%;
+    height: auto;
+}
+
+.TY-FirstTimeSetup .TY-FirstTimeSetup-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.TY-FirstTimeSetup .TY-FirstTimeSetup-header img.TY-logo-dark {
+    height: 40px;
+    width: auto;
+    margin: 8px;
+    padding-top: 6px;
+}
+
+.TY-FirstTimeSetup .TY-FirstTimeSetup-header img.TY-logo-increasedSize {
+    height: 60px;
+    width: auto;
+    margin: 8px;
+    padding-top: 6px;
+}
+
+.TY-FirstTimeSetup .TY-FirstTimeSetup-header .TY-FirstTimeSetup-header-toolbar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+
+.TY-FirstTimeSetup .TY-FirstTimeSetup-header .TY-FirstTimeSetup-header-toolbar > * {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 8px;
+}
+
+.TY-FirstTimeSetup .TY-FirstTimeSetup-header .TY-FirstTimeSetup-header-center {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, 0);
+}

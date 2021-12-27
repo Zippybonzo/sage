@@ -16,6 +16,11 @@
 
     "policyNoticeTitle" : "Privacy Notice",
     "policyNotice" : "We are bound by the Wikimedia Cloud Services Terms of Service to display the following notice.",
-    "wmfDisclaimer" : "Do not use the Cloud Services Project (this site) if you do not agree to the following: information shared with the Cloud Services Project will be made available to volunteer administrators and may not be treated confidentially. Volunteers may have full access to the systems hosting the projects, allowing them access to any data or other information you submit. By creating an account in this project and/or using other Wikimedia Cloud Services Services, you agree that the volunteer administrators of this project will have access to any data you submit. Since access to this information by volunteers is fundamental to the operation of Cloud Services, these terms regarding use of your data expressly override the Wikimedia Foundation's Privacy Policy as it relates to the use and access of your personal information."
+    "wmfDisclaimer" : "Do not use the Cloud Services Project (this site) if you do not agree to the following: information shared with the Cloud Services Project will be made available to volunteer administrators and may not be treated confidentially. Volunteers may have full access to the systems hosting the projects, allowing them access to any data or other information you submit. By creating an account in this project and/or using other Wikimedia Cloud Services Services, you agree that the volunteer administrators of this project will have access to any data you submit. Since access to this information by volunteers is fundamental to the operation of Cloud Services, these terms regarding use of your data expressly override the Wikimedia Foundation's Privacy Policy as it relates to the use and access of your personal information.",
     
+    "firstTimeSetup" : {
+        "title" : "Hi, {{user}}!",
+        "welcome" : "Welcome to $t(ui:teyora)",
+        "welcome2" : "Let's get started."
+    }
 }
