@@ -4,7 +4,7 @@
  * 
  * To generate a new support map, copy the code from scripts/WikiSupportFormatter.js into a browser console and run it.
  * 
- * TODO: Add ORES wikis and let this replace the old support map
+ * TODO: Add ORES wikis and let this replace the old support map, condense this and probably make it backend only because it's a lot of data.
  */
 
 import { WikiSupportMap } from "./WikiSupportMap";
