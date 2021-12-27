@@ -119,10 +119,9 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
             return <UILoginWindow />;
         }
 
-        // Check if this user is suspended - need to uncomment this when we have a suspension system.
-        // if (this.CurrentUser.isSuspended) {
-        //     (see testsuspend method)
-        // }
+        if (this.CurrentUser.isSuspended) {
+            return <this.AccountSuspendedError />;
+        }
 
         // Check profile exists
         return <FirstTimeSetup />;
@@ -134,7 +133,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
             
     }
 
-    public testsuspend() : JSX.Element {
+    public AccountSuspendedError() : JSX.Element {
         return <UILoginWindow loginError="login:siteNotices.suspendedAccount" hideLoginButton={true} />;
     }
 

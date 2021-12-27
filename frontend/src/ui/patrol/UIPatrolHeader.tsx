@@ -99,7 +99,7 @@ export class UIPatrolHeaderTools extends React.Component<{className? : string}> 
             </Tooltip>
             <Tooltip
                 title={"Test block screen"}>
-                <IconButton color="inherit" onClick={()=>Teyora.TY.setState({activeWindow: Teyora.TY.testsuspend()})}>
+                <IconButton color="inherit" onClick={()=>Teyora.TY.setState({activeWindow: Teyora.TY.AccountSuspendedError()})}>
                     <WatchLater />
                 </IconButton>
             </Tooltip>
