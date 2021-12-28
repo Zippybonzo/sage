@@ -21,6 +21,7 @@ export default function FTSStepper() {
     };
 
     const handleNext = () => {
+        throw new Error("Not implemented");
         let newSkipped = skipped;
         if (isStepSkipped(activeStep)) {
             newSkipped = new Set(newSkipped.values());

@@ -5,7 +5,7 @@ import * as Sentry from "@sentry/browser"; // Sentry error reporting
 import AppCrash from "./ui/dialogs/AppCrash";
 import UILoginWindow from "./ui/auth/UILoginWindow";
 import AuthorizationManager from "./auth/AuthorizationManager";
-import { ThemeProvider } from "@mui/material";
+import { ThemeProvider } from "@material-ui/core/styles";
 import Theme, {DefaultTheme, getTheme} from "./ui/Themes";
 import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
 import { TY_FRONTEND_SPLASH_DELAY, TY_SENTRY_DSN } from "../../common/src/Constants"; // constants
@@ -182,7 +182,15 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     // This is really crappy so this will be changed in future.
     switch (localStorage.getItem("sentryEnabled")) {
         case "true":
-            Sentry.init({ dsn: TY_SENTRY_DSN });
+            Sentry.init({
+                dsn: TY_SENTRY_DSN,
+                beforeSend(event, hint) {
+                // Check if it is an exception, and if so, show the report dialog
+                    if (event.exception) {
+                        Sentry.showReportDialog({ eventId: event.event_id });
+                    }
+                    return event;
+                },});
             break;
         case "false":
             break;
