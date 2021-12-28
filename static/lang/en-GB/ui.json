@@ -28,5 +28,10 @@
         "import": "Import",
         "reload": "Reload",
         "refresh": "Refresh"
+    },
+
+    "optInToSentry": {
+        "title": "Opt-in to Sentry",
+        "text": "This is a temporary window - Click yes to opt in to Error Reporting."
     }
 }

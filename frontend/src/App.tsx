@@ -1,13 +1,14 @@
 import * as React from "react";
 import * as ReactDOM from "react-dom";
 import { ErrorBoundary } from "react-error-boundary";
+import * as Sentry from "@sentry/browser"; // Sentry error reporting
 import AppCrash from "./ui/dialogs/AppCrash";
 import UILoginWindow from "./ui/auth/UILoginWindow";
 import AuthorizationManager from "./auth/AuthorizationManager";
-import {ThemeProvider, StyledEngineProvider, CssBaseline } from "@mui/material";
+import { ThemeProvider } from "@mui/material";
 import Theme, {DefaultTheme, getTheme} from "./ui/Themes";
 import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
-import { TY_FRONTEND_SPLASH_DELAY } from "../../common/src/Constants"; // constants
+import { TY_FRONTEND_SPLASH_DELAY, TY_SENTRY_DSN } from "../../common/src/Constants"; // constants
 import SettingsManager from "./settings/SettingsManager";
 import { SnackbarProvider } from "notistack";
 import SnackbarHandler from "./ui/components/SnackbarHandler";
@@ -17,6 +18,7 @@ import MessageBox from "./ui/dialogs/MessageBox";
 import MessageBoxQueue from "./ui/dialogs/MessageBoxQueue";
 import i18n, { initLangs } from "./i18n"; // Internationalisation
 import FirstTimeSetup from "./ui/auth/FirstTimeSetup/Main";
+import { LocalisedButtons } from "./ui/LocalisedButtons";
 
 // Interfaces
 
@@ -160,16 +162,13 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         this.MsgBoxQueue = new MessageBoxQueue();
 
         // Show Teyora!
-        return <StyledEngineProvider injectFirst>
-            <ThemeProvider theme={getTheme(this.state.theme)}>
-                <SnackbarProvider maxSnack={3}>
-                    <CssBaseline />
-                    <SnackbarHandler/>
-                    {this.state.activeWindow}
-                    <MessageBox queue={this.MsgBoxQueue} />
-                </SnackbarProvider>
-            </ThemeProvider>
-        </StyledEngineProvider>;
+        return <ThemeProvider theme={getTheme(this.state.theme)}>
+            <SnackbarProvider maxSnack={3}>
+                <SnackbarHandler/>
+                {this.state.activeWindow}
+                <MessageBox queue={this.MsgBoxQueue} />
+            </SnackbarProvider>
+        </ThemeProvider>;
     }
 
 }
@@ -177,8 +176,28 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
 // Actual rendering bit (epic swag)
 (async () => {
-    if (!location.protocol.includes("http")) {
-        throw Error("Protocol must be http(s)! Aborting.");
+    if (!location.protocol.includes("http")) throw Error("Protocol must be http(s)! Aborting.");
+    
+    // If enabled, start Sentry error reporting.
+    // This is really crappy so this will be changed in future.
+    switch (localStorage.getItem("sentryEnabled")) {
+        case "true":
+            Sentry.init({ dsn: TY_SENTRY_DSN });
+            break;
+        case "false":
+            break;
+        default:
+            // Ask if the user wants to opt in to Sentry after the splash screen.
+            setTimeout(async () => {
+                const lB = LocalisedButtons();
+                if(await TeyoraUI.showAlertBox(i18n.t("ui:optInToSentry.text"), i18n.t("ui:optInToSentry.title"), [ lB.NO, lB.YES ]) === lB.YES) {
+                    localStorage.setItem("sentryEnabled", "true");
+                    location.reload();
+                } else {
+                    localStorage.setItem("sentryEnabled", "false");
+                }
+            }, TY_FRONTEND_SPLASH_DELAY * 2);
+            break;
     }
 
     // Loader Authorisation Manager

@@ -29,6 +29,9 @@ export const TY_FRONTEND_SPLASH_DELAY = 1000;
 // How long to wait between each dialog in a queue
 export const TY_FRONTEND_DIALOG_DELAY = 300;
 
+// If you have a Sentry or GlitchTip instance, put the DSN here
+export const TY_SENTRY_DSN = "https://e46c88d7c3584668bcb4ef74c5f45c87@app.glitchtip.com/741";
+
 // The wiki we are currently on. DO NOT KEEP! This must be changed later on!
 export const TY_FRONTEND_WIKI = "enwiki";
 

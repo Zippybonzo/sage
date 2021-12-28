@@ -88,8 +88,10 @@ export default Theme;
 export function getTheme(theme : Theme) : MUITheme {
     switch (theme) {
         case Theme.LightTheme:
-            return createTheme(LightThemePink);
+            return createTheme(LightTheme);
         case Theme.DarkTheme:
+            return createTheme(DarkTheme);
+        default:
             return createTheme(DarkTheme);
     }
 } 
