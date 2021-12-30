@@ -2,7 +2,7 @@ import * as React from "react";
 import {TYWordmarkPrimaryContrasted} from "../components/TYLogo";
 import {ITYWindowProps} from "../../App";
 import Button from "@material-ui/core/Button";
-import "../style/login.css";
+import "../style/PublicHomePage.css";
 import { withTranslation } from "react-i18next";
 import { Box, AppBar, Toolbar, Typography, Container, Grid, Card, CardActions, CardContent } from "@material-ui/core";
 import Alert from "@mui/material/Alert";
@@ -55,7 +55,7 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                 sx={{
                     bgcolor: "background.default",
                     color: "text.primary",
-                    height: "100vh",
+                    height: "1000vh",
                     margin: 0,
                     padding: 0
                 }}
@@ -73,6 +73,8 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                         </div>
                     </Toolbar>
                 </AppBar>
+
+                {/* The top login pane */}
 
                 <Container className={"TY-login-container"} maxWidth="lg">
 
@@ -134,28 +136,81 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                                 <Grid item xs={4} alignContent="center">
                                     {/* Page alerts */}
                                     <Alert severity="info" variant="filled">{t("login:siteNotices.newVisitor")}</Alert>
-                                    <br/><br/>
-                                    <Card>
-                                        <CardContent>
-                                            <Typography variant="h5" component="div">
-                                                Discord
-                                            </Typography>
-                                            <Typography variant="body2">
-                                                well meaning and kindly.
-                                                <br />
-                                                blah blah blah.
-                                            </Typography>
-                                        </CardContent>
-                                        <CardActions>
-                                            <Button size="small">Learn More</Button>
-                                        </CardActions>
-                                    </Card>
                                 </Grid>
                             </Grid>
                         </Grid>
    
                     </Grid> 
                 </Container>
+
+                {/* Next... more information about Teyora */}
+                <Container className={"TY-login-container"} maxWidth={false} style={{ width: "100%", padding: 0, backgroundImage: "url(/images/backdrops/ColdTower.jpg)", backgroundSize: "cover", backgroundPosition: "center" }}>
+
+                    {/* A cool picture */}
+                    <Grid
+                        container
+                        spacing={2}
+                        direction="column"
+                        justifyContent="center"
+                        style={{ minHeight: "100vh" }}
+                    >
+
+                        {/* Main content (row grid) */}
+                        <Grid item xs={10}>
+
+                            <Grid
+                                container
+                                spacing={10}
+                                direction="row"
+                            >
+                                <Grid item xs={8}>
+                                    <Typography variant="h2" color="textPrimary">
+                                        {t("login:title")}
+                                    </Typography>
+                                    <Typography variant="h6" color="textPrimary">
+                                        {t("login:welcome")}
+                                    </Typography>
+                                    <br/>
+                                    <Typography variant="body1" color="textPrimary">
+                                        {t("login:welcome2")}
+                                    </Typography>
+                                    <br/>
+                                    {/* Log in button redirects to WMF thing, this will generate and store us a JWT */}
+                                    <Button 
+                                        variant={"contained"}
+                                        color={"primary"}
+                                        onClick={WMFlogin}
+                                        disabled={this.props.hideLoginButton}
+                                    >
+                                        {t("login:serviceProviders.wikimedia")}
+                                    </Button>
+                                    { this.props.loginError &&
+                                        (
+                                            <span>
+                                                <br/><br/>
+                                                <Alert severity="error" variant="filled">
+                                                    {t(this.props.loginError)}
+                                                </Alert>
+                                            </span>    
+                                        )
+                                    }
+                                    <br/><br/>
+                                    <Typography variant="body2" color="textSecondary">
+                                        {t("login:disclaimer")}
+                                    </Typography>
+                                </Grid>
+
+                                {/* Right side, Teyora stats */}
+                                <Grid item xs={4} alignContent="center">
+                                    {/* Page alerts */}
+                                    <Alert severity="info" variant="filled">{t("login:siteNotices.newVisitor")}</Alert>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+   
+                    </Grid> 
+                </Container>
+                
             </Box>
         );
     }
