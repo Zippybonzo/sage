@@ -4,11 +4,12 @@ import {ITYWindowProps} from "../../App";
 import Button from "@material-ui/core/Button";
 import "../style/PublicHomePage.css";
 import { withTranslation } from "react-i18next";
-import { Box, AppBar, Toolbar, Typography, Container, Grid, Card, CardActions, CardContent } from "@material-ui/core";
+import { Box, AppBar, Toolbar, Typography, Container, Grid, Card, CardActions, CardContent, IconButton } from "@material-ui/core";
 import Alert from "@mui/material/Alert";
 import SelectLangButtonAndDialog from "../dialogs/SelectLangButtonAndDialog";
 import TeyoraUI from "../TeyoraUI";
 import { LocalisedButtons } from "../LocalisedButtons";
+import { KeyboardArrowDown } from "@material-ui/icons";
 
 
 /**
@@ -60,7 +61,7 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                     padding: 0
                 }}
             >
-                <AppBar position="static" className={"TY-login-header"}>
+                <AppBar position="sticky" className={"TY-login-header"}>
                     <Toolbar
                         disableGutters={true}
                         className={"TY-login-header-toolbar"}
@@ -143,72 +144,87 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                     </Grid> 
                 </Container>
 
+                {/* Spacer with down arrow */}
+                <Container maxWidth="lg"
+                    style={{
+                        height: "10vh",
+                    }}
+                >
+                    <Grid container justify = "center">
+                        <IconButton aria-label="more" size="medium" onClick={()=>TeyoraUI.showAlertBox("Welp, somebody forgot to make this work.")}>
+                            <KeyboardArrowDown />
+                        </IconButton>
+                    </Grid>
+                    
+                </Container>
+
                 {/* Next... more information about Teyora */}
-                <Container className={"TY-login-container"} maxWidth={false} style={{ width: "100%", padding: 0, backgroundImage: "url(/images/backdrops/ColdTower.jpg)", backgroundSize: "cover", backgroundPosition: "center" }}>
+                <Container className={"TY-login-container"} maxWidth={false} style={{ width: "100%", backgroundImage: "url(/images/backdrops/ColdTower.jpg)", backgroundSize: "cover", backgroundPosition: "center" }}>
+                    <Container className={"TY-login-container"} maxWidth="lg">
+                        {/* A cool picture */}
+                        <Grid
+                            container
+                            spacing={2}
+                            direction="column"
+                            justifyContent="center"
+                            style={{ minHeight: "100vh" }}
+                        >
 
-                    {/* A cool picture */}
-                    <Grid
-                        container
-                        spacing={2}
-                        direction="column"
-                        justifyContent="center"
-                        style={{ minHeight: "100vh" }}
-                    >
+                            {/* Main content (row grid) */}
+                            <Grid item xs={10}>
 
-                        {/* Main content (row grid) */}
-                        <Grid item xs={10}>
+                                <Grid
+                                    container
+                                    spacing={10}
+                                    direction="row"
+                                >
+                                    <Grid item xs={8}>
+                                        <Typography variant="h2" color="textPrimary">
+                                            {t("login:title")}
+                                        </Typography>
+                                        <Typography variant="h6" color="textPrimary">
+                                            {t("login:welcome")}
+                                        </Typography>
+                                        <br/>
+                                        <Typography variant="body1" color="textPrimary">
+                                            {t("login:welcome2")}
+                                        </Typography>
+                                        <br/>
+                                        {/* Log in button redirects to WMF thing, this will generate and store us a JWT */}
+                                        <Button 
+                                            variant={"contained"}
+                                            color={"primary"}
+                                            onClick={WMFlogin}
+                                            disabled={this.props.hideLoginButton}
+                                        >
+                                            {t("login:serviceProviders.wikimedia")}
+                                        </Button>
+                                        { this.props.loginError &&
+                                            (
+                                                <span>
+                                                    <br/><br/>
+                                                    <Alert severity="error" variant="filled">
+                                                        {t(this.props.loginError)}
+                                                    </Alert>
+                                                </span>    
+                                            )
+                                        }
+                                        <br/><br/>
+                                        <Typography variant="body2" color="textSecondary">
+                                            {t("login:disclaimer")}
+                                        </Typography>
+                                    </Grid>
 
-                            <Grid
-                                container
-                                spacing={10}
-                                direction="row"
-                            >
-                                <Grid item xs={8}>
-                                    <Typography variant="h2" color="textPrimary">
-                                        {t("login:title")}
-                                    </Typography>
-                                    <Typography variant="h6" color="textPrimary">
-                                        {t("login:welcome")}
-                                    </Typography>
-                                    <br/>
-                                    <Typography variant="body1" color="textPrimary">
-                                        {t("login:welcome2")}
-                                    </Typography>
-                                    <br/>
-                                    {/* Log in button redirects to WMF thing, this will generate and store us a JWT */}
-                                    <Button 
-                                        variant={"contained"}
-                                        color={"primary"}
-                                        onClick={WMFlogin}
-                                        disabled={this.props.hideLoginButton}
-                                    >
-                                        {t("login:serviceProviders.wikimedia")}
-                                    </Button>
-                                    { this.props.loginError &&
-                                        (
-                                            <span>
-                                                <br/><br/>
-                                                <Alert severity="error" variant="filled">
-                                                    {t(this.props.loginError)}
-                                                </Alert>
-                                            </span>    
-                                        )
-                                    }
-                                    <br/><br/>
-                                    <Typography variant="body2" color="textSecondary">
-                                        {t("login:disclaimer")}
-                                    </Typography>
-                                </Grid>
-
-                                {/* Right side, Teyora stats */}
-                                <Grid item xs={4} alignContent="center">
-                                    {/* Page alerts */}
-                                    <Alert severity="info" variant="filled">{t("login:siteNotices.newVisitor")}</Alert>
+                                    {/* Right side, Teyora stats */}
+                                    <Grid item xs={4} alignContent="center">
+                                        {/* Page alerts */}
+                                        <Alert severity="info" variant="filled">{t("login:siteNotices.newVisitor")}</Alert>
+                                    </Grid>
                                 </Grid>
                             </Grid>
-                        </Grid>
-   
-                    </Grid> 
+    
+                        </Grid> 
+                    </Container>
                 </Container>
                 
             </Box>
