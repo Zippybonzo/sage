@@ -12,16 +12,16 @@ import { LocalisedButtons } from "../LocalisedButtons";
 
 
 /**
- * The UILoginWindow is a Teyora's landing page, featuring a login button that leads to an OAuth verification page,
+ * The PublicHomePage is a Teyora's landing page, featuring a login button that leads to an OAuth verification page,
  * which is used to request access from a Wikipedia user to use their account for Teyora's tools.
  **/
 
-export interface UILoginWindowProps extends ITYWindowProps {
+export interface PublicHomePageProps extends ITYWindowProps {
     loginError?: string;
     hideLoginButton?: boolean;
 }
 
-class UILoginWindow extends React.Component<UILoginWindowProps> {
+class PublicHomePage extends React.Component<PublicHomePageProps> {
 
     /**
      * Renders the page.
@@ -161,4 +161,4 @@ class UILoginWindow extends React.Component<UILoginWindowProps> {
     }
 }
 
-export default withTranslation()(UILoginWindow);
+export default withTranslation()(PublicHomePage);

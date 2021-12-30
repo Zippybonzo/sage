@@ -3,7 +3,7 @@ import * as ReactDOM from "react-dom";
 import { ErrorBoundary } from "react-error-boundary";
 import * as Sentry from "@sentry/browser"; // Sentry error reporting
 import AppCrash from "./ui/dialogs/AppCrash";
-import UILoginWindow from "./ui/auth/UILoginWindow";
+import PublicHomePage from "./ui/auth/PublicHomePage";
 import AuthorizationManager from "./auth/AuthorizationManager";
 import { ThemeProvider } from "@material-ui/core/styles";
 import Theme, {DefaultTheme, getTheme} from "./ui/Themes";
@@ -118,7 +118,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         // If not authorized, show the login window.
         // DON'T USE CURRENTUSER EXCEPT FOR THIS CHECK!
         if (this.CurrentUser == null) {
-            return <UILoginWindow />;
+            return <PublicHomePage />;
         }
 
         if (this.CurrentUser.isSuspended) {
@@ -136,7 +136,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     }
 
     public AccountSuspendedError() : JSX.Element {
-        return <UILoginWindow loginError="login:siteNotices.suspendedAccount" hideLoginButton={true} />;
+        return <PublicHomePage loginError="login:siteNotices.suspendedAccount" hideLoginButton={true} />;
     }
 
     // Application components.
