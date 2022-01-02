@@ -1,6 +1,6 @@
 // Verifies JWTs
 import { TY_BACKEND_JWT_SECRET } from "../../../common/src/backend/BackendSecretConstants";
-import { i as User } from "../db/dbcollections/user";
+import { UserEntry } from "../db/dbcollections/user";
 import UserAuth from "./UserAuth";
 import jwt from "jsonwebtoken";
 import { Request, Response } from "express";
@@ -8,7 +8,7 @@ import TeyoraDB from "../db/TeyoraDB";
 import { TY_CURRENT_BASE_URL } from "../../../common/src/backend/BackendConstants";
 
 export interface CurrentRequestInfo {
-    user: User,
+    user: UserEntry,
     WMFOAuthToken: string,
 }
 export default class JWTVerify {
@@ -24,7 +24,7 @@ export default class JWTVerify {
         return jwtToken;
     }
 
-    public static newJWT(db: TeyoraDB, user: User, WMFOAuthToken: string): Promise<string> {
+    public static newJWT(db: TeyoraDB, user: UserEntry, WMFOAuthToken: string): Promise<string> {
         return new Promise((resolve) => {
             const jwtToken = jwt.sign({
                 tokenID: Math.random().toString(36).substring(2, 12), // for token blacklisting (not used yet)
