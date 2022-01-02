@@ -1,9 +1,9 @@
-import {createTheme, ThemeOptions, Theme as MUITheme} from "@material-ui/core/styles";
+import {createTheme, ThemeOptions, Theme as MUITheme, adaptV4Theme} from "@mui/material/styles";
 
 export const LightTheme : ThemeOptions = {
     /* YellowxGrey Teyora themes (default) - see https://material.io/resources/color */
     palette: {
-        type: "light",
+        mode: "light",
         primary: { // Yellow
             light: "#fffd61",
             main: "#ffca28",
@@ -22,7 +22,7 @@ export const LightTheme : ThemeOptions = {
 // A light theme with a red primary color and a pink secondary color
 export const LightThemePink : ThemeOptions = {
     palette: {
-        type: "light",
+        mode: "light",
         primary: {
             light: "#ff7961",
             main: "#f44336",
@@ -41,7 +41,7 @@ export const LightThemePink : ThemeOptions = {
 // A light theme that uses a random primary and secondary color
 export const LightThemeRandom : ThemeOptions = {
     palette: {
-        type: "light",
+        mode: "light",
         primary: {
             light: "#" + Math.floor(Math.random() * 16777215).toString(16),
             main: "#" + Math.floor(Math.random() * 16777215).toString(16),
@@ -59,7 +59,7 @@ export const LightThemeRandom : ThemeOptions = {
 
 export const DarkTheme : ThemeOptions = {
     palette: {
-        type: "dark",
+        mode: "dark",
         primary: { // Yellow
             light: "#fffd61",
             main: "#ffca28",
@@ -80,7 +80,8 @@ enum Theme {
     DarkTheme
 }
 
-export const DefaultTheme = Theme.DarkTheme;
+// Sets the theme to light or dark based on what the browser prefers
+export const DefaultTheme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? Theme.DarkTheme : Theme.LightTheme;
 
 export default Theme;
 
@@ -88,10 +89,10 @@ export default Theme;
 export function getTheme(theme : Theme) : MUITheme {
     switch (theme) {
         case Theme.LightTheme:
-            return createTheme(LightTheme);
+            return createTheme(adaptV4Theme(LightTheme));
         case Theme.DarkTheme:
-            return createTheme(DarkTheme);
+            return createTheme(adaptV4Theme(DarkTheme));
         default:
-            return createTheme(DarkTheme);
+            return createTheme(adaptV4Theme(DarkTheme));
     }
 } 

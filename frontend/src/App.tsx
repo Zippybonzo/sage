@@ -5,7 +5,7 @@ import * as Sentry from "@sentry/browser"; // Sentry error reporting
 import AppCrash from "./ui/dialogs/AppCrash";
 import PublicHomePage from "./ui/auth/PublicHomePage";
 import AuthorizationManager from "./auth/AuthorizationManager";
-import { ThemeProvider } from "@material-ui/core/styles";
+import { ThemeProvider } from "@mui/material/styles";
 import Theme, {DefaultTheme, getTheme} from "./ui/Themes";
 import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
 import { TY_FRONTEND_SPLASH_DELAY, TY_SENTRY_DSN } from "../../common/src/Constants"; // constants
