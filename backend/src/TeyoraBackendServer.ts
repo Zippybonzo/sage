@@ -11,13 +11,9 @@ import {
     TY_DEBUG
 } from "../../common/src/Constants";
 import {TY_ROOT_PATH} from "../../common/src/backend/BackendConstants";
-import WebSocketServer from "./websocket/WebSocketServer";
-import WMFFeedObserver from "./events/WMFFeedObserver";
 import APIRouter from "./api/APIRouter";
 import TeyoraDB from "./db/TeyoraDB";
 import { UserEntry } from "./db/dbcollections/user";
-import { MangoResponse } from "nano";
-import User from "wikimedia-streams/build/streams/common/User";
 import UserAuth from "./helpers/UserAuth";
 
 /**
@@ -35,9 +31,6 @@ export default class TeyoraBackendServer {
 
     /** The current TeyoraDB **/
     public db : TeyoraDB;
-
-    /** The {@link WebSocketServer} for this Teyora Backend server. **/
-    private TeyoraWebsocketServer : WebSocketServer;
 
     /**
      *  A collection of observers mapped by name.
@@ -134,25 +127,6 @@ export default class TeyoraBackendServer {
         this.app.use("/", express.static(path.resolve(TY_ROOT_PATH, "static")));
     }
 
-    async initializeWebsocketServer() : Promise<void> {
-
-        this.TeyoraWebsocketServer = new WebSocketServer(this.log, {
-            server: this.httpListener,
-            path: "/ws/teyora"
-        });
-
-    }
-
-    async initializeWikipediaObservers() : Promise<void> {
-        this.observers["wmf_feed"] =
-            new WMFFeedObserver(
-                this.log,
-                this.TeyoraWebsocketServer,
-            );
-
-        this.observers["wmf_feed"].beginListening();
-    }
-
     /**
      * Starts the Teyora Backend Server.
      */
@@ -195,12 +169,6 @@ export default class TeyoraBackendServer {
                 (this.httpListener.address() as AddressInfo).port
             }.`);
         });
-
-        // Create the WSS after the thing initializes.
-        await this.initializeWebsocketServer();
-
-        // Create all Wikipedia-related listeners and the like.
-        await this.initializeWikipediaObservers();
     }
 
     /**
