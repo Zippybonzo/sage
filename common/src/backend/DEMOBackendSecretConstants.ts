@@ -19,6 +19,5 @@ export const TY_BACKEND_OAUTH2_CLIENT_SECRET = "YOUR_OAUTH2_CLIENT_SECRET";
 // Otherwise, leave it empty.
 export const TY_BACKEND_OAUTH2_ACCESS_TOKEN = "";
 
-// Your MongoDB username and password
-export const TY_BACKEND_MONGO_USERNAME = "YOUR_MONGO_USERNAME";
-export const TY_BACKEND_MONGO_PASSWORD = "YOUR_MONGO_PASSWORD";
+// Your CouchDB admin password (use port 6767, see CONTRIBUTING.md)
+export const TY_BACKEND_COUCHDB_PASSWORD = "YOUR_MONGO_PASSWORD";

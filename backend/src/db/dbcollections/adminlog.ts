@@ -1,5 +1,5 @@
-import mongoose from "mongoose";
-export interface i extends mongoose.Document {
+import Nano from "nano";
+export interface iAdminLogEntry extends Nano.MaybeDocument {
     teyoraActionID: string, // The ID of the action, used to identify the action
     username: string, // The username of the admin
     userID: string, // The userID of the admin who completed the action
@@ -11,42 +11,47 @@ export interface i extends mongoose.Document {
     isPublic: boolean // Whether the action is public or not, only admins can change this
 }
 
-export const s = new mongoose.Schema({
-    teyoraActionID: {
-        type: String,
-        required: true,
-        unique: true
-    },
-    username: {
-        type: String,
-        required: true
-    },
-    userID: {
-        type: String,
-        required: true
-    },
-    action: {
-        type: String,
-        required: true
-    },
-    actionSource: {
-        type: String,
-        required: true
-    },
-    actionDate: {
-        type: Date,
-        required: true
-    },
-    actionTarget: {
-        type: String,
-        required: true
-    },
-    actionDetails: {
-        type: Object,
-        required: true
-    },
-    isPublic: {
-        type: Boolean,
-        required: true
+export class AdminLogEntry implements iAdminLogEntry {
+    _id?: string;
+    _rev?: string;
+    teyoraActionID: string;
+    username: string;
+    userID: string;
+    action: string;
+    actionSource: string;
+    actionDate: Date;
+    actionTarget: string;
+    actionDetails: any;
+    isPublic: boolean;
+    
+    constructor(
+        teyoraActionID: string,
+        username: string,
+        userID: string,
+        action: string,
+        actionSource: string,
+        actionDate: Date,
+        actionTarget: string,
+        actionDetails: any,
+        isPublic: boolean
+    ) {
+        this._id = undefined;
+        this._rev = undefined;
+        this.teyoraActionID = teyoraActionID;
+        this.username = username;
+        this.userID = userID;
+        this.action = action;
+        this.actionSource = actionSource;
+        this.actionDate = actionDate;
+        this.actionTarget = actionTarget;
+        this.actionDetails = actionDetails;
+        this.isPublic = isPublic;
     }
-});
+
+    processAPIResponse(response: Nano.DocumentInsertResponse) {
+        if (response.ok === true) {
+            this._id = response.id;
+            this._rev = response.rev;
+        }
+    }
+}

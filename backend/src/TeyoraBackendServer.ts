@@ -15,7 +15,8 @@ import WebSocketServer from "./websocket/WebSocketServer";
 import WMFFeedObserver from "./events/WMFFeedObserver";
 import APIRouter from "./api/APIRouter";
 import TeyoraDB from "./db/TeyoraDB";
-import {i as dbUser } from "./db/dbcollections/user";
+import { UserEntry } from "./db/dbcollections/user";
+import { MangoResponse } from "nano";
 
 /**
  * The Teyora Backend server. This is where the magic happens.
@@ -170,12 +171,19 @@ export default class TeyoraBackendServer {
         await this.db.connect();
 
         // Find superoverlord
-        const SuperOverlord: dbUser = await this.db.user.findOne({"userID": "SuperOverlord"});
+        const SuperOverlordQ: MangoResponse<UserEntry> = await this.db.User.find({
+            "selector": {
+                "username": "SuperOverlord"
+            }
+        });
 
-        if (SuperOverlord == null) {
+        if (SuperOverlordQ.docs.length === 0) {
             this.log.warn("Database connection successful, however the SuperOverlord was not found. The first user to log in will be made the SuperOverlord.");
+        } else if (SuperOverlordQ.docs.length > 1) {
+            this.log.error("The SuperOverlord is not unique. This is a serious security issue. Log into Fauxton and correct the issue.");
+            return;
         } else {
-            this.log.info("Database connection successful. SuperOverlord is: " + SuperOverlord.username);
+            this.log.info("Database connection successful. SuperOverlord is: " + SuperOverlordQ.docs[0].username);
         }
 
         // Create the Express app and respective routers.

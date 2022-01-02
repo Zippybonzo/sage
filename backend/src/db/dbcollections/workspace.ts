@@ -1,5 +1,5 @@
-import mongoose from "mongoose";
-export interface i extends mongoose.Document {
+import Nano from "nano";
+export interface iWorkspaceEntry extends Nano.MaybeDocument {
     teyoraWorkspaceID: string, // The workspace ID, used to identify the workspace on Teyora
     workspaceOwner: string, // The userID of the user who owns the workspace
     workspaceName: string, // The name of the workspace
@@ -16,62 +16,62 @@ export interface i extends mongoose.Document {
     workspaceIsJoinable: boolean, // Whether the workspace is joinable or invite only
 }
 
-export const s = new mongoose.Schema({
-    teyoraWorkspaceID: {
-        type: String,
-        required: true,
-        unique: true
-    },
-    workspaceOwner: {
-        type: String,
-        required: true
-    },
-    workspaceName: {
-        type: String,
-        required: true
-    },
-    workspaceDescription: {
-        type: String
-    },
-    workspaceParticipants: {
-        type: Array
-    },
-    workspaceIcon: {
-        type: String
-    },
-    workspaceConfig: {
-        type: Object
-    },
-    workspaceCreationDate: {
-        type: Date,
-        required: true
-    },
-    workspaceLastModified: {
-        type: Date,
-        required: true
-    },
-    workspaceLastActive: {
-        type: Date,
-        required: true
-    },
-    workspaceIsLocked: {
-        type: Boolean,
-        required: true,
-        default: false
-    },
-    workspaceIsPublic: {
-        type: Boolean,
-        required: true,
-        default: false
-    },
-    workspaceIsDeleted: {
-        type: Boolean,
-        required: true,
-        default: false
-    },
-    workspaceIsJoinable: {
-        type: Boolean,
-        required: true,
-        default: false
+export class WorkspaceEntry implements iWorkspaceEntry {
+    _id?: string;
+    _rev?: string;
+    teyoraWorkspaceID: string;
+    workspaceOwner: string;
+    workspaceName: string;
+    workspaceDescription: string;
+    workspaceParticipants: Array<any>;
+    workspaceIcon: string;
+    workspaceConfig: any;
+    workspaceCreationDate: Date;
+    workspaceLastModified: Date;
+    workspaceLastActive: Date;
+    workspaceIsLocked: boolean;
+    workspaceIsPublic: boolean;
+    workspaceIsDeleted: boolean;
+    workspaceIsJoinable: boolean;
+    
+    constructor(
+        teyoraWorkspaceID: string,
+        workspaceOwner: string,
+        workspaceName: string,
+        workspaceDescription: string,
+        workspaceParticipants: Array<any>,
+        workspaceIcon: string,
+        workspaceConfig: any,
+        workspaceCreationDate: Date,
+        workspaceLastModified: Date,
+        workspaceLastActive: Date,
+        workspaceIsLocked: boolean,
+        workspaceIsPublic: boolean,
+        workspaceIsDeleted: boolean,
+        workspaceIsJoinable: boolean
+    ) {
+        this._id = undefined;
+        this._rev = undefined;
+        this.teyoraWorkspaceID = teyoraWorkspaceID;
+        this.workspaceOwner = workspaceOwner;
+        this.workspaceName = workspaceName;
+        this.workspaceDescription = workspaceDescription;
+        this.workspaceParticipants = workspaceParticipants;
+        this.workspaceIcon = workspaceIcon;
+        this.workspaceConfig = workspaceConfig;
+        this.workspaceCreationDate = workspaceCreationDate;
+        this.workspaceLastModified = workspaceLastModified;
+        this.workspaceLastActive = workspaceLastActive;
+        this.workspaceIsLocked = workspaceIsLocked;
+        this.workspaceIsPublic = workspaceIsPublic;
+        this.workspaceIsDeleted = workspaceIsDeleted;
+        this.workspaceIsJoinable = workspaceIsJoinable;
     }
-});
+    
+    processAPIResponse(response: Nano.DocumentInsertResponse) {
+        if (response.ok === true) {
+            this._id = response.id;
+            this._rev = response.rev;
+        }
+    }
+}

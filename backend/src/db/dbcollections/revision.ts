@@ -1,5 +1,5 @@
-import mongoose from "mongoose";
-export interface i extends mongoose.Document {
+import Nano from "nano";
+export interface iRevisionEntry extends Nano.MaybeDocument {
     teyoraRevisionID: string, // The revision ID, used to identify the revision on Teyora
     informationPublic: boolean, // Whether the revision is public or not, only admins can change this, may be automatically set
     wikiID: string, // The wikiID of the revision, e.g. enwiki
@@ -13,46 +13,51 @@ export interface i extends mongoose.Document {
     lastReviewed: Date, // The last time the revision was reviewed
 }
 
-export const s = new mongoose.Schema({
-    teyoraRevisionID: {
-        type: String,
-        required: true,
-        unique: true,
-    },
-    informationPublic: {
-        type: Boolean,
-        required: true,
-    },
-    wikiID: {
-        type: String,
-        required: true,
-    },
-    revisionID: {
-        type: String,
-        required: true,
-    },
-    reviewedBy: {
-        type: Array,
-        required: true,
-    },
-    reviewStatus: {
-        type: Number,
-        required: true,
-    },
-    reviewInfo: {
-        type: Object,
-        required: true,
-    },
-    reviewDate: {
-        type: Date,
-        required: true,
-    },
-    reviewSource: {
-        type: String,
-        required: true,
-    },
-    lastReviewed: {
-        type: Date,
-        required: true,
-    },
-});
+
+export class RevisionEntry implements iRevisionEntry {
+    _id?: string;
+    _rev?: string;
+    teyoraRevisionID: string;
+    informationPublic: boolean;
+    wikiID: string;
+    revisionID: string;
+    reviewedBy: Array<any>;
+    reviewStatus: number;
+    reviewInfo: any;
+    reviewDate: Date;
+    reviewSource: string;
+    lastReviewed: Date;
+    
+    constructor(
+        teyoraRevisionID: string,
+        informationPublic: boolean,
+        wikiID: string,
+        revisionID: string,
+        reviewedBy: Array<any>,
+        reviewStatus: number,
+        reviewInfo: any,
+        reviewDate: Date,
+        reviewSource: string,
+        lastReviewed: Date
+    ) {
+        this._id = undefined;
+        this._rev = undefined;
+        this.teyoraRevisionID = teyoraRevisionID;
+        this.informationPublic = informationPublic;
+        this.wikiID = wikiID;
+        this.revisionID = revisionID;
+        this.reviewedBy = reviewedBy;
+        this.reviewStatus = reviewStatus;
+        this.reviewInfo = reviewInfo;
+        this.reviewDate = reviewDate;
+        this.reviewSource = reviewSource;
+        this.lastReviewed = lastReviewed;
+    }
+    
+    processAPIResponse(response: Nano.DocumentInsertResponse) {
+        if (response.ok === true) {
+            this._id = response.id;
+            this._rev = response.rev;
+        }
+    }
+}

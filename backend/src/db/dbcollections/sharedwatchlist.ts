@@ -1,5 +1,5 @@
-import mongoose from "mongoose";
-export interface i extends mongoose.Document {
+import Nano from "nano";
+export interface iSharedWatchlistEntry extends Nano.MaybeDocument {
     teyoraSharedWatchlistID: string, // The shared watchlist ID, used to identify the shared watchlist on Teyora
     sharedWatchlistOwner: string, // The userID of the user who owns the shared watchlist
     sharedWatchlistName: string, // The name of the shared watchlist
@@ -16,62 +16,63 @@ export interface i extends mongoose.Document {
     sharedWatchlistIsJoinable: boolean, // Whether the shared watchlist is joinable or invite only
 }
 
-export const s = new mongoose.Schema({
-    teyoraSharedWatchlistID: {
-        type: String,
-        required: true,
-        unique: true,
-    },
-    sharedWatchlistOwner: {
-        type: String,
-        required: true,
-    },
-    sharedWatchlistName: {
-        type: String,
-        required: true,
-    },
-    sharedWatchlistDescription: {
-        type: String,
-        required: true,
-    },
-    sharedWatchlistParticipants: {
-        type: Array,
-        required: true,
-    },
-    sharedWatchlistIcon: {
-        type: String,
-        required: true,
-    },
-    sharedWatchlistConfig: {
-        type: Object,
-        required: true,
-    },
-    sharedWatchlistCreationDate: {
-        type: Date,
-        required: true,
-    },
-    sharedWatchlistLastModified: {
-        type: Date,
-        required: true,
-    },
-    sharedWatchlistLastActive: {
-        type: Date,
-        required: true,
-    },
-    sharedWatchlistIsLocked: {
-        type: Boolean,
-        required: true,
-    },
-    sharedWatchlistIsPublic: {
-        type: Boolean,
-        required: true,
-    },
-    sharedWatchlistIsDeleted: {
-        type: Boolean,
-        required: true,
-    },
-    sharedWatchlistIsJoinable: {
-        type: Boolean,
-        required: true,
-    },
-});
+
+export class SharedWatchlistEntry implements iSharedWatchlistEntry {
+    _id?: string;
+    _rev?: string;
+    teyoraSharedWatchlistID: string;
+    sharedWatchlistOwner: string;
+    sharedWatchlistName: string;
+    sharedWatchlistDescription: string;
+    sharedWatchlistParticipants: Array<any>;
+    sharedWatchlistIcon: string;
+    sharedWatchlistConfig: any;
+    sharedWatchlistCreationDate: Date;
+    sharedWatchlistLastModified: Date;
+    sharedWatchlistLastActive: Date;
+    sharedWatchlistIsLocked: boolean;
+    sharedWatchlistIsPublic: boolean;
+    sharedWatchlistIsDeleted: boolean;
+    sharedWatchlistIsJoinable: boolean;
+    
+    constructor(
+        teyoraSharedWatchlistID: string,
+        sharedWatchlistOwner: string,
+        sharedWatchlistName: string,
+        sharedWatchlistDescription: string,
+        sharedWatchlistParticipants: Array<any>,
+        sharedWatchlistIcon: string,
+        sharedWatchlistConfig: any,
+        sharedWatchlistCreationDate: Date,
+        sharedWatchlistLastModified: Date,
+        sharedWatchlistLastActive: Date,
+        sharedWatchlistIsLocked: boolean,
+        sharedWatchlistIsPublic: boolean,
+        sharedWatchlistIsDeleted: boolean,
+        sharedWatchlistIsJoinable: boolean
+    ) {
+        this._id = undefined;
+        this._rev = undefined;
+        this.teyoraSharedWatchlistID = teyoraSharedWatchlistID;
+        this.sharedWatchlistOwner = sharedWatchlistOwner;
+        this.sharedWatchlistName = sharedWatchlistName;
+        this.sharedWatchlistDescription = sharedWatchlistDescription;
+        this.sharedWatchlistParticipants = sharedWatchlistParticipants;
+        this.sharedWatchlistIcon = sharedWatchlistIcon;
+        this.sharedWatchlistConfig = sharedWatchlistConfig;
+        this.sharedWatchlistCreationDate = sharedWatchlistCreationDate;
+        this.sharedWatchlistLastModified = sharedWatchlistLastModified;
+        this.sharedWatchlistLastActive = sharedWatchlistLastActive;
+        this.sharedWatchlistIsLocked = sharedWatchlistIsLocked;
+        this.sharedWatchlistIsPublic = sharedWatchlistIsPublic;
+        this.sharedWatchlistIsDeleted = sharedWatchlistIsDeleted;
+        this.sharedWatchlistIsJoinable = sharedWatchlistIsJoinable;
+    }
+
+    processAPIResponse(response: Nano.DocumentInsertResponse) {
+        if (response.ok === true) {
+            this._id = response.id;
+            this._rev = response.rev;
+        }
+    }
+}

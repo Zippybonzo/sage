@@ -1,21 +1,34 @@
-import mongoose from "mongoose";
-export interface i extends mongoose.Document {
+import Nano from "nano";
+export interface iProfileEntry extends Nano.MaybeDocument {
     username: string, // The username of the user, used by those who don't know UID i.e. (WMF:Ed6767)
     userID: string, // The userID of the user, used to identify the user
     profile: any // The profile of the user, e.g. their name, pronouns, bio, etc.
 }
 
-export const s = new mongoose.Schema({
-    username: {
-        type: String,
-        required: true
-    },
-    userID: {
-        type: String,
-        required: true
-    },
-    profile: {
-        type: Object,
-        required: true
+
+export class ProfileEntry implements iProfileEntry {
+    _id?: string;
+    _rev?: string;
+    username: string;
+    userID: string;
+    profile: any;
+    
+    constructor(
+        username: string,
+        userID: string,
+        profile: any
+    ) {
+        this._id = undefined;
+        this._rev = undefined;
+        this.username = username;
+        this.userID = userID;
+        this.profile = profile;
     }
-});
+    
+    processAPIResponse(response: Nano.DocumentInsertResponse) {
+        if (response.ok === true) {
+            this._id = response.id;
+            this._rev = response.rev;
+        }
+    }
+}

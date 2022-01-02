@@ -1,52 +1,22 @@
 // Handles logging admin events
 import TeyoraDB from "../db/TeyoraDB";
-import { i as AdminLogEvent } from "../db/dbcollections/adminlog";
-import { i as User } from "../db/dbcollections/user";
+import { iUserEntry } from "../db/dbcollections/user";
+import { AdminLogEntry } from "../db/dbcollections/adminlog";
 
 export default class AdminLog {
 
     // Create a new log event
     // Special perms aren't required for log events, but they shouldn't
     // be called directly to prevent abuse and use generic terms for internationalization
-    public static createLogEvent(db: TeyoraDB, actor: User, target: User, isPublic: boolean, source: string, action: string, reason?: string): Promise<AdminLogEvent> {
+    public static createLogEvent(db: TeyoraDB, actor: iUserEntry, target: iUserEntry, isPublic: boolean, source: string, action: string, reason?: string): Promise<string> {
         return new Promise((resolve, reject) => {
             const newID = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
-            db.adminLog.create({
-                teyoraActionID: newID,
-                username: actor.username,
-                userID: actor.userID,
-                action: action,
-                actionSource: source,
-                actionDate: new Date(),
-                actionTarget: target.userID,
-                actionDetails: {
-                    targetUsername: target.username,
-                    reason: reason ?? "No reason provided"
-                },
-                isPublic: isPublic
-            }).then((event) => {
-                resolve(event);
-            }).catch((err) => {
-                reject(err);
+            db.AdminLog.insert(new AdminLogEntry(newID, actor.username, actor.userID, action, source, new Date(), target.username, reason, isPublic)).then((response) => {
+                resolve(newID);
+            }, (error) => {
+                reject(error);
             });
         });
     }
 
-    // Get past 30 log events - only administrators can see hidden logs
-    // TODO
-    // user = query user
-    public getLogs(db: TeyoraDB, user: User): Promise<AdminLogEvent[]> {
-        return new Promise((resolve, reject) => {
-            db.adminLog.find({
-                $or: [
-                    { isPublic: true },
-                    { isPublic: false, userID: user.userID } // GDPR: People can see all records relevent to themselves
-                ]
-            }).sort({ actionDate: -1 }).limit(30).then((events) => {
-                resolve(events);
-            }).catch((err) => {
-                reject(err);
-            });
-        });
-    }
 }
