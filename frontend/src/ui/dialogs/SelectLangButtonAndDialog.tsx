@@ -1,13 +1,13 @@
 import * as React from "react";
-import DialogTitle from "@material-ui/core/DialogTitle";
-import Dialog from "@material-ui/core/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import Dialog from "@mui/material/Dialog";
 import {ITYWindowProps} from "../../App";
-import Button from "@material-ui/core/Button";
-import TranslateIcon from "@material-ui/icons/Translate";
-import FavIcon from "@material-ui/icons/Favorite";
+import Button from "@mui/material/Button";
+import TranslateIcon from "@mui/icons-material/Translate";
+import FavIcon from "@mui/icons-material/Favorite";
 import { useTranslation, withTranslation } from "react-i18next";
 import { languageList } from "../../i18n";
-import { Avatar, List, ListItem, ListItemAvatar, ListItemText } from "@material-ui/core";
+import { Avatar, List, ListItem, ListItemAvatar, ListItemText } from "@mui/material";
 import TeyoraUI from "../TeyoraUI";
 import { LocalisedButtons } from "../LocalisedButtons";
 

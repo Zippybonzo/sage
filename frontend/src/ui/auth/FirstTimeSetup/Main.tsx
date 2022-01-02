@@ -1,10 +1,10 @@
 import * as React from "react";
 import {TYWordmarkPrimaryContrasted} from "../../components/TYLogo";
 import {ITYWindowProps} from "../../../App";
-import Button from "@material-ui/core/Button";
+import Button from "@mui/material/Button";
 import "../../style/FirstTimeSetup.css";
 import { withTranslation } from "react-i18next";
-import { Box, AppBar, Toolbar, Typography, Container, Grid, Card, CardActions, CardContent, Paper } from "@material-ui/core";
+import { Box, AppBar, Toolbar, Typography, Container, Grid, Card, CardActions, CardContent, Paper } from "@mui/material";
 import Alert from "@mui/material/Alert";
 import SelectLangButtonAndDialog from "../../dialogs/SelectLangButtonAndDialog";
 import TeyoraUI from "../../TeyoraUI";

@@ -1,8 +1,8 @@
 import * as React from "react";
-import Paper from "@material-ui/core/Paper";
+import Paper from "@mui/material/Paper";
 import {UIPatrolContext} from "./Contexts";
-import {Typography, Chip} from "@material-ui/core";
-import Avatar from "@material-ui/core/Avatar";
+import {Typography, Chip} from "@mui/material";
+import Avatar from "@mui/material/Avatar";
 import { TeyoraEditInfo } from "../../../../common/src/objects/TeyoraEditInfo";
 import {UIPatrolRCEntryBytes} from "./UIPatrolRecentChanges";
 import TeyoraUI from "../TeyoraUI";

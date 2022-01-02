@@ -1,6 +1,6 @@
-import {createTheme, ThemeOptions, Theme as MUITheme, adaptV4Theme} from "@mui/material/styles";
+import {createTheme, DeprecatedThemeOptions, Theme as MUITheme, adaptV4Theme} from "@mui/material/styles";
 
-export const LightTheme : ThemeOptions = {
+export const LightTheme : DeprecatedThemeOptions = {
     /* YellowxGrey Teyora themes (default) - see https://material.io/resources/color */
     palette: {
         mode: "light",
@@ -20,7 +20,7 @@ export const LightTheme : ThemeOptions = {
 };
 
 // A light theme with a red primary color and a pink secondary color
-export const LightThemePink : ThemeOptions = {
+export const LightThemePink : DeprecatedThemeOptions = {
     palette: {
         mode: "light",
         primary: {
@@ -39,7 +39,7 @@ export const LightThemePink : ThemeOptions = {
 };
 
 // A light theme that uses a random primary and secondary color
-export const LightThemeRandom : ThemeOptions = {
+export const LightThemeRandom : DeprecatedThemeOptions = {
     palette: {
         mode: "light",
         primary: {
@@ -57,7 +57,7 @@ export const LightThemeRandom : ThemeOptions = {
     }
 };
 
-export const DarkTheme : ThemeOptions = {
+export const DarkTheme : DeprecatedThemeOptions = {
     palette: {
         mode: "dark",
         primary: { // Yellow

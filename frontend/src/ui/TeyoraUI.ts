@@ -1,5 +1,5 @@
 import {Component} from "react";
-import {createTheme} from "@material-ui/core/styles";
+import { createTheme, adaptV4Theme } from "@mui/material/styles";
 import {getTheme} from "./Themes";
 import Teyora from "../App";
 import {SnackbarHandler} from "./components/SnackbarHandler";
@@ -42,7 +42,7 @@ export default class TeyoraUI {
      * CSS variables.
      **/
     static injectTheme() : void {
-        const muiTheme = createTheme(getTheme(Teyora.TY.state.theme));
+        const muiTheme = createTheme(adaptV4Theme(getTheme(Teyora.TY.state.theme)));
         const getValues = (prefix : string, object : Record<string, any>, options : {
             numberUnits: "raw" | "ms" | "s" | "px" | "vh" | "vw" | "vmin" | "vmax" | "em" | "rem"
         } = {

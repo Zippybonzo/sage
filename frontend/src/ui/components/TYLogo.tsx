@@ -1,6 +1,6 @@
 import * as React from "react";
 import {TeyoraWordmark, TeyoraWordmarkDark, TeyoraWordmarkWhite} from "../../Resources";
-import useTheme from "@material-ui/core/styles/useTheme";
+import { useTheme } from "@mui/material/styles";
 
 /**
  * An image element containing the Teyora wordmark.
@@ -28,7 +28,7 @@ export function TYWordmarkWhite() : JSX.Element {
  **/
 export function TYWordmarkAuto() : JSX.Element {
     const classes = useTheme();
-    if (classes.palette.type === "dark")
+    if (classes.palette.mode === "dark")
         return TYWordmarkWhite(); // Don't use the colored logo in UI, it looks terrible
     else
         return TYWordmarkDark();

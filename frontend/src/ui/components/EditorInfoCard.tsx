@@ -3,7 +3,7 @@
 // file out for now so I don't throw off the compiler.
 
 // import React = require("react");
-// import {Card, CardContent, Typography} from "@material-ui/core";
+// import {Card, CardContent, Typography} from "@mui/material";
 // import UserData from "../../../../common/src/objects/UserData";
 //
 // export default class EditorInfoCard extends React.Component<

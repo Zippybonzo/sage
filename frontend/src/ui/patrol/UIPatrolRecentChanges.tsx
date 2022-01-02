@@ -1,8 +1,8 @@
 import * as React from "react";
-import {Drawer} from "@material-ui/core";
-import Paper from "@material-ui/core/Paper";
-import DynamicFeed from "@material-ui/icons/DynamicFeed";
-import Typography from "@material-ui/core/Typography";
+import {Drawer} from "@mui/material";
+import Paper from "@mui/material/Paper";
+import DynamicFeed from "@mui/icons-material/DynamicFeed";
+import Typography from "@mui/material/Typography";
 import {UIPatrolContext} from "./Contexts";
 import { TeyoraEditInfo } from "../../../../common/src/objects/TeyoraEditInfo";
 

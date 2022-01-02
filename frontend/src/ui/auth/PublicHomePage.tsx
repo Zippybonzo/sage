@@ -1,15 +1,15 @@
 import * as React from "react";
 import {TYWordmarkPrimaryContrasted} from "../components/TYLogo";
 import {ITYWindowProps} from "../../App";
-import Button from "@material-ui/core/Button";
+import Button from "@mui/material/Button";
 import "../style/PublicHomePage.css";
 import { withTranslation } from "react-i18next";
-import { Box, AppBar, Toolbar, Typography, Container, Grid, Card, CardActions, CardContent, IconButton } from "@material-ui/core";
+import { Box, AppBar, Toolbar, Typography, Container, Grid, Card, CardActions, CardContent, IconButton } from "@mui/material";
 import Alert from "@mui/material/Alert";
 import SelectLangButtonAndDialog from "../dialogs/SelectLangButtonAndDialog";
 import TeyoraUI from "../TeyoraUI";
 import { LocalisedButtons } from "../LocalisedButtons";
-import { KeyboardArrowDown } from "@material-ui/icons";
+import { KeyboardArrowDown } from "@mui/icons-material";
 
 
 /**
@@ -150,7 +150,7 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                         height: "10vh",
                     }}
                 >
-                    <Grid container justify = "center">
+                    <Grid container justifyContent = "center">
                         <IconButton aria-label="more" size="medium" onClick={()=>TeyoraUI.showAlertBox("Welp, somebody forgot to make this work.")}>
                             <KeyboardArrowDown />
                         </IconButton>
