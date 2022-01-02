@@ -75,22 +75,22 @@ export const DarkTheme : ThemeOptions = {
     }
 };
 
-enum Theme {
+enum TeyoraTheme {
     LightTheme,
     DarkTheme
 }
 
 // Sets the theme to light or dark based on what the browser prefers
-export const DefaultTheme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? Theme.DarkTheme : Theme.LightTheme;
+export const DefaultTheme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? TeyoraTheme.DarkTheme : TeyoraTheme.LightTheme;
 
-export default Theme;
+export default TeyoraTheme;
 
 // Todo: Swap for user preference for this workspace
-export function getTheme(theme : Theme) : MUITheme {
+export function getTheme(theme : TeyoraTheme) : MUITheme {
     switch (theme) {
-        case Theme.LightTheme:
+        case TeyoraTheme.LightTheme:
             return createTheme(adaptV4Theme(LightTheme));
-        case Theme.DarkTheme:
+        case TeyoraTheme.DarkTheme:
             return createTheme(adaptV4Theme(DarkTheme));
         default:
             return createTheme(adaptV4Theme(DarkTheme));

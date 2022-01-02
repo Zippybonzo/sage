@@ -6,7 +6,7 @@ import AppCrash from "./ui/dialogs/AppCrash";
 import PublicHomePage from "./ui/auth/PublicHomePage";
 import AuthorizationManager from "./auth/AuthorizationManager";
 import { ThemeProvider } from "@mui/material/styles";
-import Theme, {DefaultTheme, getTheme} from "./ui/Themes";
+import TeyoraTheme, {DefaultTheme, getTheme} from "./ui/Themes";
 import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
 import { TY_FRONTEND_SPLASH_DELAY, TY_SENTRY_DSN } from "../../common/src/Constants"; // constants
 import SettingsManager from "./settings/SettingsManager";
@@ -36,7 +36,7 @@ interface ITYProps {
  **/
 interface ITYState {
 
-    theme : Theme;
+    theme : TeyoraTheme;
     activeWindow : JSX.Element;
 
 }
