@@ -20,33 +20,14 @@ Teyora's build scripts are written in JavaScript for maximum cross-platform comp
 You can now begin developing Teyora.
 
 ## Setting up database
-0. Ensure no other mongoDB instances are running on your system and that the backend/db/data directory exists
-1. From the **root** of your project, run
-   ```shell script
-   mongod --config ./backend/db/mongod.conf
-   ```
-   This will create and start a mongoDB server so that you may create a username and password for the database.
-2. Create an admin username and password for your database using `mongosh`:
-   ```shell script
-   $ mongosh
-   test> use admin
-   admin> db.createUser(
-               {
-                  user: "teyoraUser",
-                  pwd: passwordPrompt(),
-                  roles: [
-                     { role: "userAdminAnyDatabase", db: "admin" },
-                     { role: "readWriteAnyDatabase", db: "admin" }
-                  ]
-               }
-            )
-   ```
-   The password for the Teyora database should be at least 30 characters long and not containing any colons or other character that may mess with URL formatting.
+1. Download and install the latest version of Apache CouchDB from https://couchdb.apache.org/, following the appropriate documentation at https://docs.couchdb.org/en/stable/install/index.html
+   Remember to set a secure password for your admin user when prompted.
+2. Open Fauxton and verify the installation.
+3. Head to the setup page then "Configure a Single Node"
+4. Set the username to 'teyorabackend', then generate a very secure password for your admin user and save it for later.
+5. Set the port to 6767, then save the configuration.
 
-   Note that at present Teyora only uses one admin user, access control is performed by the backend, this may be changed to a
-   multi-user system in future.
-
-3. Restart your mongoDB server, using the same command
+Everything else will be set up automatically by the backend scripts when you run your server.
 
 ## Fill in constants
 Ensure you fill in all constants in teyora/common, this will make sure that the build scripts work correctly
