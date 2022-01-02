@@ -61,7 +61,7 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                     padding: 0
                 }}
             >
-                <AppBar position="sticky" className={"TY-login-header"}>
+                <AppBar position="sticky" className={"TY-login-header"} color="primary" enableColorOnDark={true}>
                     <Toolbar
                         disableGutters={true}
                         className={"TY-login-header-toolbar"}
@@ -70,7 +70,7 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                             <TYWordmarkPrimaryContrasted />
                         </div>
                         <div className={"TY-login-header-right"}>
-                            <SelectLangButtonAndDialog />
+                            <SelectLangButtonAndDialog buttonColor="secondary" />
                         </div>
                     </Toolbar>
                 </AppBar>

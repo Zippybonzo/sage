@@ -44,7 +44,7 @@ class FirstTimeSetup extends React.Component<FirstTimeSetupProps> {
                     padding: 0
                 }}
             >
-                <AppBar position="static" className={"TY-FirstTimeSetup-header"}>
+                <AppBar position="static" className={"TY-FirstTimeSetup-header"} color="primary" enableColorOnDark={true}>
                     <Toolbar
                         disableGutters={true}
                         className={"TY-FirstTimeSetup-header-toolbar"}

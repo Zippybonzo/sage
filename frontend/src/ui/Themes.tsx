@@ -1,4 +1,4 @@
-import {createTheme, DeprecatedThemeOptions, Theme as MUITheme, adaptV4Theme} from "@mui/material/styles";
+import {createTheme, DeprecatedThemeOptions, Theme as MUITheme, adaptV4Theme, ThemeOptions} from "@mui/material/styles";
 
 export const LightTheme : DeprecatedThemeOptions = {
     /* YellowxGrey Teyora themes (default) - see https://material.io/resources/color */
@@ -57,21 +57,18 @@ export const LightThemeRandom : DeprecatedThemeOptions = {
     }
 };
 
-export const DarkTheme : DeprecatedThemeOptions = {
+export const DarkTheme : ThemeOptions = {
     palette: {
         mode: "dark",
-        primary: { // Yellow
-            light: "#fffd61",
-            main: "#ffca28",
-            dark: "#c79a00",
-            contrastText: "#000"
+        primary: {
+            main: "#ffc107",
         },
-        secondary: { // Blue-grey
-            light: "#718792",
-            main: "#455a64",
-            dark: "#1c313a",
-            contrastText: "#fff"
-        }
+        secondary: {
+            main: "#424242",
+        },
+        background: {
+            default: "#212121",
+        },
     }
 };
 
@@ -91,8 +88,8 @@ export function getTheme(theme : TeyoraTheme) : MUITheme {
         case TeyoraTheme.LightTheme:
             return createTheme(adaptV4Theme(LightTheme));
         case TeyoraTheme.DarkTheme:
-            return createTheme(adaptV4Theme(DarkTheme));
+            return createTheme(DarkTheme);
         default:
-            return createTheme(adaptV4Theme(DarkTheme));
+            return createTheme(DarkTheme);
     }
 } 

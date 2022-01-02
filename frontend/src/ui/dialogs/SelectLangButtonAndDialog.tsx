@@ -8,8 +8,6 @@ import FavIcon from "@mui/icons-material/Favorite";
 import { useTranslation, withTranslation } from "react-i18next";
 import { languageList } from "../../i18n";
 import { Avatar, List, ListItem, ListItemAvatar, ListItemText } from "@mui/material";
-import TeyoraUI from "../TeyoraUI";
-import { LocalisedButtons } from "../LocalisedButtons";
 
 /**
  * The SelectLangButtonAndDialog is an important component that is used to switch languages.
@@ -23,7 +21,6 @@ interface LangSelectProps {
 function LanguageSelectDialog(props: LangSelectProps): JSX.Element {
     const { t, i18n } = useTranslation();
     const { open, onClose } = props;
-    const lB = LocalisedButtons();
     
     const handleListItemClick = async (name: string, code: string) => {
         if (t("name") === name) return; // Don't change language if it's already the current one.
@@ -61,7 +58,17 @@ function LanguageSelectDialog(props: LangSelectProps): JSX.Element {
     );
 }
 
-class SelectLangButttonAndDialog extends React.Component<ITYWindowProps> {
+export interface SelectLangButtonAndDialogProps extends ITYWindowProps {
+    buttonColor?: "inherit"
+    | "primary"
+    | "secondary"
+    | "success"
+    | "error"
+    | "info"
+    | "warning";
+}
+
+class SelectLangButttonAndDialog extends React.Component<SelectLangButtonAndDialogProps> {
 
     state: LangSelectProps = {
         open: false,
@@ -76,7 +83,11 @@ class SelectLangButttonAndDialog extends React.Component<ITYWindowProps> {
         
         // Translate icon then language name.
         return (<div>
-            <Button startIcon={<TranslateIcon />} onClick={()=>this.setState({open: true})}>
+            <Button
+                startIcon={<TranslateIcon />}
+                onClick={()=>this.setState({open: true})}
+                color={(this.props.buttonColor || "secondary")}
+            >
                 {t("name")}
             </Button>
             <LanguageSelectDialog open={this.state.open} onClose={this.state.onClose} />
