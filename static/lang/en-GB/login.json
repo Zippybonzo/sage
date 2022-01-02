@@ -10,13 +10,17 @@
     "siteNotices" : {
         "newVisitor": "$t(ui:teyora) is a tool for patrolling Wikimedia projects, such as Wikipedia. Want to get started with content moderation? Click here.",
         "loginError": "Login failed",
-        "preReleaseNotice": "This is pre-release version of $t(ui:teyora) that is currently available by invitation only.",
-        "suspendedAccount": "Your account is suspended from Teyora. Check your talk page for more information on how to appeal."
+        "suspendedAccount": "Your account is suspended from Teyora. Check your talk page for more information on how to appeal.",
+        "prereleaseSoftwareWarning" : "This is a pre-release service that is availible by invite only. You will encounter bugs and other issues - we highly recommend you turn error reporting on when prompted and report any bugs you find."
     },
 
-    "policyNoticeTitle" : "Privacy Notice",
-    "policyNotice" : "We are bound by the Wikimedia Cloud Services Terms of Service to display the following notice.",
-    "wmfDisclaimer" : "Do not use the Cloud Services Project (this site) if you do not agree to the following: information shared with the Cloud Services Project will be made available to volunteer administrators and may not be treated confidentially. Volunteers may have full access to the systems hosting the projects, allowing them access to any data or other information you submit. By creating an account in this project and/or using other Wikimedia Cloud Services Services, you agree that the volunteer administrators of this project will have access to any data you submit. Since access to this information by volunteers is fundamental to the operation of Cloud Services, these terms regarding use of your data expressly override the Wikimedia Foundation's Privacy Policy as it relates to the use and access of your personal information.",
+    "newUserWarning" : {
+        "title" : "First time here?",
+        "text" : "We notice this is the first time you've used $t(ui:teyora) on this browser. Please take a moment to read the following information before you start using $t(ui:teyora):",
+        "disclaimer" : "You are responsible for all edits you make with $t(ui:teyora). By logging in, you agree to our Terms of Service and Privacy Policy.",
+        "wmfDisclaimerTitle" : "Disclaimer regarding your use of Wikimedia Cloud Services",
+        "wmfDisclaimerContent" : "Do not use the Cloud Services Project (this site) if you do not agree to the following: information shared with the Cloud Services Project will be made available to volunteer administrators and may not be treated confidentially. Volunteers may have full access to the systems hosting the projects, allowing them access to any data or other information you submit. By creating an account in this project and/or using other Wikimedia Cloud Services Services, you agree that the volunteer administrators of this project will have access to any data you submit. Since access to this information by volunteers is fundamental to the operation of Cloud Services, these terms regarding use of your data expressly override the Wikimedia Foundation's Privacy Policy as it relates to the use and access of your personal information."
+    },
     
     "firstTimeSetup" : {
         "title" : "Hi, {{user}}!",

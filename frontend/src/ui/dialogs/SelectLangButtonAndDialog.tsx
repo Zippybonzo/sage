@@ -16,7 +16,7 @@ import { Avatar, List, ListItem, ListItemAvatar, ListItemText } from "@mui/mater
 interface LangSelectProps {
     open: boolean;
     onClose: () => void;
-  }
+}
 
 function LanguageSelectDialog(props: LangSelectProps): JSX.Element {
     const { t, i18n } = useTranslation();

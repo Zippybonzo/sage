@@ -11,6 +11,7 @@
         "delete": "Delete",
         "save": "Save",
         "close": "Close",
+        "open": "Open",
         "back": "Back",
         "next": "Next",
         "previous": "Previous",
@@ -27,7 +28,13 @@
         "export": "Export",
         "import": "Import",
         "reload": "Reload",
-        "refresh": "Refresh"
+        "refresh": "Refresh",
+        "read": "Read",
+        "write": "Write",
+        "execute": "Execute",
+        "copy": "Copy",
+        "move": "Move",
+        "rename": "Rename"
     },
 
     "optInToSentry": {

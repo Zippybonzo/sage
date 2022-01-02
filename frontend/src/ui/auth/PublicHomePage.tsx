@@ -10,11 +10,13 @@ import SelectLangButtonAndDialog from "../dialogs/SelectLangButtonAndDialog";
 import TeyoraUI from "../TeyoraUI";
 import { LocalisedButtons } from "../LocalisedButtons";
 import { KeyboardArrowDown } from "@mui/icons-material";
+import NewUserWarningDialog from "./NewUserWarningDialog";
 
 
 /**
  * The PublicHomePage is a Teyora's landing page, featuring a login button that leads to an OAuth verification page,
  * which is used to request access from a Wikipedia user to use their account for Teyora's tools.
+ * It also has lots of cool information about Teyora :)
  **/
 
 export interface PublicHomePageProps extends ITYWindowProps {
@@ -24,31 +26,30 @@ export interface PublicHomePageProps extends ITYWindowProps {
 
 class PublicHomePage extends React.Component<PublicHomePageProps> {
 
+    state = {
+        newUserWarningDialogOpen: false, // Keeps track of whether the new user warning dialog is open
+    };
+
     /**
      * Renders the page.
      **/
     render() : JSX.Element {
         const { t } = this.props; // These are filled in by the withTranslation() decorator.
         const lB = LocalisedButtons();
+
         // This is where WMF logins happen, including showing the disclaimer is not already shown
         const WMFlogin =  async () : Promise<void> => {
             // Check if the disclaimer has been shown in localStorage
             if (localStorage.getItem("TYWMFLogindisclaimerShown") === null) {
                 // If not, show it
-                await TeyoraUI.showAlertBox(
-                    t("login:policyNotice") + " " + t("login:wmfDisclaimer"),
-                    t("login:policyNoticeTitle"),
-                    [
-                        lB.OK
-                    ]
-                );
-    
-                // And set the localStorage to true
-                localStorage.setItem("TYWMFLogindisclaimerShown", "true");
+                this.setState({newUserWarningDialogOpen: true});
+            } else {
+                // If it has been shown, just log in
+                window.location.href = "/api/oauth/wmf/redirect";
             }
-    
-            window.location.href = "/api/oauth/wmf/redirect";
         };
+
+        // Actual rendering
 
         return (
             <Box
@@ -131,11 +132,23 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                                     <Typography variant="body2" color="textSecondary">
                                         {t("login:disclaimer")}
                                     </Typography>
+
+                                    {/* New user warning dialog */}
+                                    <NewUserWarningDialog
+                                        open={this.state.newUserWarningDialogOpen}
+                                        onClose={() => this.setState({newUserWarningDialogOpen: false})}
+                                        onLoginButtonClick={() => {
+                                            localStorage.setItem("TYWMFLogindisclaimerShown", "true");
+                                            WMFlogin();
+                                        }}
+                                    />
                                 </Grid>
 
                                 {/* Right side, Teyora stats */}
                                 <Grid item xs={4} alignContent="center">
                                     {/* Page alerts */}
+                                    <Alert severity="error" variant="outlined">{t("login:siteNotices.prereleaseSoftwareWarning")}</Alert>
+                                    <br/><br/>
                                     <Alert severity="info" variant="filled">{t("login:siteNotices.newVisitor")}</Alert>
                                 </Grid>
                             </Grid>
@@ -218,6 +231,7 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                                     {/* Right side, Teyora stats */}
                                     <Grid item xs={4} alignContent="center">
                                         {/* Page alerts */}
+                                        
                                         <Alert severity="info" variant="filled">{t("login:siteNotices.newVisitor")}</Alert>
                                     </Grid>
                                 </Grid>

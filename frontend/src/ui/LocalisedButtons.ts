@@ -28,8 +28,13 @@ export interface LocalisedButtonTypes {
     IMPORT: string;
     RELOAD: string;
     REFRESH: string;
-
-
+    OPEN: string;
+    READ: string;
+    WRITE: string;
+    EXECUTE: string;
+    COPY: string;
+    MOVE: string;
+    RENAME: string;
 }
 // Gets the localised buttons from ui:commonButtons and returns them as a LocalisedButtonTypes
 export function LocalisedButtons() : LocalisedButtonTypes {
@@ -59,7 +64,13 @@ export function LocalisedButtons() : LocalisedButtonTypes {
         EXPORT: i18n.t("ui:commonButtons.export"),
         IMPORT: i18n.t("ui:commonButtons.import"),
         RELOAD: i18n.t("ui:commonButtons.reload"),
-        REFRESH: i18n.t("ui:commonButtons.refresh")
-
+        REFRESH: i18n.t("ui:commonButtons.refresh"),
+        READ: i18n.t("ui:commonButtons.read"),
+        WRITE: i18n.t("ui:commonButtons.write"),
+        EXECUTE: i18n.t("ui:commonButtons.execute"),
+        COPY: i18n.t("ui:commonButtons.copy"),
+        MOVE: i18n.t("ui:commonButtons.move"),
+        RENAME: i18n.t("ui:commonButtons.rename"),
+        OPEN: i18n.t("ui:commonButtons.open")
     };
 }
