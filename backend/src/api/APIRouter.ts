@@ -1,7 +1,6 @@
 import { Router } from "express";
-import { TY_BACKEND_OAUTH2_ACCESS_TOKEN } from "../../../common/src/backend/BackendSecretConstants";
 import { TY_CURRENT_BASE_URL } from "../../../common/src/backend/BackendConstants";
-import WMFOAuthDriver from "./WMFOAuthDriver";
+import WMFOAuthDriver, { OAuthTokens } from "./WMFOAuthDriver";
 import axios from "axios";
 import TeyoraDB from "../db/TeyoraDB";
 import UserAuth from "../helpers/UserAuth";
@@ -41,72 +40,84 @@ export default class APIRouter {
             res.redirect(`${TY_CURRENT_BASE_URL}`);
         });
 
-        // WMF OAuth redirect (doesn't work on self token)
-        this.router.get("/api/oauth/wmf/redirect", (req, res) => {
-            // This won't work on self tokens, so we head straight to the OAuth callback
-            // which will handle what to expect with a self token.
-            if (TY_BACKEND_OAUTH2_ACCESS_TOKEN.length > 0) {
-                res.redirect(`${TY_CURRENT_BASE_URL}/api/oauth/wmf/auth`);
-                return;
+        // WMF OAuth redirect
+        this.router.get("/api/oauth/wmf/redirect", async (req, res) => {
+            try {
+                const authURL = await this.wmfOAuth.getAuthURL();
+                // Store the client secret as a cookie
+                res.cookie("TEMPOAuthSecret", authURL.oauthTokenSecret);
+                res.cookie("TEMPOAuthToken", authURL.oauthToken);
+                res.redirect(authURL.authURL);
+            } catch (error) {
+                res.status(500).json({
+                    message: "Something went wrong",
+                    error: error.message
+                });
             }
-
-            // URL https://meta.wikimedia.org/w/rest.php/oauth2/authorize
-            res.redirect(this.wmfOAuth.getAuthURL());
         });
 
         // WMF OAuth callback, this includes making a new account etc.
-        this.router.get("/api/oauth/wmf/auth", async (req, res) => {
-            
-            if (TY_BACKEND_OAUTH2_ACCESS_TOKEN.length > 0) {
-                // For self use tokens
-
-                const token = TY_BACKEND_OAUTH2_ACCESS_TOKEN;
-
-                // Get user info from the token, like users
-
-                // Get metawiki profile
-                const profileRequest = (await axios.get("https://meta.wikimedia.org/w/rest.php/oauth2/resource/profile", {
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                    },
-                }));
-
-                // Basic error handling
-
-                if (profileRequest.status !== 200) {
-                    res.status(500).json({
-                        message: "Failed to get user info from WMF OAuth, check your keys in BackendSecretConstants.ts - if you don't know what this page means, copy the error message and send it to the developers.",
-                        responseData: profileRequest.data,
-                    });
-                    return;
-                }
-
-                // Get the user info
-                let userInfo = await UserAuth.getUserNPVByUsername(this.db,`WMF:${profileRequest.data.username}`);
-
-                // If the user doesn't exist, create it
-                if (!userInfo) {
-                    userInfo = await UserAuth.createUser(this.db, `WMF:${profileRequest.data.username}`, "Teyora WMF Callback API", "WMF");
-                }
-                
-                // Make the JWT
-                const jwtToken = await JWTVerify.newJWT(this.db, userInfo, token);
-
-                // Set a new HttpOnly cookie
-                res.cookie("DONOTSHARE_teyoraJWT", jwtToken, {
-                    httpOnly: true, // We don't set a domain as by default it's the current domain
+        this.router.get("/api/oauth/wmf/callback", async (req, res) => {
+            if (!req.query.oauth_verifier || !req.query.oauth_token || !req.cookies.TEMPOAuthSecret) {
+                res.status(400).json({
+                    message: "No oauth_verifier or oauth_token provided, or cookie missing",
                 });
-                
-                // Head to the frontend
-                res.redirect(`${TY_CURRENT_BASE_URL}`);
-                
                 return;
             }
 
-            // TODO: From OAuth2 returned data rather than fixed token
-            res.status(500).json({
-                message: "Not implemented yet",
+            const token: OAuthTokens = await this.wmfOAuth.getToken(
+                req.query.oauth_verifier.toString(),
+                req.cookies.TEMPOAuthToken,
+                req.cookies.TEMPOAuthSecret
+            );
+
+            // Clear the cookie
+            res.clearCookie("TEMPOAuthSecret");
+            res.clearCookie("TEMPOAuthToken");
+
+            if (token.error) {
+                res.status(500).json({
+                    message: "Something went wrong with your login request. Please try again.",
+                });
+                return;
+            }
+
+            // Get metawiki profile
+            const authxios = this.wmfOAuth.getAuthedAxios(token);
+            let profileRequest;
+            try {
+                profileRequest = (await authxios.get("https://meta.wikimedia.org/w/api.php?action=query&meta=userinfo&format=json")).data;
+            } catch (error) {
+                console.log(error);
+                res.status(500).json({
+                    message: "Failed to get user info from WMF OAuth",
+                });
+                return;
+            } 
+            
+
+            const wmfUsername = profileRequest.query.userinfo.name;
+
+            // Get the user info
+            let userInfo = await UserAuth.getUserNPVByUsername(this.db,`WMF:${wmfUsername}`);
+
+            // If the user doesn't exist, create it
+            if (!userInfo) {
+                userInfo = await UserAuth.createUser(this.db, `WMF:${wmfUsername}`, "Teyora WMF Callback API", "WMF");
+            }
+                
+            // Make the JWT
+            const jwtToken = await JWTVerify.newJWT(this.db, userInfo, token);
+
+            // Set a new HttpOnly cookie
+            res.cookie("DONOTSHARE_teyoraJWT", jwtToken, {
+                httpOnly: true, // We don't set a domain as by default it's the current domain
             });
+                
+            // Head to the frontend
+            res.redirect(`${TY_CURRENT_BASE_URL}`);
+                
+            return;
         });
 
         // Get the user info for the current user

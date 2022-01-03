@@ -82,31 +82,17 @@ export default class TeyoraBackendServer {
      * @returns `true` on success, `string` with reason on failure.
      */
     verifyEnvironment() : true | string {
-        if (TY_ROOT_PATH == null)
-            return "Teyora root path cannot be found. Is Teyora in the right directory, or is the anchor file present?";
-        return true;
+        return (TY_ROOT_PATH == null) ?
+            "Teyora root path cannot be found. Is Teyora in the right directory, or is the anchor file present?"
+            : true;
     }
 
     /**
      * Start up the Express routers to be used.
      */
     async initializeExpressRouters() : Promise<express.Router[]> {
-
-        // Socket fallback router, for when the client is not using WebSockets
-        // on a websocket API.
-        this.routers["socket_fallback"] = express.Router();
-
-        this.routers["socket_fallback"]
-            .get("/ws", (req, res) => {
-                // Send an invalid request status
-                res.status(400);
-                res.send();
-            });
-        
-        
         // API router
         this.routers["api"] = new APIRouter(this.db).getRouter();
-        
         return Object.values(this.routers);
     }
 

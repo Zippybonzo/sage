@@ -11,13 +11,8 @@
  */
 
 export const TY_BACKEND_JWT_SECRET = "YOUR_JWT_SECRET";
-export const TY_BACKEND_OAUTH2_CLIENT_ID = "YOUR_OAUTH2_CLIENT_ID";
-export const TY_BACKEND_OAUTH2_CLIENT_SECRET = "YOUR_OAUTH2_CLIENT_SECRET";
-
-// ONLY set this if you are using an owner-only OAuth2 consumer - when public you don't need this.
-// Make sure this doesn't get out as it allows for direct account access.
-// Otherwise, leave it empty.
-export const TY_BACKEND_OAUTH2_ACCESS_TOKEN = "";
+export const TY_BACKEND_OAUTH1A_CLIENT_ID = "YOUR_OAUTH1A_CLIENT_ID";
+export const TY_BACKEND_OAUTH1A_CLIENT_SECRET = "YOUR_OAUTH1A_CLIENT_SECRET";
 
 // Your CouchDB admin password (use port 6767, see CONTRIBUTING.md)
 export const TY_BACKEND_COUCHDB_PASSWORD = "YOUR_MONGO_PASSWORD";

@@ -37,6 +37,7 @@
         "@types/node": "^16.11.11",
         "@types/ws": "^8.2.1",
         "axios": "^0.24.0",
+        "axios-oauth-1.0a": "^0.3.4",
         "bunyan": "^1.8.15",
         "bunyan-format": "^0.2.1",
         "cookie-parser": "^1.4.6",
@@ -46,7 +47,7 @@
         "jsonwebtoken": "^8.5.1",
         "moment": "^2.29.1",
         "nano": "^9.0.5",
-        "simple-oauth2": "^4.2.0",
+        "qs": "^6.10.2",
         "typescript": "^4.5.2",
         "ws": "^8.3.0"
     }

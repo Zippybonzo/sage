@@ -6,10 +6,11 @@ import jwt from "jsonwebtoken";
 import { Request, Response } from "express";
 import TeyoraDB from "../db/TeyoraDB";
 import { TY_CURRENT_BASE_URL } from "../../../common/src/backend/BackendConstants";
+import { OAuthTokens } from "../api/WMFOAuthDriver";
 
 export interface CurrentRequestInfo {
     user: UserEntry,
-    WMFOAuthToken: string,
+    WMFOAuthToken: OAuthTokens,
 }
 export default class JWTVerify {
 
@@ -24,7 +25,7 @@ export default class JWTVerify {
         return jwtToken;
     }
 
-    public static newJWT(db: TeyoraDB, user: UserEntry, WMFOAuthToken: string): Promise<string> {
+    public static newJWT(db: TeyoraDB, user: UserEntry, WMFOAuthToken: OAuthTokens): Promise<string> {
         return new Promise((resolve) => {
             const jwtToken = jwt.sign({
                 tokenID: Math.random().toString(36).substring(2, 12), // for token blacklisting (not used yet)
