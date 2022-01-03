@@ -35,6 +35,7 @@ export interface LocalisedButtonTypes {
     COPY: string;
     MOVE: string;
     RENAME: string;
+    LOGOUT: string;
 }
 // Gets the localised buttons from ui:commonButtons and returns them as a LocalisedButtonTypes
 export function LocalisedButtons() : LocalisedButtonTypes {
@@ -71,6 +72,7 @@ export function LocalisedButtons() : LocalisedButtonTypes {
         COPY: i18n.t("ui:commonButtons.copy"),
         MOVE: i18n.t("ui:commonButtons.move"),
         RENAME: i18n.t("ui:commonButtons.rename"),
-        OPEN: i18n.t("ui:commonButtons.open")
+        OPEN: i18n.t("ui:commonButtons.open"),
+        LOGOUT: i18n.t("ui:commonButtons.logout")
     };
 }

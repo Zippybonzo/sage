@@ -1,11 +1,11 @@
-import { i as dbUser } from "../../../backend/src/db/dbcollections/user";
+import { UserEntry } from "../../../backend/src/db/dbcollections/user";
 
 export default class AuthorizationManager {
 
     /**
      * Gets the current user (also checks if logged in)
      **/
-    public async getUser() : Promise<dbUser | any> {
+    public async getUser() : Promise<UserEntry | any> {
         // Todo: Check if token present, if so try to get profile and if this fails reauth is needed.
         // TODO: Restructure needed
         return new Promise((resolve, reject) => {

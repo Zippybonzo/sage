@@ -6,6 +6,7 @@ import {SnackbarHandler} from "./components/SnackbarHandler";
 import {OptionsObject} from "notistack";
 import { MessageBoxProps } from "./dialogs/MessageBox";
 import { LocalisedButtons } from "./LocalisedButtons";
+import i18n from "../i18n";
 
 /**
  * The Teyora UI controller. Just a container class for a lot of UI features.
@@ -37,12 +38,23 @@ export default class TeyoraUI {
         });
     }
 
+    // Show an alert box that asks the user if they want to log out.
+    static async confirmLogout() : Promise<void> {
+        const lB = LocalisedButtons();
+        const result = await TeyoraUI.showAlertBox(
+            i18n.t("login:confirmLogout.text"),
+            i18n.t("login:confirmLogout.title", {user: Teyora.TY.CurrentUser.username}),
+            [lB.CANCEL, lB.LOGOUT]
+        );
+        if (result === lB.LOGOUT) window.location.href = "/api/logout";
+    }
+
     /**
      * Grabs all Material UI theme values, and drops them into the CSS as usable
      * CSS variables.
      **/
     static injectTheme() : void {
-        const muiTheme = createTheme(adaptV4Theme(getTheme(Teyora.TY.state.theme)));
+        const muiTheme = createTheme(getTheme(Teyora.TY.state.theme));
         const getValues = (prefix : string, object : Record<string, any>, options : {
             numberUnits: "raw" | "ms" | "s" | "px" | "vh" | "vw" | "vmin" | "vmax" | "em" | "rem"
         } = {

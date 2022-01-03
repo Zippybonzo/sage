@@ -23,8 +23,12 @@
     },
     
     "firstTimeSetup" : {
-        "title" : "Hi, {{user}}!",
-        "welcome" : "Welcome to $t(ui:teyora)",
-        "welcome2" : "Let's get started."
+        "stepSummaries" : "Welcome/Elegibility/Profile/Done",
+        "doneButton" : "Let's go!"
+    },
+
+    "confirmLogout" : {
+        "title" : "Log out of {{user}}?",
+        "text" : "Are you sure you want to log out of $t(ui:teyora)?"
     }
 }

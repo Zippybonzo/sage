@@ -61,6 +61,8 @@ export default class JWTVerify {
                 // JWT is valid, get the user info (use NPV as this is only for this users eyes)
                 const user = await UserAuth.getUserNPV(db, decoded.userID);
 
+                if (user.isLocked) reject(new Error("Your account has been locked, please contact an administrator."));
+
                 if (user == null) {
                     // User doesn't exist, no user, which is weird, so handle it
                     reject(new Error(`Hmmm... something weird has happened. The logged in user doesn't exist, please log out at ${TY_CURRENT_BASE_URL}/api/logout and log in again.`));

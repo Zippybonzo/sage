@@ -4,13 +4,14 @@ import {ITYWindowProps} from "../../../App";
 import Button from "@mui/material/Button";
 import "../../style/FirstTimeSetup.css";
 import { withTranslation } from "react-i18next";
-import { Box, AppBar, Toolbar, Typography, Container, Grid, Card, CardActions, CardContent, Paper } from "@mui/material";
+import { Box, AppBar, Toolbar, Typography, Container, Grid, Card, CardActions, CardContent, Paper, IconButton, Tooltip } from "@mui/material";
 import Alert from "@mui/material/Alert";
 import SelectLangButtonAndDialog from "../../dialogs/SelectLangButtonAndDialog";
 import TeyoraUI from "../../TeyoraUI";
 import Teyora from "../../../App";
 import { LocalisedButtons } from "../../LocalisedButtons";
 import FTSStepper from "./FTSStepper";
+import { Logout } from "@mui/icons-material";
 
 
 /**
@@ -54,7 +55,15 @@ class FirstTimeSetup extends React.Component<FirstTimeSetupProps> {
                         </div>
                         <div className={"TY-FirstTimeSetup-header-right"}>
                             <SelectLangButtonAndDialog />
-                            {/*Todo: logout button*/}
+                            {/* Logout button */}
+                            <Tooltip title={lB.LOGOUT}>
+                                <IconButton
+                                    onClick={()=>TeyoraUI.confirmLogout()}
+                                    color="secondary"
+                                >
+                                    <Logout />
+                                </IconButton>
+                            </Tooltip>
                         </div>
                     </Toolbar>
                 </AppBar>
@@ -72,19 +81,6 @@ class FirstTimeSetup extends React.Component<FirstTimeSetupProps> {
 
                         {/* Main content */}
                         <Grid item xs={10}>
-                            <Typography variant="h2" color="textPrimary">
-                                {/* Something like "Hi, Ed6767!" */}
-                                {i18n.t("login:firstTimeSetup.title", {user: Teyora.TY.CurrentUser.username.split(":")[1]})}
-                            </Typography>
-                            <Typography variant="h6" color="textPrimary">
-                                {t("login:firstTimeSetup.welcome")}
-                            </Typography>
-                            <br/>
-                            <Typography variant="body1" color="textPrimary">
-                                {t("login:firstTimeSetup.welcome2")}
-                            </Typography>
-                            <br/>
-                            
                             <Paper elevation={3}>
                                 <Box paddingTop={2} paddingBottom={2}>
                                     <Container maxWidth="lg">

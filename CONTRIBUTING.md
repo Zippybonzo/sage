@@ -100,3 +100,15 @@ An explainer of files and directories.
 
 ## Translations
 Teyora is flexible and can be translated to many languages and locales, but the default locale is British English (en-GB). Therefore, if you add any new keys to Teyora, you MUST ALWAYS add them to the default locale or your pull requests will be rejected.
+
+## VS Code Extensions
+If you are using Visual Studio Code, these extensions were used for development and we recommend you use them if they are available.
+
+- Color Highlight by Sergii Naumov
+- ESLint by Microsoft
+- GitHub Copilot by Microsoft
+- GitLens by GitKraken
+- GitLab Workflow by GitLab
+- HTTP Status Codes by Beatzoid
+- i18n Ally by Lokalise
+- MUI Snippets by vscodeshift

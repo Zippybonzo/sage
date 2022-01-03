@@ -105,6 +105,15 @@ export default class APIRouter {
             if (!userInfo) {
                 userInfo = await UserAuth.createUser(this.db, `WMF:${wmfUsername}`, "Teyora WMF Callback API", "WMF");
             }
+
+            if (userInfo.isLocked) {
+                // If an account is locked, don't let them log in
+                res.status(403).json({
+                    message: "Your account has been locked. Please contact an administrator.",
+                    userInfo: userInfo
+                });
+                return;
+            }
                 
             // Make the JWT
             const jwtToken = await JWTVerify.newJWT(this.db, userInfo, token);

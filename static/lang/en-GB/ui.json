@@ -34,7 +34,8 @@
         "execute": "Execute",
         "copy": "Copy",
         "move": "Move",
-        "rename": "Rename"
+        "rename": "Rename",
+        "logout": "Log out"
     },
 
     "optInToSentry": {

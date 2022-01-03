@@ -13,7 +13,7 @@ import SettingsManager from "./settings/SettingsManager";
 import { SnackbarProvider } from "notistack";
 import SnackbarHandler from "./ui/components/SnackbarHandler";
 import TeyoraUI from "./ui/TeyoraUI";
-import { i as dbUser } from "../../backend/src/db/dbcollections/user";
+import { UserEntry } from "../../backend/src/db/dbcollections/user";
 import MessageBox from "./ui/dialogs/MessageBox";
 import MessageBoxQueue from "./ui/dialogs/MessageBoxQueue";
 import i18n, { initLangs } from "./i18n"; // Internationalisation
@@ -28,7 +28,7 @@ import { LocalisedButtons } from "./ui/LocalisedButtons";
 // eslint-disable-next-line @typescript-eslint/no-empty-interface
 interface ITYProps {
     authManager: AuthorizationManager,
-    currentUser: dbUser,
+    currentUser: UserEntry,
 }
 
 /**
@@ -70,7 +70,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     public MsgBoxQueue: MessageBoxQueue;
 
-    public CurrentUser: dbUser;
+    public CurrentUser: UserEntry;
 
 
     private dead : boolean;
