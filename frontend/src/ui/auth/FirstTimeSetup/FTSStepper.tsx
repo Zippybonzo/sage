@@ -6,13 +6,12 @@ import StepLabel from "@mui/material/StepLabel";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import TeyoraUI from "../../TeyoraUI";
-import i18n from "../../../i18n";
 import { LocalisedButtons } from "../../LocalisedButtons";
 import { useTranslation } from "react-i18next";
 
 export default function FTSStepper() {
     const { t } = useTranslation();
-    const steps = t("login.firstTimeSetup.stepSummaries").split("/");
+    const steps = t("login:firstTimeSetup.stepSummaries").split("/");
     const lB = LocalisedButtons();
     const [activeStep, setActiveStep] = React.useState(0);
 
@@ -46,7 +45,7 @@ export default function FTSStepper() {
             {activeStep === steps.length ? (
                 <React.Fragment>
                     <Typography color={"textPrimary"} sx={{ mt: 2, mb: 1 }}>
-            All steps completed - you&apos;re finished
+                        {t("login:firstTimeSetup.temp")}
                     </Typography>
                     <Box color={"textPrimary"} sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
                         <Box sx={{ flex: "1 1 auto" }} />
@@ -67,7 +66,7 @@ export default function FTSStepper() {
                         </Button>
                         <Box sx={{ flex: "1 1 auto" }} />
                         <Button onClick={handleNext}>
-                            {activeStep === steps.length - 1 ? t("login.firstTimeSetup.doneButton"): lB.NEXT}
+                            {activeStep === steps.length - 1 ? t("login:firstTimeSetup.doneButton"): lB.NEXT}
                         </Button>
                     </Box>
                 </React.Fragment>

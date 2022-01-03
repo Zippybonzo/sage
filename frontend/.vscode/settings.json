@@ -5,5 +5,12 @@
     "i18n-ally.keystyle": "nested",
     "i18n-ally.namespace": true,
     "i18n-ally.pathMatcher": "{locale}/{namespaces}.json",
-    "i18n-ally.sourceLanguage": "en-GB"
+    "i18n-ally.sourceLanguage": "en-GB",
+    "i18n-ally.defaultNamespace": "translation",
+    "i18n-ally.annotationDelimiter": ":",
+    "i18n-ally.annotationMaxLength": 240,
+    "i18n-ally.enabledFrameworks": [
+        "react",
+        "i18next"
+    ]
 }

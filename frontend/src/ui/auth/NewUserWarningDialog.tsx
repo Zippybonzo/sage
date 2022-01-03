@@ -34,12 +34,12 @@ export default function NewUserWarningDialog(props: NewUserWarningDialogProps): 
             aria-labelledby="scroll-dialog-title"
             aria-describedby="scroll-dialog-description"
         >
-            <DialogTitle id="scroll-dialog-title">{t("login.newUserWarning.title")}</DialogTitle>
+            <DialogTitle id="scroll-dialog-title">{t("login:newUserWarning.title")}</DialogTitle>
             <DialogContent dividers={true}>
                 <DialogContentText
                     tabIndex={-1}
                 >
-                    {t("login.newUserWarning.text")}
+                    {t("login:newUserWarning.text")}
                 </DialogContentText>
                 <br />
                 <Alert
@@ -51,12 +51,12 @@ export default function NewUserWarningDialog(props: NewUserWarningDialogProps): 
                         </Button>
                     }
                 >
-                    {t("login.newUserWarning.disclaimer")}
+                    {t("login:newUserWarning.disclaimer")}
                 </Alert>
                 <br />
                 <Alert severity="warning" variant="outlined">
-                    <AlertTitle>{t("login.newUserWarning.wmfDisclaimerTitle")}</AlertTitle>
-                    {t("login.newUserWarning.wmfDisclaimerContent")}
+                    <AlertTitle>{t("login:newUserWarning.wmfDisclaimerTitle")}</AlertTitle>
+                    {t("login:newUserWarning.wmfDisclaimerContent")}
                 </Alert>
             </DialogContent>
             <DialogActions>
