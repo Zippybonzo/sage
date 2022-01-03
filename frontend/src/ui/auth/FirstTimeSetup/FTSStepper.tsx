@@ -12,7 +12,7 @@ import { useTranslation } from "react-i18next";
 
 export default function FTSStepper() {
     const { t } = useTranslation();
-    const steps = t("login:firstTimeSetup.stepSummaries").split("/");
+    const steps = t("login.firstTimeSetup.stepSummaries").split("/");
     const lB = LocalisedButtons();
     const [activeStep, setActiveStep] = React.useState(0);
 
@@ -67,7 +67,7 @@ export default function FTSStepper() {
                         </Button>
                         <Box sx={{ flex: "1 1 auto" }} />
                         <Button onClick={handleNext}>
-                            {activeStep === steps.length - 1 ? t("login:firstTimeSetup.doneButton"): lB.NEXT}
+                            {activeStep === steps.length - 1 ? t("login.firstTimeSetup.doneButton"): lB.NEXT}
                         </Button>
                     </Box>
                 </React.Fragment>

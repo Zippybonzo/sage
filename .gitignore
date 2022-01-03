@@ -4,7 +4,6 @@ desktop.ini
 .DS_Store
 
 # Development environment
-.vscode/
 .idea/
 node_modules/
 */node_modules/

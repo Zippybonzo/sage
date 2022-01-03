@@ -42,8 +42,8 @@ export default class TeyoraUI {
     static async confirmLogout() : Promise<void> {
         const lB = LocalisedButtons();
         const result = await TeyoraUI.showAlertBox(
-            i18n.t("login:confirmLogout.text"),
-            i18n.t("login:confirmLogout.title", {user: Teyora.TY.CurrentUser.username}),
+            i18n.t("login.confirmLogout.text"),
+            i18n.t("login.confirmLogout.title", {user: Teyora.TY.CurrentUser.username}),
             [lB.CANCEL, lB.LOGOUT]
         );
         if (result === lB.LOGOUT) window.location.href = "/api/logout";

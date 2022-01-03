@@ -136,7 +136,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     }
 
     public AccountSuspendedError() : JSX.Element {
-        return <PublicHomePage loginError="login:siteNotices.suspendedAccount" hideLoginButton={true} />;
+        return <PublicHomePage loginError="login.siteNotices.suspendedAccount" hideLoginButton={true} />;
     }
 
     // Application components.
@@ -198,7 +198,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
             // Ask if the user wants to opt in to Sentry after the splash screen.
             setTimeout(async () => {
                 const lB = LocalisedButtons();
-                if(await TeyoraUI.showAlertBox(i18n.t("ui:optInToSentry.text"), i18n.t("ui:optInToSentry.title"), [ lB.NO, lB.YES ]) === lB.YES) {
+                if(await TeyoraUI.showAlertBox(i18n.t("ui.optInToSentry.text"), i18n.t("ui.optInToSentry.title"), [ lB.NO, lB.YES ]) === lB.YES) {
                     localStorage.setItem("sentryEnabled", "true");
                     location.reload();
                 } else {
