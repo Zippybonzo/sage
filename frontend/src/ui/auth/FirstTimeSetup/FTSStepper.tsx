@@ -15,6 +15,7 @@ import { LocalisedButtons } from "../../LocalisedButtons";
 import { useTranslation } from "react-i18next";
 import { Avatar, List, ListItem, ListItemAvatar, ListItemText } from "@mui/material";
 import { AccountCircle, AddTask, FactCheck } from "@mui/icons-material";
+import WikiSelector from "../../components/WikiSelector";
 
 
 let steps:string[] = [];
@@ -153,6 +154,7 @@ function EligibilityStep(): JSX.Element {
         <Typography variant="body1" gutterBottom>
             {t("login:firstTimeSetup.eligibility.desc")}
         </Typography>
-        
+        <br/>
+        <WikiSelector />
     </Box>;
 }

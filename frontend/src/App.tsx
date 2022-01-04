@@ -19,6 +19,8 @@ import MessageBoxQueue from "./ui/dialogs/MessageBoxQueue";
 import i18n, { initLangs } from "./i18n"; // Internationalisation
 import FirstTimeSetup from "./ui/auth/FirstTimeSetup/Main";
 import { LocalisedButtons } from "./ui/LocalisedButtons";
+import { WikiSupportInfo } from "../../common/src/objects/WikiSupportMap";
+import { getWikiSupportInfo } from "./ui/components/WikiSelector";
 
 // Interfaces
 
@@ -29,6 +31,7 @@ import { LocalisedButtons } from "./ui/LocalisedButtons";
 interface ITYProps {
     authManager: AuthorizationManager,
     currentUser: UserEntry,
+    wikiSupport: Record<string, WikiSupportInfo>,
 }
 
 /**
@@ -72,6 +75,8 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     public CurrentUser: UserEntry;
 
+    public WikiSupport: Record<string, WikiSupportInfo>;
+
 
     private dead : boolean;
 
@@ -88,6 +93,9 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
         // Set currentuser on props
         this.CurrentUser = props.currentUser;
+
+        // Set WikiSupport on props
+        this.WikiSupport = props.wikiSupport;
 
         // There can only be one Teyora.
         if (Teyora.TY != null && !Teyora.TY.dead) {
@@ -116,7 +124,6 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
      **/
     public determineFirstWindow() : JSX.Element {
         // If not authorized, show the login window.
-        // DON'T USE CURRENTUSER EXCEPT FOR THIS CHECK!
         if (this.CurrentUser == null) {
             return <PublicHomePage />;
         }
@@ -184,7 +191,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         case "true":
             Sentry.init({
                 dsn: TY_SENTRY_DSN,
-                beforeSend(event, hint) {
+                beforeSend(event) {
                 // Check if it is an exception, and if so, show the report dialog
                     if (event.exception) {
                         Sentry.showReportDialog({ eventId: event.event_id });
@@ -214,6 +221,9 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     // Get the current user
     const CurrentUser = await loaderAuthManager.getUser();
 
+    // Load the wiki support info
+    const WikiSupport = await getWikiSupportInfo();
+
     // Check for settings here.
     await SettingsManager.loadSettings();
 
@@ -224,7 +234,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     ReactDOM.render(
         (   
             <ErrorBoundary FallbackComponent={(error)=><AppCrash message={error.error.message}></AppCrash>}>
-                <Teyora authManager={loaderAuthManager} currentUser={CurrentUser} />
+                <Teyora authManager={loaderAuthManager} currentUser={CurrentUser} wikiSupport={WikiSupport} />
             </ErrorBoundary>
         ),
         document.getElementById("app")

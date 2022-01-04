@@ -24,46 +24,5 @@ export default class AuthorizationManager {
         });
     }
 
-    /**
-     * Begin OAuth2 login
-     *
-     * @return {*}  {string}
-     * @memberof AuthorizationManager
-     */
-    public beginAuthorizationFlow() : string {
-        return "example";
-    }
-
-    /**
-     * Checks if the current user is suspended from using Teyora
-     *
-     * @return {*}  {boolean}
-     * @memberof AuthorizationManager
-     */
-    public hasAccountSuspended() : boolean {
-        return false;
-    }
-
-    /**
-     * Gets the rights state from the server, typically this is something like "Blah made account at 10pm"
-     * but will have important messages such as suspension reasons/durations etc.
-     * Human readable.
-     *
-     * @return {*}  {boolean}
-     * @memberof AuthorizationManager
-     */
-    public getRightsState() : string {
-        return "This feature is not working :p";
-    }
-
-    /**
-     * Checks if the current user has a profile set up
-     *
-     * @return {*}  {boolean}
-     * @memberof AuthorizationManager
-     */
-    public hasProfile() : boolean {
-        return false;
-    }
 
 }
