@@ -51,8 +51,8 @@
     "supportsTalkPageMessages": "Talk Page Messages",
     "supportLevel": {
       "0": "No support on this Wiki",
-      "1": "Incomplete support - you may encounter issues and core functionality may be missing.",
-      "2": "Partial Support - Support may be working, but out of date, or may be missing non-crucial templates or features",
+      "1": "Basic support - this feature works, but is lacking more advanced functionality.",
+      "2": "Partial Support - There is some advanced support that is outdated or may be missing non-crucial templates or features",
       "3": "Full Third Party Support - This feature is recieving full and regular support from the community and supports all features and functionality.",
       "4": "Full Support - This feature is fully supported by the $t(ui:teyora) Team."
     }
