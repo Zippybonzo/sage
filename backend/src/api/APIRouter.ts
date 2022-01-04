@@ -1,11 +1,11 @@
 import { Router } from "express";
 import { TY_CURRENT_BASE_URL } from "../../../common/src/backend/BackendConstants";
 import WMFOAuthDriver, { OAuthTokens } from "./WMFOAuthDriver";
-import axios from "axios";
 import TeyoraDB from "../db/TeyoraDB";
 import UserAuth from "../helpers/UserAuth";
 import JWTVerify, { CurrentRequestInfo } from "../helpers/JWTVerify";
 import { TY_BACKEND_IDENTIFIER } from "../../../common/src/Constants";
+import { WikiSupport } from "../info/wikis/WikiSupport";
 
 // This is the main API router, it handles all API points and what they do.
 export default class APIRouter {
@@ -131,20 +131,46 @@ export default class APIRouter {
 
         // Get the user info for the current user
         this.router.get("/api/user/info", async (req, res) => {
-            // First we need to verify the JWT that should be in request cookies
-            const jwtToken = JWTVerify.pullJWT(req, res);
-            if (jwtToken === "ERROR") return; // A response has already been sent
-
             try {
-                // Now verify the JWT
-                const CurrentRequestInfo: CurrentRequestInfo = await JWTVerify.verify(this.db, req);
+                const canRun = await UserAuth.getAndVerifyRequestInfo(this.db, req, res, {
+                    SuperOverlordOnly: false,
+                    OverlordOnly: false,
+                    AdminOnly: false,
+                    VerifiedOnly: false,
+                    ApprovedUsersOnly: false,
+                    SuspendedCanRun: true
+                });
+                if (typeof canRun == "boolean") throw new Error(); // Unauthorized
 
-                // Return the user info from the current request
-                res.status(200).json(CurrentRequestInfo.user);
+                res.status(200).json(canRun.user);
             } catch (error) {
-                res.status(401).json({
-                    message: "Failed to verify JWT",
-                    error: error.message,
+                if (res.destroyed) return; // Response already sent
+                res.status(403).json({
+                    error: "Forbidden",
+                    message: "You don't have sufficent permissions for this endpoint. You may need to log in again."
+                });
+            }
+        });
+
+        // Get supported wikis
+        this.router.get("/api/wikisupport", async (req, res) => {
+            try {
+                const canRun = await UserAuth.getAndVerifyRequestInfo(this.db, req, res, {
+                    SuperOverlordOnly: false,
+                    OverlordOnly: false,
+                    AdminOnly: false,
+                    VerifiedOnly: false,
+                    ApprovedUsersOnly: false,
+                    SuspendedCanRun: false
+                });
+                if (typeof canRun == "boolean") throw new Error(); // Unauthorized
+
+                res.status(200).json(WikiSupport);
+            } catch (error) {
+                if (res.destroyed) return; // Response already sent
+                res.status(403).json({
+                    error: "Forbidden",
+                    message: "You don't have sufficent permissions for this endpoint. You may need to log in again."
                 });
             }
         });

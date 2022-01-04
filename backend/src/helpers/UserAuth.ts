@@ -5,6 +5,19 @@ import TeyoraDB from "../db/TeyoraDB";
 import { UserEntry } from "../db/dbcollections/user";
 import AdminLog from "./AdminLog";
 import { MangoResponse } from "nano";
+import { Request, Response } from "express";
+import JWTVerify, { CurrentRequestInfo } from "./JWTVerify";
+
+// Treat this as "can run as admin/whilst suspended, etc."
+// These are DELIBERATELY not optional, so every request has clear permissions
+export interface UserSecurityRequirements {
+    SuperOverlordOnly: boolean;
+    OverlordOnly: boolean;
+    AdminOnly: boolean;
+    VerifiedOnly: boolean;
+    ApprovedUsersOnly: boolean;
+    SuspendedCanRun: boolean;
+}
 
 export default class UserAuth {
     // All functions take in a user object, and a DB object
@@ -84,6 +97,52 @@ export default class UserAuth {
 
         if (UserQuery.docs.length == 0) return null;
         return UserQuery.docs[0];
+    }
+
+    // Verifies if the user can run the request and returns a user (KEEP SECURITY IN MIND HERE)
+    public static async getAndVerifyRequestInfo(
+        db: TeyoraDB,
+        req: Request,
+        res: Response,
+        security: UserSecurityRequirements,
+    ): Promise<CurrentRequestInfo | boolean> {
+        // First we need to verify the JWT that should be in request cookies
+        const jwtToken = JWTVerify.pullJWT(req, res);
+        if (jwtToken === "ERROR") return false; // A response has already been sent
+        try {
+            // Now verify the JWT
+            const CRI: CurrentRequestInfo = await JWTVerify.verify(db, req);
+
+            const user = CRI.user;
+
+            // Verify if the user can run the request
+
+            // If the user is suspended, reject
+            if (user.isSuspended && !security.SuspendedCanRun) return false;
+
+            // Let SuperOverlord run everything from here
+            if (user.userID === "SuperOverlord") return CRI;
+
+            // If the request is SuperOverlord only, reject as the SuperOverlord has all permissions
+            if (security.SuperOverlordOnly) return false;
+
+            // If the request is Overlord only, reject if the user isn't an overlord
+            if (security.OverlordOnly && !user.isOverlord) return false;
+
+            // If the request is Admin only, reject if the user isn't an admin or overlord
+            if (security.AdminOnly && (!user.isAdmin || !user.isOverlord)) return false;
+
+            // If the request is Verified only, reject if the user isn't verified
+            if (security.VerifiedOnly && (!user.isVerified || !user.isAdmin || !user.isOverlord)) return false;
+
+            // If the request is Approved only, reject if the user isn't approved
+            if (security.ApprovedUsersOnly && (!user.isApproved || !user.isAdmin || !user.isOverlord)) return false;
+
+            // No other limitations, return the info
+            return CRI;
+        } catch (error) {
+            return false;
+        }
     }
 
 }

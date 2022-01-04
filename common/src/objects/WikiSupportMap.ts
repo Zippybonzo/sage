@@ -3,6 +3,15 @@
  * any overrides.
  */
 
+export interface WikiSupportInfo {
+    langCode?: string;
+    langName: string; // The name of the language, e.g. "English"
+    langNameEN?: string; // The name of the language in English, e.g. "English"
+    name: string; // The name of the wiki, e.g. "Wikipedia"
+    url: string; // The URL of the wiki, e.g. "https://en.wikipedia.org"
+    supportMap?: WikiSupportMap; // The support map for this wiki
+}
+
 export enum FeatureSupportStatus {
     NoSupport = 0, // Feature does not work, no support present by us or in the community
     PartialSupport = 1, // Feature has basic support, such as blocking without any templates, or reverting without any templates

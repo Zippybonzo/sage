@@ -4,7 +4,7 @@ import {ITYWindowProps} from "../../../App";
 import Button from "@mui/material/Button";
 import "../../style/FirstTimeSetup.css";
 import { withTranslation } from "react-i18next";
-import { Box, AppBar, Toolbar, Typography, Container, Grid, Card, CardActions, CardContent, Paper, IconButton, Tooltip } from "@mui/material";
+import { Box, AppBar, Toolbar, Typography, Container, Grid, Card, CardActions, CardContent, Paper, IconButton, Tooltip, AlertTitle } from "@mui/material";
 import Alert from "@mui/material/Alert";
 import SelectLangButtonAndDialog from "../../dialogs/SelectLangButtonAndDialog";
 import TeyoraUI from "../../TeyoraUI";
@@ -69,6 +69,7 @@ class FirstTimeSetup extends React.Component<FirstTimeSetupProps> {
                 </AppBar>
 
                 <Container className={"TY-FirstTimeSetup-container"} maxWidth="lg">
+
 
                     {/* Main content */}
                     <Grid

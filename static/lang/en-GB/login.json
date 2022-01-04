@@ -1,34 +1,43 @@
 {
-    "title" : "Welcome to $t(ui:teyora)",
-    "welcome" : "The web based patrol tool you've always wanted",
-    "welcome2" : "Get started today by logging in with your Wikimedia account. No downloads or special permissions required.",
-    "disclaimer": "You are resposible for all edits you make with $t(ui:teyora). By logging in, you agree to our Terms of Service and Privacy Policy. A restricted mode is available for any editor with auto-confirmed status on any Wikimedia project. Full access can be obtained by request, or by having rollback or administrator rights on any Wikimedia project.",
-    "serviceProviders" : {
-        "wikimedia" : "Login with Wikimedia"
+  "title": "Welcome to $t(ui:teyora)",
+  "welcome": "The web based patrol tool you've always wanted",
+  "welcome2": "Get started today by logging in with your Wikimedia account. No downloads or special permissions required.",
+  "disclaimer": "You are resposible for all edits you make with $t(ui:teyora). By logging in, you agree to our Terms of Service and Privacy Policy. A restricted mode is available for any editor with auto-confirmed status on any Wikimedia project. Full access can be obtained by request, or by having rollback or administrator rights on any Wikimedia project.",
+  "serviceProviders": {
+    "wikimedia": "Login with Wikimedia"
+  },
+  "siteNotices": {
+    "newVisitor": "$t(ui:teyora) is a tool for patrolling Wikimedia projects, such as Wikipedia. Want to get started with content moderation? Click here.",
+    "loginError": "Login failed",
+    "suspendedAccount": "Your account is suspended from Teyora. Check your talk page for more information on how to appeal.",
+    "prereleaseSoftwareWarning": "This is a pre-release service that is availible by invite only. You will encounter bugs and other issues - we highly recommend you turn error reporting on when prompted and report any bugs you find."
+  },
+  "newUserWarning": {
+    "title": "First time here?",
+    "text": "We notice this is the first time you've used $t(ui:teyora) on this browser. Please take a moment to read the following information before you start using $t(ui:teyora):",
+    "disclaimer": "You are responsible for all edits you make with $t(ui:teyora). By logging in, you agree to our Terms of Service and Privacy Policy.",
+    "wmfDisclaimerTitle": "Disclaimer regarding your use of Wikimedia Cloud Services",
+    "wmfDisclaimerContent": "Do not use the Cloud Services Project (this site) if you do not agree to the following: information shared with the Cloud Services Project will be made available to volunteer administrators and may not be treated confidentially. Volunteers may have full access to the systems hosting the projects, allowing them access to any data or other information you submit. By creating an account in this project and/or using other Wikimedia Cloud Services Services, you agree that the volunteer administrators of this project will have access to any data you submit. Since access to this information by volunteers is fundamental to the operation of Cloud Services, these terms regarding use of your data expressly override the Wikimedia Foundation's Privacy Policy as it relates to the use and access of your personal information."
+  },
+  "firstTimeSetup": {
+    "stepSummaries": "Welcome/Verify your eligibility/Create your profile/Get Started",
+    "doneButton": "Let's go!",
+    "welcome": "Welcome to $t(ui:teyora), {{user}}!",
+    "welcomeDesc": "You're nearly ready to go. The next few steps will:",
+    "SuperOverlordWarning": {
+      "title": "Important Security Warning: You are the SuperOverlord",
+      "text": "As you are the first to log into this $t(ui:teyora) instance, your account has been assigned the user ID \"SuperOverlord\". As it is assumed you are the instance owner and have direct database access irregardless, the SuperOverlord is provided with additional powers and tools to assign users with privileges and access otherwise hidden information.\n\nIf you did not intend to use this account as the SuperOverlord, log out and remove the corresponding user document from the database using Fauxton."
     },
-
-    "siteNotices" : {
-        "newVisitor": "$t(ui:teyora) is a tool for patrolling Wikimedia projects, such as Wikipedia. Want to get started with content moderation? Click here.",
-        "loginError": "Login failed",
-        "suspendedAccount": "Your account is suspended from Teyora. Check your talk page for more information on how to appeal.",
-        "prereleaseSoftwareWarning" : "This is a pre-release service that is availible by invite only. You will encounter bugs and other issues - we highly recommend you turn error reporting on when prompted and report any bugs you find."
-    },
-
-    "newUserWarning" : {
-        "title" : "First time here?",
-        "text" : "We notice this is the first time you've used $t(ui:teyora) on this browser. Please take a moment to read the following information before you start using $t(ui:teyora):",
-        "disclaimer" : "You are responsible for all edits you make with $t(ui:teyora). By logging in, you agree to our Terms of Service and Privacy Policy.",
-        "wmfDisclaimerTitle" : "Disclaimer regarding your use of Wikimedia Cloud Services",
-        "wmfDisclaimerContent" : "Do not use the Cloud Services Project (this site) if you do not agree to the following: information shared with the Cloud Services Project will be made available to volunteer administrators and may not be treated confidentially. Volunteers may have full access to the systems hosting the projects, allowing them access to any data or other information you submit. By creating an account in this project and/or using other Wikimedia Cloud Services Services, you agree that the volunteer administrators of this project will have access to any data you submit. Since access to this information by volunteers is fundamental to the operation of Cloud Services, these terms regarding use of your data expressly override the Wikimedia Foundation's Privacy Policy as it relates to the use and access of your personal information."
-    },
-    
-    "firstTimeSetup" : {
-        "stepSummaries" : "Welcome/Elegibility/Profile/Done",
-        "doneButton" : "Let's go!"
-    },
-
-    "confirmLogout" : {
-        "title" : "Log out of {{user}}?",
-        "text" : "Are you sure you want to log out of $t(ui:teyora)?"
+    "eligibilityDescription": "Verify your eligibility to use $t(ui:teyora) and approve access to advanced tools",
+    "profileDescription": "Set up your $t(ui:teyora) profile with a nickname, tags and profile picture to identify yourself with other $t(ui:teyora) editors",
+    "finishDescription": "Complete optional steps like securing access to $t(ui:teyora) with two-factor authentication, opening a sandbox workspace to learn $t(ui:teyora)'s user interface and more.",
+    "eligibility": {
+      "title": "Verify your eligibility",
+      "desc": "To use $t(ui:teyora) you need to be at least auto-confirmed on any Wikimedia Wiki."
     }
+  },
+  "confirmLogout": {
+    "title": "Log out of {{user}}?",
+    "text": "Are you sure you want to log out of $t(ui:teyora)?"
+  }
 }
