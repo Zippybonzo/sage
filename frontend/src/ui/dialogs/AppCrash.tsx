@@ -8,7 +8,7 @@ import {ITYWindowProps} from "../../App";
 import Button from "@mui/material/Button";
 import { DialogActions } from "@mui/material";
 import FullPageImage from "../components/FullPageImage";
-import { TY_DEBUG } from "../../../../common/src/Constants";
+import i18n from "../../i18n";
 
 /**
  * The AppCrash will show if the app has an unexpected error and can't continue.
@@ -19,26 +19,26 @@ export default class AppCrash extends React.Component<ITYWindowProps> {
      * Renders the window.
      **/
     render() : JSX.Element {
+        if (!i18n.isInitialized) window.location.reload(); // A crash occured before i18n was initialized. Reload the page.
+
         return (
             <div>
                 <FullPageImage image="/images/backdrops/ColdTower.jpg" />
                 <Dialog open={true}>
-                    <DialogTitle>{(TY_DEBUG === "development") ? "Development Mode: React Element Crash" : "Whoops"}</DialogTitle>
+                    <DialogTitle>{i18n.t("ui:AppCrash.title")}</DialogTitle>
                     <DialogContent>
                         <DialogContentText>
-                            Unfortunately, Teyora has crashed. Your work may have been lost if no autosave was made. Here&apos;s what went wrong:
-                        </DialogContentText>
+                            {i18n.t("ui:AppCrash.preErrorMessage")}
+                        </DialogContentText><br />
                         <DialogContentText>
-                            {this.props.message || "No information was provided by the crash, please open your browser console for more detailed information."} 
-                        </DialogContentText>
+                            {this.props.message || i18n.t("ui:AppCrash.noErrorMessage")} 
+                        </DialogContentText><br/>
                         <DialogContentText>
-                            We always try to squish bugs before they get out into the wild, so we&apos;re sorry for the inconvenience.
-                            Most bugs are fixed by reloading the page - however, if this error persists, please follow our bug reporting proccess found on
-                            our Wiki page. If this crash is due to an extension, please report it to the extension developer first.
+                            {i18n.t("ui:AppCrash.postErrorMessage")}
                         </DialogContentText>
                     </DialogContent>
                     <DialogActions>
-                        <Button onClick={()=>window.location.reload()}>RELOAD</Button>
+                        <Button onClick={()=>window.location.reload()}>{i18n.t("ui:AppCrash.reloadButton")}</Button>
                     </DialogActions>
                 </Dialog>
             </div>);

@@ -1,5 +1,5 @@
 import { CheckCircle, GppGood, Pending, Remove, RemoveCircleOutline } from "@mui/icons-material";
-import { TableContainer, Paper, Table, TableHead, TableRow, TableCell, TableBody, Tooltip } from "@mui/material";
+import { TableContainer, Paper, Table, TableHead, TableRow, TableCell, TableBody, Tooltip, TableFooter, TablePagination } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { defaultWikiSupportMap, WikiSupportInfo } from "../../../../common/src/objects/WikiSupportMap";
@@ -63,16 +63,21 @@ function SupportIcon(props: SupportIconProps): JSX.Element {
 
 export default function WikiSelector(): JSX.Element {
     const { t } = useTranslation();
+    const [rowOffset, setRowOffset] = React.useState(0);
+    const [rowsPerPage, setRowsPerPage] = React.useState(15);
 
     // eslint-disable-next-line prefer-const
     let rows:JSX.Element[] = [];
 
-    for (const wikiID in Teyora.TY.WikiSupport) {
-        const wiki = Teyora.TY.WikiSupport[wikiID];
+    const wikiKeys = Object.keys(Teyora.TY.WikiSupport); // Filter this in a new var
+
+    for(let i = rowOffset; (rows.length <= rowsPerPage) && (i < wikiKeys.length); i++) {
+        const wikiKey = wikiKeys[i];
+        const wiki = Teyora.TY.WikiSupport[wikiKey];
         if (!wiki.supportMap) wiki.supportMap = defaultWikiSupportMap;
         rows.push(
             <TableRow
-                key={wikiID}
+                key={wikiKey}
                 sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
             >
                 <TableCell component="th" scope="row">
@@ -86,14 +91,13 @@ export default function WikiSelector(): JSX.Element {
                 <TableCell align="right"><SupportIcon supportLevel={wiki.supportMap.supportsBlocking} /></TableCell>
                 <TableCell align="right"><SupportIcon supportLevel={wiki.supportMap.supportsRevert} /></TableCell>
                 <TableCell align="right"><SupportIcon supportLevel={wiki.supportMap.supportsDiscussions} /></TableCell>
-                <TableCell align="right"><SupportIcon supportLevel={wiki.supportMap.supportsTalkPageMessages} /></TableCell>
             </TableRow>
         );
     }
 
     return (
-        <TableContainer component={Paper}>
-            <Table>
+        <TableContainer component={Paper} sx={{ maxHeight: "50vh" }}>
+            <Table stickyHeader>
                 <TableHead>
                     <TableRow>
                         <TableCell>{t("ui:WikiSelector.WikiNameRow")}</TableCell>
@@ -103,12 +107,44 @@ export default function WikiSelector(): JSX.Element {
                         <TableCell align="right">{t("ui:WikiSelector.supportsBlocking")}</TableCell>
                         <TableCell align="right">{t("ui:WikiSelector.supportsRevert")}</TableCell>
                         <TableCell align="right">{t("ui:WikiSelector.supportsDiscussions")}</TableCell>
-                        <TableCell align="right">{t("ui:WikiSelector.supportsTalkPageMessages")}</TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>
                     {rows}
                 </TableBody>
+                <TableFooter>
+                    <TableRow>
+                        <TablePagination
+                            rowsPerPageOptions={[15, 30, 50]}
+                            colSpan={7}
+                            count={wikiKeys.length}
+                            rowsPerPage={rowsPerPage}
+                            page={Math.round(rowOffset / rowsPerPage)}
+                            labelRowsPerPage={t("ui:WikiSelector.wikisPerPage")}
+                            labelDisplayedRows={(trans) => t("ui:WikiSelector.wikiListInfo", trans)}
+                            
+                            onPageChange={(event, page) => {
+                                if ((page * rowsPerPage) > rowOffset) {
+                                    // Increase
+                                    if (rowOffset + rowsPerPage > wikiKeys.length) {
+                                        setRowOffset(wikiKeys.length - rowsPerPage);
+                                    } else {
+                                        setRowOffset(rowOffset + rowsPerPage);
+                                    }
+                                } else {
+                                    // Decrease
+                                    if (rowOffset - rowsPerPage < 0) setRowOffset(0);
+                                    setRowOffset(rowOffset - rowsPerPage);
+                                }
+                            }}
+
+                            onRowsPerPageChange={event => {
+                                setRowOffset(0);
+                                setRowsPerPage(+event.target.value);
+                            }}
+                        />
+                    </TableRow>
+                </TableFooter>
             </Table>
         </TableContainer>
   

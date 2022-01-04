@@ -12,7 +12,11 @@ export default class AuthorizationManager {
             // Send a request to the server to get the user
             fetch("/api/user/info").then(response => { 
                 // If not authed don't send user info
-                if (response.status === 401) resolve(null); else response.json().then(data => {
+                if (response.status === 403) {
+                    // Account is probably locked, no point continuing as they'd just be an error
+                    window.location.replace("/api/logout");
+                }
+                if (response.status !== 200) resolve(null); else response.json().then(data => {
                     console.log(data);
                     resolve(data);
                 });

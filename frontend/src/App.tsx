@@ -191,13 +191,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         case "true":
             Sentry.init({
                 dsn: TY_SENTRY_DSN,
-                beforeSend(event) {
-                // Check if it is an exception, and if so, show the report dialog
-                    if (event.exception) {
-                        Sentry.showReportDialog({ eventId: event.event_id });
-                    }
-                    return event;
-                },});
+            });
             break;
         case "false":
             break;

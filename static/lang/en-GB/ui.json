@@ -55,6 +55,15 @@
       "2": "Partial Support - There is some advanced support that is outdated or may be missing non-crucial templates or features",
       "3": "Full Third Party Support - This feature is recieving full and regular support from the community and supports all features and functionality.",
       "4": "Full Support - This feature is fully supported by the $t(ui:teyora) Team."
-    }
+    },
+    "wikisPerPage": "Wikis per page:",
+    "wikiListInfo": "{{from}}-{{to}} of {{count}} results"
+  },
+  "AppCrash": {
+    "title": "$t(ui:teyora) has crashed",
+    "preErrorMessage": "Your work may have been lost if no autosave was made. Here's what went wrong:",
+    "noErrorMessage": "No information was provided by the crash, please open your browser console for more detailed information.",
+    "postErrorMessage": "We always try to squish bugs before they get out into the wild, so we're sorry for the inconvenience. If you have opted in to automatic bug reporting, this issue has been automatically reported for investigation. If you haven't, please consider optining in so that we can fix bugs as fast as possible.\n                            Most bugs are fixed by reloading the page - however, if this error persists, please file a bug report on Phabricator. If this crash is due to an extension, please report it to the extension developer first.",
+    "reloadButton": "Reload"
   }
 }
