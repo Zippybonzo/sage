@@ -10,7 +10,7 @@ export interface iUserEntry extends Nano.MaybeDocument {
     isSuspended: boolean, // Whether the user is suspended - this lets them log in but not edit
     isVerified: boolean, // Whether the user is verified as a real person
     isApproved: boolean, // Whether the user has full access following approval, this may be automatically set
-    isLocked: boolean, // Whether the user is locked - this prevents them from logging in
+    isLocked: boolean, // Whether the user is locked, i.e. they haven't been verified as eligible for Teyora
     isOverlord: boolean, // Whether the user is an overlord - this grants super access to all users and to add/remove admins
     creationDate: Date, // The date the user was created
     creationSource: string, // The source of the user's creation, e.g. Teyora Website or manually added

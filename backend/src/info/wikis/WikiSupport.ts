@@ -5393,7 +5393,7 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
     },
     "mediawikiwiki": {
         "langName": "Special",
-        "name": "MediaWiki",
+        "name": "MediaWiki Wiki",
         "url": "https://www.mediawiki.org"
     },
     "metawiki": {
@@ -5413,7 +5413,7 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
     },
     "nlwikimedia": {
         "langName": "Special",
-        "name": "Wikimedia",
+        "name": "Wikimedia Nederland",
         "url": "https://nl.wikimedia.org"
     },
     "nowikimedia": {
@@ -5433,7 +5433,7 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
     },
     "plwikimedia": {
         "langName": "Special",
-        "name": "Wikimedia",
+        "name": "Wikimedia Polska",
         "url": "https://pl.wikimedia.org"
     },
     "ptwikimedia": {
@@ -5448,7 +5448,7 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
     },
     "sewikimedia": {
         "langName": "Special",
-        "name": "Wikimedia",
+        "name": "Wikimedia Sverige",
         "url": "https://se.wikimedia.org"
     },
     "sourceswiki": {
@@ -5463,23 +5463,18 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
     },
     "testwiki": {
         "langName": "Special",
-        "name": "Wikipedia",
+        "name": "Test Wikipedia",
         "url": "https://test.wikipedia.org"
     },
     "test2wiki": {
         "langName": "Special",
-        "name": "Wikipedia",
+        "name": "Test Wikipedia 2",
         "url": "https://test2.wikipedia.org"
     },
     "testcommonswiki": {
         "langName": "Special",
         "name": "Test Wikimedia Commons",
         "url": "https://test-commons.wikimedia.org"
-    },
-    "testwikidatawiki": {
-        "langName": "Special",
-        "name": "Wikipedia",
-        "url": "https://test.wikidata.org"
     },
     "trwikimedia": {
         "langName": "Special",
@@ -5493,12 +5488,12 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
     },
     "wikidatawiki": {
         "langName": "Special",
-        "name": "Wikipedia",
+        "name": "Wikidata",
         "url": "https://www.wikidata.org"
     },
     "wikimaniawiki": {
         "langName": "Special",
-        "name": "Wikipedia",
+        "name": "Wikimania",
         "url": "https://wikimania.wikimedia.org"
     }
 };

@@ -7,7 +7,6 @@ import PublicHomePage from "./ui/auth/PublicHomePage";
 import AuthorizationManager from "./auth/AuthorizationManager";
 import { ThemeProvider } from "@mui/material/styles";
 import TeyoraTheme, {DefaultTheme, getTheme} from "./ui/Themes";
-import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
 import { TY_FRONTEND_SPLASH_DELAY, TY_SENTRY_DSN } from "../../common/src/Constants"; // constants
 import SettingsManager from "./settings/SettingsManager";
 import { SnackbarProvider } from "notistack";
@@ -21,6 +20,7 @@ import FirstTimeSetup from "./ui/auth/FirstTimeSetup/Main";
 import { LocalisedButtons } from "./ui/LocalisedButtons";
 import { WikiSupportInfo } from "../../common/src/objects/WikiSupportMap";
 import { getWikiSupportInfo } from "./ui/components/WikiSelector";
+import { Backdrop, CircularProgress, CssBaseline } from "@mui/material";
 
 // Interfaces
 
@@ -41,6 +41,7 @@ interface ITYState {
 
     theme : TeyoraTheme;
     activeWindow : JSX.Element;
+    isFullPageLoaderOpen : boolean;
 
 }
 
@@ -77,6 +78,11 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     public WikiSupport: Record<string, WikiSupportInfo>;
 
+    // eslint-disable-next-line no-unused-vars
+    public SetFullPageLoaderOpen: (setOpen : boolean) => void = (setOpen) => {
+        this.setState({isFullPageLoaderOpen: setOpen});
+    };
+
 
     private dead : boolean;
 
@@ -111,7 +117,8 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         // Set the state.
         this.state = {
             theme: DefaultTheme,
-            activeWindow: this.determineFirstWindow() 
+            activeWindow: this.determineFirstWindow() ,
+            isFullPageLoaderOpen: false,
         };
     }
 
@@ -128,18 +135,17 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
             return <PublicHomePage />;
         }
 
-        if (this.CurrentUser.isSuspended) {
-            return <this.AccountSuspendedError />;
-        }
+        if (this.CurrentUser.isSuspended) return <this.AccountSuspendedError />;
 
-        // Check profile exists
-        return <FirstTimeSetup />;
+        // Check profile exists, or account is locked (i.e. not proven eligible)
+        if (this.CurrentUser.isLocked) return <FirstTimeSetup />;
 
         // We're logged in
         
         //return <UIPatrolWindow />;
         
-            
+        // Backup in case no other checks pass (very rare but will handle)
+        throw new Error("No first window could be determined.");
     }
 
     public AccountSuspendedError() : JSX.Element {
@@ -170,10 +176,19 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
         // Show Teyora!
         return <ThemeProvider theme={getTheme(this.state.theme)}>
+            <CssBaseline />
             <SnackbarProvider maxSnack={3}>
                 <SnackbarHandler/>
                 {this.state.activeWindow}
                 <MessageBox queue={this.MsgBoxQueue} />
+
+                {/* Full page loader */}
+                <Backdrop
+                    sx={{ color: "#fff", zIndex: (theme) => theme.zIndex.drawer + 1 }}
+                    open={this.state.isFullPageLoaderOpen}
+                >
+                    <CircularProgress color="inherit" />
+                </Backdrop>
             </SnackbarProvider>
         </ThemeProvider>;
     }

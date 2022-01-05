@@ -1,14 +1,11 @@
 import * as React from "react";
 import {TYWordmarkPrimaryContrasted} from "../../components/TYLogo";
 import {ITYWindowProps} from "../../../App";
-import Button from "@mui/material/Button";
 import "../../style/FirstTimeSetup.css";
 import { withTranslation } from "react-i18next";
-import { Box, AppBar, Toolbar, Typography, Container, Grid, Card, CardActions, CardContent, Paper, IconButton, Tooltip, AlertTitle } from "@mui/material";
-import Alert from "@mui/material/Alert";
+import { Box, AppBar, Toolbar, Container, Grid, Paper, IconButton, Tooltip } from "@mui/material";
 import SelectLangButtonAndDialog from "../../dialogs/SelectLangButtonAndDialog";
 import TeyoraUI from "../../TeyoraUI";
-import Teyora from "../../../App";
 import { LocalisedButtons } from "../../LocalisedButtons";
 import FTSStepper from "./FTSStepper";
 import { Logout } from "@mui/icons-material";
@@ -31,7 +28,6 @@ class FirstTimeSetup extends React.Component<FirstTimeSetupProps> {
      * Renders the page.
      **/
     render() : JSX.Element {
-        const { t, i18n } = this.props; // These are filled in by the withTranslation() decorator.
         const lB = LocalisedButtons();
 
         return (

@@ -16,6 +16,7 @@ import { useTranslation } from "react-i18next";
 import { Avatar, List, ListItem, ListItemAvatar, ListItemText } from "@mui/material";
 import { AccountCircle, AddTask, FactCheck } from "@mui/icons-material";
 import WikiSelector from "../../components/WikiSelector";
+import { defaultWikiSupportMap } from "../../../../../common/src/objects/WikiSupportMap";
 
 
 let steps:string[] = [];
@@ -155,6 +156,25 @@ function EligibilityStep(): JSX.Element {
             {t("login:firstTimeSetup.eligibility.desc")}
         </Typography>
         <br/>
-        <WikiSelector />
+        <WikiSelector onSelect={
+            (wikiKey: string) => {
+                const wiki = Teyora.TY.WikiSupport[wikiKey];
+                if (!wiki.supportMap) wiki.supportMap = defaultWikiSupportMap;
+                
+                if (!wiki.supportMap.canBeUsedToAutoApprove) {
+                    // Wiki is not eligible for approval, i.e. testwiki, spam, etc.
+                    TeyoraUI.showAlertBox(
+                        t("login:firstTimeSetup.eligibility.wikiNotSupported.message"),
+                        t("login:firstTimeSetup.eligibility.wikiNotSupported.title")
+                    );
+                    return;
+                }
+
+                // Wiki can be used to auto-approve, so we can move on
+                Teyora.TY.SetFullPageLoaderOpen(true); // Big loading screen
+
+                
+            }
+        } />
     </Box>;
 }

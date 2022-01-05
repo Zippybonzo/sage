@@ -1,5 +1,5 @@
-import { AccountCircle, CheckCircle, GppGood, Pending, Remove, RemoveCircleOutline, Search } from "@mui/icons-material";
-import { TableContainer, Paper, Table, TableHead, TableRow, TableCell, TableBody, Tooltip, TableFooter, TablePagination, Box, InputAdornment, TextField, Typography, Grid, Alert } from "@mui/material";
+import { CheckCircle, GppGood, Pending, Remove, RemoveCircleOutline, Search } from "@mui/icons-material";
+import { TableContainer, Paper, Table, TableHead, TableRow, TableCell, TableBody, Tooltip, TableFooter, TablePagination, Box, InputAdornment, TextField, Typography, Grid, Alert, Button } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { defaultWikiSupportMap, WikiSupportInfo } from "../../../../common/src/objects/WikiSupportMap";
@@ -62,7 +62,12 @@ function SupportIcon(props: SupportIconProps): JSX.Element {
     );
 }
 
-export default function WikiSelector(): JSX.Element {
+interface WikiSelectorProps {
+    // eslint-disable-next-line no-unused-vars
+    onSelect: (wikiKey: string) => void;
+}
+
+export default function WikiSelector(props: WikiSelectorProps): JSX.Element {
     const { t } = useTranslation();
     const lB = LocalisedButtons();
     const [rowOffset, setRowOffset] = React.useState(0);
@@ -78,7 +83,7 @@ export default function WikiSelector(): JSX.Element {
     const wikiKeys = Object.keys(Teyora.TY.WikiSupport).filter(key => {
         const wiki = Teyora.TY.WikiSupport[key];
         // Filter if it contains the language name, the Wiki name, or the URL, or key (enwiki, etc.)
-        return (wiki.langName && (wiki.langName + wiki.name).toLocaleLowerCase().includes(filterText)) ||
+        return (wiki.langName && (wiki.langName + " " + wiki.name).toLocaleLowerCase().includes(filterText)) ||
             (wiki.url && wiki.url.toLocaleLowerCase().includes(filterText)) ||
             (wiki.name && wiki.name.toLocaleLowerCase().includes(filterText)) ||
             (key.toLocaleLowerCase().includes(filterText));
@@ -104,6 +109,11 @@ export default function WikiSelector(): JSX.Element {
                 <TableCell align="right"><SupportIcon supportLevel={wiki.supportMap.supportsBlocking} /></TableCell>
                 <TableCell align="right"><SupportIcon supportLevel={wiki.supportMap.supportsRevert} /></TableCell>
                 <TableCell align="right"><SupportIcon supportLevel={wiki.supportMap.supportsDiscussions} /></TableCell>
+                <TableCell align="right">
+                    <Button onClick={()=>props.onSelect(wikiKey)}>
+                        {lB.SELECT}
+                    </Button>
+                </TableCell>
             </TableRow>
         );
     }
@@ -159,6 +169,7 @@ export default function WikiSelector(): JSX.Element {
                                         <TableCell align="right">{t("ui:WikiSelector.supportsBlocking")}</TableCell>
                                         <TableCell align="right">{t("ui:WikiSelector.supportsRevert")}</TableCell>
                                         <TableCell align="right">{t("ui:WikiSelector.supportsDiscussions")}</TableCell>
+                                        <TableCell align="right">{/* Empty cosmetic cell for select */}</TableCell>
                                     </TableRow>
                                 </TableHead>
                                 <TableBody>
@@ -170,7 +181,7 @@ export default function WikiSelector(): JSX.Element {
                                     <TableRow>
                                         <TablePagination
                                             rowsPerPageOptions={[15, 30, 50]}
-                                            colSpan={7}
+                                            colSpan={8}
                                             count={wikiKeys.length}
                                             rowsPerPage={rowsPerPage}
                                             page={Math.round(rowOffset / rowsPerPage)}

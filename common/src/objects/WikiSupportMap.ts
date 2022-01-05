@@ -13,7 +13,7 @@ export enum FeatureSupportStatus {
 }
 
 export interface WikiSupportMap {
-    canBeUsedToAutoApprove?: boolean; // Checks if the wiki can be used to AutoApprove
+    canBeUsedToAutoApprove?: boolean; // Checks if the wiki can be used for elegibility and auto-approval
     supportsORES?: FeatureSupportStatus;
     supportsWarning?: FeatureSupportStatus;
     supportsReporting?: FeatureSupportStatus;

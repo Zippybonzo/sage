@@ -33,7 +33,11 @@
     "finishDescription": "Complete optional steps like securing access to $t(ui:teyora) with two-factor authentication, opening a sandbox workspace to learn $t(ui:teyora)'s user interface and more.",
     "eligibility": {
       "title": "Verify your eligibility",
-      "desc": "To use $t(ui:teyora) you need to be at least auto-confirmed on any Wikimedia Wiki."
+      "desc": "To use $t(ui:teyora) you need to be at least auto-confirmed on any Wikimedia Wiki. Please select the Wiki where you have the most user rights to use for verification. For example, if you are an administrator or have rollback on a Wiki, select that Wiki.",
+      "wikiNotSupported": {
+        "message": "Sorry, but you can't use this Wiki for auto-approval or to approve your eligibility. Try another Wiki, or if you're not eligible yet, keep editing and come back soon.",
+        "title": "This wiki can't be used"
+      }
     }
   },
   "confirmLogout": {

@@ -16,6 +16,7 @@ export interface UserSecurityRequirements {
     AdminOnly: boolean;
     VerifiedOnly: boolean;
     ApprovedUsersOnly: boolean;
+    LockedUsersCanRun: boolean; // For users who haven't been proved eligible
     SuspendedCanRun: boolean;
 }
 
@@ -56,7 +57,7 @@ export default class UserAuth {
                 false, // Is Suspended
                 SuperOverlord == null, // Is Verified (if no superoverlord, they are)
                 false, // Is Approved, always false, this is sorted later in first login
-                false, // Is Locked
+                true, // Is Locked until proven eligible
                 SuperOverlord == null, // Is Overlord
                 new Date(),
                 creationSource
@@ -119,6 +120,9 @@ export default class UserAuth {
 
             // If the user is suspended, reject
             if (user.isSuspended && !security.SuspendedCanRun) return false;
+
+            // If the user is locked, reject
+            if (user.isLocked && !security.LockedUsersCanRun) return false;
 
             // Let SuperOverlord run everything from here
             if (user.userID === "SuperOverlord") return CRI;

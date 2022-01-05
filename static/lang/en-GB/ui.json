@@ -34,7 +34,8 @@
     "copy": "Copy",
     "move": "Move",
     "rename": "Rename",
-    "logout": "Log out"
+    "logout": "Log out",
+    "select": "Select"
   },
   "optInToSentry": {
     "title": "Opt-in to Sentry",
