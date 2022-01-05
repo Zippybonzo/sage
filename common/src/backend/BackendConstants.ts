@@ -30,3 +30,6 @@ export const TY_CURRENT_DOMAIN_POLICY = TY_DEBUG ? "http" : "https";
 
 // Base URL, a combination of the current domain and the current domain policy
 export const TY_CURRENT_BASE_URL = `${TY_CURRENT_DOMAIN_POLICY}://${TY_CURRENT_DOMAIN}`;
+
+// Sentry DSN - PLEASE change this to your own DSN rather than the one in the repo
+export const TY_BACKEND_SENTRY_DSN = "https://d6bb0df6b9ae486cadd2d5d7ad29f53d@tyanalytics.wmcloud.org/2";

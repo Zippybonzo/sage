@@ -4,13 +4,14 @@ import cookieParser from "cookie-parser";
 import Logger from "bunyan";
 import bformat from "bunyan-format";
 import moment from "moment";
+import * as Sentry from "@sentry/node";
 import * as http from "http";
 import { AddressInfo } from "net";
 import {
     TY_BACKEND_IDENTIFIER,
     TY_DEBUG
 } from "../../common/src/Constants";
-import {TY_ROOT_PATH} from "../../common/src/backend/BackendConstants";
+import {TY_BACKEND_SENTRY_DSN, TY_ROOT_PATH} from "../../common/src/backend/BackendConstants";
 import APIRouter from "./api/APIRouter";
 import TeyoraDB from "./db/TeyoraDB";
 import { UserEntry } from "./db/dbcollections/user";
@@ -102,15 +103,32 @@ export default class TeyoraBackendServer {
     async initializeExpressServer() : Promise<void> {
         // This starts the express server
         this.app = express();
+
+        // Sentry Error handling pt1
+        this.app.use(Sentry.Handlers.requestHandler());
+
         this.app.use(cookieParser());
-        //this.app.use(expressUserAgent.express());
+
         this.app.use(express.json());
+
         this.app.use(express.urlencoded({ extended: true }));
 
         for (const router of (await this.initializeExpressRouters()))
             this.app.use(router);
 
         this.app.use("/", express.static(path.resolve(TY_ROOT_PATH, "static")));
+
+        // Sentry Error handling pt2
+        this.app.use(Sentry.Handlers.errorHandler());
+
+        // Error handling message, typing not needed
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        this.app.use((err: any, req:any, res:any, next:any) => {
+            this.log.error(err);
+            res.status(500).json({
+                error: "There was an error processing your request, which has been reported for investigation."
+            });
+        });
     }
 
     /**
@@ -125,6 +143,11 @@ export default class TeyoraBackendServer {
         if ((environmentOK = this.verifyEnvironment()) !== true) {
             this.log.fatal(`Cannot continue startup. Reason: ${environmentOK}`);
         }
+
+        // Initialise Sentry
+        Sentry.init({
+            dsn: TY_BACKEND_SENTRY_DSN,
+        });
 
         // Log into the database
         this.log.info("Connecting to database...");

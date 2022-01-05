@@ -3,7 +3,7 @@ import { TY_CURRENT_BASE_URL } from "../../../common/src/backend/BackendConstant
 import WMFOAuthDriver, { OAuthTokens } from "./WMFOAuthDriver";
 import TeyoraDB from "../db/TeyoraDB";
 import UserAuth from "../helpers/UserAuth";
-import JWTVerify, { CurrentRequestInfo } from "../helpers/JWTVerify";
+import JWTVerify from "../helpers/JWTVerify";
 import { TY_BACKEND_IDENTIFIER } from "../../../common/src/Constants";
 import { WikiSupport } from "../info/wikis/WikiSupport";
 
