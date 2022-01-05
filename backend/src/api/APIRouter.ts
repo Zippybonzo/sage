@@ -168,5 +168,46 @@ export default class APIRouter {
             }
         });
 
+        // Unlock a user
+        this.router.get("/api/user/unlock", async (req, res) => {
+            try {
+                const canRun = await UserAuth.getAndVerifyRequestInfo(this.db, req, res, {
+                    SuperOverlordOnly: false,
+                    OverlordOnly: false,
+                    AdminOnly: false,
+                    VerifiedOnly: false,
+                    ApprovedUsersOnly: false,
+                    SuspendedCanRun: false,
+                    LockedUsersCanRun: true, // No eligibility for this, used in First Time Setup
+                });
+                if (typeof canRun == "boolean") throw new Error(); // Unauthorized
+
+                // If no WikiID
+                if (!req.query.wikiID) {
+                    res.status(400).json({
+                        error: "Bad Request",
+                        message: "No wikiID provided"
+                    });
+                }
+
+                try {
+                    const user = await UserAuth.unlockUser(this.db, this.wmfOAuth, canRun, req.query.wikiID.toString());
+                    res.status(200).json(user);
+                } catch (error) {
+                    // An issue occured with the wiki
+                    res.status(500).json({
+                        message: "Failed to unlock user on wiki",
+                        error: error.message
+                    });
+                }
+                
+            } catch (error) {
+                if (res.destroyed) return; // Response already sent
+                res.status(403).json({
+                    error: "Forbidden",
+                    message: "You don't have sufficent permissions for this endpoint, or there was an issue getting the required information. You may need to log in again."
+                });
+            }
+        });
     }
 }

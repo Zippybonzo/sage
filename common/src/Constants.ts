@@ -29,6 +29,9 @@ export const TY_FRONTEND_SPLASH_DELAY = 0;
 // How long to wait between each dialog in a queue
 export const TY_FRONTEND_DIALOG_DELAY = 300;
 
+// How long the verification loader should take
+export const TY_FRONTEND_VERIFICATION_LOADER_DELAY = 2000;
+
 // If you have a Sentry or GlitchTip instance, put the DSN here
 // If you are setting up your own instance, PLEASE remove the default DSN.
 export const TY_SENTRY_DSN = "https://941665b8251c414aba83773966b5b49f@tyanalytics.wmcloud.org/1";

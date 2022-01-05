@@ -70,7 +70,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     static TY : Teyora;
 
-    static authManager : AuthorizationManager;
+    public authManager : AuthorizationManager;
 
     public MsgBoxQueue: MessageBoxQueue;
 
@@ -90,10 +90,6 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         Teyora.TY = TY;
     }
 
-    static setAuthenticationManager(authManager : AuthorizationManager) : void {
-        Teyora.authManager = authManager;
-    }
-
     constructor(props : ITYProps, context : unknown) {
         super(props, context);
 
@@ -102,6 +98,9 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
         // Set WikiSupport on props
         this.WikiSupport = props.wikiSupport;
+
+        // Set authManager on props
+        this.authManager = props.authManager;
 
         // There can only be one Teyora.
         if (Teyora.TY != null && !Teyora.TY.dead) {

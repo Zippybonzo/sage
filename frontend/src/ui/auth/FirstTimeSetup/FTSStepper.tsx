@@ -13,13 +13,15 @@ import Teyora from "../../../App";
 import TeyoraUI from "../../TeyoraUI";
 import { LocalisedButtons } from "../../LocalisedButtons";
 import { useTranslation } from "react-i18next";
-import { Avatar, List, ListItem, ListItemAvatar, ListItemText } from "@mui/material";
+import { Alert, Avatar, List, ListItem, ListItemAvatar, ListItemText } from "@mui/material";
 import { AccountCircle, AddTask, FactCheck } from "@mui/icons-material";
 import WikiSelector from "../../components/WikiSelector";
 import { defaultWikiSupportMap } from "../../../../../common/src/objects/WikiSupportMap";
+import { TY_FRONTEND_VERIFICATION_LOADER_DELAY } from "../../../../../common/src/Constants";
 
 
 let steps:string[] = [];
+let handleNext:() => void; // So it can be accessed throughout this file
 
 export default function FTSStepper() {
     const { t } = useTranslation();
@@ -33,7 +35,7 @@ export default function FTSStepper() {
     const lB = LocalisedButtons();
     const [activeStep, setActiveStep] = React.useState(0);
 
-    const handleNext = async () => {
+    handleNext = async () => {
         if (activeStep === steps.length - 1) {
             // When complete
             TeyoraUI.showAlertBox("Done");
@@ -89,7 +91,9 @@ export default function FTSStepper() {
                         {lB.BACK}
                     </Button>
                     <Box sx={{ flex: "1 1 auto" }} />
-                    <Button onClick={handleNext}>
+                    
+                    {/* Next button, disabled if on verification step and account locked */}
+                    <Button onClick={handleNext} disabled={activeStep == 1 && Teyora.TY.CurrentUser.isLocked}>
                         {activeStep === steps.length - 1 ? t("login:firstTimeSetup.doneButton"): lB.NEXT}
                     </Button>
                 </Box>
@@ -155,9 +159,22 @@ function EligibilityStep(): JSX.Element {
         <Typography variant="body1" gutterBottom>
             {t("login:firstTimeSetup.eligibility.desc")}
         </Typography>
+        { // If already unlocked/approved
+            !Teyora.TY.CurrentUser.isLocked && !Teyora.TY.CurrentUser.isApproved ?
+                (<Alert severity="info">
+                    {t("login:firstTimeSetup.eligibility.alreadyUnlocked")}
+                </Alert>) :
+                Teyora.TY.CurrentUser.isApproved && (
+                    <Alert severity="success">
+                        {t("login:firstTimeSetup.eligibility.alreadyApproved")}
+                    </Alert>
+                )
+        }
+
         <br/>
-        <WikiSelector onSelect={
-            (wikiKey: string) => {
+        {/* Only show Wiki selector if it is actually useful, i.e. user isn't already approved */}
+        {!Teyora.TY.CurrentUser.isApproved && (<WikiSelector onSelect={
+            async (wikiKey: string) => {
                 const wiki = Teyora.TY.WikiSupport[wikiKey];
                 if (!wiki.supportMap) wiki.supportMap = defaultWikiSupportMap;
                 
@@ -173,8 +190,37 @@ function EligibilityStep(): JSX.Element {
                 // Wiki can be used to auto-approve, so we can move on
                 Teyora.TY.SetFullPageLoaderOpen(true); // Big loading screen
 
-                
+                // Cosmetics, make it feel like some more work is going on whilst the load is open
+                await new Promise(resolve => setTimeout(resolve, TY_FRONTEND_VERIFICATION_LOADER_DELAY));
+
+                try {
+                    // Try to verify
+                    await Teyora.TY.authManager.unlockAccount(wikiKey);
+                } catch (error) {
+                    // We couldn't verify because of an error
+                    Teyora.TY.SetFullPageLoaderOpen(false);
+                    TeyoraUI.showAlertBox(
+                        t("login:firstTimeSetup.eligibility.error.message"),
+                        t("login:firstTimeSetup.eligibility.error.title")
+                    );
+                    return;
+                }
+
+                // Now we can check if the user is eligible
+                Teyora.TY.SetFullPageLoaderOpen(false);
+                if (Teyora.TY.CurrentUser.isLocked) {
+                    // User is not eligible
+                    TeyoraUI.showAlertBox(
+                        t("login:firstTimeSetup.eligibility.notEligible.message"),
+                        t("login:firstTimeSetup.eligibility.notEligible.title")
+                    );
+                    return;
+                }
+
+                // Else, we can now move on to the next step
+                handleNext();
+
             }
-        } />
+        } />)}
     </Box>;
 }

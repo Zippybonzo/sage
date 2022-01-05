@@ -37,7 +37,17 @@
       "wikiNotSupported": {
         "message": "Sorry, but you can't use this Wiki for auto-approval or to approve your eligibility. Try another Wiki, or if you're not eligible yet, keep editing and come back soon.",
         "title": "This wiki can't be used"
-      }
+      },
+      "error": {
+        "title": "Verification failed",
+        "message": "An error occured whilst trying to verify your account. Please try again. If the error persists you may need to log out and log back in."
+      },
+      "notEligible": {
+        "message": "Thank you for your interest, however, your eligibility for $t(ui:teyora) could not be verified with this Wiki. Please select another one, or if you are not yet eligible, get more experience with editing and come back later. More information regarding eligibility is availible on our Meta Wiki page.",
+        "title": "Not Eligible"
+      },
+      "alreadyUnlocked": "Your account is already eligibile for $t(ui:teyora)! However, you haven't been approved for full access. If you have rollback on a Wiki, you can obtain full access by selecting it below. If not, you can request approval after you've used $t(ui:teyora) for a while.",
+      "alreadyApproved": "Your account has full access to $t(ui:teyora) - you don't need to do anything."
     }
   },
   "confirmLogout": {

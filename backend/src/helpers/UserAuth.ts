@@ -7,6 +7,8 @@ import AdminLog from "./AdminLog";
 import { MangoResponse } from "nano";
 import { Request, Response } from "express";
 import JWTVerify, { CurrentRequestInfo } from "./JWTVerify";
+import { WikiSupport } from "../info/wikis/WikiSupport";
+import WMFOAuthDriver from "../api/WMFOAuthDriver";
 
 // Treat this as "can run as admin/whilst suspended, etc."
 // These are DELIBERATELY not optional, so every request has clear permissions
@@ -100,6 +102,30 @@ export default class UserAuth {
         return UserQuery.docs[0];
     }
 
+    // Modify a user in the database (No permission verification) - changing user ID should be impossible
+    public static async modifyUserNPV(db: TeyoraDB, user: UserEntry): Promise<UserEntry> {
+        const UserQuery: MangoResponse<UserEntry> = await db.User.find({
+            "selector": {
+                "userID": user.userID,
+            }
+        });
+
+        if (UserQuery.docs.length == 0) throw new Error("User not found");
+
+        // Make the _rev and _id match for the update
+        user._rev = UserQuery.docs[0]._rev;
+        user._id = UserQuery.docs[0]._id;
+
+        // Now update the user
+        const updateResult = await db.User.insert(user);
+        if (!updateResult.ok) throw new Error("Failed to update user");
+
+        // We already have the user, so just return the rev
+        user._rev = updateResult.rev;
+
+        return user;
+    }
+
     // Verifies if the user can run the request and returns a user (KEEP SECURITY IN MIND HERE)
     public static async getAndVerifyRequestInfo(
         db: TeyoraDB,
@@ -147,6 +173,54 @@ export default class UserAuth {
         } catch (error) {
             return false;
         }
+    }
+
+    // Unlock/auto-approve a user
+    public static async unlockUser(db: TeyoraDB, WMFOAuth: WMFOAuthDriver, CRI: CurrentRequestInfo,  WikiDB: string): Promise<UserEntry> {
+        const user = CRI.user;
+        if (!user.isLocked && user.isApproved) return user; // There's nothing to do
+
+        // Get wiki info
+        const WikiInfo = WikiSupport[WikiDB];
+        if (WikiInfo == null) throw new Error("Invalid wiki");
+
+        // Get user rights from the wiki
+        const authxios = WMFOAuth.getAuthedAxios(CRI.WMFOAuthToken);
+
+        let profileRequest;
+        try {
+            profileRequest = (await authxios.get(`${WikiInfo.url}/w/api.php?action=query&meta=userinfo&uiprop=rights&format=json`)).data;
+        } catch (error) {
+            throw new Error("Failed to get user info from wiki");
+        } 
+        if (profileRequest.query == null ||
+            profileRequest.query.userinfo == null ||
+            profileRequest.query.userinfo.rights == null) throw new Error("Invalid response from wiki");
+
+        const editorRights: string[] = profileRequest.query.userinfo.rights;
+        
+        // Users can be unlocked if they are auto approved
+        if (user.isLocked && editorRights.includes("autoconfirmed")) {
+            // Unlock the user
+            user.isLocked = false;
+
+            // Log the unlock
+            await AdminLog.createLogEvent(db, user, user, true, "Teyora", "UnlockUser", "User unlocked with " + WikiDB);
+        }
+
+        // Auto approval, if user isn't approved and rights include "rollback"
+        if (!user.isApproved && editorRights.includes("rollback")) {
+            // Approve the user
+            user.isApproved = true;
+
+            // Log the approval
+            await AdminLog.createLogEvent(db, user, user, true, "Teyora", "ApproveUser", "User approved with " + WikiDB);
+        }
+
+        // Update the user with new details
+        const newUser = await UserAuth.modifyUserNPV(db, user);
+
+        return newUser;
     }
 
 }
