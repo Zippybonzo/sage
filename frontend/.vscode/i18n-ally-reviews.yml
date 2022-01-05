@@ -7,3 +7,8 @@ reviews:
     description: >-
       These are the summaries of each step, seperated by a forward slash. There
       must be four steps, or an error will occur.
+  ui.WikiSelector.DefaultLocaleSearchValue:
+    description: >-
+      This is the value that is the default for the search box in the
+      WikiSelector element. It's typically the name of the language, such as
+      'English' so that users can find the 'English Wikipedia' etc...

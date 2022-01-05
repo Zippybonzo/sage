@@ -24,13 +24,14 @@ export const TY_BACKEND_IDENTIFIER = `${TY_BACKEND_VERSION}${
 
 // How long to forcefully delay the rendering of the Teyora app for - this is utilised to add the "Teyora" splash screen when loading is fast.
 // This serves no useful purpose outside of being aesthetically pleasing. If loading takes longer, lower this time.
-export const TY_FRONTEND_SPLASH_DELAY = 1000;
+export const TY_FRONTEND_SPLASH_DELAY = 0;
 
 // How long to wait between each dialog in a queue
 export const TY_FRONTEND_DIALOG_DELAY = 300;
 
 // If you have a Sentry or GlitchTip instance, put the DSN here
-export const TY_SENTRY_DSN = "https://e46c88d7c3584668bcb4ef74c5f45c87@app.glitchtip.com/741";
+// If you are setting up your own instance, PLEASE remove the default DSN.
+export const TY_SENTRY_DSN = "https://941665b8251c414aba83773966b5b49f@tyanalytics.wmcloud.org/1";
 
 // The wiki we are currently on. DO NOT KEEP! This must be changed later on!
 export const TY_FRONTEND_WIKI = "enwiki";

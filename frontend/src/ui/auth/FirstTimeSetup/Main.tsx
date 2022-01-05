@@ -36,13 +36,12 @@ class FirstTimeSetup extends React.Component<FirstTimeSetupProps> {
 
         return (
             <Box
-                className={"TY-FirstTimeSetup"}
+                className={"TY-FirstTimeSetup full-page-image"}
                 sx={{
+                    margin: 0,
+                    padding: 0,
                     bgcolor: "background.default",
                     color: "text.primary",
-                    height: "100vh",
-                    margin: 0,
-                    padding: 0
                 }}
             >
                 <AppBar position="static" className={"TY-FirstTimeSetup-header"} color="primary" enableColorOnDark={true}>
@@ -77,13 +76,19 @@ class FirstTimeSetup extends React.Component<FirstTimeSetupProps> {
                         spacing={0}
                         direction="column"
                         justifyContent="center"
-                        style={{ minHeight: "90vh" }}
+                        style={{ minHeight:"90vh" }}
+                        sx={{
+                            bgcolor: "background.default",
+                            color: "text.primary",
+                        }}
                     >
 
                         {/* Main content */}
                         <Grid item xs={10}>
                             <Paper elevation={3}>
-                                <Box paddingTop={2} paddingBottom={2}>
+                                <Box paddingTop={2} paddingBottom={2} sx={{
+                                    overflowY: "auto"
+                                }}>
                                     <Container maxWidth="lg">
                                         <FTSStepper />
                                     </Container>

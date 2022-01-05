@@ -185,6 +185,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 (async () => {
     if (!location.protocol.includes("http")) throw Error("Protocol must be http(s)! Aborting.");
     
+    let sentryEnabled = false;
     // If enabled, start Sentry error reporting.
     // This is really crappy so this will be changed in future.
     switch (localStorage.getItem("sentryEnabled")) {
@@ -192,6 +193,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
             Sentry.init({
                 dsn: TY_SENTRY_DSN,
             });
+            sentryEnabled = true;
             break;
         case "false":
             break;
@@ -214,6 +216,13 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     // Get the current user
     const CurrentUser = await loaderAuthManager.getUser();
+
+    // If the user is logged in, add to sentry
+    if (CurrentUser != null && sentryEnabled) Sentry.setUser({ 
+        id: CurrentUser.userID,
+        username: CurrentUser.username,
+
+    });
 
     // Load the wiki support info
     const WikiSupport = await getWikiSupportInfo();

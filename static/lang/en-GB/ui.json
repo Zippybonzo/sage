@@ -57,7 +57,11 @@
       "4": "Full Support - This feature is fully supported by the $t(ui:teyora) Team."
     },
     "wikisPerPage": "Wikis per page:",
-    "wikiListInfo": "{{from}}-{{to}} of {{count}} results"
+    "wikiListInfo": "{{from}}-{{to}} of {{count}} results",
+    "title": "Select a Wiki",
+    "DefaultLocaleSearchValue": "English",
+    "description": "Use the table below to select a Wiki and see which features it supports.",
+    "NoWikisFound": "No results found. Try searching by project name like \"English Wikipedia\", by database name like \"enwiki\", or by domain like \"en.wikipedia.org\""
   },
   "AppCrash": {
     "title": "$t(ui:teyora) has crashed",
