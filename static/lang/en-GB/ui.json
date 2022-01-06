@@ -70,5 +70,28 @@
     "noErrorMessage": "No information was provided by the crash, please open your browser console for more detailed information.",
     "postErrorMessage": "We always try to squish bugs before they get out into the wild, so we're sorry for the inconvenience. If you have opted in to automatic bug reporting, this issue has been automatically reported for investigation. If you haven't, please consider optining in so that we can fix bugs as fast as possible.\n                            Most bugs are fixed by reloading the page - however, if this error persists, please file a bug report on Phabricator. If this crash is due to an extension, please report it to the extension developer first.",
     "reloadButton": "Reload"
+  },
+  "ProfileEditor": {
+    "setProfilePicture": "Change Profile Picture"
+  },
+  "UserChips": {
+    "suspended": "Suspended",
+    "suspendedDescription": "This user has been suspended from $t(ui:teyora) by administrators",
+    "verified": "Verified",
+    "verifiedDescription": "This users identity has been verified by an administrator",
+    "superOverlord": "SuperOverlord",
+    "superOverlordDescription": "This user is the chief maintainer of this $t(ui:teyora) instance.",
+    "overlord": "Overlord",
+    "overlordDescription": "This user can assign administrators and perform other advanced tasks.",
+    "admin": "Administrator",
+    "adminDescription": "This user is a $t(ui:teyora) administrator",
+    "approved": "Approved",
+    "approvedDescription": "This user is approved to access all $t(ui:teyora) features without restrictions",
+    "unlocked": "Registered",
+    "unlockedDescription": "This user is on $t(ui:teyora) - say hi!",
+    "locked": "Locked",
+    "lockedDescription": "This user has joined $t(ui:teyora) but hasn't proved themselves eligible for the tool.",
+    "onlineDescription": "This user is online",
+    "online": "Online"
   }
 }
