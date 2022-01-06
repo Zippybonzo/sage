@@ -72,7 +72,11 @@
     "reloadButton": "Reload"
   },
   "ProfileEditor": {
-    "setProfilePicture": "Change Profile Picture"
+    "setProfilePicture": "Change Profile Picture",
+    "profilePictureSelector": {
+      "title": "Select a profile picture"
+    },
+    "nickname": "Nickname"
   },
   "UserChips": {
     "suspended": "Suspended",
@@ -93,5 +97,8 @@
     "lockedDescription": "This user has joined $t(ui:teyora) but hasn't proved themselves eligible for the tool.",
     "onlineDescription": "This user is online",
     "online": "Online"
+  },
+  "ClickToChangeText": {
+    "tooltip": "Click to edit"
   }
 }
