@@ -21,6 +21,7 @@ import { LocalisedButtons } from "./ui/LocalisedButtons";
 import { WikiSupportInfo } from "../../common/src/objects/WikiSupportMap";
 import { getWikiSupportInfo } from "./ui/components/WikiSelector";
 import { Backdrop, CircularProgress, CssBaseline } from "@mui/material";
+import { ProfileEntry } from "../../backend/src/db/dbcollections/profile";
 
 // Interfaces
 
@@ -31,6 +32,7 @@ import { Backdrop, CircularProgress, CssBaseline } from "@mui/material";
 interface ITYProps {
     authManager: AuthorizationManager,
     currentUser: UserEntry,
+    currentProfile: ProfileEntry,
     wikiSupport: Record<string, WikiSupportInfo>,
 }
 
@@ -76,6 +78,8 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     public CurrentUser: UserEntry;
 
+    public CurrentProfile: ProfileEntry;
+
     public WikiSupport: Record<string, WikiSupportInfo>;
 
     // eslint-disable-next-line no-unused-vars
@@ -95,6 +99,9 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
         // Set currentuser on props
         this.CurrentUser = props.currentUser;
+
+        // Set current profile on props
+        this.CurrentProfile = props.currentProfile;
 
         // Set WikiSupport on props
         this.WikiSupport = props.wikiSupport;
@@ -137,7 +144,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         if (this.CurrentUser.isSuspended) return <this.AccountSuspendedError />;
 
         // Check profile exists, or account is locked (i.e. not proven eligible)
-        if (this.CurrentUser.isLocked) return <FirstTimeSetup />;
+        if (this.CurrentUser.isLocked || Object.keys(this.CurrentProfile).length === 0) return <FirstTimeSetup />;
 
         // We're logged in
         
@@ -221,7 +228,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
                 } else {
                     localStorage.setItem("sentryEnabled", "false");
                 }
-            }, TY_FRONTEND_SPLASH_DELAY * 2);
+            }, 5000);
             break;
     }
 
@@ -238,6 +245,9 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     });
 
+    // Set the current profile - empty if not logged in
+    const CurrentProfile = (CurrentUser == null ? {} as ProfileEntry : await loaderAuthManager.getProfile());
+
     // Load the wiki support info
     const WikiSupport = await getWikiSupportInfo();
 
@@ -251,7 +261,12 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     ReactDOM.render(
         (   
             <ErrorBoundary FallbackComponent={(error)=><AppCrash message={error.error.message}></AppCrash>}>
-                <Teyora authManager={loaderAuthManager} currentUser={CurrentUser} wikiSupport={WikiSupport} />
+                <Teyora
+                    authManager={loaderAuthManager}
+                    currentUser={CurrentUser}
+                    currentProfile={CurrentProfile}
+                    wikiSupport={WikiSupport}
+                />
             </ErrorBoundary>
         ),
         document.getElementById("app")

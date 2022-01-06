@@ -188,6 +188,7 @@ export default class APIRouter {
                         error: "Bad Request",
                         message: "No wikiID provided"
                     });
+                    return;
                 }
 
                 try {
@@ -206,6 +207,40 @@ export default class APIRouter {
                 res.status(403).json({
                     error: "Forbidden",
                     message: "You don't have sufficent permissions for this endpoint, or there was an issue getting the required information. You may need to log in again."
+                });
+            }
+        });
+
+        // Get a profile for this user
+        this.router.get("/api/user/profile", async (req, res) => {
+            try {
+                const canRun = await UserAuth.getAndVerifyRequestInfo(this.db, req, res, {
+                    SuperOverlordOnly: false,
+                    OverlordOnly: false,
+                    AdminOnly: false,
+                    VerifiedOnly: false,
+                    ApprovedUsersOnly: false,
+                    SuspendedCanRun: false,
+                    LockedUsersCanRun: false, // Users must be unlocked before they can move forward
+                });
+                if (typeof canRun == "boolean") throw new Error(); // Unauthorized
+
+                try {
+                    const profile = await UserAuth.getUserProfileNPV(this.db, canRun.user);
+                    res.status(200).json(profile);
+                } catch (error) {
+                    // An issue occured with the wiki
+                    res.status(500).json({
+                        message: "An internal error occured",
+                        error: error.message
+                    });
+                }
+                
+            } catch (error) {
+                if (res.destroyed) return; // Response already sent
+                res.status(403).json({
+                    error: "Forbidden",
+                    message: "You don't have sufficent permissions for this endpoint. You may need to log in again."
                 });
             }
         });

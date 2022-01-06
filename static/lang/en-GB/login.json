@@ -48,6 +48,11 @@
       },
       "alreadyUnlocked": "Your account is already eligibile for $t(ui:teyora)! However, you haven't been approved for full access. If you have rollback on a Wiki, you can obtain full access by selecting it below. If not, you can request approval after you've used $t(ui:teyora) for a while.",
       "alreadyApproved": "Your account has full access to $t(ui:teyora) - you don't need to do anything."
+    },
+    "profile": {
+      "bypassAttempted": "You cannot bypass the eligibility step. Eligibility is required by the server. If you need help with eligibity, please ask on the talk page instead of attempting to bypass protections.",
+      "title": "Set up your profile",
+      "desc": "You're nearly done! Set up your profile so that other $t(ui:teyora) users can easily identify you."
     }
   },
   "confirmLogout": {

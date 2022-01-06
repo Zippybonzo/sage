@@ -9,6 +9,7 @@ import { Request, Response } from "express";
 import JWTVerify, { CurrentRequestInfo } from "./JWTVerify";
 import { WikiSupport } from "../info/wikis/WikiSupport";
 import WMFOAuthDriver from "../api/WMFOAuthDriver";
+import { ProfileEntry } from "../db/dbcollections/profile";
 
 // Treat this as "can run as admin/whilst suspended, etc."
 // These are DELIBERATELY not optional, so every request has clear permissions
@@ -103,6 +104,7 @@ export default class UserAuth {
     }
 
     // Modify a user in the database (No permission verification) - changing user ID should be impossible
+    // WARNING: This CAN result in privilege escalation. Do not call it directly unless necessary, or let the user set it.
     public static async modifyUserNPV(db: TeyoraDB, user: UserEntry): Promise<UserEntry> {
         const UserQuery: MangoResponse<UserEntry> = await db.User.find({
             "selector": {
@@ -127,6 +129,7 @@ export default class UserAuth {
     }
 
     // Verifies if the user can run the request and returns a user (KEEP SECURITY IN MIND HERE)
+    // This also updates if the user is online
     public static async getAndVerifyRequestInfo(
         db: TeyoraDB,
         req: Request,
@@ -141,6 +144,10 @@ export default class UserAuth {
             const CRI: CurrentRequestInfo = await JWTVerify.verify(db, req);
 
             const user = CRI.user;
+
+            // Update the user's last online time
+            user.lastOnline = new Date();
+            await UserAuth.modifyUserNPV(db, user);
 
             // Verify if the user can run the request
 
@@ -176,6 +183,7 @@ export default class UserAuth {
     }
 
     // Unlock/auto-approve a user
+    // WARNING: Privilege escalation possible - DO NOT set anything except isLocked/IsApproved
     public static async unlockUser(db: TeyoraDB, WMFOAuth: WMFOAuthDriver, CRI: CurrentRequestInfo,  WikiDB: string): Promise<UserEntry> {
         const user = CRI.user;
         if (!user.isLocked && user.isApproved) return user; // There's nothing to do
@@ -222,5 +230,19 @@ export default class UserAuth {
 
         return newUser;
     }
+
+    // Get the user's profile (No permission verification)
+    public static async getUserProfileNPV(db: TeyoraDB, user: UserEntry): Promise<ProfileEntry> {
+        // Get the user's profile
+        const profile = await db.Profile.find({
+            "selector": {
+                "userID": user.userID
+            }
+        });
+
+        if (profile.docs.length == 0) return {} as ProfileEntry; // No profile
+        return profile.docs[0];
+    }
+
 
 }

@@ -18,6 +18,8 @@ import { AccountCircle, AddTask, FactCheck } from "@mui/icons-material";
 import WikiSelector from "../../components/WikiSelector";
 import { defaultWikiSupportMap } from "../../../../../common/src/objects/WikiSupportMap";
 import { TY_FRONTEND_VERIFICATION_LOADER_DELAY } from "../../../../../common/src/Constants";
+import ProfileEditor from "../../components/profile/ProfileEditor";
+import { ProfileEntry } from "../../../../../backend/src/db/dbcollections/profile";
 
 
 let steps:string[] = [];
@@ -30,6 +32,7 @@ export default function FTSStepper() {
     const stepContent: JSX.Element[] = [
         WelcomeStep(),
         EligibilityStep(),
+        ProfileStep(),
     ];
 
     const lB = LocalisedButtons();
@@ -223,4 +226,34 @@ function EligibilityStep(): JSX.Element {
             }
         } />)}
     </Box>;
+}
+
+// Third Step, profile
+function ProfileStep(): JSX.Element {
+    const { t } = useTranslation();
+    return (
+        (Teyora.TY.CurrentUser.isLocked) ? (
+            // An error if the last step was not completed (only possible if tampered with)
+            <Alert severity="error">
+                {t("login:firstTimeSetup.profile.bypassAttempted")}
+            </Alert>
+        ) : (
+            <Box sx={{ width: "100%", paddingTop: "3vh", paddingLeft: "1vh" }}>
+                <Typography variant="h6" gutterBottom>
+                    {t("login:firstTimeSetup.profile.title")}
+                </Typography>
+                <Typography variant="body1" gutterBottom>
+                    {t("login:firstTimeSetup.profile.desc")}
+                </Typography>
+
+                <ProfileEditor
+                    user={Teyora.TY.CurrentUser}
+                    profile={Teyora.TY.CurrentProfile}
+                    onSave={async (profile: ProfileEntry) => {
+                        Teyora.TY.SetFullPageLoaderOpen(true);
+                    }}
+                />
+            </Box>
+        )
+    );
 }

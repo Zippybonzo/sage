@@ -1,4 +1,5 @@
 import { UserEntry } from "../../../backend/src/db/dbcollections/user";
+import { ProfileEntry } from "../../../backend/src/db/dbcollections/profile";
 import Teyora from "../App";
 
 export default class AuthorizationManager {
@@ -48,5 +49,29 @@ export default class AuthorizationManager {
         });
     }
 
+    /**
+     * Gets the profile of the user
+     */
+    public async getProfile() : Promise<ProfileEntry> {
+        // Todo: Check if token present, if so try to get profile and if this fails reauth is needed.
+        // TODO: Restructure needed
+        return new Promise((resolve, reject) => {
+            // Send a request to the server to get the user
+            fetch("/api/user/profile").then(response => { 
+                // If not authed don't send user info
+                if (response.status === 403) {
+                    // Return empty, if the user is suspended they can take a crash
+                    resolve({} as ProfileEntry);
+                }
+                if (response.status !== 200) resolve({} as ProfileEntry); else response.json().then(data => {
+                    resolve(data);
+                });
+            }).catch(err => {
+                // Request error that should be handled
+                console.error(err);
+                reject(null);
+            });
+        });
+    }
 
 }
