@@ -269,9 +269,9 @@ export default class APIRouter {
                 newProfile.bio = ((newProfile.bio.length < 241 && canRun.user.isApproved) ? newProfile.bio : "").trim();
 
                 // Nick name checks: Length must be less than 41 characters, user must be approved, else
-                // nickname will be set to the username
+                // nickname will be set to the username (this is done in ui)
                 newProfile.nickname = ((newProfile.nickname.length < 41 && canRun.user.isApproved)
-                    ? newProfile.nickname : canRun.user.username.split(":")[1]).trim();
+                    ? newProfile.nickname : "").trim();
 
                 // Avatar checks: Length must be less than 15 characters, else empty
                 newProfile.profilePicture = (newProfile.profilePicture.length < 15 ? newProfile.profilePicture : "").trim();
