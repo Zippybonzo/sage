@@ -96,8 +96,11 @@ export default function FTSStepper() {
                     <Box sx={{ flex: "1 1 auto" }} />
                     
                     {/* Next button, disabled if on verification step and account locked */}
-                    <Button onClick={handleNext} disabled={activeStep == 1 && Teyora.TY.CurrentUser.isLocked}>
-                        {activeStep === steps.length - 1 ? t("login:firstTimeSetup.doneButton"): lB.NEXT}
+                    <Button onClick={handleNext} disabled={
+                        (activeStep == 1 && Teyora.TY.CurrentUser.isLocked) ||
+                        (activeStep == 2 && Object.keys(Teyora.TY.CurrentProfile).length === 0)
+                    }>
+                        {[lB.NEXT, lB.SKIP, lB.SKIP, t("login:firstTimeSetup.complete")][activeStep]}
                     </Button>
                 </Box>
             </React.Fragment>
@@ -239,7 +242,17 @@ function ProfileStep(): JSX.Element {
             </Alert>
         ) : (
             <Box sx={{ width: "100%", paddingTop: "3vh", paddingLeft: "1vh" }}>
-                <Typography variant="h6" gutterBottom>
+                {(Teyora.TY.CurrentUser.isApproved) ? (
+                    <Alert severity="success">
+                        {t("login:firstTimeSetup.profile.AccountApproved")}
+                    </Alert>
+                ) : (
+                    <Alert severity="info">
+                        {t("login:firstTimeSetup.profile.AccountNotApproved")}
+                    </Alert>
+                )}
+
+                <Typography variant="h6" gutterBottom sx={{paddingTop: "1vh"}}>
                     {t("login:firstTimeSetup.profile.title")}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
@@ -251,6 +264,18 @@ function ProfileStep(): JSX.Element {
                     profile={Teyora.TY.CurrentProfile}
                     onSave={async (profile: ProfileEntry) => {
                         Teyora.TY.SetFullPageLoaderOpen(true);
+                        // Sleep for a bit to make it feel like the save is happening
+                        await new Promise(resolve => setTimeout(resolve, TY_FRONTEND_VERIFICATION_LOADER_DELAY));
+                        try {
+                            await Teyora.TY.authManager.updateProfile(profile);
+                        } catch (error) {
+                            Teyora.TY.SetFullPageLoaderOpen(false);
+                            TeyoraUI.showAlertBox(
+                                t("login:firstTimeSetup.profile.error.message"),
+                                t("login:firstTimeSetup.profile.error.title")
+                            );
+                            return;
+                        }
                     }}
                 />
             </Box>

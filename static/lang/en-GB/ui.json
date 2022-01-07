@@ -35,7 +35,8 @@
     "move": "Move",
     "rename": "Rename",
     "logout": "Log out",
-    "select": "Select"
+    "select": "Select",
+    "skip": "Skip"
   },
   "optInToSentry": {
     "title": "Opt-in to Sentry",
@@ -76,7 +77,13 @@
     "profilePictureSelector": {
       "title": "Select a profile picture"
     },
-    "nickname": "Nickname"
+    "nickname": "Nickname",
+    "bio": "Bio",
+    "NotApproved": "To prevent abuse, your account must be approved before you can set a custom nickname and bio.",
+    "NotApprovedTitle": "You can't do that just yet",
+    "save": "Update Profile",
+    "bioTooLongTitle": "Bio too long",
+    "bioTooLong": "Your bio is over the character limit. Please shorten it!"
   },
   "UserChips": {
     "suspended": "Suspended",

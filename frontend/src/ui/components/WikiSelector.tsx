@@ -16,7 +16,6 @@ export function getWikiSupportInfo(): Promise<Record<string, WikiSupportInfo>> {
         fetch("/api/wikisupport").then(response => { 
             // If the response is not ok, reject the promise with empty data, else resolve it.
             if (response.status !== 200) resolve({}); else response.json().then(data => {
-                console.log(data);
                 resolve(data);
             });
         }).catch(err => {

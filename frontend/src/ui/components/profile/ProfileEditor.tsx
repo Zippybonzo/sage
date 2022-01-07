@@ -1,14 +1,15 @@
 // The profile editor element
-import { Box, Container, Dialog, DialogContent, DialogTitle, Grid, IconButton, Paper, Stack, Tooltip, Typography } from "@mui/material";
+import { Alert, Box, Button, Dialog, DialogContent, DialogTitle, Grid, IconButton, Paper, Stack, TextField, Tooltip, Typography } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { ProfileEntry } from "../../../../../backend/src/db/dbcollections/profile";
 import { UserEntry } from "../../../../../backend/src/db/dbcollections/user";
 import ProfilePicture, {ProfilePictures} from "./ProfilePicture";
 import UserChips from "./UserChips";
-import { Close } from "@mui/icons-material";
 import ClickToChangeText from "../ClickToChangeText";
 import Username from "./Username";
+import Teyora from "../../../App";
+import TeyoraUI from "../../TeyoraUI";
 
 interface ProfilePictureSelectorProps {
     open: boolean;
@@ -56,6 +57,7 @@ export default function ProfileEditor(props: ProfileEditorProps): JSX.Element {
     const { t } = useTranslation();
     const [profile, setProfile] = React.useState(props.profile);
     const [PfpSelectOpen, setPfpSelectOpen] = React.useState(false);
+    const [bio, setBio] = React.useState(props.profile.profile.bio || "");
 
 
     // Finally, return the selector
@@ -113,6 +115,15 @@ export default function ProfileEditor(props: ProfileEditorProps): JSX.Element {
                             title={t("ui:ProfileEditor.nickname")}
                             text={profile.profile.nickname || props.user.username.split(":")[1]}
                             onChange={(newText: string) => {
+                                // If the user isn't approved, show a TeyoraUI alert
+                                if (!props.user.isApproved) {
+                                    TeyoraUI.showAlertBox(
+                                        t("ui:ProfileEditor.NotApproved"),
+                                        t("ui:ProfileEditor.NotApprovedTitle"),
+                                    );
+                                    return;
+                                }
+
                                 // eslint-disable-next-line prefer-const
                                 let newP = profile;
                                 newP.profile.nickname = newText;
@@ -124,10 +135,69 @@ export default function ProfileEditor(props: ProfileEditorProps): JSX.Element {
                         </ClickToChangeText>
 
                         <UserChips user={props.user} />
+                        
+                        {/* Only approved users can change bio and nickname */}
+                        { (Teyora.TY.CurrentUser.isApproved) ? (
+                            <TextField
+                                fullWidth={true}
+                                label={t("ui:ProfileEditor.bio")}
+                                margin="dense"
+                                multiline
+                                rows={4}
+                                maxRows={4}
+                                value={bio}
+                                onChange={(e) => {
+                                    if (e.target.value.length > 10000) throw new Error("Bio is way too long"); // this basically acts as a hard limit
+                                    setBio(e.target.value);
+                                }}
+                            />
+                        ) : (
+                            <Alert severity="info" sx={{paddingTop:"1vh"}}>
+                                {t("ui:ProfileEditor.NotApproved")}
+                            </Alert>
+                        )}
 
-                        <Typography variant="body2">
-                            they/them/he/him
-                        </Typography>
+                        <Stack
+                            direction="column"
+                            justifyContent="center"
+                            alignItems="flex-end"
+                            spacing={2}
+                        >
+                            { // Bio remaining length (approved users only)
+                                (Teyora.TY.CurrentUser.isApproved) && (
+                                    <Typography variant="body2" sx={{
+                                        color: bio.length > 240 ? "red" : "textSecondary",
+                                    }}>
+                                        {240 - bio.length}
+                                    </Typography>
+                                )
+                            }
+                            
+                            {/* Save button */}
+                            <Button
+                                variant="contained"
+                                color="primary"
+                                onClick={() => {
+                                    // Basic validation
+                                    if (bio.length > 240) {
+                                        TeyoraUI.showAlertBox(
+                                            t("ui:ProfileEditor.bioTooLong"),
+                                            t("ui:ProfileEditor.bioTooLongTitle"),
+                                        );
+                                        return;
+                                    }
+                                    
+                                    // Set the bio
+                                    profile.profile.bio = bio;
+
+                                    // Save the profile
+                                    props.onSave(profile);
+                                }}
+                            >
+                                {t("ui:ProfileEditor.save")}
+                            </Button>
+                        </Stack>
+
                     </Grid>
                 </Grid>
             </Box>

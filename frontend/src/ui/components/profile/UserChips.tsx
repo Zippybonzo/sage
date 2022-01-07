@@ -14,7 +14,6 @@ interface UserChipsProps {
 export default function UserChips(props: UserChipsProps): JSX.Element {
     const { t } = useTranslation();
     const user = props.user;
-    console.log(user);
 
     // In order of appearance - online chip is dealt with below
     const chipTests = [
