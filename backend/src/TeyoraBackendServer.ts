@@ -151,9 +151,16 @@ export default class TeyoraBackendServer {
 
         // Log into the database
         this.log.info("Connecting to database...");
-        this.log.info("If this takes too long, press CTRL-C to stop the server, then check your database is online and confirgured correctly and try again.");
         this.db = new TeyoraDB();
-        await this.db.connect();
+        try {
+            await this.db.connect();
+        } catch (error) {
+            // Couldn't connect
+            this.log.error(error);
+            this.log.fatal("Could not connect to database. Exiting.");
+            process.exit(1);
+            return; // Just in case
+        }
 
         // Find superoverlord
         const SuperOverlord: UserEntry = await UserAuth.getUserNPV(this.db, "SuperOverlord");
