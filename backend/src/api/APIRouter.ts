@@ -266,11 +266,11 @@ export default class APIRouter {
 
                 // Verify the new profile
                 // Bio checks: Length must be less than 241 characters, user must be approved
-                newProfile.bio = ((newProfile.bio.length < 241 || !canRun.user.isApproved) ? newProfile.bio : "").trim();
+                newProfile.bio = ((newProfile.bio.length < 241 && canRun.user.isApproved) ? newProfile.bio : "").trim();
 
                 // Nick name checks: Length must be less than 41 characters, user must be approved, else
                 // nickname will be set to the username
-                newProfile.nickname = ((newProfile.nickname.length < 41 || !canRun.user.isApproved)
+                newProfile.nickname = ((newProfile.nickname.length < 41 && canRun.user.isApproved)
                     ? newProfile.nickname : canRun.user.username.split(":")[1]).trim();
 
                 // Avatar checks: Length must be less than 15 characters, else empty
@@ -283,7 +283,7 @@ export default class APIRouter {
                         userID: canRun.user.userID,
                         profile: newProfile
                     } as ProfileEntry);
-                    
+
                     res.status(200).json(profile);
                 } catch (error) {
                     // An issue occured setting the profile
