@@ -1,5 +1,5 @@
 import { UserEntry } from "../../../backend/src/db/dbcollections/user";
-import { ProfileEntry } from "../../../backend/src/db/dbcollections/profile";
+import { ProfileEntry, UserProfile } from "../../../backend/src/db/dbcollections/profile";
 import Teyora from "../App";
 
 export default class AuthorizationManager {
@@ -73,5 +73,36 @@ export default class AuthorizationManager {
             });
         });
     }
+
+    /**
+     * Update the profile of the user
+     */
+
+    public async updateProfile(profile: UserProfile) : Promise<UserProfile> {
+        return new Promise((resolve, reject) => {
+            // Send a request to the server to get the user
+            fetch("/api/user/profile", {
+                method: "PUT", // Get = get this profile, PUT = put (update) thi profile
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(profile)
+            }).then(response => { 
+                // If not authed don't send user info
+                if (response.status === 403) {
+                    // Return empty, if the user is suspended they can take a crash
+                    reject({});
+                }
+                if (response.status !== 200) reject({}); else response.json().then(data => {
+                    resolve(data);
+                });
+            }).catch(err => {
+                // Request error that should be handled
+                console.error(err);
+                reject(null);
+            });
+        });
+    }
+
 
 }

@@ -9,7 +9,7 @@ import { Request, Response } from "express";
 import JWTVerify, { CurrentRequestInfo } from "./JWTVerify";
 import { WikiSupport } from "../info/wikis/WikiSupport";
 import WMFOAuthDriver from "../api/WMFOAuthDriver";
-import { ProfileEntry } from "../db/dbcollections/profile";
+import { ProfileEntry, UserProfile } from "../db/dbcollections/profile";
 
 // Treat this as "can run as admin/whilst suspended, etc."
 // These are DELIBERATELY not optional, so every request has clear permissions
@@ -243,6 +243,33 @@ export default class UserAuth {
         if (profile.docs.length == 0) return {} as ProfileEntry; // No profile
         return profile.docs[0];
     }
+
+    // Set the user's profile (No permission verification)
+    public static async setUserProfileNPV(db: TeyoraDB, user: UserEntry, profile: ProfileEntry): Promise<UserProfile> {
+        // Get the user's profile
+        const profileQuery = await db.Profile.find({
+            "selector": {
+                "userID": user.userID
+            }
+        });
+
+        // If the user doesn't have a profile, create one
+        if (profileQuery.docs.length == 0) {
+            const profileResult = await db.Profile.insert(profile);
+            if (!profileResult.ok) throw new Error("Failed to create profile");
+        } else {
+            // Make the _rev and _id match for the update
+            profile._rev = profileQuery.docs[0]._rev;
+            profile._id = profileQuery.docs[0]._id;
+
+            // Now update the profile
+            const updateResult = await db.Profile.insert(profile);
+            if (!updateResult.ok) throw new Error("Failed to update profile");
+        }
+
+        return profile.profile; // Return the actual profile, this is what's useful - ProfileEntry is just for querys
+    }
+
 
 
 }

@@ -6,6 +6,7 @@ import UserAuth from "../helpers/UserAuth";
 import JWTVerify from "../helpers/JWTVerify";
 import { TY_BACKEND_IDENTIFIER } from "../../../common/src/Constants";
 import { WikiSupport } from "../info/wikis/WikiSupport";
+import { ProfileEntry, UserProfile } from "../db/dbcollections/profile";
 
 // This is the main API router, it handles all API points and what they do.
 export default class APIRouter {
@@ -230,6 +231,62 @@ export default class APIRouter {
                     res.status(200).json(profile);
                 } catch (error) {
                     // An issue occured with the wiki
+                    res.status(500).json({
+                        message: "An internal error occured",
+                        error: error.message
+                    });
+                }
+                
+            } catch (error) {
+                if (res.destroyed) return; // Response already sent
+                res.status(403).json({
+                    error: "Forbidden",
+                    message: "You don't have sufficent permissions for this endpoint. You may need to log in again."
+                });
+            }
+        });
+
+        // Update the profile for this user
+        this.router.put("/api/user/profile", async (req, res) => {
+            try {
+                // Assert that this request can be run
+                const canRun = await UserAuth.getAndVerifyRequestInfo(this.db, req, res, {
+                    SuperOverlordOnly: false,
+                    OverlordOnly: false,
+                    AdminOnly: false,
+                    VerifiedOnly: false,
+                    ApprovedUsersOnly: false,
+                    SuspendedCanRun: false,
+                    LockedUsersCanRun: false, // Users must be unlocked before they can move forward
+                });
+                if (typeof canRun == "boolean") throw new Error(); // Unauthorized
+
+                // Get new profile
+                const newProfile:UserProfile = req.body;
+
+                // Verify the new profile
+                // Bio checks: Length must be less than 241 characters, user must be approved
+                newProfile.bio = ((newProfile.bio.length < 241 || !canRun.user.isApproved) ? newProfile.bio : "").trim();
+
+                // Nick name checks: Length must be less than 41 characters, user must be approved, else
+                // nickname will be set to the username
+                newProfile.nickname = ((newProfile.nickname.length < 41 || !canRun.user.isApproved)
+                    ? newProfile.nickname : canRun.user.username.split(":")[1]).trim();
+
+                // Avatar checks: Length must be less than 15 characters, else empty
+                newProfile.profilePicture = (newProfile.profilePicture.length < 15 ? newProfile.profilePicture : "").trim();
+
+                // Update the user
+                try {
+                    const profile = await UserAuth.setUserProfileNPV(this.db, canRun.user, {
+                        username: canRun.user.username, // We need to generate a profile entry
+                        userID: canRun.user.userID,
+                        profile: newProfile
+                    } as ProfileEntry);
+                    
+                    res.status(200).json(profile);
+                } catch (error) {
+                    // An issue occured setting the profile
                     res.status(500).json({
                         message: "An internal error occured",
                         error: error.message

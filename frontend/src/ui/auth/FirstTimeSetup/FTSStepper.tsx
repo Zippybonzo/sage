@@ -267,7 +267,9 @@ function ProfileStep(): JSX.Element {
                         // Sleep for a bit to make it feel like the save is happening
                         await new Promise(resolve => setTimeout(resolve, TY_FRONTEND_VERIFICATION_LOADER_DELAY));
                         try {
-                            await Teyora.TY.authManager.updateProfile(profile);
+                            await Teyora.TY.authManager.updateProfile(profile.profile);
+                            Teyora.TY.SetFullPageLoaderOpen(false);
+                            handleNext(); // Move to last step
                         } catch (error) {
                             Teyora.TY.SetFullPageLoaderOpen(false);
                             TeyoraUI.showAlertBox(

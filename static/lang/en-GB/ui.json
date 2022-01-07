@@ -79,7 +79,7 @@
     },
     "nickname": "Nickname",
     "bio": "Bio",
-    "NotApproved": "To prevent abuse, your account must be approved before you can set a custom nickname and bio.",
+    "NotApproved": "To prevent abuse, your account must be approved before you can set a custom nickname and bio. You can still change your profile picture.",
     "NotApprovedTitle": "You can't do that just yet",
     "save": "Update Profile",
     "bioTooLongTitle": "Bio too long",
