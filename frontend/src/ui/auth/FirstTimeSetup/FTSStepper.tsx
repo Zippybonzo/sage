@@ -14,12 +14,13 @@ import TeyoraUI from "../../TeyoraUI";
 import { LocalisedButtons } from "../../LocalisedButtons";
 import { useTranslation } from "react-i18next";
 import { Alert, Avatar, List, ListItem, ListItemAvatar, ListItemText } from "@mui/material";
-import { AccountCircle, AddTask, FactCheck } from "@mui/icons-material";
+import { AccountCircle, AddTask, Brush, FactCheck, Merge, MergeType, School } from "@mui/icons-material";
 import WikiSelector from "../../components/WikiSelector";
 import { defaultWikiSupportMap } from "../../../../../common/src/objects/WikiSupportMap";
 import { TY_FRONTEND_VERIFICATION_LOADER_DELAY } from "../../../../../common/src/Constants";
 import ProfileEditor from "../../components/profile/ProfileEditor";
 import { ProfileEntry } from "../../../../../backend/src/db/dbcollections/profile";
+import Celebration from "../../components/Celebration";
 
 
 let steps:string[] = [];
@@ -33,6 +34,7 @@ export default function FTSStepper() {
         WelcomeStep(),
         EligibilityStep(),
         ProfileStep(),
+        FinishStep()
     ];
 
     const lB = LocalisedButtons();
@@ -40,8 +42,8 @@ export default function FTSStepper() {
 
     handleNext = async () => {
         if (activeStep === steps.length - 1) {
-            // When complete
-            TeyoraUI.showAlertBox("Done");
+            // When complete, reload the page
+            window.location.reload();
             return;
         }
 
@@ -282,5 +284,76 @@ function ProfileStep(): JSX.Element {
                 />
             </Box>
         )
+    );
+}
+
+// Fourth Step, finish
+function FinishStep(): JSX.Element {
+    const { t } = useTranslation();
+    return (
+        <Box sx={{ width: "100%", paddingTop: "3vh", paddingLeft: "1vh" }}>
+            <Celebration />
+            <Typography variant="h4" gutterBottom sx={{paddingTop: "1vh"}}>
+                {t("login:firstTimeSetup.finish.title", { user: TeyoraUI.getUserRef() })}
+            </Typography>
+            <Typography variant="body1">
+                {t("login:firstTimeSetup.finish.desc")}
+            </Typography>
+
+            {/* Next steps */}
+            <List sx={{ width: "100%" }}>
+                {/* Verify your account */}
+                <ListItem
+                    secondaryAction={(
+                        <Button variant="outlined">{t("login:firstTimeSetup.finish.learnHowButton")}</Button>
+                    )}
+                >
+                    <ListItemAvatar>
+                        <Avatar>
+                            <Brush /> 
+                        </Avatar>
+                    </ListItemAvatar>
+                    <ListItemText
+                        primary={t("login:firstTimeSetup.finish.customise.title")}
+                        secondary={t("login:firstTimeSetup.finish.customise.desc")}
+                    />
+                </ListItem>
+                
+                {/* Sandbox */}
+                <ListItem
+                    secondaryAction={(
+                        <Button variant="outlined">{t("login:firstTimeSetup.finish.learnHowButton")}</Button>
+                    )}
+                >
+                    <ListItemAvatar>
+                        <Avatar>
+                            <School />
+                        </Avatar>
+                    </ListItemAvatar>
+                    <ListItemText
+                        primary={t("login:firstTimeSetup.finish.learn.title")}
+                        secondary={t("login:firstTimeSetup.finish.learn.desc")}
+                    />
+                </ListItem>
+
+                {/* Migration guide for Twinkle */}
+                <ListItem
+                    secondaryAction={(
+                        <Button variant="outlined">{t("login:firstTimeSetup.finish.learnHowButton")}</Button>
+                    )}
+                >
+                    <ListItemAvatar>
+                        <Avatar>
+                            <MergeType />
+                        </Avatar>
+                    </ListItemAvatar>
+                    <ListItemText
+                        primary={t("login:firstTimeSetup.finish.migrate.title")}
+                        secondary={t("login:firstTimeSetup.finish.migrate.desc")}
+                    />
+                </ListItem>
+            </List>
+        </Box>
+
     );
 }

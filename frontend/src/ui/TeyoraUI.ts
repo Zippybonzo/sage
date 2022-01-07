@@ -1,5 +1,5 @@
 import {Component} from "react";
-import { createTheme, adaptV4Theme } from "@mui/material/styles";
+import { createTheme } from "@mui/material/styles";
 import {getTheme} from "./Themes";
 import Teyora from "../App";
 import {SnackbarHandler} from "./components/SnackbarHandler";
@@ -18,6 +18,13 @@ export default class TeyoraUI {
     static showSnackbar(text : string, options: OptionsObject) : void {
         (TeyoraUI.snackbarHandler as SnackbarHandler)
             .showSnackbar(text, options);
+    }
+
+    // Get how the current user is referred to in the UI
+    // Nickname (if set) or username
+    static getUserRef() : string {
+        if (Teyora.TY.CurrentUser === null) return "";
+        return (Teyora.TY.CurrentProfile.profile && Teyora.TY.CurrentProfile.profile.nickname) || Teyora.TY.CurrentUser.username.split(":")[1];
     }
 
     // Show a very basic alert box with a message and specifed buttons (just OK if not specified)

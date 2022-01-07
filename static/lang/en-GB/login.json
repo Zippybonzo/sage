@@ -60,7 +60,24 @@
         "title": "Error saving profile"
       }
     },
-    "complete": "Let's go!"
+    "complete": "Let's go!",
+    "finish": {
+      "title": "{{user}}, welcome to $t(ui:teyora)!",
+      "desc": "You've completed the setup process and you're ready to start editing! Why not check out these additional recommended steps and tutorials?",
+      "customise": {
+        "title": "Customise",
+        "desc": "Make $t(ui:teyora) your own with custom colour schemes and hotkeys"
+      },
+      "learnHowButton": "Learn How",
+      "learn": {
+        "title": "Learn",
+        "desc": "Learn the $t(ui:teyora) interface without making edits with a sandbox workspace"
+      },
+      "migrate": {
+        "title": "Coming from Twinkle, Huggle or RedWarn?",
+        "desc": "Learn what makes $t(ui:teyora) different and how to optimise your workflow with $t(ui:teyora)"
+      }
+    }
   },
   "confirmLogout": {
     "title": "Log out of {{user}}?",
