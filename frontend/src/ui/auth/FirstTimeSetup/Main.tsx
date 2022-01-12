@@ -1,6 +1,5 @@
 import * as React from "react";
 import {TYWordmarkPrimaryContrasted} from "../../components/TYLogo";
-import {ITYWindowProps} from "../../../App";
 import "../../style/FirstTimeSetup.css";
 import { withTranslation } from "react-i18next";
 import { Box, AppBar, Toolbar, Container, Grid, Paper, IconButton, Tooltip } from "@mui/material";
@@ -12,17 +11,11 @@ import { Logout } from "@mui/icons-material";
 
 
 /**
- * The FirstTimeSetup is a Teyora's landing page, featuring a FirstTimeSetup button that leads to an OAuth verification page,
+ * The FirstTimeSetup is a Teyora's landing page after a user, featuring a FirstTimeSetup button that leads to a verification page,
  * which is used to request access from a Wikipedia user to use their account for Teyora's tools.
  **/
 
-export interface FirstTimeSetupProps extends ITYWindowProps {
-    isElegible?: boolean; // If the user is elegible to use Teyora
-    notElegibleReason?: string; // If the user is not elegible, this is the reason why (i18n key)
-
-}
-
-class FirstTimeSetup extends React.Component<FirstTimeSetupProps> {
+export default class FirstTimeSetup extends React.Component {
 
     /**
      * Renders the page.
@@ -32,7 +25,7 @@ class FirstTimeSetup extends React.Component<FirstTimeSetupProps> {
 
         return (
             <Box
-                className={"TY-FirstTimeSetup full-page-image"}
+                className={"TY-FirstTimeSetup"}
                 sx={{
                     margin: 0,
                     padding: 0,
@@ -98,5 +91,3 @@ class FirstTimeSetup extends React.Component<FirstTimeSetupProps> {
         );
     }
 }
-
-export default withTranslation()(FirstTimeSetup);

@@ -183,59 +183,7 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                             style={{ minHeight: "100vh" }}
                         >
 
-                            {/* Main content (row grid) */}
-                            <Grid item xs={10}>
-
-                                <Grid
-                                    container
-                                    spacing={10}
-                                    direction="row"
-                                >
-                                    <Grid item xs={8}>
-                                        <Typography variant="h2" color="textPrimary">
-                                            {t("login:title")}
-                                        </Typography>
-                                        <Typography variant="h6" color="textPrimary">
-                                            {t("login:welcome")}
-                                        </Typography>
-                                        <br/>
-                                        <Typography variant="body1" color="textPrimary">
-                                            {t("login:welcome2")}
-                                        </Typography>
-                                        <br/>
-                                        {/* Log in button redirects to WMF thing, this will generate and store us a JWT */}
-                                        <Button 
-                                            variant={"contained"}
-                                            color={"primary"}
-                                            onClick={WMFlogin}
-                                            disabled={this.props.hideLoginButton}
-                                        >
-                                            {t("login:serviceProviders.wikimedia")}
-                                        </Button>
-                                        { this.props.loginError &&
-                                            (
-                                                <span>
-                                                    <br/><br/>
-                                                    <Alert severity="error" variant="filled">
-                                                        {t(this.props.loginError)}
-                                                    </Alert>
-                                                </span>    
-                                            )
-                                        }
-                                        <br/><br/>
-                                        <Typography variant="body2" color="textSecondary">
-                                            {t("login:disclaimer")}
-                                        </Typography>
-                                    </Grid>
-
-                                    {/* Right side, Teyora stats */}
-                                    <Grid item xs={4} alignContent="center">
-                                        {/* Page alerts */}
-                                        
-                                        <Alert severity="info" variant="filled">{t("login:siteNotices.newVisitor")}</Alert>
-                                    </Grid>
-                                </Grid>
-                            </Grid>
+                            <h1>Helloooo hii wooo... if this worked</h1>
     
                         </Grid> 
                     </Container>

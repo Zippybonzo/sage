@@ -22,6 +22,8 @@ import { WikiSupportInfo } from "../../common/src/objects/WikiSupportMap";
 import { getWikiSupportInfo } from "./ui/components/WikiSelector";
 import { Backdrop, CircularProgress, CssBaseline } from "@mui/material";
 import { ProfileEntry } from "../../backend/src/db/dbcollections/profile";
+import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
+import WorkplaceSelector from "./ui/workspace/WorkspaceSelector";
 
 // Interfaces
 
@@ -147,9 +149,9 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         if (this.CurrentUser.isLocked || Object.keys(this.CurrentProfile).length === 0) return <FirstTimeSetup />;
 
         // We're logged in
-        return <FirstTimeSetup />; // temporary
         
-        //return <UIPatrolWindow />;
+        // If no workspace is selected, show the workspace selector
+        return <WorkplaceSelector />;
         
         // Backup in case no other checks pass (very rare but will handle)
         throw new Error("No first window could be determined.");

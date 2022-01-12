@@ -1,25 +1,29 @@
 {
-    "name": "Teyora-frontend",
+    "name": "teyora-frontend",
     "version": "0.1.0",
-    "description": "The frontend for Teyora (recent edits patrol and warning tool), a Wikipedia patrol and counter-vandalism tool, designed to be a user-friendly way to perform common moderation tasks.",
+    "description": "The frontend for Teyora, a Wikipedia patrol and counter-vandalism tool, designed to be a user-friendly way to perform common moderation tasks.",
     "main": "src/App.js",
     "scripts": {
-        "build": "node scripts/build.js",
-        "webpack": "webpack",
-        "repack": "node scripts/repack.js"
+        "serve": "npx webpack serve",
+        "webpack": "webpack"
     },
     "repository": {
         "type": "git",
-        "url": "git+https://gitlab.com/Teyora/Teyora.git"
+        "url": "git+https://gitlab.com/t5201/Teyora.git"
     },
     "author": "The Teyora contributors",
     "license": "GPL-3.0-or-later",
     "devDependencies": {
+        "@pmmmwh/react-refresh-webpack-plugin": "^0.5.4",
         "@typescript-eslint/eslint-plugin": "^5.5.0",
         "@typescript-eslint/parser": "^5.5.0",
         "eslint": "^8.3.0",
         "eslint-plugin-react": "^7.27.1",
-        "eslint-plugin-react-hooks": "^4.3.0"
+        "eslint-plugin-react-hooks": "^4.3.0",
+        "react-refresh": "^0.11.0",
+        "react-refresh-typescript": "^2.0.3",
+        "type-fest": "^2.9.0",
+        "webpack-dev-server": "^4.7.3"
     },
     "dependencies": {
         "@emotion/react": "^11.7.1",

@@ -1,11 +1,23 @@
 /* eslint-disable */
 const path = require("path");
+const ReactRefreshTypeScript = require('react-refresh-typescript');
+const isDevelopment = process.env.NODE_ENV !== 'production';
 
 module.exports = {
-    mode: process.env.NODE_ENV === "production" ? "production" : "development",
+    mode: isDevelopment ? 'development' : 'production',
+    devServer: {
+        compress: true,
+        hot: true,
+        client: {
+            progress: true
+        },
+        static: {
+            directory: path.join(__dirname, '../static'),
+        },
+    },
     entry: ["./src/App.tsx"],
     output: {
-        path: path.resolve(__dirname, "build"),
+        path: path.resolve(__dirname, "../static/scripts"),
         filename: "Teyora.js"
     },
     resolve: {
@@ -15,7 +27,17 @@ module.exports = {
         rules: [
             {
                 test: /\.tsx?$/,
-                use: ["ts-loader"],
+                use: [
+                    {
+                      loader: require.resolve('ts-loader'),
+                      options: {
+                        getCustomTransformers: () => ({
+                          before: [isDevelopment && ReactRefreshTypeScript()].filter(Boolean),
+                        }),
+                        transpileOnly: isDevelopment,
+                      },
+                    },
+                  ],
                 exclude: [
                     path.resolve(__dirname, "node_modules")
                 ]

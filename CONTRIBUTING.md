@@ -81,7 +81,7 @@ Since having to Dockerize everything is slow, you can just run Teyora's backend 
 
 ## Additional Notes
 
-* [Frontend] Every time you make a change, you'll have to rebuild the bundle or just run `webpack` again. When recompiling TypeScript or repacking the webpack bundle, you should just let the IDE do the work for you.
+* [Frontend] Use the development server by running the backend server, then running `npm run serve` from the frontend directory and use the address provided by webpack.
 * Though you can theoretically run `index.html` as is, if you don't have the backend, it won't work. Watch out for that.
 * The `static/` folder has a few static files, and while you might have the urge to get rid of them since we can instead just make a purely-React file, we do have to consider that it works as a polyfill if:
     * The user does not have a fast internet connection and cannot quickly load the Teyora React script.
@@ -94,7 +94,7 @@ Since having to Dockerize everything is slow, you can just run Teyora's backend 
 An explainer of files and directories.
 
 - **Backend** (`backend`) - The Teyora backend, which handles everything Wikipedia, authentication, etc.
-- **Frontend** (`frontend`) - The Teyora frontend, which handles the Teyora React script. It is made with React and a ton of TS JSX.
+- **Frontend** (`frontend`) - The Teyora frontend, which handles the Teyora React script. It is made with React.
 - **Commons** (`common`) - Common type definitions used by both frontend and backend. Both ends are configured to automatically compile with the commons. Because of this, the commons does not have a `tsconfig.json` file. However, it still has a `package.json` file due to ESLint. 
 - **Static** (`static`) - Teyora static files, which are usually served by the web handler normally.
 

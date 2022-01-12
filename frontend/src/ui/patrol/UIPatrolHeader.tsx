@@ -16,6 +16,7 @@ import {UIPatrolContext} from "./Contexts";
 import Info from "@mui/icons-material/Info";
 import Teyora from "../../App";
 import TeyoraUI from "../TeyoraUI";
+import ProfilePicture from "../components/profile/ProfilePicture";
 
 
 /**
@@ -63,7 +64,11 @@ export class UIPatrolHeader extends React.Component<{hotdog? : boolean}> {
                                 }
                                 <IconButton color="inherit" size="large">
                                     {/* Todo: Replace with actual profile icon */}
-                                    <Avatar alt={Teyora.TY.CurrentUser.username} src="/images/profilePictures/ACoolTower.jpg"></Avatar>
+                                    <ProfilePicture
+                                        username={TeyoraUI.getUserRef()}
+                                        profilePicture={Teyora.TY.CurrentProfile.profile.profilePicture}
+                                        size={32}
+                                    />
                                 </IconButton>
                             </div>
                         </Toolbar>
