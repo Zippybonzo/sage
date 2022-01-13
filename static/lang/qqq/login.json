@@ -1,0 +1,22 @@
+{
+    "title": "Welcome message",
+    "welcome": "Tagline/introduction that is shown under the title",
+    "welcome2": "Indicates that only a wikimedia account is required",
+    "disclaimer": "Disclaimer that is shown on the main page",
+    "serviceProviders": {
+        "wikimedia": "Login button"
+    },
+    "siteNotices": {
+        "newVisitor": "Link for tutorial page",
+        "loginError": "Unsuccessful login message",
+        "suspendedAccount": "Shown when a user is suspended, indicate that reasoning has been posted on the user's talk page",
+        "prereleaseSoftwareWarning": "Indicate that this is a beta/pre-release version, and bugs are expected. Encourage users to file bug reports"
+    },
+    "newUserWarning": {
+        "title": "Title for new user dialog",
+        "text": "Main text for new user dialog",
+        "disclaimer": "Disclaimer shown for new users",
+        "wmfDisclaimerTitle": "Disclaimer about use of Wikimedia Cloud Services",
+        "wmfDisclaimerContent": "Legal disclaimer about use of Wikimedia Cloud Services"
+    }
+}

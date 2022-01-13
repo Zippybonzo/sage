@@ -5,29 +5,38 @@ import HttpBackend from "i18next-http-backend";
 import { TY_DEBUG } from "../../common/src/Constants";
 
 // Put all namespaces that need to be loaded here.
-const namespaces = [
-    "ui", 
-    "login"
-];
+const namespaces = ["ui", "login"];
+
+interface Language {
+    code: string;
+    name: string;
+}
 
 // List of locales/languages available, in order.
 // Don't forget to make sure this matches with translation.json
-export const languageList = [
+export const languageList: Language[] = [
     {
         code: "en-GB",
-        name: "English (United Kingdom)"
+        name: "English (United Kingdom)",
     },
     {
         code: "en-US",
-        name: "English (United States)"
+        name: "English (United States)",
     },
     {
         code: "en-PR",
-        name: "English (Pirate)"
+        name: "English (Pirate)",
     },
 ];
 
 export async function initLangs() {
+    // if for whatever reason languageList has qqq in it, remove it
+    if (languageList.find((l) => l.code === "qqq")) {
+        languageList.splice(
+            languageList.findIndex((l) => l.code === "qqq"),
+            1
+        );
+    }
     await i18n
         .use(LanguageDetector)
         .use(HttpBackend)
