@@ -27,7 +27,7 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                 }}
             >
                 <WorkspaceSelectorAppBar />
-                <h1>Hello {TeyoraUI.getUserRef()}!</h1>
+                <h1>{TeyoraUI.getUserRef()}</h1>
                 <h2>{Teyora.TY.CurrentProfile.profile.bio}</h2>
             </Box>
         );

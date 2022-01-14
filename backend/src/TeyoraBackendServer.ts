@@ -147,6 +147,12 @@ export default class TeyoraBackendServer {
         // Initialise Sentry
         Sentry.init({
             dsn: TY_BACKEND_SENTRY_DSN,
+            beforeSend(event) {
+                // Don't leak account tokens
+                delete event.request.headers.cookie;
+                delete event.request.cookies;
+                return event;
+            },
         });
 
         // Log into the database

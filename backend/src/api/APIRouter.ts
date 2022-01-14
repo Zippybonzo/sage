@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/node";
 import { Router } from "express";
 import WMFOAuthDriver, { OAuthTokens } from "./WMFOAuthDriver";
 import TeyoraDB from "../db/TeyoraDB";
@@ -229,9 +230,10 @@ export default class APIRouter {
                     const profile = await UserAuth.getUserProfileNPV(this.db, canRun.user);
                     res.status(200).json(profile);
                 } catch (error) {
-                    // An issue occured with the wiki
+                    // An issue occured
+                    Sentry.captureException(error);
                     res.status(500).json({
-                        message: "An internal error occured",
+                        message: "An internal error occured and logged",
                         error: error.message
                     });
                 }
@@ -286,8 +288,9 @@ export default class APIRouter {
                     res.status(200).json(profile);
                 } catch (error) {
                     // An issue occured setting the profile
+                    Sentry.captureException(error);
                     res.status(500).json({
-                        message: "An internal error occured",
+                        message: "An internal error occured and has been logged",
                         error: error.message
                     });
                 }
