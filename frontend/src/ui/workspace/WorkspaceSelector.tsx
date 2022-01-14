@@ -6,7 +6,10 @@ import { Box, AppBar, Toolbar, Container, Grid, Paper, IconButton, Tooltip } fro
 import SelectLangButtonAndDialog from "../dialogs/SelectLangButtonAndDialog";
 import TeyoraUI from "../TeyoraUI";
 import { LocalisedButtons } from "../LocalisedButtons";
-import { ITYWindowProps } from "../../App";
+import Teyora, { ITYWindowProps } from "../../App";
+import WorkspaceSelectorAppBar from "./WorkspaceSelectorAppBar";
+import "../style/WorkspaceSelector.css";
+import ProfileEditor from "../components/profile/ProfileEditor";
 
 
             
@@ -23,7 +26,9 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                     color: "text.primary",
                 }}
             >
-                <h1>Hello</h1>
+                <WorkspaceSelectorAppBar />
+                <h1>Hello {TeyoraUI.getUserRef()}!</h1>
+                <h2>{Teyora.TY.CurrentProfile.profile.bio}</h2>
             </Box>
         );
     }

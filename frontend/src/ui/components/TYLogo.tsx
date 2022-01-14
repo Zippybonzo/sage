@@ -2,36 +2,51 @@ import * as React from "react";
 import {TeyoraWordmark, TeyoraWordmarkDark, TeyoraWordmarkWhite} from "../../Resources";
 import { useTheme } from "@mui/material/styles";
 
+interface LogoProps {
+    style?: React.CSSProperties;
+    className?: string;
+}
+
 /**
  * An image element containing the Teyora wordmark.
  **/
-export function TYWordmark() : JSX.Element {
-    return <img className={"TY-logo TY-logo-increasedSize"} src={TeyoraWordmark} alt={"Teyora logo"}/>;
+export function TYWordmark(props?: LogoProps) : JSX.Element {
+    return <img
+        className={`TY-logo TY-logo-increasedSize ${props.className ? props.className : ""}`}
+        src={TeyoraWordmark}
+        alt={"Teyora logo"}
+        style={props.style}
+    />;
 }
 
 /**
  * An image element containing the Teyora wordmark (for dark backgrounds).
  **/
-export function TYWordmarkDark() : JSX.Element {
-    return <img className={"TY-logo TY-logo-dark"} src={TeyoraWordmarkDark} alt={"Teyora logo"}/>;
+export function TYWordmarkDark(props?: LogoProps) : JSX.Element {
+    return <img className={`TY-logo TY-logo-dark ${props.className ? props.className : ""}`} src={TeyoraWordmarkDark} alt={"Teyora logo"} style={props.style}/>;
 }
 
 /**
  * An image element containing the Teyora wordmark (for dark backgrounds).
  **/
-export function TYWordmarkWhite() : JSX.Element {
-    return <img className={"TY-logo TY-logo-increasedSize"} src={TeyoraWordmarkWhite} alt={"Teyora logo"}/>;
+export function TYWordmarkWhite(props?: LogoProps) : JSX.Element {
+    return <img
+        className={`TY-logo TY-logo-increasedSize ${props.className ? props.className : ""}`}
+        src={TeyoraWordmarkWhite}
+        alt={"Teyora logo"}
+        style={props.style}
+    />;
 }
 
 /**
  * An image element containing the Teyora wordmark (switches depending on theme type).
  **/
-export function TYWordmarkAuto() : JSX.Element {
+export function TYWordmarkAuto(props: LogoProps) : JSX.Element {
     const classes = useTheme();
     if (classes.palette.mode === "dark")
-        return TYWordmarkWhite(); // Don't use the colored logo in UI, it looks terrible
+        return TYWordmarkWhite(props); // Don't use the colored logo in UI, it looks terrible
     else
-        return TYWordmarkDark();
+        return TYWordmarkDark(props);
 }
 
 /**
@@ -39,7 +54,7 @@ export function TYWordmarkAuto() : JSX.Element {
  *
  * Haven't actually tested this wordmark yet.
  **/
-export function TYWordmarkPrimaryContrasted() : JSX.Element {
+export function TYWordmarkPrimaryContrasted(props: LogoProps) : JSX.Element {
     const classes = useTheme();
 
     /* Parse color to RGB */
@@ -55,7 +70,7 @@ export function TYWordmarkPrimaryContrasted() : JSX.Element {
         return ((0.2126 * +(parseInt(result[1], 16)))
             + (0.7152 * +(parseInt(result[2], 16)))
             + (0.0722 * +(parseInt(result[3], 16)))) > 128 ?
-            TYWordmarkDark() : TYWordmarkWhite();
+            TYWordmarkDark(props) : TYWordmarkWhite(props);
     } else
-        return TYWordmarkDark();
+        return TYWordmarkDark(props);
 }

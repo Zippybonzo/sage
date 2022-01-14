@@ -1,5 +1,6 @@
 // Lets a UI element be clicked to change a property
-import { Button, Box, ClickAwayListener, Paper, Stack, TextField, Tooltip, InputAdornment, Typography } from "@mui/material";
+import Celebration from "./Celebration";
+import { Button, Box, ClickAwayListener, Paper, Stack, TextField, Tooltip, Typography } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { LocalisedButtons } from "../LocalisedButtons";
@@ -18,6 +19,7 @@ export default function ClickToChangeText(props: ClickToChangeTextProps): JSX.El
     const lB = LocalisedButtons();
     const [inputOpen, setInputOpen] = React.useState(false);
     const [inputText, setInputText] = React.useState(props.text);
+
     return (
         <ClickAwayListener onClickAway={()=>setInputOpen(false)}>
             <Box>
@@ -44,12 +46,20 @@ export default function ClickToChangeText(props: ClickToChangeTextProps): JSX.El
                                         maxLength: props.characterLimit * 2, // So we don't interrupt the user typing
                                     }}
                                 />
-                                {props.characterLimit && (
+                                {props.characterLimit && ( (props.characterLimit - inputText.length) > -Math.abs(props.characterLimit + 2)  ?
                                     <Typography variant="body2" sx={{
                                         color: (inputText.length > props.characterLimit) ? "red" : "text.secondary",
                                     }}>
                                         {props.characterLimit - inputText.length}
                                     </Typography>
+
+                                    // Fun message for people messing with maxLength props (also tests confetti)
+                                    : <div>
+                                        <Typography variant="body2">
+                                            🎉
+                                        </Typography>
+                                        <Celebration />
+                                    </div>
                                 )}
 
                                 {/* Set button */}
