@@ -1,5 +1,4 @@
 import { Router } from "express";
-import { TY_CURRENT_BASE_URL } from "../../../common/src/backend/BackendConstants";
 import WMFOAuthDriver, { OAuthTokens } from "./WMFOAuthDriver";
 import TeyoraDB from "../db/TeyoraDB";
 import UserAuth from "../helpers/UserAuth";
@@ -38,7 +37,7 @@ export default class APIRouter {
         this.router.get("/api/logout", (req, res) => {
             // TODO: Establish auth first
             res.clearCookie("DONOTSHARE_teyoraJWT");
-            res.redirect(`${TY_CURRENT_BASE_URL}`);
+            res.redirect("/"); // Redirect to the homepage
         });
 
         // WMF OAuth redirect
@@ -116,7 +115,7 @@ export default class APIRouter {
             });
                 
             // Head to the frontend
-            res.redirect(`${TY_CURRENT_BASE_URL}`);
+            res.redirect("/");
                 
             return;
         });

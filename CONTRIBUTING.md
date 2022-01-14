@@ -49,6 +49,7 @@ In case you want to read the logs of the Teyora Backend (which uses `bunyan` for
    ```
 
 ## Building Teyora
+**Development**: See the section below - this is for building and testing production ready code.
 1. If you're done making changes, the next step is to build Teyora. There are three paths to take here.
    * If you're making changes to Teyora for eventual production use, you need to use the `build` script at the root.
    * If you're making changes to only one end for eventual production use, you need to use the `build` script in whatever end you're using.
@@ -58,8 +59,8 @@ In case you want to read the logs of the Teyora Backend (which uses `bunyan` for
    ```shell script
    node scripts/build.js
    ```
-4. If you built the backend, the output files should be in `backend/build/`. If you built the frontend, the output script should be in `frontend/build/Teyora.js`, and an updated script should be available in the `static/scripts` directory. Building the frontend will also automatically update the `index.html` of the frontend.
-5. If you have the backend server running, you can now visit Teyora using the port configured. By default, this is port `45990`.
+4. If you built the backend, the output files should be in `backend/build/`. If you built the frontend, the output script should be in `static/Teyora.js`.
+5. If you have the backend server running, you can now visit Teyora production using port `45990`.
 
 ## Developing Teyora
 Since having to Dockerize everything is slow, you can just run Teyora's backend server bare on your machine. To do that, follow the following steps:
@@ -72,17 +73,19 @@ Since having to Dockerize everything is slow, you can just run Teyora's backend 
    npm start
    ```
    This should start the Teyora backend server. Do note that since Teyora uses [bunyan](https://www.npmjs.com/package/bunyan) for logging, the log output is in JSON. You can pass the output to `bunyan-cli` in case you want to read it.
-4. The web server should now be available at your system's port `45990`. Opening it should bring you to the Teyora frontend.
-5. For every change in `frontend/` that requires rebuilding, you have to pack everything again. However, Teyora's `index.html` changes depending on the commit, so you'll have to use the provided npm script instead of manually building with `webpack`.
+4. The web server should now be available at your system's port `45990`. Opening it should bring you to the Teyora frontend - but don't use this port for frontend development.
+5. Change into the `frontend/` directory and run the following to start the frontend server.
    ```shell script
-   npm run repack
+   npx webpack serve
    ```
-6. Just repack again whenever you change `frontend` components.
+   This should start the Teyora frontend development server on port `45991`. Opening this should bring you to the Teyora frontend.
+5. Start developing Teyora! Every change you make to the frontend will cause it to automatically
+   rebuild and refresh the page in your browser. After you log in, you will need to go to port `45991` again as OAuth redirects to the production port.
 
 ## Additional Notes
 
-* [Frontend] Use the development server by running the backend server, then running `npm run serve` from the frontend directory and use the address provided by webpack.
-* Though you can theoretically run `index.html` as is, if you don't have the backend, it won't work. Watch out for that.
+* [Frontend] Use the development server by running the backend server, then running `npm run serve` from the frontend directory and heading to port 45991 (development) instead of port 45990 (production).
+* Though you can theoretically run `index.html` as is, if you don't have the backend, you'll only see the homepage and not be able to interact with the Teyora frontend.
 * The `static/` folder has a few static files, and while you might have the urge to get rid of them since we can instead just make a purely-React file, we do have to consider that it works as a polyfill if:
     * The user does not have a fast internet connection and cannot quickly load the Teyora React script.
     * The user has JavaScript disabled.

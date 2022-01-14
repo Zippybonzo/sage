@@ -12,11 +12,8 @@ node_modules/
 build/
 */build/
 tsconfig.tsbuildinfo
-static/scripts/teyora*.js
+static/Teyora.js
 common/src/DynamicConstants.ts
 
-# Database logs and data
-mongo.log
-backend/db/data/*
-databaseCredentials.json
+# Secrets
 BackendSecretConstants.ts

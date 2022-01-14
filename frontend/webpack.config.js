@@ -8,11 +8,15 @@ module.exports = {
     devServer: {
         compress: true,
         hot: true,
+        port: 45991,
         client: {
-            progress: true
+            progress: true,
         },
         static: {
             directory: path.join(__dirname, '../static'),
+        },
+        proxy: {
+            '/api': 'http://localhost:45990',
         },
     },
     entry: ["./src/App.tsx"],

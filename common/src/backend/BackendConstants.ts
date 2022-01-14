@@ -23,7 +23,7 @@ export const TY_ROOT_PATH = (() => {
 })();
 
 // The current domain, used for security and other things
-export const TY_CURRENT_DOMAIN = TY_DEBUG ? `localhost:${process.env.PORT ?? 45990}` : "teyora.wmflabs.org";
+export const TY_CURRENT_DOMAIN = TY_DEBUG ? `localhost:${process.env.PORT ?? 45990}` : "teyora.wmcloud.org";
 
 // The current domain security policy (should ALWAYS be HTTPS for production)
 export const TY_CURRENT_DOMAIN_POLICY = TY_DEBUG ? "http" : "https";

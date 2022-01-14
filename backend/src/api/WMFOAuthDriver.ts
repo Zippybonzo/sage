@@ -4,7 +4,6 @@ import { TY_BACKEND_OAUTH1A_CLIENT_ID, TY_BACKEND_OAUTH1A_CLIENT_SECRET } from "
 import axios, { AxiosInstance } from "axios";
 import addOAuthInterceptor from "axios-oauth-1.0a";
 import qs from "qs";
-import { TY_CURRENT_BASE_URL } from "../../../common/src/backend/BackendConstants";
 
 export interface AuthURLResponse {
     authURL: string;
