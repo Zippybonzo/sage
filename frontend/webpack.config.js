@@ -17,7 +17,7 @@ module.exports = {
     },
     entry: ["./src/App.tsx"],
     output: {
-        path: path.resolve(__dirname, "../static/scripts"),
+        path: path.resolve(__dirname, "../static"),
         filename: "Teyora.js"
     },
     resolve: {

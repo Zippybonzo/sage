@@ -202,8 +202,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         </ThemeProvider>;
     }
 
-}
-  
+}  
 
 // Actual rendering bit (epic swag)
 (async () => {

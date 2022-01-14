@@ -50,13 +50,18 @@
                 } catch (error) {
                     loadError("This browser isn't supported.", "STATIC/ES6CHECKFAIL");
                 }
-            }            
+            }
+        </script>
+
+        <script>
+            window.$RefreshReg$ = () => {};
+            window.$RefreshSig$ = () => type => type;
         </script>
 
         <!-- The Teyora Bundle Script and Style Container. -->
 		<!-- Both of these are autopopulated by build script. Please don't touch them. -->
         <style id="Teyora-style">/* Autopopulated. */</style>
-        <script id="Teyora-script" src="scripts/Teyora.js" defer onerror="loadError('Whoops, something went wrong.', 'STATIC/Teyora.JS_ONLOADERROR');"></script>
+        <script id="Teyora-script" src="Teyora.js" defer onerror="loadError('Whoops, something went wrong.', 'STATIC/Teyora.JS_ONLOADERROR');"></script>
     </head>
     <body onload="browserCheck();">
         <!-- JavaScript requirement -->
