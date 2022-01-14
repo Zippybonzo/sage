@@ -76,6 +76,7 @@ Since having to Dockerize everything is slow, you can just run Teyora's backend 
 4. The web server should now be available at your system's port `45990`. Opening it should bring you to the Teyora frontend - but don't use this port for frontend development.
 5. Change into the `frontend/` directory and run the following to start the frontend server.
    ```shell script
+   npm install
    npx webpack serve
    ```
    This should start the Teyora frontend development server on port `45991`. Opening this should bring you to the Teyora frontend.
