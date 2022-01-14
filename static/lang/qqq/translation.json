@@ -1,0 +1,6 @@
+{
+    "name": "Dummy language for documentation of translation keys",
+    "selector": "Shown for the language selector",
+    "selectorHelpNote": "Call to action for translators",
+    "selectorHelpLink": "Link to Teyora"
+}
