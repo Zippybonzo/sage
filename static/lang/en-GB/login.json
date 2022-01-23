@@ -10,6 +10,7 @@
         "newVisitor": "$t(ui:teyora) is a tool for patrolling Wikimedia projects, such as Wikipedia. Want to get started with content moderation? Click here.",
         "loginError": "Login failed",
         "suspendedAccount": "Your account is suspended from Teyora. Check your talk page for more information on how to appeal.",
+        "renamedAccountIssue": "You can't log in with this account as your account has been renamed or usurped in a way that conflicts with an existing user. For security reasons, you cannot log in until the conflicting $t(ui:teyora) account has been deleted or renamed. You should contact a $t(ui:teyora) administrator regarding this issue so that they can delete or rename the original account so you may log in.",
         "prereleaseSoftwareWarning": "This is a pre-release service that is available by invite only. You will encounter bugs and other issues - we highly recommend you turn error reporting on when prompted and report any bugs you find."
     },
     "newUserWarning": {

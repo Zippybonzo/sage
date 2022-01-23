@@ -74,6 +74,8 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     static TY : Teyora;
 
+    public queryParams : Record<string, string>;
+
     public authManager : AuthorizationManager;
 
     public MsgBoxQueue: MessageBoxQueue;
@@ -98,6 +100,9 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     constructor(props : ITYProps, context : unknown) {
         super(props, context);
+
+        // Set Query Params
+        this.queryParams = Object.fromEntries((new URLSearchParams(window.location.search)).entries());
 
         // Set currentuser on props
         this.CurrentUser = props.currentUser;
@@ -140,7 +145,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     public determineFirstWindow() : JSX.Element {
         // If not authorized, show the login window.
         if (this.CurrentUser == null) {
-            return <PublicHomePage />;
+            return <PublicHomePage loginError={this.queryParams.error} />;
         }
 
         if (this.CurrentUser.isSuspended) return <this.AccountSuspendedError />;

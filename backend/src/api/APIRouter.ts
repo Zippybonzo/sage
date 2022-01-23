@@ -105,6 +105,33 @@ export default class APIRouter {
             // If the user doesn't exist, create it
             if (!userInfo) {
                 userInfo = await UserAuth.createUser(this.db, `WMF:${wmfUsername}`, "Teyora WMF Callback API", "WMF");
+            } else {
+                // The user does exist, so to prevent account hijacking we have to check if this account was renamed prior to
+                // the creation of the user of Teyora. If it was, we cannot allow the user to login for security reasons.
+
+                // Make a request to the WMF API to get rename logs
+                let renameLogs;
+                try {
+                    renameLogs = (await authxios.get(`https://meta.wikimedia.org/w/api.php?action=query&list=logevents&letype=renameuser&lelimit=1&letitle=User:${wmfUsername}&format=json`)).data.query;
+                
+                    if (renameLogs.logevents.length > 0 && renameLogs.logevents[0].params.olduser == wmfUsername) {
+                        // Compare the action timestamp to the creation timestamp of the user
+                        const creationTimestamp = new Date(userInfo.creationDate);
+                        const actionTimestamp = new Date(renameLogs.logevents[0].timestamp);
+                        if (actionTimestamp > creationTimestamp) {
+                            // The user has been renamed since the creation of the user of Teyora, so we cannot allow the user to login
+                            // Redirect to the issue page
+                            res.redirect("/?error=login:siteNotices.renamedAccountIssue");
+                            return;
+                        }
+                    }
+                } catch (error) {
+                    console.log(error);
+                    res.status(500).json({
+                        message: "Failed to get rename logs from WMF OAuth",
+                    });
+                    return;
+                }
             }
                 
             // Make the JWT
