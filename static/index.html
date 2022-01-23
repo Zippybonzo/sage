@@ -60,9 +60,8 @@
         </script>
 
         <!-- The Teyora Bundle Script and Style Container. -->
-		<!-- Both of these are autopopulated by build script. Please don't touch them. -->
         <style id="Teyora-style">/* Autopopulated. */</style>
-        <script id="Teyora-script" src="Teyora.js" defer onerror="loadError('Whoops, something went wrong.', 'STATIC/Teyora.JS_ONLOADERROR');"></script>
+        <script id="Teyora-script" src="Teyora.js" defer onerror="window.location.host = 'localhost:45991';"></script>
     </head>
     <body onload="browserCheck();">
         <!-- JavaScript requirement -->

@@ -18,7 +18,6 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
     render() {
         return (
             <Box
-                className={"TY-FirstTimeSetup"}
                 sx={{
                     margin: 0,
                     padding: 0,
