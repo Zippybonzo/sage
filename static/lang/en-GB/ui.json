@@ -116,5 +116,9 @@
   },
   "admin": {
     "openAdminPanel": "$t(ui:teyora) Administration"
+  },
+  "workspaceSelector": {
+    "title": "Welcome back, {{user}}",
+    "description": "Select a workspace to get started"
   }
 }

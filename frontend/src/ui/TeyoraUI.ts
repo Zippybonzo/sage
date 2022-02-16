@@ -20,6 +20,10 @@ export default class TeyoraUI {
             .showSnackbar(text, options);
     }
 
+    static openPreferences() : void {
+        Teyora.TY.SetPreferencesOpen(true);
+    }
+
     // Get how the current user is referred to in the UI
     // Nickname (if set) or username
     static getUserRef() : string {

@@ -61,7 +61,7 @@ export default function WorkspaceSelectorAppBar() {
                                 horizontal: "left",
                             }}
                         >
-                            {/* Profile information */}
+                            {/* Profile information - TODO: on click open pref profile section */}
                             <MenuItem onClick={handleClose}>
                                 <Stack direction={"row"} spacing={2} >
                                     <ProfilePicture
@@ -91,7 +91,11 @@ export default function WorkspaceSelectorAppBar() {
                             }
 
                             {/* Settings dialog link */}
-                            <MenuItem onClick={handleClose}>
+                            <MenuItem onClick={()=>{
+                                // Open settings dialog
+                                TeyoraUI.openPreferences();
+                                handleClose();
+                            }}>
                                 <ListItemIcon>
                                     <Settings fontSize="small" />
                                 </ListItemIcon>

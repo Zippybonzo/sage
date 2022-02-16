@@ -24,6 +24,7 @@ import { Backdrop, CircularProgress, CssBaseline } from "@mui/material";
 import { ProfileEntry } from "../../backend/src/db/dbcollections/profile";
 import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
 import WorkplaceSelector from "./ui/workspace/WorkspaceSelector";
+import PreferenceDialog from "./ui/dialogs/preferences/PreferenceDialog";
 
 // Interfaces
 
@@ -46,6 +47,7 @@ interface ITYState {
     theme : TeyoraTheme;
     activeWindow : JSX.Element;
     isFullPageLoaderOpen : boolean;
+    isPreferencesDialogOpen : boolean;
 
 }
 
@@ -60,8 +62,10 @@ export interface ITYWindowProps {
 
     className? : string;
     message? : string;
+    open? : boolean;
+    onClose? : () => void;
     // eslint-disable-next-line no-unused-vars
-    t? : (key : string) => string;
+    t? : (key : string, options?: Record<string,string>) => string;
     i18n?: typeof i18n
 
 }
@@ -89,6 +93,11 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     // eslint-disable-next-line no-unused-vars
     public SetFullPageLoaderOpen: (setOpen : boolean) => void = (setOpen) => {
         this.setState({isFullPageLoaderOpen: setOpen});
+    };
+
+    // eslint-disable-next-line no-unused-vars
+    public SetPreferencesOpen: (setOpen : boolean) => void = (setOpen) => {
+        this.setState({isPreferencesDialogOpen: setOpen});
     };
 
 
@@ -132,6 +141,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
             theme: DefaultTheme,
             activeWindow: this.determineFirstWindow() ,
             isFullPageLoaderOpen: false,
+            isPreferencesDialogOpen: false,
         };
     }
 
@@ -195,6 +205,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
                 <SnackbarHandler/>
                 {this.state.activeWindow}
                 <MessageBox queue={this.MsgBoxQueue} />
+                <PreferenceDialog open={this.state.isPreferencesDialogOpen} onClose={() => this.setState({isPreferencesDialogOpen: false})} />
 
                 {/* Full page loader */}
                 <Backdrop
