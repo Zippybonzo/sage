@@ -1,7 +1,7 @@
 // This is where the user selects the workspace they'd like to use
 import * as React from "react";
 import { withTranslation } from "react-i18next";
-import { Box, Container, Paper, Typography, Step, StepLabel, StepContent, Grid } from "@mui/material";
+import { Box, Container, Paper, Typography, Step, StepLabel, StepContent, Grid, Alert } from "@mui/material";
 import TeyoraUI from "../TeyoraUI";
 import { LocalisedButtons } from "../LocalisedButtons";
 import Teyora, { ITYWindowProps } from "../../App";
@@ -31,6 +31,12 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                     <Typography variant="h2">
                         {t("ui:workspaceSelector.title", { user: TeyoraUI.getUserRef()})}
                     </Typography>
+                    {!Teyora.TY.CurrentUser.isApproved && (
+                        <Alert severity="warning"> 
+                            {t("ui:workspaceSelector.notApproved")}
+                        </Alert>
+                    )}
+
                     {/* Has the main context */}
                     <Paper elevation={0} sx={{paddingTop: "1vh"}}>
                         <Container>
@@ -38,12 +44,6 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                                 <Grid item xs={8}>
                                     <Typography variant="h5" gutterBottom>
                                         {t("ui:workspaceSelector.description")}
-                                    </Typography>
-                                    <Typography variant="body1" gutterBottom>
-                                        {JSON.stringify(Teyora.TY.CurrentUser)}
-                                    </Typography>
-                                    <Typography variant="body1" gutterBottom>
-                                        {JSON.stringify(Teyora.TY.CurrentProfile)}
                                     </Typography>
                                 </Grid>
                                 <Grid item xs={4}>

@@ -119,6 +119,45 @@
   },
   "workspaceSelector": {
     "title": "Welcome back, {{user}}",
-    "description": "Select a workspace to get started"
+    "description": "Select a workspace to get started",
+    "notApproved": "Some functionality may be limited because your account has not been approved. Head to the account section in settings to learn more."
+  },
+  "preferences": {
+    "title": "$t(ui:teyora) Settings",
+    "general": {
+      "name": "General",
+      "description": "Language, about and other options",
+      "locale": {
+        "name": "Language",
+        "description": "Change your language or locale"
+      }
+    },
+    "apperance": {
+      "name": "Apperance",
+      "description": "Change your theme, enable or disable dark mode and other personalisation options",
+      "theme": {
+        "name": "Theme",
+        "description": "Change the way $t(ui:teyora) looks. The theme changes colours and fonts.",
+        "teyora": "Teyora Yellow (default)",
+        "monotone": "Monotone"
+      },
+      "themeVariant": {
+        "name": "Dark Mode",
+        "description": "Choose whether you want to use the dark or light mode of your chosen theme, or select it automatically based on your browser or operating system settings.",
+        "system": "Use System theme (default)",
+        "light": "Light Mode",
+        "dark": "Dark Mode"
+      }
+    },
+    "profile": {
+      "name": "Profile",
+      "description": "Change how you look to other people on $t(ui:teyora)",
+      "profile": {
+        "name": "Edit your profile",
+        "description": "Change your nickname, profile picture and bio",
+        "updateInfo": "You may not see changes to your profile until you reload $t(ui:teyora)."
+      }
+    },
+    "preferenceReset": ""
   }
 }

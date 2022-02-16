@@ -25,6 +25,8 @@ import { ProfileEntry } from "../../backend/src/db/dbcollections/profile";
 import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
 import WorkplaceSelector from "./ui/workspace/WorkspaceSelector";
 import PreferenceDialog from "./ui/dialogs/preferences/PreferenceDialog";
+import { PreferenceGroup } from "./ui/dialogs/preferences/Preference";
+import DefaultPreferences from "./ui/dialogs/preferences/DefaultPreferences";
 
 // Interfaces
 
@@ -87,6 +89,8 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     public CurrentUser: UserEntry;
 
     public CurrentProfile: ProfileEntry;
+
+    public RenderablePreferences: PreferenceGroup[] = DefaultPreferences.getElegiblePreferences();
 
     public WikiSupport: Record<string, WikiSupportInfo>;
 

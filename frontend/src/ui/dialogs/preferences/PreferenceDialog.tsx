@@ -1,9 +1,12 @@
-import { Box, Button, Dialog, Tab, Tabs, Typography } from "@mui/material";
+import { Close } from "@mui/icons-material";
+import { Box, Button, Dialog, DialogTitle, IconButton, Tab, Tabs, Tooltip, Typography } from "@mui/material";
 import * as React from "react";
 import { withTranslation } from "react-i18next";
 import Teyora, { ITYWindowProps } from "../../../App";
 import i18n from "../../../i18n";
+import { LocalisedButtons } from "../../LocalisedButtons";
 import TeyoraUI from "../../TeyoraUI";
+import { RenderPreference } from "./Preference";
 
 interface TabContainerProps {
     children?: React.ReactNode;
@@ -41,10 +44,18 @@ class PreferenceDialog extends React.Component<ITYWindowProps> {
 
     render() {
         const { t } = this.props; // These are filled in by the withTranslation() decorator.
+        const lB = LocalisedButtons();
         return (
             <Dialog open={this.props.open} maxWidth="md" fullWidth={true}>
-                <Button onClick={()=>Teyora.TY.SetPreferencesOpen(false)}>Close</Button>
-                <Box sx={{ flexGrow: 1, bgcolor: "background.paper", display: "flex", height: 224 }}>
+                <DialogTitle sx={{ m: 0, p: 2 }}>
+                    {t("ui:preferences.title")}
+                    <Tooltip title={lB.CLOSE}>
+                        <IconButton onClick={this.props.onClose} sx={{float: "right"}}>
+                            <Close />
+                        </IconButton>
+                    </Tooltip>
+                </DialogTitle>
+                <Box sx={{ flexGrow: 1, display: "flex", height: "60vh" }}>
                     <Tabs
                         orientation="vertical"
                         value={this.state.currentTab}
@@ -52,15 +63,28 @@ class PreferenceDialog extends React.Component<ITYWindowProps> {
                         variant="scrollable"
                         scrollButtons="auto"
                     >
-                        <Tab label="Test 1" />
-                        <Tab label="Test 2" />
+                        {Teyora.TY.RenderablePreferences.map((pref, index) => {
+                            return (
+                                <Tab
+                                    key={index}
+                                    label={pref.name}
+                                />
+                            );
+                        })}
                     </Tabs>
-                    <this.tabContainer value={this.state.currentTab} index={0}>
-                        Item One
-                    </this.tabContainer>
-                    <this.tabContainer value={this.state.currentTab} index={1}>
-                        Item Two
-                    </this.tabContainer>
+                    {Teyora.TY.RenderablePreferences.map((prefGroup, index) => {
+                        return (
+                            <this.tabContainer key={index} index={index} value={this.state.currentTab}>
+                                <Typography variant="h6">{prefGroup.name}</Typography>
+                                <Typography variant="body1">{prefGroup.description}</Typography>
+                                {prefGroup.preferences.map((pref, index) => {
+                                    return (
+                                        <RenderPreference key={index} pref={pref} />
+                                    );
+                                })}
+                            </this.tabContainer>
+                        );
+                    })}
                 </Box>
             </Dialog>
         );
