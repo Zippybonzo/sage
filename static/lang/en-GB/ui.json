@@ -115,7 +115,13 @@
     "settings": "Settings"
   },
   "admin": {
-    "openAdminPanel": "$t(ui:teyora) Administration"
+    "openAdminPanel": "$t(ui:teyora) Administration",
+    "accessWarning": {
+      "text": "Unauthorised access to $t(ui:teyora) admin tools is both a violation of our terms of service and the law and all access is logged. Only continue if you have permission to.",
+      "title": "Admin Console Warning"
+    },
+    "title": "$t(ui:teyora) Admin",
+    "subtitle": "Please select an option, or reload the page to exit"
   },
   "workspaceSelector": {
     "title": "Welcome back, {{user}}",
@@ -158,6 +164,7 @@
         "updateInfo": "You may not see changes to your profile until you reload $t(ui:teyora)."
       }
     },
-    "preferenceReset": ""
+    "preferenceReset": "",
+    "notApproved": "Some options may be disabled or ignored as your account has not yet been approved."
   }
 }

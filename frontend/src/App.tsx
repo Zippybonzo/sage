@@ -27,6 +27,7 @@ import WorkplaceSelector from "./ui/workspace/WorkspaceSelector";
 import PreferenceDialog from "./ui/dialogs/preferences/PreferenceDialog";
 import { PreferenceGroup } from "./ui/dialogs/preferences/Preference";
 import DefaultPreferences from "./ui/dialogs/preferences/DefaultPreferences";
+import AdminHome from "./ui/admin/AdminHome";
 
 // Interfaces
 
@@ -103,6 +104,19 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     public SetPreferencesOpen: (setOpen : boolean) => void = (setOpen) => {
         this.setState({isPreferencesDialogOpen: setOpen});
     };
+
+    public async OpenAdminHome(): Promise<void> {
+        // Opens where Teyora admins work
+        const lB = LocalisedButtons();
+        const t = i18n.t;
+        if (await TeyoraUI.showAlertBox(
+            t("ui:admin.accessWarning.text"),
+            t("ui:admin.accessWarning.title"),
+            [lB.CANCEL, lB.OK],
+        ) == lB.OK) {
+            this.setState({activeWindow: <AdminHome />});
+        }
+    }
 
 
     private dead : boolean;

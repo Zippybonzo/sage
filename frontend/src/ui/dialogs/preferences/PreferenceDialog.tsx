@@ -49,6 +49,11 @@ class PreferenceDialog extends React.Component<ITYWindowProps> {
             <Dialog open={this.props.open} maxWidth="md" fullWidth={true}>
                 <DialogTitle sx={{ m: 0, p: 2 }}>
                     {t("ui:preferences.title")}
+                    {!Teyora.TY.CurrentUser.isApproved && (
+                        <Typography variant="caption" sx={{paddingLeft: "1vh"}}>
+                            {t("ui:preferences.notApproved")}
+                        </Typography>
+                    )}
                     <Tooltip title={lB.CLOSE}>
                         <IconButton onClick={this.props.onClose} sx={{float: "right"}}>
                             <Close />
@@ -75,8 +80,6 @@ class PreferenceDialog extends React.Component<ITYWindowProps> {
                     {Teyora.TY.RenderablePreferences.map((prefGroup, index) => {
                         return (
                             <this.tabContainer key={index} index={index} value={this.state.currentTab}>
-                                <Typography variant="h6">{prefGroup.name}</Typography>
-                                <Typography variant="body1">{prefGroup.description}</Typography>
                                 {prefGroup.preferences.map((pref, index) => {
                                     return (
                                         <RenderPreference key={index} pref={pref} />

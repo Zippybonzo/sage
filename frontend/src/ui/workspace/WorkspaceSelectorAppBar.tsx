@@ -82,7 +82,9 @@ export default function WorkspaceSelectorAppBar() {
                             </MenuItem>
                             {/* Administration Link (only shown if CurrentUser is administrator) */}
                             {Teyora.TY.CurrentUser.isAdmin &&
-                                <MenuItem onClick={handleClose}>
+                                <MenuItem onClick={()=>{
+                                    Teyora.TY.OpenAdminHome();
+                                }}>
                                     <ListItemIcon>
                                         <AdminPanelSettings />
                                     </ListItemIcon>
