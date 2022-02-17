@@ -16,6 +16,8 @@ import { Avatar, List, ListItem, ListItemAvatar, ListItemText } from "@mui/mater
 interface LangSelectProps {
     open: boolean;
     onClose: () => void;
+    // eslint-disable-next-line no-unused-vars
+    onChange?: (lang: string) => void;
 }
 
 function LanguageSelectDialog(props: LangSelectProps): JSX.Element {
@@ -24,7 +26,8 @@ function LanguageSelectDialog(props: LangSelectProps): JSX.Element {
     
     const handleListItemClick = async (name: string, code: string) => {
         if (t("name") === name) return; // Don't change language if it's already the current one.
-        
+        if (props.onChange) props.onChange(code);
+
         // No need to confirm, just go ahead and change the language.
         await i18n.changeLanguage(code);
     };
@@ -66,6 +69,8 @@ export interface SelectLangButtonAndDialogProps extends ITYWindowProps {
     | "error"
     | "info"
     | "warning";
+    // eslint-disable-next-line no-unused-vars
+    onChange?: (lang: string) => void;
 }
 
 class SelectLangButttonAndDialog extends React.Component<SelectLangButtonAndDialogProps> {
@@ -90,7 +95,11 @@ class SelectLangButttonAndDialog extends React.Component<SelectLangButtonAndDial
             >
                 {t("name")}
             </Button>
-            <LanguageSelectDialog open={this.state.open} onClose={this.state.onClose} />
+            <LanguageSelectDialog
+                open={this.state.open}
+                onClose={this.state.onClose}
+                onChange={this.props.onChange}
+            />
         </div>);
     }
 }

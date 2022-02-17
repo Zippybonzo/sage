@@ -223,8 +223,10 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
                 <SnackbarHandler/>
                 {this.state.activeWindow}
                 <MessageBox queue={this.MsgBoxQueue} />
-                <PreferenceDialog open={this.state.isPreferencesDialogOpen} onClose={() => this.setState({isPreferencesDialogOpen: false})} />
-
+                {this.CurrentUser && (
+                    // Elements that only load when logged in
+                    <PreferenceDialog open={this.state.isPreferencesDialogOpen} onClose={() => this.setState({isPreferencesDialogOpen: false})} />
+                )}
                 {/* Full page loader */}
                 <Backdrop
                     sx={{ color: "#fff", zIndex: (theme) => theme.zIndex.drawer + 1 }}

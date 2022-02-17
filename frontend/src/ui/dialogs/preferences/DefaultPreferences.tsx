@@ -8,7 +8,7 @@ import i18n from "../../../i18n";
 import ProfileEditor from "../../components/profile/ProfileEditor";
 import TeyoraUI from "../../TeyoraUI";
 import SelectLangButtonAndDialog from "../SelectLangButtonAndDialog";
-import { Preference, PreferenceGroup, PreferenceType } from "./Preference";
+import { CustomPreferenceProps, PreferenceGroup, PreferenceType } from "./Preference";
 
 export default class DefaultPreferences {
     static generalGroup() : PreferenceGroup {
@@ -24,8 +24,10 @@ export default class DefaultPreferences {
                     description: t("ui:preferences.general.locale.description"),
                     type: PreferenceType.CUSTOM,
                     default: i18n.language,
-                    render: () => {
-                        return <SelectLangButtonAndDialog />;
+                    render: (crProps: CustomPreferenceProps) => {
+                        return <SelectLangButtonAndDialog buttonColor="primary" onChange={lang=>{
+                            crProps.setValue(lang);
+                        }} />;
                     }
                 }
             ]

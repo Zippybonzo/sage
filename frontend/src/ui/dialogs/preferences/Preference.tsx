@@ -93,7 +93,11 @@ export function RenderPreference(props: {pref: Preference}) {
                             <FormControlLabel
                                 key={option.id}
                                 value={option.id}
-                                control={<Radio disabled={option.disabled} />}
+                                control={<Radio disabled={option.disabled} onChange={
+                                    (e: SelectChangeEvent) => {
+                                        crProps.setValue(e.target.value);
+                                    }
+                                } />}
                                 label={option.label}
                                 disabled={option.disabled}
                             />
@@ -152,6 +156,8 @@ export function RenderPreference(props: {pref: Preference}) {
                     <Typography sx={{ p: 2, maxWidth: "20vw" }}>{props.pref.description}</Typography>
                 </Popover>
             </Stack>
+
+            <Typography variant="body2">Debug Value:{value}</Typography>
             
             {/* This is a placeholder */}
             {props.pref.render({
