@@ -8,7 +8,6 @@ import AuthorizationManager from "./auth/AuthorizationManager";
 import { ThemeProvider } from "@mui/material/styles";
 import TeyoraTheme, {DefaultTheme, getTheme} from "./ui/Themes";
 import { TY_FRONTEND_SPLASH_DELAY, TY_SENTRY_DSN } from "../../common/src/Constants"; // constants
-import SettingsManager from "./settings/SettingsManager";
 import { SnackbarProvider } from "notistack";
 import SnackbarHandler from "./ui/components/SnackbarHandler";
 import TeyoraUI from "./ui/TeyoraUI";
@@ -288,9 +287,6 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     // Load the wiki support info
     const WikiSupport = await getWikiSupportInfo();
-
-    // Check for settings here.
-    await SettingsManager.loadSettings();
 
     // Wait for the current language to load
     await initLangs();
