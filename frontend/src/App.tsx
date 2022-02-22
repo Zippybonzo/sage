@@ -4,7 +4,7 @@ import { ErrorBoundary } from "react-error-boundary";
 import * as Sentry from "@sentry/browser"; // Sentry error reporting
 import AppCrash from "./ui/dialogs/AppCrash";
 import PublicHomePage from "./ui/auth/PublicHomePage";
-import AuthorizationManager from "./auth/AuthorizationManager";
+import AuthorizationManager from "./manager/AuthorizationManager";
 import { ThemeProvider } from "@mui/material/styles";
 import TeyoraTheme, {DefaultTheme, getTheme} from "./ui/Themes";
 import { TY_FRONTEND_SPLASH_DELAY, TY_SENTRY_DSN } from "../../common/src/Constants"; // constants
