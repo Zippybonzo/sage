@@ -135,7 +135,11 @@
       "description": "Language, about and other options",
       "locale": {
         "name": "Language",
-        "description": "Change your language or locale"
+        "description": "Change your language or locale",
+        "alert": {
+          "title": "Language changed for this browser",
+          "message": "You've changed your language for this browser. To update the language for your account, don't forget to save this new setting to your account. The language of some elements may not update until you reload."
+        }
       }
     },
     "apperance": {
@@ -161,10 +165,14 @@
       "profile": {
         "name": "Edit your profile",
         "description": "Change your nickname, profile picture and bio",
-        "updateInfo": "You may not see changes to your profile until you reload $t(ui:teyora)."
+        "updateInfo": "You may not see changes to your profile until you reload $t(ui:teyora).",
+        "updateSuccess": "To see the changes to your profile, you need to reload $t(ui:teyora).",
+        "updateSuccessTitle": "Profile updated"
       }
     },
     "preferenceReset": "",
-    "notApproved": "Some options may be disabled or ignored as your account has not yet been approved."
+    "notApproved": "Some options may be disabled or ignored as your account has not yet been approved.",
+    "onchange": "$t(ui:teyora) must reload to update your preferences. Unsaved changes may be lost.",
+    "save": "Save settings and reload"
   }
 }

@@ -84,6 +84,10 @@ export default function UserChips(props: UserChipsProps): JSX.Element {
 
     ];
 
+    // Chip limits for UI (leave room for online chip)
+    const chipLimit = 4;
+    let currentChipCount = 0;
+
     return (
         <Stack
             direction="row"
@@ -109,9 +113,10 @@ export default function UserChips(props: UserChipsProps): JSX.Element {
             }
             
             {chipTests.map((chipTest) => {
-                if (chipTest.test) {
+                if (chipTest.test && currentChipCount < chipLimit) {
+                    currentChipCount++;
                     return (
-                        <Tooltip title={chipTest.description}>
+                        <Tooltip title={chipTest.description} key={`chip${chipTest.label}`}>
                             <Chip label={chipTest.label} icon={chipTest.icon} variant={"outlined"} />
                         </Tooltip>
                     );

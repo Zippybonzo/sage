@@ -1,5 +1,5 @@
 import { Close } from "@mui/icons-material";
-import { Box, Button, Dialog, DialogTitle, IconButton, Tab, Tabs, Tooltip, Typography } from "@mui/material";
+import { Box, Button, Dialog, DialogTitle, IconButton, Stack, Tab, Tabs, Tooltip, Typography } from "@mui/material";
 import * as React from "react";
 import { withTranslation } from "react-i18next";
 import Teyora, { ITYWindowProps } from "../../../App";
@@ -89,6 +89,21 @@ class PreferenceDialog extends React.Component<ITYWindowProps> {
                         );
                     })}
                 </Box>
+                <Stack
+                    direction="row"
+                    justifyContent="right"
+                    alignItems="flex-end"
+                    spacing={2}
+                    sx={{
+                        p: 2,
+                        mt: 2,
+                        mb: 0,
+                    }}
+                >
+                    <Button variant="contained">
+                        {t("ui:preferences.save")}
+                    </Button>
+                </Stack>
             </Dialog>
         );
     }

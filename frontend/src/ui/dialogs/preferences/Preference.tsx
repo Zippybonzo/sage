@@ -1,12 +1,11 @@
 /* eslint-disable no-unused-vars */
 // Settings for preferences dialog, these are purely visual
 import { HelpOutline } from "@mui/icons-material";
-import { FormControl, FormControlLabel, FormLabel, IconButton, InputLabel, MenuItem, Popover, Radio, RadioGroup, Select, SelectChangeEvent, Stack, Typography } from "@mui/material";
+import { FormControl, FormControlLabel, IconButton, InputLabel, MenuItem, Popover, Radio, RadioGroup, Select, SelectChangeEvent, Stack, Typography } from "@mui/material";
 import { Box } from "@mui/system";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { LocalisedButtons } from "../../LocalisedButtons";
-import TeyoraUI from "../../TeyoraUI";
 
 export enum PreferenceType {
     RADIO = "radio",
@@ -54,6 +53,9 @@ export interface Preference {
 
     // For custom preferences, this is the component to render
     render?: (props: CustomPreferenceProps) => JSX.Element;
+
+    // Called when the preference is changed
+    onSave?: (value: any) => Promise<void>;
 
 }
 
@@ -162,6 +164,14 @@ export function RenderPreference(props: {pref: Preference}) {
             {/* This is a placeholder */}
             {props.pref.render({
                 setValue: (value: any) => {
+                    // validate the value
+                    if (props.pref.validate) {
+                        const error = props.pref.validate(value);
+                        if (error) {
+                            alert(error);
+                            return;
+                        }
+                    }
                     setValue(value);
                 },
                 getValue: () => {

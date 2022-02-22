@@ -25,8 +25,9 @@ export default class DefaultPreferences {
                     type: PreferenceType.CUSTOM,
                     default: i18n.language,
                     render: (crProps: CustomPreferenceProps) => {
-                        return <SelectLangButtonAndDialog buttonColor="primary" onChange={lang=>{
+                        return <SelectLangButtonAndDialog buttonColor="primary" onChange={async lang=>{
                             crProps.setValue(lang);
+                            await TeyoraUI.showAlertBox(t("ui:preferences.general.locale.alert.message"), t("ui:preferences.general.locale.alert.title"));
                         }} />;
                     }
                 }
@@ -110,6 +111,7 @@ export default class DefaultPreferences {
                                     try {
                                         await Teyora.TY.authManager.updateProfile(profile.profile);
                                         Teyora.TY.SetFullPageLoaderOpen(false);
+                                        await TeyoraUI.showAlertBox(t("ui:preferences.profile.profile.updateSuccess"), t("ui:preferences.profile.profile.updateSuccessTitle"));
                                     } catch (error) {
                                         Teyora.TY.SetFullPageLoaderOpen(false);
                                         TeyoraUI.showAlertBox(
