@@ -27,6 +27,7 @@ import PreferenceDialog from "./ui/dialogs/preferences/PreferenceDialog";
 import { PreferenceGroup } from "./ui/dialogs/preferences/Preference";
 import DefaultPreferences from "./ui/dialogs/preferences/DefaultPreferences";
 import AdminHome from "./ui/admin/AdminHome";
+import PreferenceManager from "./manager/PreferenceManager";
 
 // Interfaces
 
@@ -38,6 +39,7 @@ interface ITYProps {
     authManager: AuthorizationManager,
     currentUser: UserEntry,
     currentProfile: ProfileEntry,
+    preferencesManager: PreferenceManager,
     wikiSupport: Record<string, WikiSupportInfo>,
 }
 
@@ -279,14 +281,22 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     if (CurrentUser != null && sentryEnabled) Sentry.setUser({ 
         id: CurrentUser.userID,
         username: CurrentUser.username,
-
     });
+
+    // TODO: From here, Promise.all() can be used to load all the required data.
 
     // Set the current profile - empty if not logged in
     const CurrentProfile = (CurrentUser == null ? {} as ProfileEntry : await loaderAuthManager.getProfile());
 
     // Load the wiki support info
     const WikiSupport = await getWikiSupportInfo();
+
+    // Create the prefrences manager and load if user is logged in
+    const prefMan = new PreferenceManager();
+    if (CurrentUser != null) {
+        // nts: Loading here may result in a bug if erroring during load 
+        await prefMan.refreshPreferences();
+    }
 
     // Wait for the current language to load
     await initLangs();
@@ -299,6 +309,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
                     authManager={loaderAuthManager}
                     currentUser={CurrentUser}
                     currentProfile={CurrentProfile}
+                    preferencesManager={prefMan}
                     wikiSupport={WikiSupport}
                 />
             </ErrorBoundary>

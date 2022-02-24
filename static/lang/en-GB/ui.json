@@ -174,5 +174,9 @@
     "notApproved": "Some options may be disabled or ignored as your account has not yet been approved.",
     "onchange": "$t(ui:teyora) must reload to update your preferences. Unsaved changes may be lost.",
     "save": "Save settings and reload"
+  },
+  "loadPreferencesError": {
+    "message": "An error prevented your user settings from being loaded. Please reload the page, or try logging out or back in again. If the error persists, there may be an issue with your account.",
+    "title": "Couldn't load your settings"
   }
 }

@@ -330,5 +330,40 @@ export default class APIRouter {
                 });
             }
         });
+
+        // Get the user's preferences
+        this.router.get("/api/user/preferences", async (req, res) => {
+            try {
+                const canRun = await UserAuth.getAndVerifyRequestInfo(this.db, req, res, {
+                    SuperOverlordOnly: false,
+                    OverlordOnly: false,
+                    AdminOnly: false,
+                    VerifiedOnly: false,
+                    ApprovedUsersOnly: false,
+                    SuspendedCanRun: false,
+                    LockedUsersCanRun: false, // Users must be unlocked before prefs can be set or retrieved
+                });
+                if (typeof canRun == "boolean") throw new Error(); // Unauthorized
+
+                try {
+                    const preferences = await UserAuth.getUserPreferencesNPV(this.db, canRun.user);
+                    res.status(200).json(preferences);
+                } catch (error) {
+                    // An issue occured
+                    Sentry.captureException(error);
+                    res.status(500).json({
+                        message: "An internal error occured and logged",
+                        error: error.message
+                    });
+                }
+                
+            } catch (error) {
+                if (res.destroyed) return; // Response already sent
+                res.status(403).json({
+                    error: "Forbidden",
+                    message: "You don't have sufficent permissions for this endpoint. You may need to log in again."
+                });
+            }
+        });
     }
 }

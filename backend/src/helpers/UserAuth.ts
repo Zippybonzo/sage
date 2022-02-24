@@ -270,6 +270,17 @@ export default class UserAuth {
         return profile.profile; // Return the actual profile, this is what's useful - ProfileEntry is just for querys
     }
 
-
+    // Get the user's preferences (config) (No permission verification)
+    public static async getUserPreferencesNPV(db: TeyoraDB, user: UserEntry): Promise<{[key: string]: any}> {
+        // Get the user's preferences
+        const preferences = await db.Config.find({
+            "selector": {
+                "userID": user.userID
+            }
+        });
+        // No preferences - we don't need to create them as this is done when set
+        if (preferences.docs.length == 0) return {}; 
+        return preferences.docs[0].config;
+    }
 
 }
