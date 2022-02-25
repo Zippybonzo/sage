@@ -124,9 +124,12 @@
     "subtitle": "Please select an option, or reload the page to exit"
   },
   "workspaceSelector": {
-    "title": "Welcome back, {{user}}",
+    "title": "Welcome back, {{user}}!",
     "description": "Select a workspace to get started",
-    "notApproved": "Some functionality may be limited because your account has not been approved. Head to the account section in settings to learn more."
+    "notApproved": "Some functionality may be limited because your account has not been approved. Head to the account section in settings to learn more.",
+    "createNewWorkspace": "New Workspace",
+    "editWorkspaces": "Edit Workspaces",
+    "searchStoreWorkspaces": "Find a community workspace"
   },
   "preferences": {
     "title": "$t(ui:teyora) Settings",
