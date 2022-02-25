@@ -298,7 +298,8 @@ export default class UserAuth {
             const preferencesResult = await db.Config.insert({
                 "userID": user.userID,
                 "config": preferences || {},
-                "previousConfig": {}
+                "previousConfig": {},
+                "lastModified": new Date()
             } as ConfigEntry);
             if (!preferencesResult.ok) throw new Error("Failed to create preferences");
         } else {
