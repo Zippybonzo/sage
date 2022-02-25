@@ -149,7 +149,8 @@
         "name": "Theme",
         "description": "Change the way $t(ui:teyora) looks. The theme changes colours and fonts.",
         "teyora": "Teyora Yellow (default)",
-        "monotone": "Monotone"
+        "monotone": "Monotone",
+        "redwarning": "RedWarning"
       },
       "themeVariant": {
         "name": "Dark Mode",

@@ -5,8 +5,8 @@ import * as Sentry from "@sentry/browser"; // Sentry error reporting
 import AppCrash from "./ui/dialogs/AppCrash";
 import PublicHomePage from "./ui/auth/PublicHomePage";
 import AuthorizationManager from "./manager/AuthorizationManager";
-import { ThemeProvider } from "@mui/material/styles";
-import TeyoraTheme, {DefaultTheme, getTheme} from "./ui/Themes";
+import { ThemeOptions, ThemeProvider } from "@mui/material/styles";
+import {UserTheme, getTheme} from "./ui/Themes";
 import { TY_FRONTEND_SPLASH_DELAY, TY_SENTRY_DSN } from "../../common/src/Constants"; // constants
 import { SnackbarProvider } from "notistack";
 import SnackbarHandler from "./ui/components/SnackbarHandler";
@@ -48,7 +48,7 @@ interface ITYProps {
  **/
 interface ITYState {
 
-    theme : TeyoraTheme;
+    theme : ThemeOptions;
     activeWindow : JSX.Element;
     isFullPageLoaderOpen : boolean;
     isPreferencesDialogOpen : boolean;
@@ -162,7 +162,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
         // Set the state.
         this.state = {
-            theme: DefaultTheme,
+            theme: UserTheme(),
             activeWindow: this.determineFirstWindow() ,
             isFullPageLoaderOpen: false,
             isPreferencesDialogOpen: false,
@@ -206,14 +206,6 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
      * Renders the current active element.
      **/
     public render() : JSX.Element {
-        // Planned actions:
-        // 1. [ ] Load/generate user settings
-        // 2. [ ] Download required cached materials
-        //    a. [ ] Download misc. cached materials
-        //    b. [X] Inject MUI theme into DOM.
-        // 3. [X] Setup interface
-        // 4. [X] Render!
-        //
         // Loading screen will be removed after render (see below).
 
         // Inject the MUI theme into DOM.

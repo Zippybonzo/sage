@@ -56,6 +56,10 @@ export default class DefaultPreferences {
                         {
                             id: "monotone",
                             label: t("ui:preferences.apperance.theme.monotone")
+                        },
+                        {
+                            id: "redwarning",
+                            label: t("ui:preferences.apperance.theme.redwarning")
                         }
                     ]
                 },
