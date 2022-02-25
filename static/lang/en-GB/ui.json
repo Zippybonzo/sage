@@ -127,9 +127,12 @@
     "title": "Welcome back, {{user}}!",
     "description": "Select a workspace to get started",
     "notApproved": "Some functionality may be limited because your account has not been approved. Head to the account section in settings to learn more.",
-    "createNewWorkspace": "New Workspace",
+    "createNewWorkspace": "Create a new workspace",
     "editWorkspaces": "Edit Workspaces",
-    "searchStoreWorkspaces": "Find a community workspace"
+    "searchStoreWorkspaces": "Find a community workspace",
+    "myWorkspaces": "My Workspaces",
+    "getWorkspaces": "Join a new workspace",
+    "joinPrivate": "Join a private workspace"
   },
   "preferences": {
     "title": "$t(ui:teyora) Settings",

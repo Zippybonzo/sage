@@ -1,14 +1,13 @@
 // This is where the user selects the workspace they'd like to use
 import * as React from "react";
 import { withTranslation } from "react-i18next";
-import { Box, Container, Paper, Typography, Step, StepLabel, StepContent, Grid, Alert, Stack, ButtonBase } from "@mui/material";
+import { Box, Container, Paper, Typography, Step, StepLabel, StepContent, Grid, Alert, Stack, ButtonBase, Avatar, List, ListItem, ListItemAvatar, ListItemText, ListItemButton, ListItemIcon } from "@mui/material";
 import TeyoraUI from "../TeyoraUI";
 import { LocalisedButtons } from "../LocalisedButtons";
 import Teyora, { ITYWindowProps } from "../../App";
 import WorkspaceSelectorAppBar from "./WorkspaceSelectorAppBar";
 import "../style/WorkspaceSelector.css";
-import ProfileEditor from "../components/profile/ProfileEditor";
-import { Add, Edit, Search } from "@mui/icons-material";
+import { Add, Edit, Key, Search, Web } from "@mui/icons-material";
 
 
             
@@ -31,56 +30,13 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                 <Container maxWidth="lg" sx={{paddingTop: "2vh"}}>
                     <Stack spacing={1}>
                         {/* Top "welcome back" bar */}
-                        <Grid container spacing={1}>
-                            <Grid item xs={8}>
-                                <Typography variant="h2">
-                                    {t("ui:workspaceSelector.title", { user: TeyoraUI.getUserRef()})}
-                                </Typography>
-                                <Typography variant="h5">
-                                    {t("ui:workspaceSelector.description")}
-                                </Typography>
-                            </Grid>
 
-                            {/* Right side "create new workspace" etc buttons */}
-                            <Grid item xs={4}>
-                                <Paper>
-                                    <Container sx={{padding: 2}}>
-                                        <Grid container spacing={1}>
-                                            <Grid item xs={4}>
-                                                <ButtonBase>
-                                                    <Container>
-                                                        <Add fontSize="large" />
-                                                        <Typography variant="body2" sx={{ fontSize: "8pt" }}>
-                                                            {t("ui:workspaceSelector.createNewWorkspace")}
-                                                        </Typography>
-                                                    </Container>
-                                                </ButtonBase>
-                                            </Grid>
-                                            <Grid item xs={4}>
-                                                <ButtonBase>
-                                                    <Container>
-                                                        <Edit fontSize="large" />
-                                                        <Typography variant="body2" sx={{ fontSize: "8pt" }}>
-                                                            {t("ui:workspaceSelector.editWorkspaces")}
-                                                        </Typography>
-                                                    </Container>
-                                                </ButtonBase>
-                                            </Grid>
-                                            <Grid item xs={4}>
-                                                <ButtonBase>
-                                                    <Container>
-                                                        <Search fontSize="large" />
-                                                        <Typography variant="body2" sx={{ fontSize: "8pt" }}>
-                                                            {t("ui:workspaceSelector.searchStoreWorkspaces")}
-                                                        </Typography>
-                                                    </Container>
-                                                </ButtonBase>
-                                            </Grid>
-                                        </Grid>
-                                    </Container>
-                                </Paper>
-                            </Grid>
-                        </Grid>
+                        <Typography variant="h2">
+                            {t("ui:workspaceSelector.title", { user: TeyoraUI.getUserRef()})}
+                        </Typography>
+                        <Typography variant="h5">
+                            {t("ui:workspaceSelector.description")}
+                        </Typography>
 
                         {/* Not approved warning */}
                         {!Teyora.TY.CurrentUser.isApproved && (
@@ -90,24 +46,81 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                         )}
 
                         {/* Has the main content with workspaces - todo, on small screens have a list instead */}
-                        <Grid spacing={4} container>
-                            { // PLACEHOLDER
-                                Array.from({length: 20})
-                                    .map((_, index) => (
-                                        <Grid item xs={4} key={index}>
-                                            <Paper>
-                                                <Box p={2}>
-                                                    <Typography variant="h6">
-                                                        {t("ui:workspaceSelector.workspace")}
-                                                    </Typography>
-                                                    <Typography variant="body1">
-                                                        {t("ui:workspaceSelector.workspaceDescription")}
-                                                    </Typography>
-                                                </Box>
-                                            </Paper>
-                                        </Grid>
-                                    ))
-                            }
+                        <Grid spacing={2} container>
+                            <Grid item xs={8}>
+                                <Paper>
+                                    <Box p={2}>
+                                        <Typography variant="h6">
+                                            {t("ui:workspaceSelector.myWorkspaces")}
+                                        </Typography>
+                                        
+                                        {/* Workspace list */}
+                                        <List sx={{ width: "100%" }}>
+                                            <ListItem>
+                                                <ListItemAvatar>
+                                                    <Avatar>
+                                                        <Web />
+                                                    </Avatar>
+                                                </ListItemAvatar>
+                                                <ListItemText primary="Photos" secondary="Jan 9, 2014" />
+                                            </ListItem>
+                                            <ListItem>
+                                                <ListItemAvatar>
+                                                    <Avatar>
+                                                        <Web />
+                                                    </Avatar>
+                                                </ListItemAvatar>
+                                                <ListItemText primary="Work" secondary="Jan 7, 2014" />
+                                            </ListItem>
+                                            <ListItem>
+                                                <ListItemAvatar>
+                                                    <Avatar>
+                                                        <Web />
+                                                    </Avatar>
+                                                </ListItemAvatar>
+                                                <ListItemText primary="Vacation" secondary="July 20, 2014" />
+                                            </ListItem>
+                                        </List>
+                                    </Box>
+                                </Paper>
+                            </Grid>
+
+                            {/* Actions: Edit, create, join, etc. */}
+                            <Grid item xs={4}>
+                                <Paper>
+                                    <Box p={2}>
+                                        <Typography variant="h6">
+                                            {t("ui:workspaceSelector.getWorkspaces")}
+                                        </Typography>
+                                        <List>
+                                            <ListItem disablePadding>
+                                                <ListItemButton>
+                                                    <ListItemIcon>
+                                                        <Add />
+                                                    </ListItemIcon>
+                                                    <ListItemText primary={t("ui:workspaceSelector.createNewWorkspace")} />
+                                                </ListItemButton>
+                                            </ListItem>
+                                            <ListItem disablePadding>
+                                                <ListItemButton>
+                                                    <ListItemIcon>
+                                                        <Search />
+                                                    </ListItemIcon>
+                                                    <ListItemText primary={t("ui:workspaceSelector.searchStoreWorkspaces")} />
+                                                </ListItemButton>
+                                            </ListItem>
+                                            <ListItem disablePadding>
+                                                <ListItemButton>
+                                                    <ListItemIcon>
+                                                        <Key />
+                                                    </ListItemIcon>
+                                                    <ListItemText primary={t("ui:workspaceSelector.joinPrivate")} />
+                                                </ListItemButton>
+                                            </ListItem>
+                                        </List>
+                                    </Box>
+                                </Paper>
+                            </Grid>
                         </Grid>
                     </Stack>
                 </Container>
