@@ -82,13 +82,14 @@ class PreferenceDialog extends React.Component<ITYWindowProps> {
                             <this.tabContainer key={index} index={index} value={this.state.currentTab}>
                                 {prefGroup.preferences.map((pref, index) => {
                                     return (
-                                        <RenderPreference key={index} pref={pref} />
+                                        <RenderPreference key={index} pref={pref} prefGroupId={prefGroup.groupId} />
                                     );
                                 })}
                             </this.tabContainer>
                         );
                     })}
                 </Box>
+
                 <Stack
                     direction="row"
                     justifyContent="right"
@@ -100,10 +101,23 @@ class PreferenceDialog extends React.Component<ITYWindowProps> {
                         mb: 0,
                     }}
                 >
-                    <Button variant="contained">
+                    <Button variant="contained" onClick={
+                        async () => {
+                            if (Teyora.TY.PreferencesManager.PreferenceChangesQueue.length < 1) {
+                                TeyoraUI.showAlertBox(t("ui:preferences.noChanges"));
+                            }
+
+                            // Save the changes.
+                            Teyora.TY.SetFullPageLoaderOpen(true);
+                            await Teyora.TY.PreferencesManager.commitPreferences();
+                            window.location.reload();
+                        }
+                    }>
                         {t("ui:preferences.save")}
                     </Button>
                 </Stack>
+                    
+                
             </Dialog>
         );
     }

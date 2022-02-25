@@ -10,6 +10,7 @@ import JWTVerify, { CurrentRequestInfo } from "./JWTVerify";
 import { WikiSupport } from "../info/wikis/WikiSupport";
 import WMFOAuthDriver from "../api/WMFOAuthDriver";
 import { ProfileEntry, UserProfile } from "../db/dbcollections/profile";
+import { ConfigEntry } from "../db/dbcollections/config";
 
 // Treat this as "can run as admin/whilst suspended, etc."
 // These are DELIBERATELY not optional, so every request has clear permissions
@@ -281,6 +282,39 @@ export default class UserAuth {
         // No preferences - we don't need to create them as this is done when set
         if (preferences.docs.length == 0) return {}; 
         return preferences.docs[0].config;
+    }
+
+    // Set the user's preferences (config) (No permission verification)
+    public static async setUserPreferencesNPV(db: TeyoraDB, user: UserEntry, preferences: {[key: string]: any}): Promise<{[key: string] : any}> {
+        // Get the user's preferences
+        const preferencesQuery = await db.Config.find({
+            "selector": {
+                "userID": user.userID
+            }
+        });
+
+        // If the user doesn't have a preferences, create one
+        if (preferencesQuery.docs.length == 0) {
+            const preferencesResult = await db.Config.insert({
+                "userID": user.userID,
+                "config": preferences || {},
+                "previousConfig": {}
+            } as ConfigEntry);
+            if (!preferencesResult.ok) throw new Error("Failed to create preferences");
+        } else {
+
+            // Now update the preferences
+            const updateResult = await db.Config.insert({
+                "_id": preferencesQuery.docs[0]._id,
+                "_rev":  preferencesQuery.docs[0]._rev,
+                "userID": user.userID,
+                "config": preferences || {},
+                "previousConfig": preferencesQuery.docs[0].config || {}
+            } as ConfigEntry);
+            if (!updateResult.ok) throw new Error("Failed to update preferences");
+        }
+
+        return preferences; // Return the actual preferences, this is what's useful - ConfigEntry is just for querys
     }
 
 }

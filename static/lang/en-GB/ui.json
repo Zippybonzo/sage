@@ -173,10 +173,15 @@
     "preferenceReset": "",
     "notApproved": "Some options may be disabled or ignored as your account has not yet been approved.",
     "onchange": "$t(ui:teyora) must reload to update your preferences. Unsaved changes may be lost.",
-    "save": "Save settings and reload"
+    "save": "Save settings and reload",
+    "noChanges": "You haven't made any changes to your settings."
   },
   "loadPreferencesError": {
     "message": "An error prevented your user settings from being loaded. Please reload the page, or try logging out or back in again. If the error persists, there may be an issue with your account.",
     "title": "Couldn't load your settings"
+  },
+  "savePreferencesError": {
+    "message": "There was an error saving your settings. Please try again.",
+    "title": "Save error"
   }
 }

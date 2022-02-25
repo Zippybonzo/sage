@@ -5,7 +5,9 @@ import { FormControl, FormControlLabel, IconButton, InputLabel, MenuItem, Popove
 import { Box } from "@mui/system";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
+import Teyora from "../../../App";
 import { LocalisedButtons } from "../../LocalisedButtons";
+import TeyoraUI from "../../TeyoraUI";
 
 export enum PreferenceType {
     RADIO = "radio",
@@ -42,8 +44,6 @@ export interface Preference {
     type: PreferenceType;
     // The default value of the preference
     default: any;
-    // The value (set elsewhere) of the preference
-    value?: any;
 
     // The options for the preference (if it is a dropdown, radio, or checkbox)
     options?: RadioOrCheckboxOption[] | DropdownOption[];
@@ -73,11 +73,11 @@ export interface PreferenceGroup {
     preferences: Preference[];
 }
 
-export function RenderPreference(props: {pref: Preference}) {
+export function RenderPreference(props: {pref: Preference, prefGroupId: string}) {
     const { t } = useTranslation();
     const lB = LocalisedButtons();
     const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
-    const [value, setValue] = React.useState(props.pref.value || props.pref.default);
+    const [value, setValue] = React.useState(Teyora.TY.PreferencesManager.getPreference(`${props.prefGroupId}/${props.pref.id}`, props.pref.default));
 
     // Generate a random ID for the preference element
     const id = `pref-${Math.random()}`;
@@ -168,11 +168,12 @@ export function RenderPreference(props: {pref: Preference}) {
                     if (props.pref.validate) {
                         const error = props.pref.validate(value);
                         if (error) {
-                            alert(error);
+                            TeyoraUI.showAlertBox(error);
                             return;
                         }
                     }
                     setValue(value);
+                    Teyora.TY.PreferencesManager.setPreference(`${props.prefGroupId}/${props.pref.id}`, value);
                 },
                 getValue: () => {
                     return value;

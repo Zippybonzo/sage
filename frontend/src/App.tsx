@@ -92,6 +92,8 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     public CurrentProfile: ProfileEntry;
 
+    public PreferencesManager: PreferenceManager;
+
     public RenderablePreferences: PreferenceGroup[] = DefaultPreferences.getElegiblePreferences();
 
     public WikiSupport: Record<string, WikiSupportInfo>;
@@ -143,6 +145,9 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
         // Set authManager on props
         this.authManager = props.authManager;
+
+        // Set preferencesManager on props
+        this.PreferencesManager = props.preferencesManager;
 
         // There can only be one Teyora.
         if (Teyora.TY != null && !Teyora.TY.dead) {

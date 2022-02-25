@@ -365,5 +365,51 @@ export default class APIRouter {
                 });
             }
         });
+
+        // Update the user's preferences
+        this.router.put("/api/user/preferences", async (req, res) => {
+            try {
+                // Assert that this request can be run
+                const canRun = await UserAuth.getAndVerifyRequestInfo(this.db, req, res, {
+                    SuperOverlordOnly: false,
+                    OverlordOnly: false,
+                    AdminOnly: false,
+                    VerifiedOnly: false,
+                    ApprovedUsersOnly: false,
+                    SuspendedCanRun: false,
+                    LockedUsersCanRun: false, // Users must be unlocked before prefs can be set or retrieved
+                });
+                if (typeof canRun == "boolean") throw new Error(); // Unauthorized
+
+                // Ensure the body is less than 512KB
+                if (req.body.length > 512 * 1024) {
+                    res.status(400).json({
+                        error: "Bad Request",
+                        message: "The preferences are too large. Please try again with a smaller file."
+                    });
+                    return;
+                }
+
+                // Update the user
+                try {
+                    const preferences = await UserAuth.setUserPreferencesNPV(this.db, canRun.user, req.body);
+                    res.status(200).json(preferences);
+                } catch (error) {
+                    // An issue occured setting the preferences
+                    Sentry.captureException(error);
+                    res.status(500).json({
+                        message: "An internal error occured and has been logged",
+                        error: error.message
+                    });
+                }
+                
+            } catch (error) {
+                if (res.destroyed) return; // Response already sent
+                res.status(403).json({
+                    error: "Forbidden",
+                    message: "You don't have sufficent permissions for this endpoint. You may need to log in again."
+                });
+            }
+        });
     }
 }
