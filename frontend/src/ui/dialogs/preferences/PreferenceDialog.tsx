@@ -105,6 +105,7 @@ class PreferenceDialog extends React.Component<ITYWindowProps> {
                         async () => {
                             if (Teyora.TY.PreferencesManager.PreferenceChangesQueue.length < 1) {
                                 TeyoraUI.showAlertBox(t("ui:preferences.noChanges"));
+                                return;
                             }
 
                             // Save the changes.

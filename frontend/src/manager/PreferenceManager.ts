@@ -20,23 +20,25 @@ export default class PreferenceManager {
                 this.PreferenceValues = await response.json();
             });
         } catch (error) {
-            const { t } = i18n;
-            const lB = LocalisedButtons();
-            // Inform the user that the preferences couldn't be fetched and ask them to refresh
-            // or log out and back in again
-            console.error(error);
-            const errorDialogResult = await TeyoraUI.showAlertBox(t("ui:loadPreferencesError.message"), t("ui:loadPreferencesError.title"), [
-                lB.LOGOUT,
-                lB.RELOAD
-            ]);
+            console.log(error);
+            // Commented out as this may cause bugs on load
+            // const { t } = i18n;
+            // const lB = LocalisedButtons();
+            // // Inform the user that the preferences couldn't be fetched and ask them to refresh
+            // // or log out and back in again
+            // console.error(error);
+            // const errorDialogResult = await TeyoraUI.showAlertBox(t("ui:loadPreferencesError.message"), t("ui:loadPreferencesError.title"), [
+            //     lB.LOGOUT,
+            //     lB.RELOAD
+            // ]);
 
-            if (errorDialogResult === lB.LOGOUT) {
-                // Logout 
-                TeyoraUI.confirmLogout();
-            } else {
-                // Refresh the page
-                window.location.reload();
-            }
+            // if (errorDialogResult === lB.LOGOUT) {
+            //     // Logout 
+            //     TeyoraUI.confirmLogout();
+            // } else {
+            //     // Refresh the page
+            //     window.location.reload();
+            // }
         }
     }
 

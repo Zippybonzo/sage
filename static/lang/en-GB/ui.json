@@ -132,7 +132,9 @@
     "searchStoreWorkspaces": "Find a community workspace",
     "myWorkspaces": "My Workspaces",
     "getWorkspaces": "Join a new workspace",
-    "joinPrivate": "Join a private workspace"
+    "joinPrivate": "Join a private workspace",
+    "openWorkspace": "Launch workspace",
+    "leaveWorkspace": "Leave"
   },
   "preferences": {
     "title": "$t(ui:teyora) Settings",

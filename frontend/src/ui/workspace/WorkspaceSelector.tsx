@@ -1,13 +1,13 @@
 // This is where the user selects the workspace they'd like to use
 import * as React from "react";
 import { withTranslation } from "react-i18next";
-import { Box, Container, Paper, Typography, Step, StepLabel, StepContent, Grid, Alert, Stack, ButtonBase, Avatar, List, ListItem, ListItemAvatar, ListItemText, ListItemButton, ListItemIcon } from "@mui/material";
+import { Box, Container, Paper, Typography, Step, StepLabel, StepContent, Grid, Alert, Stack, ButtonBase, Avatar, List, ListItem, ListItemAvatar, ListItemText, ListItemButton, ListItemIcon, IconButton, Button, Tooltip } from "@mui/material";
 import TeyoraUI from "../TeyoraUI";
 import { LocalisedButtons } from "../LocalisedButtons";
 import Teyora, { ITYWindowProps } from "../../App";
 import WorkspaceSelectorAppBar from "./WorkspaceSelectorAppBar";
 import "../style/WorkspaceSelector.css";
-import { Add, Edit, Key, Search, Web } from "@mui/icons-material";
+import { Add, Delete, Edit, ExitToApp, Key, Search, Web } from "@mui/icons-material";
 
 
             
@@ -56,29 +56,25 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                                         
                                         {/* Workspace list */}
                                         <List sx={{ width: "100%" }}>
-                                            <ListItem>
+                                            <ListItem secondaryAction={
+                                                <Stack spacing={1} direction="row">
+                                                    <Button variant="outlined">
+                                                        {t("ui:workspaceSelector.openWorkspace")}
+                                                    </Button>
+                                                    {/* The leave button also acts as a transfer/delete for the owner of a workspace */}
+                                                    <Tooltip title={t("ui:workspaceSelector.leaveWorkspace")}>
+                                                        <IconButton>
+                                                            <ExitToApp />
+                                                        </IconButton>
+                                                    </Tooltip>
+                                                </Stack>
+                                            }>
                                                 <ListItemAvatar>
                                                     <Avatar>
                                                         <Web />
                                                     </Avatar>
                                                 </ListItemAvatar>
-                                                <ListItemText primary="Photos" secondary="Jan 9, 2014" />
-                                            </ListItem>
-                                            <ListItem>
-                                                <ListItemAvatar>
-                                                    <Avatar>
-                                                        <Web />
-                                                    </Avatar>
-                                                </ListItemAvatar>
-                                                <ListItemText primary="Work" secondary="Jan 7, 2014" />
-                                            </ListItem>
-                                            <ListItem>
-                                                <ListItemAvatar>
-                                                    <Avatar>
-                                                        <Web />
-                                                    </Avatar>
-                                                </ListItemAvatar>
-                                                <ListItemText primary="Vacation" secondary="July 20, 2014" />
+                                                <ListItemText primary="English Wikipedia Counter-vandalism" secondary="Last opened: 25 Feb 2022" />
                                             </ListItem>
                                         </List>
                                     </Box>
