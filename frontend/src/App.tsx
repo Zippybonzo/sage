@@ -160,6 +160,10 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
             Teyora.setTeyoraGlobal(this);
         }
 
+        // Set language based on user preferences, if not set defaults to the current lang (usually browser)
+        i18n.changeLanguage(this.PreferencesManager.getPreference("general/locale", i18n.language));
+
+
         // Set the state.
         this.state = {
             theme: UserTheme(),
