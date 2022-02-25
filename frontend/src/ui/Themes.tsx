@@ -60,6 +60,10 @@ export const MonotoneTheme : ThemeOptions[] = [
                 dark: "#ffffff",
                 contrastText: "#000000"
             }
+        },
+
+        typography: {
+            fontFamily: "Times New Roman",
         }
     },
     {
@@ -77,6 +81,9 @@ export const MonotoneTheme : ThemeOptions[] = [
                 dark: "#000000",
                 contrastText: "#ffffff"
             }
+        },
+        typography: {
+            fontFamily: "Times New Roman",
         }
     }
 ];
