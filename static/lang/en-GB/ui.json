@@ -134,7 +134,28 @@
     "getWorkspaces": "Join a new workspace",
     "joinPrivate": "Join a private workspace",
     "openWorkspace": "Launch workspace",
-    "leaveWorkspace": "Leave"
+    "leaveWorkspace": "Leave",
+    "createNotApproved": {
+      "message": "You need to be approved before you can create workspaces. Why not check out some approved community workspaces that you can join?",
+      "title": "You can't create a new workspace yet"
+    },
+    "create": {
+      "title": "Create an empty workspace",
+      "name": "Workspace title",
+      "nameHelp": "Enter a name for your new workspace. If you make this workspace public, other users will be able to see it. ",
+      "description": "Workspace description",
+      "descriptionHelp": "Explain what your workspace is for and what its goals are. Include information about what Wikis are supported and any other information you think may be useful.",
+      "nameTooLong": "Name is too long.",
+      "nameTooShort": "The name must be at least 10 characters",
+      "details": "Workspace Info",
+      "detailsHelp": "Complete a title and description to explain its function to you and other users.",
+      "descriptionTooLong": "Your description must be shorter than 1500 characters. Please shorten it.",
+      "descriptionTooShort": "Your description must be at least 10 characters long",
+      "create": "Create new workspace",
+      "creating": "Creating workspace...",
+      "maxWorkspaces": "You're a member of 100 workspaces, which is the limit for all $t(ui:teyora) users. Please leave or delete some unused workspaces and try again.",
+      "maxWorkspacesTitle": "Workspace Limit"
+    }
   },
   "preferences": {
     "title": "$t(ui:teyora) Settings",
@@ -192,5 +213,9 @@
   "savePreferencesError": {
     "message": "There was an error saving your settings. Please try again.",
     "title": "Save error"
+  },
+  "attribution": {
+    "linkText": "Licence information",
+    "wikimediaLogos": "Project Logos are trademarks of the Wikimedia Foundation."
   }
 }

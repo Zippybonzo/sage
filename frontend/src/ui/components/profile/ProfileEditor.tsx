@@ -152,7 +152,7 @@ export default function ProfileEditor(props: ProfileEditorProps): JSX.Element {
                                 }}
                             />
                         ) : (
-                            <Alert severity="info" sx={{paddingTop:"1vh"}}>
+                            <Alert severity="info" sx={{paddingTop:"1vh", paddingBottom: "1vh"}}>
                                 {t("ui:ProfileEditor.NotApproved")}
                             </Alert>
                         )}

@@ -4,9 +4,8 @@ export interface iWorkspaceEntry extends Nano.MaybeDocument {
     workspaceOwner: string, // The userID of the user who owns the workspace
     workspaceName: string, // The name of the workspace
     workspaceDescription: string, // The description of the workspace
-    workspaceParticipants: Array<any>, // The user ID participants of the workspace
-    workspaceIcon: string, // The icon of the workspace
-    workspaceConfig: any, // The config of the workspace
+    workspaceParticipants: Array<string>, // The user ID participants of the workspace
+    workspaceConfig: any, // The config of the workspace. See the workspace object on the frontend
     workspaceCreationDate: Date, // The date the workspace was created
     workspaceLastModified: Date, // The date the workspace was last modified
     workspaceLastActive: Date, // The date the workspace was last active
@@ -23,8 +22,7 @@ export class WorkspaceEntry implements iWorkspaceEntry {
     workspaceOwner: string;
     workspaceName: string;
     workspaceDescription: string;
-    workspaceParticipants: Array<any>;
-    workspaceIcon: string;
+    workspaceParticipants: Array<string>;
     workspaceConfig: any;
     workspaceCreationDate: Date;
     workspaceLastModified: Date;
@@ -39,8 +37,7 @@ export class WorkspaceEntry implements iWorkspaceEntry {
         workspaceOwner: string,
         workspaceName: string,
         workspaceDescription: string,
-        workspaceParticipants: Array<any>,
-        workspaceIcon: string,
+        workspaceParticipants: Array<string>,
         workspaceConfig: any,
         workspaceCreationDate: Date,
         workspaceLastModified: Date,
@@ -57,7 +54,6 @@ export class WorkspaceEntry implements iWorkspaceEntry {
         this.workspaceName = workspaceName;
         this.workspaceDescription = workspaceDescription;
         this.workspaceParticipants = workspaceParticipants;
-        this.workspaceIcon = workspaceIcon;
         this.workspaceConfig = workspaceConfig;
         this.workspaceCreationDate = workspaceCreationDate;
         this.workspaceLastModified = workspaceLastModified;

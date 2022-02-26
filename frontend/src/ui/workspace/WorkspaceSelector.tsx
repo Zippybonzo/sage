@@ -8,11 +8,16 @@ import Teyora, { ITYWindowProps } from "../../App";
 import WorkspaceSelectorAppBar from "./WorkspaceSelectorAppBar";
 import "../style/WorkspaceSelector.css";
 import { Add, Delete, Edit, ExitToApp, Key, Search, Web } from "@mui/icons-material";
+import WorkspaceCreateDialog from "./WorkspaceCreateDialog";
 
 
             
 
 class WorkplaceSelector extends React.Component<ITYWindowProps> {
+    state = {
+        createWorkspaceDialogOpen: false,
+    };
+
     render() {
         const { t } = this.props; // These are filled in by the withTranslation() decorator.
         return (
@@ -90,7 +95,15 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                                         </Typography>
                                         <List>
                                             <ListItem disablePadding>
-                                                <ListItemButton>
+                                                <ListItemButton onClick={()=>{
+                                                    // Creation is only available to approved users
+                                                    // todo: stop creation if more than 100 workspaces joined
+                                                    if (Teyora.TY.CurrentUser.isApproved) {
+                                                        this.setState({createWorkspaceDialogOpen: true});
+                                                    } else {
+                                                        TeyoraUI.showAlertBox(t("ui:workspaceSelector.createNotApproved.message"), t("ui:workspaceSelector.createNotApproved.title"));
+                                                    }
+                                                }}>
                                                     <ListItemIcon>
                                                         <Add />
                                                     </ListItemIcon>
@@ -120,6 +133,11 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                         </Grid>
                     </Stack>
                 </Container>
+
+                {/* Dialogs */}
+                <WorkspaceCreateDialog open={this.state.createWorkspaceDialogOpen} onClose={()=>{
+                    this.setState({createWorkspaceDialogOpen: false});
+                }} />
             </Box>
         );
     }

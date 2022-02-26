@@ -6,6 +6,7 @@ import { Box } from "@mui/system";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import Teyora from "../../../App";
+import InputTitleWithHelp from "../../components/InputTitleWithHelp";
 import { LocalisedButtons } from "../../LocalisedButtons";
 import TeyoraUI from "../../TeyoraUI";
 
@@ -139,25 +140,7 @@ export function RenderPreference(props: {pref: Preference, prefGroupId: string})
 
     return (
         <div>
-            <Stack direction={"row"}>
-                <Typography variant="h6">{props.pref.name}</Typography>
-                <IconButton size="small" onClick={e => {
-                    setAnchorEl(e.currentTarget);
-                }}>
-                    <HelpOutline fontSize="small" />
-                </IconButton>
-                <Popover
-                    open={Boolean(anchorEl)}
-                    anchorEl={anchorEl}
-                    onClose={() => {setAnchorEl(null);}}
-                    anchorOrigin={{
-                        vertical: "bottom",
-                        horizontal: "left",
-                    }}
-                >
-                    <Typography sx={{ p: 2, maxWidth: "20vw" }}>{props.pref.description}</Typography>
-                </Popover>
-            </Stack>
+            <InputTitleWithHelp title={props.pref.name} help={props.pref.description} />
 
             <Typography variant="body2">Debug Value:{value}</Typography>
             
