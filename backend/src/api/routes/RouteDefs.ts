@@ -12,7 +12,7 @@ export interface RouteParams {
     db: TeyoraDB
 }
 
-const RouteDefs:Record <string, Record <string, (any)>> = { // todo: fix the "any" here
+const RouteDefs:Record <string, Record <string, any>> = { // todo: fix the "any" here
     "info": {
         "GET wikisupport": (import("./info/wikisupport")),
     },
@@ -30,6 +30,10 @@ const RouteDefs:Record <string, Record <string, (any)>> = { // todo: fix the "an
         "GET info": (import("./user/info")),
         "GET unlock": (import("./user/unlock")),
     },
+
+    "workspace": {
+        "PUT create": (import("./workspace/create")),
+    }
 };
 
 export default RouteDefs;

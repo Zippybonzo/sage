@@ -28,6 +28,7 @@ import { PreferenceGroup } from "./ui/dialogs/preferences/Preference";
 import DefaultPreferences from "./ui/dialogs/preferences/DefaultPreferences";
 import AdminHome from "./ui/admin/AdminHome";
 import PreferenceManager from "./manager/PreferenceManager";
+import WorkspaceManager from "./manager/WorkspaceManager";
 
 // Interfaces
 
@@ -98,6 +99,8 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     public WikiSupport: Record<string, WikiSupportInfo>;
 
+    public WorkspaceManager:WorkspaceManager;
+
     // eslint-disable-next-line no-unused-vars
     public SetFullPageLoaderOpen: (setOpen : boolean) => void = (setOpen) => {
         this.setState({isFullPageLoaderOpen: setOpen});
@@ -148,6 +151,9 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
         // Set preferencesManager on props
         this.PreferencesManager = props.preferencesManager;
+
+        // The workspace manager is loaded when needed, so is created but not initialized
+        this.WorkspaceManager = new WorkspaceManager();
 
         // There can only be one Teyora.
         if (Teyora.TY != null && !Teyora.TY.dead) {

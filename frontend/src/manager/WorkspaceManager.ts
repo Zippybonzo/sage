@@ -20,7 +20,7 @@ export interface WorkspaceMeta {
 export default class WorkspaceManager {
     // Unlike others, this is only loaded when needed and not on load
 
-    public workspaces: WorkspaceMeta[]; // Todo: define type
+    public workspaces: WorkspaceMeta[] = [];
     public hasLoaded = false;
 
     public async fetchWorkspaceMeta(): Promise<WorkspaceMeta[]> {
@@ -28,7 +28,7 @@ export default class WorkspaceManager {
         return;
     }
 
-    public async newWorkspace(workspaceTitle: string, workspaceDescription: string): Promise<WorkspaceMeta> {
+    public async newWorkspace(workspaceTitle: string, workspaceDescription: string): Promise<string> {
         if (!Teyora.TY.CurrentUser.isApproved) throw new Error("Approval is required to create a workspace");
 
         if (!this.hasLoaded) {
@@ -50,10 +50,35 @@ export default class WorkspaceManager {
             throw new Error("You have reached the workspace limit");
         }
 
-        
+        // Create the workspace
+        try {
+            const fR = await fetch("/api/workspace/create", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    title: workspaceTitle,
+                    description: workspaceDescription
+                })
+            });
 
-        // Todo
-        return;
+            if (fR.status !== 200) {
+                throw new Error("Failed to create workspace (server error?)");
+            }
+
+            // Update the values
+
+            return (await fR.json() as Record<string, string>).id;
+
+        } catch (error) {
+            const { t } = i18n;
+            // Inform the user that the preferences couldn't be fetched and ask them to refresh
+            // or log out and back in again
+            console.error(error);
+            await TeyoraUI.showAlertBox(t("ui:workspaceSelector.create.error"), t("ui:savePreferencesError.errorTitle"));
+            throw new Error("Failed to create workspace"); // Stop the promise from resolving
+        }
     }
 
 }

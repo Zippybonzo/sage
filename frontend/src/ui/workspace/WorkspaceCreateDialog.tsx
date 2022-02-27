@@ -5,6 +5,7 @@ import { LoadingButton } from "@mui/lab";
 import { Dialog, DialogContent, DialogTitle, IconButton, Stack, TextField, Tooltip } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
+import Teyora from "../../App";
 import InputTitleWithHelp from "../components/InputTitleWithHelp";
 import { LocalisedButtons } from "../LocalisedButtons";
 
@@ -89,14 +90,29 @@ export default function WorkspaceCreateDialog(props: WorkspaceCreateDialogProps)
                         loading={creating}
                         loadingIndicator={t("ui:workspaceSelector.create.creating")}
                         disabled={name.length > 50 || name.length < 10 || description.length > 1500 || description.length < 10 || nameError !== "" || descriptionError !== ""}
-                        onClick={() => {
+                        onClick={async () => {
                         // Verify that the name is shorter than 51 characters but longer than 10 characters
                             if (name.length > 50 || name.length < 10) return;
                             // Verify that the description is shorter than 1501 characters but longer than 10 characters
                             if (description.length > 1500 || description.length < 10) return;
                             // If there are no errors, create the workspace
                             setCreating(true);
-                            //onClose();
+
+                            try {
+                                await Teyora.TY.WorkspaceManager.newWorkspace(name, description);
+                                setName("");
+                                setDescription("");
+                                setNameError("");
+                                setDescriptionError("");
+                                setCreating(false);
+                                onClose();
+
+                                // Todo: Add open workspace functionality
+                            } catch (error) {
+                                console.log(error);
+                                setCreating(false);
+                            }
+                            
                         }}>
                         {t("ui:workspaceSelector.create.create")}
                     </LoadingButton>
