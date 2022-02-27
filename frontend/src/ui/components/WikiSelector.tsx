@@ -13,7 +13,7 @@ import { LocalisedButtons } from "../LocalisedButtons";
 export function getWikiSupportInfo(): Promise<Record<string, WikiSupportInfo>> {
     return new Promise((resolve, reject) => {
         // Send a request to the server to get the supported Wikis
-        fetch("/api/wikisupport").then(response => { 
+        fetch("/api/info/wikisupport").then(response => { 
             // If the response is not ok, reject the promise with empty data, else resolve it.
             if (response.status !== 200) resolve({}); else response.json().then(data => {
                 resolve(data);
