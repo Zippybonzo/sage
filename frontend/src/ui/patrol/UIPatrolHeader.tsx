@@ -16,11 +16,12 @@ import {UIPatrolContext} from "./Contexts";
 import Info from "@mui/icons-material/Info";
 import Teyora from "../../App";
 import TeyoraUI from "../TeyoraUI";
-import ProfilePicture from "../components/profile/ProfilePicture";
+import AppbarUserMenu from "../components/AppbarUserMenu";
 
 
 /**
  * The header for the {@link UIPatrolWindow}. This includes the TY logo, and the user account menu.
+ * TODO: GET RID OF ALL DIVS AND CLASSES!
  **/
 export class UIPatrolHeader extends React.Component<{hotdog? : boolean}> {
 
@@ -28,7 +29,7 @@ export class UIPatrolHeader extends React.Component<{hotdog? : boolean}> {
         return (
             <UIPatrolContext.Consumer>
                 {
-                    context => <AppBar position="static" className={"TY-patrol-header"}>
+                    context => <AppBar position="static" className={"TY-patrol-header"} enableColorOnDark>
                         <Toolbar
                             disableGutters={true}
                             className={"TY-patrol-header-toolbar"}
@@ -62,14 +63,7 @@ export class UIPatrolHeader extends React.Component<{hotdog? : boolean}> {
                                             <Info />
                                         </IconButton> : undefined
                                 }
-                                <IconButton color="inherit" size="large">
-                                    {/* Todo: Replace with actual profile icon */}
-                                    <ProfilePicture
-                                        username={TeyoraUI.getUserRef()}
-                                        profilePicture={Teyora.TY.CurrentProfile.profile.profilePicture}
-                                        size={32}
-                                    />
-                                </IconButton>
+                                <AppbarUserMenu />
                             </div>
                         </Toolbar>
                     </AppBar>
