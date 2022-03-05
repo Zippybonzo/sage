@@ -5,7 +5,7 @@ We've made the general setup process easy, given you're familiar with the tools 
 ## Preparing the Environment
 1. Ensure that you have the latest version and `npm` installed.
 2. **(recommended)** Make sure that you have a GPG key set up alongside your Git client so you can sign your commits.
-3. Have a mongoDB installed - you can read how to at https://docs.mongodb.com/
+3. Have a Apache CouchDB installed - you can read how later
 
 ## Setting Up
 Teyora's build scripts are written in JavaScript for maximum cross-platform compatibility. This means all scripts are executed using Node. No need to worry about packages, since the build scripts rely only on Node modules. 

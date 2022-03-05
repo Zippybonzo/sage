@@ -121,13 +121,29 @@ export default class TeyoraBackendServer {
         // Sentry Error handling pt2
         this.app.use(Sentry.Handlers.errorHandler());
 
-        // Error handling message, typing not needed
+
+        // THESE ROUTES MUST BE AT THE END TO WORK CORRECTLY
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        this.app.use((req, res, next) => {
+            // Send back to the main app if the request is not handled by any of the routers
+            if (req.accepts("html") && !req.originalUrl.includes("/api") && !req.originalUrl.includes(".js")) {
+                res.redirect("/");
+            } else {
+                // For API/JS requests
+                res.status(404).json({ error: "Endpoint or page not found" });
+            }
+        });
+
+        // Error handling message, typing not needed
         this.app.use((err: any, req:any, res:any, next:any) => {
-            this.log.error(err);
-            res.status(500).json({
-                error: "There was an error processing your request, which has been reported for investigation."
-            });
+            try {
+                res.status(500).json({
+                    error: "There was an error processing your request, which has been reported for investigation."
+                });
+            } catch (error) {
+                // Don't worry about this as a response has likely already been sent
+                // and sentry will handle it.
+            }
         });
     }
 
@@ -148,6 +164,7 @@ export default class TeyoraBackendServer {
         Sentry.init({
             dsn: TY_BACKEND_SENTRY_DSN,
             beforeSend(event) {
+                if (!event.request.headers) return;
                 // Don't leak account tokens
                 delete event.request.headers.cookie;
                 delete event.request.cookies;
