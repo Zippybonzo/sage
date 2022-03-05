@@ -156,7 +156,14 @@
       "maxWorkspaces": "You're a member of 100 workspaces, which is the limit for all $t(ui:teyora) users. Please leave or delete some unused workspaces and try again.",
       "maxWorkspacesTitle": "Workspace Limit",
       "error": "There was an error creating the workspace. Please try again."
-    }
+    },
+    "quota": "Workspace Quota",
+    "quotaHelp": "To ensure that everyone can use $t(ui:teyora), we limit the maximum number of workspaces per user to 100. The quota is the same for everyone, so you cannot request for this quota to be raised.",
+    "quotaInfo": "You can join or create up to {{quota}} workspaces. You can increase this quota by leaving workspaces, or clearing deleted workspaces from your trash.",
+    "quotaInfoFull": "You have reached or exceeded the maximum quote for your account and you cannot join or create any more workspaces until you leave or delete your existing workspaces and clearing them from your trash.",
+    "noWorkspaces": "You don't have any workspaces yet! Join or create one to get started.",
+    "lastOpenedByYou": "Last opened by you on {{date}}",
+    "lastOpenedByUnknown": "Latest activity on: {{date}}"
   },
   "preferences": {
     "title": "$t(ui:teyora) Settings",

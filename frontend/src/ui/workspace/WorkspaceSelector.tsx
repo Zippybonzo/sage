@@ -1,7 +1,7 @@
 // This is where the user selects the workspace they'd like to use
 import * as React from "react";
 import { withTranslation } from "react-i18next";
-import { Box, Container, Paper, Typography, Step, StepLabel, StepContent, Grid, Alert, Stack, ButtonBase, Avatar, List, ListItem, ListItemAvatar, ListItemText, ListItemButton, ListItemIcon, IconButton, Button, Tooltip } from "@mui/material";
+import { Box, Container, Paper, Typography, Step, StepLabel, StepContent, Grid, Alert, Stack, ButtonBase, Avatar, List, ListItem, ListItemAvatar, ListItemText, ListItemButton, ListItemIcon, IconButton, Button, Tooltip, LinearProgress } from "@mui/material";
 import TeyoraUI from "../TeyoraUI";
 import { LocalisedButtons } from "../LocalisedButtons";
 import Teyora, { ITYWindowProps } from "../../App";
@@ -9,6 +9,8 @@ import WorkspaceSelectorAppBar from "./WorkspaceSelectorAppBar";
 import "../style/WorkspaceSelector.css";
 import { Add, Delete, Edit, ExitToApp, Key, Search, Web } from "@mui/icons-material";
 import WorkspaceCreateDialog from "./WorkspaceCreateDialog";
+import { CircularProgress } from "@material-ui/core";
+import InputTitleWithHelp from "../components/InputTitleWithHelp";
 
 
             
@@ -16,10 +18,25 @@ import WorkspaceCreateDialog from "./WorkspaceCreateDialog";
 class WorkplaceSelector extends React.Component<ITYWindowProps> {
     state = {
         createWorkspaceDialogOpen: false,
+        loadingWorkspaces: true,
+        shouldReloadWorkspaces: false,
     };
 
     render() {
-        const { t } = this.props; // These are filled in by the withTranslation() decorator.
+        const { t, i18n } = this.props; // These are filled in by the withTranslation() decorator.
+
+        // Load workspaces asynchronously
+        (async () => {
+            if (Teyora.TY.WorkspaceManager.hasLoaded && !this.state.shouldReloadWorkspaces) {
+                this.setState({ loadingWorkspaces: false });
+                return;
+            }
+
+            // Load workspaces
+            await Teyora.TY.WorkspaceManager.fetchWorkspaceMeta();
+            this.setState({ loadingWorkspaces: false, shouldReloadWorkspaces: false });
+        })();
+
         return (
             <Box
                 sx={{
@@ -58,77 +75,118 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                                         <Typography variant="h6">
                                             {t("ui:workspaceSelector.myWorkspaces")}
                                         </Typography>
-                                        
-                                        {/* Workspace list */}
-                                        <List sx={{ width: "100%" }}>
-                                            <ListItem secondaryAction={
-                                                <Stack spacing={1} direction="row">
-                                                    <Button variant="outlined">
-                                                        {t("ui:workspaceSelector.openWorkspace")}
-                                                    </Button>
-                                                    {/* The leave button also acts as a transfer/delete for the owner of a workspace */}
-                                                    <Tooltip title={t("ui:workspaceSelector.leaveWorkspace")}>
-                                                        <IconButton>
-                                                            <ExitToApp />
-                                                        </IconButton>
-                                                    </Tooltip>
-                                                </Stack>
-                                            }>
-                                                <ListItemAvatar>
-                                                    <Avatar>
-                                                        <Web />
-                                                    </Avatar>
-                                                </ListItemAvatar>
-                                                <ListItemText primary="English Wikipedia Counter-vandalism" secondary="Last opened: 25 Feb 2022" />
-                                            </ListItem>
-                                        </List>
+
+                                        {
+                                            this.state.loadingWorkspaces ? ( // Loading workspaces
+                                                <Box sx={{textAlign: "center"}}>
+                                                    <CircularProgress />
+                                                </Box>
+                                            ) : ( // Workspace List
+                                                <List sx={{ width: "100%" }}>
+                                                    {Teyora.TY.WorkspaceManager.workspaces.length === 0 ? ( // No workspaces
+                                                        <ListItem>
+                                                            <ListItemText primary={t("ui:workspaceSelector.noWorkspaces")} />
+                                                        </ListItem>
+                                                    ) : ( // Workspaces list
+                                                        Teyora.TY.WorkspaceManager.workspaces.map((workspace) => ( 
+                                                            <ListItem
+                                                                key={workspace.teyoraWorkspaceID}
+                                                                secondaryAction={
+                                                                    <Stack spacing={1} direction="row">
+                                                                        <Button variant="outlined">
+                                                                            {t("ui:workspaceSelector.openWorkspace")}
+                                                                        </Button>
+                                                                        {/* The leave button also acts as a transfer/delete for the owner of a workspace */}
+                                                                        <Tooltip title={t("ui:workspaceSelector.leaveWorkspace")}>
+                                                                            <IconButton>
+                                                                                <ExitToApp />
+                                                                            </IconButton>
+                                                                        </Tooltip>
+                                                                    </Stack>
+                                                                }>
+                                                                <ListItemAvatar>
+                                                                    <Avatar>
+                                                                        <Web />
+                                                                    </Avatar>
+                                                                </ListItemAvatar>
+                                                                <ListItemText primary={workspace.workspaceName} secondary={
+                                                                    workspace.lastOpenedByUser ?
+                                                                        t("ui:workspaceSelector.lastOpenedByYou", { date: workspace.lastOpenedByUser.toLocaleDateString(i18n.language, { weekday: "long", year: "numeric", month: "long", day: "numeric" }) })
+                                                                        :
+                                                                        t("ui:workspaceSelector.lastOpenedByUnknown", { date: workspace.workspaceLastActive.toLocaleDateString(i18n.language, { weekday: "long", year: "numeric", month: "long", day: "numeric" }) })
+                                                                } />
+                                                            </ListItem>
+                                                        )))}
+                                                </List>
+                                            )
+                                        }
                                     </Box>
                                 </Paper>
                             </Grid>
 
                             {/* Actions: Edit, create, join, etc. */}
                             <Grid item xs={4}>
-                                <Paper>
-                                    <Box p={2}>
-                                        <Typography variant="h6">
-                                            {t("ui:workspaceSelector.getWorkspaces")}
-                                        </Typography>
-                                        <List>
-                                            <ListItem disablePadding>
-                                                <ListItemButton onClick={()=>{
+                                <Stack spacing={2} direction="column">
+                                    <Paper>
+                                        <Box p={2}>
+                                            <Typography variant="h6">
+                                                {t("ui:workspaceSelector.getWorkspaces")}
+                                            </Typography>
+                                            <List>
+                                                <ListItem disablePadding>
+                                                    <ListItemButton onClick={()=>{
                                                     // Creation is only available to approved users
                                                     // todo: stop creation if more than 100 workspaces joined
-                                                    if (Teyora.TY.CurrentUser.isApproved) {
-                                                        this.setState({createWorkspaceDialogOpen: true});
-                                                    } else {
-                                                        TeyoraUI.showAlertBox(t("ui:workspaceSelector.createNotApproved.message"), t("ui:workspaceSelector.createNotApproved.title"));
-                                                    }
-                                                }}>
-                                                    <ListItemIcon>
-                                                        <Add />
-                                                    </ListItemIcon>
-                                                    <ListItemText primary={t("ui:workspaceSelector.createNewWorkspace")} />
-                                                </ListItemButton>
-                                            </ListItem>
-                                            <ListItem disablePadding>
-                                                <ListItemButton>
-                                                    <ListItemIcon>
-                                                        <Search />
-                                                    </ListItemIcon>
-                                                    <ListItemText primary={t("ui:workspaceSelector.searchStoreWorkspaces")} />
-                                                </ListItemButton>
-                                            </ListItem>
-                                            <ListItem disablePadding>
-                                                <ListItemButton>
-                                                    <ListItemIcon>
-                                                        <Key />
-                                                    </ListItemIcon>
-                                                    <ListItemText primary={t("ui:workspaceSelector.joinPrivate")} />
-                                                </ListItemButton>
-                                            </ListItem>
-                                        </List>
-                                    </Box>
-                                </Paper>
+                                                        if (Teyora.TY.CurrentUser.isApproved) {
+                                                            this.setState({createWorkspaceDialogOpen: true});
+                                                        } else {
+                                                            TeyoraUI.showAlertBox(t("ui:workspaceSelector.createNotApproved.message"), t("ui:workspaceSelector.createNotApproved.title"));
+                                                        }
+                                                    }}>
+                                                        <ListItemIcon>
+                                                            <Add />
+                                                        </ListItemIcon>
+                                                        <ListItemText primary={t("ui:workspaceSelector.createNewWorkspace")} />
+                                                    </ListItemButton>
+                                                </ListItem>
+                                                <ListItem disablePadding>
+                                                    <ListItemButton>
+                                                        <ListItemIcon>
+                                                            <Search />
+                                                        </ListItemIcon>
+                                                        <ListItemText primary={t("ui:workspaceSelector.searchStoreWorkspaces")} />
+                                                    </ListItemButton>
+                                                </ListItem>
+                                                <ListItem disablePadding>
+                                                    <ListItemButton>
+                                                        <ListItemIcon>
+                                                            <Key />
+                                                        </ListItemIcon>
+                                                        <ListItemText primary={t("ui:workspaceSelector.joinPrivate")} />
+                                                    </ListItemButton>
+                                                </ListItem>
+                                            </List>
+                                        </Box>
+                                    </Paper>
+                                    {/* Quota area */}
+                                    { (Teyora.TY.WorkspaceManager.hasLoaded) && (
+                                        <Paper>
+                                            <Box p={2}>
+                                                <Stack spacing={2}>
+                                                    <InputTitleWithHelp title={t("ui:workspaceSelector.quota")} help={t("ui:workspaceSelector.quotaHelp")} />
+                                                    <LinearProgress variant="determinate" value={Teyora.TY.WorkspaceManager.workspaces.length} />
+                                                    <Typography variant="body2">
+                                                        {Teyora.TY.WorkspaceManager.workspaces.length < 100 ? t("ui:workspaceSelector.quotaInfo", {
+                                                            quota: (100 - Teyora.TY.WorkspaceManager.workspaces.length).toString(),
+                                                        })
+                                                            : t("ui:workspaceSelector.quotaInfoFull")
+                                                        }
+                                                    </Typography>
+                                                </Stack>
+                                            </Box>
+                                        </Paper>
+                                    )}
+                                </Stack>
                             </Grid>
                         </Grid>
                     </Stack>
@@ -136,7 +194,7 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
 
                 {/* Dialogs */}
                 <WorkspaceCreateDialog open={this.state.createWorkspaceDialogOpen} onClose={()=>{
-                    this.setState({createWorkspaceDialogOpen: false});
+                    this.setState({createWorkspaceDialogOpen: false, shouldReloadWorkspaces: true, loadingWorkspaces: true});
                 }} />
             </Box>
         );

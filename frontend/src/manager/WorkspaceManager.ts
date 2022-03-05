@@ -3,18 +3,16 @@ import i18n from "../i18n";
 import TeyoraUI from "../ui/TeyoraUI";
 
 export interface WorkspaceMeta {
-    teyoraWorkspaceID: string, // The workspace ID, used to identify the workspace on Teyora
-    workspaceOwner: string, // The userID of the user who owns the workspace
-    workspaceName: string, // The name of the workspace
-    workspaceDescription: string, // The description of the workspace
-    workspaceParticipants: Array<string>, // The user ID participants of the workspace
-    workspaceCreationDate: Date, // The date the workspace was created
-    workspaceLastModified: Date, // The date the workspace was last modified
-    workspaceLastActive: Date, // The date the workspace was last active
-    workspaceIsLocked: boolean, // Whether the workspace is locked or not
-    workspaceIsPublic: boolean, // Whether the workspace is public or not
-    workspaceIsDeleted: boolean, // Whether the workspace is deleted or not
-    workspaceIsJoinable: boolean, // Whether the workspace is joinable or invite only
+    teyoraWorkspaceID: string;
+    workspaceOwner: string;
+    workspaceName: string;
+    workspaceDescription: string;
+    workspaceParticipants: string[];
+    workspaceLastActive: Date;
+    workspaceIsLocked: boolean;
+    workspaceIsPublic: boolean;
+    workspaceIsDeleted: boolean;
+    lastOpenedByUser?: Date;
 }
 
 export default class WorkspaceManager {
@@ -24,8 +22,39 @@ export default class WorkspaceManager {
     public hasLoaded = false;
 
     public async fetchWorkspaceMeta(): Promise<WorkspaceMeta[]> {
-        // Todo
-        return;
+        const fR = await fetch("/api/workspace/joined");
+        if (fR.status !== 200) {
+            throw new Error("Failed to fetch workspace meta");
+        }
+        
+        this.hasLoaded = true;
+        // eslint-disable-next-line prefer-const
+        let workspacesToSet = await fR.json() as WorkspaceMeta[];
+
+        // For each workspace, add the last accessed date
+        for (const workspace of workspacesToSet) {
+            const lastOpenedPref = Teyora.TY.PreferencesManager.getPreference(`workspaceAccess/${workspace.teyoraWorkspaceID}`, null);
+            if (lastOpenedPref) {
+                workspace.lastOpenedByUser = new Date(lastOpenedPref);
+            }
+            workspace.workspaceLastActive = new Date(workspace.workspaceLastActive);
+        }
+
+        // Sort the workspaces by last accessed date
+        workspacesToSet.sort((a, b) => {
+            if (a.lastOpenedByUser.getTime == null && b.lastOpenedByUser.getTime == null) {
+                return 0;
+            } else if (a.lastOpenedByUser == null) {
+                return 1;
+            } else if (b.lastOpenedByUser == null) {
+                return -1;
+            } else {
+                return b.lastOpenedByUser.getTime() - a.lastOpenedByUser.getTime();
+            }
+        });
+
+        this.workspaces = workspacesToSet;
+        return this.workspaces;
     }
 
     public async newWorkspace(workspaceTitle: string, workspaceDescription: string): Promise<string> {
@@ -33,6 +62,7 @@ export default class WorkspaceManager {
 
         if (!this.hasLoaded) {
             await this.fetchWorkspaceMeta();
+            if (!this.hasLoaded) throw new Error("Failed to load workspace meta");
         }
 
         // Basic validation
@@ -68,8 +98,13 @@ export default class WorkspaceManager {
             }
 
             // Update the values
+            const newID = (await fR.json() as Record<string, string>).id;
 
-            return (await fR.json() as Record<string, string>).id;
+            // Add last accessed date to prefs
+            Teyora.TY.PreferencesManager.setPreference(`workspaceAccess/${newID}`, new Date());
+            await Teyora.TY.PreferencesManager.commitPreferences();
+
+            return newID;
 
         } catch (error) {
             const { t } = i18n;
