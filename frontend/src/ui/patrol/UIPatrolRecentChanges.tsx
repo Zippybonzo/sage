@@ -16,16 +16,16 @@ export class UIPatrolRCPanel extends React.Component {
     constructor(props : unknown, state : unknown) {
         super(props, state);
 
-        this.context.rcPatrolManager.registerCallback("add", () => {
-            this.setState({});
-        });
+        this.setState({});
     }
 
     render() : JSX.Element {
-        const entries = this.context.rcPatrolManager.enumerate().map(
-            (entry : TeyoraEditInfo) =>
-                <UIPatrolRCEntry key={entry.teyoraRevID} patrolEntry={entry}/>
-        );
+        // const entries = this.context.rcPatrolManager.enumerate().map(
+        //     (entry : TeyoraEditInfo) =>
+        //         <UIPatrolRCEntry key={entry.teyoraRevID} patrolEntry={entry}/>
+        // );
+
+        const entries = [];
 
         return <UIPatrolContext.Consumer>
             {

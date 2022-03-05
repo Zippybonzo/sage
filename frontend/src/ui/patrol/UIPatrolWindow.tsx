@@ -1,6 +1,5 @@
 import * as React from "react";
 import {ITYWindowProps} from "../../App";
-import RecentChangesPatrolManager from "../../patrol/RecentChangesPatrolManager";
 import {UIPatrolRCPanel} from "./UIPatrolRecentChanges";
 import {UIPatrolReviewPanel} from "./UIPatrolReview";
 import { UIPatrolHeader } from "./UIPatrolHeader";
@@ -29,8 +28,6 @@ interface IUIPatrolWindowState {
  **/
 export default class UIPatrolWindow extends React.Component<ITYWindowProps, IUIPatrolWindowState> {
 
-    rcPatrolManager = new RecentChangesPatrolManager();
-
     constructor(props : ITYWindowProps, state : IUIPatrolWindowState) {
         super(props, state);
 
@@ -45,7 +42,6 @@ export default class UIPatrolWindow extends React.Component<ITYWindowProps, IUIP
         return <div className={"TY-patrol"}>
             <UIPatrolContext.Provider value={{
                 patrolWindow: this,
-                rcPatrolManager: this.rcPatrolManager
             }}>
                 <UIPatrolHeader/>
                 <UIPatrolBody/>

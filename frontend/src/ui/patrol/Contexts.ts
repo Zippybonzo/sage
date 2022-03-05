@@ -1,5 +1,4 @@
 import * as React from "react";
-import RecentChangesPatrolManager from "../../patrol/RecentChangesPatrolManager";
 import UIPatrolWindow from "./UIPatrolWindow";
 
 /**
@@ -8,8 +7,6 @@ import UIPatrolWindow from "./UIPatrolWindow";
 export interface TeyoraPatrolContext {
 
     patrolWindow : UIPatrolWindow;
-    rcPatrolManager : RecentChangesPatrolManager;
-
 }
 
 /**
@@ -17,5 +14,4 @@ export interface TeyoraPatrolContext {
  */
 export const UIPatrolContext = React.createContext(({
     patrolWindow: null,
-    rcPatrolManager: null
 } as TeyoraPatrolContext));

@@ -53,6 +53,7 @@ interface ITYState {
     activeWindow : JSX.Element;
     isFullPageLoaderOpen : boolean;
     isPreferencesDialogOpen : boolean;
+    currentWorkspaceID? : string;
 
 }
 
@@ -198,16 +199,19 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         if (this.CurrentUser.isLocked || Object.keys(this.CurrentProfile).length === 0) return <FirstTimeSetup />;
 
         // We're logged in
+
+        // TODO: Check if the user has a workspace, and if not, show the workspace creation screen.
         
         // If no workspace is selected, show the workspace selector
         return <WorkplaceSelector />;
-        
-        // Backup in case no other checks pass (very rare but will handle)
-        throw new Error("No first window could be determined.");
     }
 
     public AccountSuspendedError() : JSX.Element {
         return <PublicHomePage loginError="login:siteNotices.suspendedAccount" hideLoginButton={true} />;
+    }
+
+    public OpenWorkspace(workspaceID: string) : void {
+        this.setState({activeWindow: <UIPatrolWindow />, currentWorkspaceID: workspaceID});
     }
 
     // Application components.

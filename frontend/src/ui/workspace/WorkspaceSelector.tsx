@@ -93,7 +93,10 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                                                                 key={workspace.teyoraWorkspaceID}
                                                                 secondaryAction={
                                                                     <Stack spacing={1} direction="row">
-                                                                        <Button variant="outlined">
+                                                                        <Button variant="outlined" onClick={()=>{
+                                                                            // Open the workspace
+                                                                            Teyora.TY.OpenWorkspace(workspace.teyoraWorkspaceID);
+                                                                        }}>
                                                                             {t("ui:workspaceSelector.openWorkspace")}
                                                                         </Button>
                                                                         {/* The leave button also acts as a transfer/delete for the owner of a workspace */}

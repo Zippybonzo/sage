@@ -15,11 +15,21 @@ export interface WorkspaceMeta {
     lastOpenedByUser?: Date;
 }
 
+// This is the workspace object
+export interface Workspace {
+    wikis: string[];
+    meta: WorkspaceMeta;
+    perWikiConfig: { [wiki: string]: Record<string, any> };
+    workspaceConfig: Record<string, any>;
+}
+
 export default class WorkspaceManager {
     // Unlike others, this is only loaded when needed and not on load
 
     public workspaces: WorkspaceMeta[] = [];
     public hasLoaded = false;
+    public currentWorkspace: Workspace | null = null;
+
 
     public async fetchWorkspaceMeta(): Promise<WorkspaceMeta[]> {
         const fR = await fetch("/api/workspace/joined");
