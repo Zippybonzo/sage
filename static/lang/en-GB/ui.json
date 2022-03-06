@@ -121,7 +121,8 @@
       "title": "Admin Console Warning"
     },
     "title": "$t(ui:teyora) Admin",
-    "subtitle": "Please select an option, or reload the page to exit"
+    "subtitle": "Select an administration option",
+    "tools": "My Admin Tools"
   },
   "workspaceSelector": {
     "title": "Welcome back, {{user}}!",
