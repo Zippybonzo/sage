@@ -164,7 +164,7 @@ export default class TeyoraBackendServer {
         Sentry.init({
             dsn: TY_BACKEND_SENTRY_DSN,
             beforeSend(event) {
-                if (!event.request.headers) return;
+                if (!event.request || !event.request.headers) return event;
                 // Don't leak account tokens
                 delete event.request.headers.cookie;
                 delete event.request.cookies;

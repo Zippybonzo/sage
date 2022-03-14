@@ -1,5 +1,6 @@
 import Teyora from "../App";
 import i18n from "../i18n";
+import { LocalisedButtons } from "../ui/LocalisedButtons";
 import TeyoraUI from "../ui/TeyoraUI";
 
 export interface WorkspaceMeta {
@@ -126,4 +127,41 @@ export default class WorkspaceManager {
         }
     }
 
+    public async leaveOrDeleteWorkspace(workspaceID: string): Promise<void> {
+        const { t } = i18n;
+        const lB = LocalisedButtons();
+        const meta = this.workspaces.find(w => w.teyoraWorkspaceID === workspaceID);
+        if (!meta) {
+            throw new Error("Failed to find workspace");
+        }
+
+        // If owner is not the current user, then we can just leave the workspace
+        if (meta.workspaceOwner !== Teyora.TY.CurrentUser.userID) {
+            // Confirm the user wants to leave
+            const confirmLeave = await TeyoraUI.showAlertBox(t("ui:workspaceSelector.leave.confirm"), t("ui:workspaceSelector.leave.confirmTitle", { workspaceTitle: meta.workspaceName }), [
+                lB.CANCEL,
+                lB.OK
+            ]);
+        } else {
+            // Confirm the user wants to delete
+            const confirmDelete = await TeyoraUI.showAlertBox(t("ui:workspaceSelector.delete.confirm"), t("ui:workspaceSelector.delete.confirmTitle", { workspaceTitle: meta.workspaceName }), [
+                lB.CANCEL,
+                lB.DELETE
+            ]);
+
+            if (confirmDelete == lB.CANCEL) return;
+
+            // Confirm one more time
+            const confirmeDelete2 = await TeyoraUI.showAlertBox(t("ui:workspaceSelector.delete.confirm2", { memberCount: meta.workspaceParticipants.length }), t("ui:workspaceSelector.delete.confirmTitle", { workspaceTitle: meta.workspaceName }), [
+                lB.DELETE,
+                lB.CANCEL
+            ]);
+
+            if (confirmeDelete2 == lB.CANCEL) return;
+
+            // Delete the workspace
+            //TODO
+
+        }
+    }
 }

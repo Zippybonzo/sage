@@ -7,7 +7,7 @@ import { LocalisedButtons } from "../LocalisedButtons";
 import Teyora, { ITYWindowProps } from "../../App";
 import WorkspaceSelectorAppBar from "./WorkspaceSelectorAppBar";
 import "../style/WorkspaceSelector.css";
-import { Add, Delete, Edit, ExitToApp, Key, Search, Web } from "@mui/icons-material";
+import { Add, Delete, Edit, ExitToApp, Key, Search, Web, Lock } from "@mui/icons-material";
 import WorkspaceCreateDialog from "./WorkspaceCreateDialog";
 import { CircularProgress } from "@material-ui/core";
 import InputTitleWithHelp from "../components/InputTitleWithHelp";
@@ -93,16 +93,43 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                                                                 key={workspace.teyoraWorkspaceID}
                                                                 secondaryAction={
                                                                     <Stack spacing={1} direction="row">
-                                                                        <Button variant="outlined" onClick={()=>{
-                                                                            // Open the workspace
-                                                                            Teyora.TY.OpenWorkspace(workspace.teyoraWorkspaceID);
-                                                                        }}>
-                                                                            {t("ui:workspaceSelector.openWorkspace")}
-                                                                        </Button>
+                                                                        {
+                                                                            !workspace.workspaceIsLocked ? (
+                                                                                <Button variant="outlined" onClick={()=>{
+                                                                                    // Open the workspace
+                                                                                    Teyora.TY.OpenWorkspace(workspace.teyoraWorkspaceID);
+                                                                                }}>
+                                                                                    {t("ui:workspaceSelector.openWorkspace")}
+                                                                                </Button>
+                                                                            ) : (
+                                                                                <Tooltip title={t("ui:workspaceSelector.workspaceLocked")}>
+                                                                                    <IconButton sx={{
+                                                                                        color: "red",
+                                                                                        cursor: "not-allowed",
+                                                                                    }}>
+                                                                                        <Lock />
+                                                                                    </IconButton>
+                                                                                </Tooltip>
+                                                                            )
+                                                                        }
                                                                         {/* The leave button also acts as a transfer/delete for the owner of a workspace */}
-                                                                        <Tooltip title={t("ui:workspaceSelector.leaveWorkspace")}>
-                                                                            <IconButton>
-                                                                                <ExitToApp />
+                                                                        <Tooltip title={
+                                                                            workspace.workspaceOwner != Teyora.TY.CurrentUser.userID ?
+                                                                                t("ui:workspaceSelector.leaveWorkspace")
+                                                                                :
+                                                                                t("ui:workspaceSelector.deleteWorkspace")
+                                                                        }>
+                                                                            <IconButton onClick={
+                                                                                () => {
+                                                                                    // Leave or delete the workspace
+                                                                                    Teyora.TY.WorkspaceManager.leaveOrDeleteWorkspace(workspace.teyoraWorkspaceID);
+                                                                                }
+                                                                            }>
+                                                                                {
+                                                                                    workspace.workspaceOwner != Teyora.TY.CurrentUser.userID ?
+                                                                                        <ExitToApp />
+                                                                                        :   <Delete />
+                                                                                }
                                                                             </IconButton>
                                                                         </Tooltip>
                                                                     </Stack>

@@ -160,11 +160,22 @@
     },
     "quota": "Workspace Quota",
     "quotaHelp": "To ensure that everyone can use $t(ui:teyora), we limit the maximum number of workspaces per user to 100. The quota is the same for everyone, so you cannot request for this quota to be raised.",
-    "quotaInfo": "You can join or create up to {{quota}} workspaces. You can increase this quota by leaving workspaces, or clearing deleted workspaces from your trash.",
-    "quotaInfoFull": "You have reached or exceeded the maximum quote for your account and you cannot join or create any more workspaces until you leave or delete your existing workspaces and clearing them from your trash.",
+    "quotaInfo": "You can join or create up to {{quota}} workspaces. You can increase this quota by leaving workspaces, or waiting for deleted workspaces to be cleared from your quota.",
+    "quotaInfoFull": "You have reached or exceeded the maximum quote for your account and you cannot join or create any more workspaces until you leave or wait until deleted workspaces are cleared from your quota.",
     "noWorkspaces": "You don't have any workspaces yet! Join or create one to get started.",
     "lastOpenedByYou": "Last opened by you on {{date}}",
-    "lastOpenedByUnknown": "Latest activity on: {{date}}"
+    "lastOpenedByUnknown": "Latest activity on: {{date}}",
+    "workspaceLocked": "Locked by $t(ui:teyora) administration",
+    "leave": {
+      "confirm": "You will no longer be able to participate in this workspace. If the workspace is private, you will need to ask the owner for a new invite.",
+      "confirmTitle": "Leave {{workspaceTitle}}?"
+    },
+    "delete": {
+      "confirm": "You are the owner of this workspace. Deleting a workspace removes all members and removes all configuration associated with it. To prevent disruption with popular workspaces, consider transfering ownership to a new maintainer. For popular workspaces, $t(ui:teyora) administration may override your decision or take over the workspace in favour of deletion.",
+      "confirmTitle": "DELETE workspace {{workspaceTitle}} and remove all members?",
+      "confirm2": "You are about to delete this workspace, which will affect {{memberCount}} members! Are you sure you want to continue?"
+    },
+    "deleteWorkspace": "Delete Workspace"
   },
   "preferences": {
     "title": "$t(ui:teyora) Settings",

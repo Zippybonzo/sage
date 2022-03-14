@@ -21,7 +21,6 @@ import { WikiSupportInfo } from "../../common/src/objects/WikiSupportMap";
 import { getWikiSupportInfo } from "./ui/components/WikiSelector";
 import { Backdrop, CircularProgress, CssBaseline } from "@mui/material";
 import { ProfileEntry } from "../../backend/src/db/dbcollections/profile";
-import UIPatrolWindow from "./ui/patrol/UIPatrolWindow";
 import WorkplaceSelector from "./ui/workspace/WorkspaceSelector";
 import PreferenceDialog from "./ui/dialogs/preferences/PreferenceDialog";
 import { PreferenceGroup } from "./ui/dialogs/preferences/Preference";
@@ -100,7 +99,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     public WikiSupport: Record<string, WikiSupportInfo>;
 
-    public WorkspaceManager:WorkspaceManager;
+    public WorkspaceManager: WorkspaceManager;
 
     // eslint-disable-next-line no-unused-vars
     public SetFullPageLoaderOpen: (setOpen : boolean) => void = (setOpen) => {
@@ -211,7 +210,8 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     }
 
     public OpenWorkspace(workspaceID: string) : void {
-        this.setState({activeWindow: <UIPatrolWindow />, currentWorkspaceID: workspaceID});
+        TeyoraUI.showAlertBox(`Todo: Open workspace ${workspaceID}`);
+        //this.setState({activeWindow: <UIPatrolWindow />, currentWorkspaceID: workspaceID});
     }
 
     // Application components.
