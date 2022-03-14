@@ -24,8 +24,8 @@ export const languageList: Language[] = [
         name: "English (United States)",
     },
     {
-        code: "en-PR",
-        name: "English (Pirate)",
+        code: "es-ES",
+        name: "Español (España)",
     },
 ];
 
