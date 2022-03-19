@@ -5,7 +5,7 @@ import HttpBackend from "i18next-http-backend";
 import { TY_DEBUG } from "../../common/src/Constants";
 
 // Put all namespaces that need to be loaded here.
-const namespaces = ["ui", "login"];
+const namespaces = ["ui", "login", "errors", "patrol"];
 
 interface Language {
     code: string;

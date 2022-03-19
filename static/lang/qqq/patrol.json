@@ -1,0 +1,7 @@
+{
+  "feeddrawer": {
+    "feed": {
+      "titlePaused": "Text that is appended to the feed title when live updates are turned off. Ensure a space is included."
+    }
+  }
+}

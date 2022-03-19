@@ -1,0 +1,20 @@
+{
+  "feeddrawer": {
+    "empty": {
+      "title": "No feeds",
+      "description": "You don't have any feeds set up in this workspace. You can create a new one in your workspace settings.",
+      "openFeedPreferences": "Open feed settings"
+    },
+    "tooltip": {
+      "play": "Turn on Live Updates",
+      "pause": "Turn off Live Updates",
+      "expand": "Expanded View",
+      "compact": "Compact View",
+      "settings": "Feed Settings"
+    },
+    "feed": {
+      "titlePaused": " (paused)"
+    },
+    "toggleButton": "Toggle Feed Drawer"
+  }
+}

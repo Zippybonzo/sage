@@ -1,28 +1,41 @@
 import * as React from "react";
-import { AppBar, Box, Toolbar, Grid, Typography, Stack, ButtonBase, Container, Tooltip, IconButton } from "@mui/material";
+import { AppBar, Box, Toolbar, Typography, Stack, ButtonBase, Tooltip, IconButton } from "@mui/material";
 import { TYWordmarkPrimaryContrasted } from "../../components/TYLogo";
-import AppbarUserMenu from "../../components/AppbarUserMenu";
 import { Lock, AddModerator, ConnectWithoutContact, Delete, Difference, Edit, EditNotifications, Forum, Gavel, Send, Warning, DeleteForever, Visibility } from "@mui/icons-material";
+import { TeyoraPatrol } from "./TeyoraPatrol";
+import { useTranslation } from "react-i18next";
 
 
 export default function PatrolAppBar() {
+    const { t } = useTranslation();
+
     return (
         <Box sx={{ flexGrow: 1 }}>
-            <AppBar position="static" enableColorOnDark>
+            <AppBar
+                position="fixed"
+                enableColorOnDark
+                sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }} // Make sure the appbar is on top of the drawer
+            >
                 <Toolbar>
-                    {/* Using a grid as it makes things easier in terms of fixing sizes */}
+                    {/* This needs to be restructured, maybe with a flexbox */}
                     <Stack spacing={3} direction={"row"}>
-                        {/* Logo */}
-                        <Box sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            width: "9vh",
-                        }}>
-                            <TYWordmarkPrimaryContrasted style={{
-                                height: "35px",
+                        {/* Logo (click toggles Feed drawer) */}
+                        <Tooltip title={t("patrol:feeddrawer.toggleButton")}>
+                            <ButtonBase sx={{
+                                display: "flex",
+                                alignItems: "center",
                                 width: "auto",
-                            }} />
-                        </Box>
+                            }}
+                            onClick={()=>{
+                                TeyoraPatrol.TP.toggleFeedDrawer();
+                            }}
+                            >
+                                <TYWordmarkPrimaryContrasted style={{
+                                    height: "35px",
+                                    width: "auto",
+                                }} />
+                            </ButtonBase>
+                        </Tooltip>
                         
                         {/* Page title and revision */}
                         <Box sx={{
@@ -36,7 +49,7 @@ export default function PatrolAppBar() {
                                         User:Ed6767
                                     </Typography>
                                     <Typography variant="caption" noWrap>
-                                        User Page
+                                        User Page Example
                                     </Typography>
                                 </Stack>
                             </ButtonBase>
