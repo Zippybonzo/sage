@@ -28,6 +28,7 @@ import DefaultPreferences from "./ui/dialogs/preferences/DefaultPreferences";
 import AdminHome from "./ui/admin/AdminHome";
 import PreferenceManager from "./manager/PreferenceManager";
 import WorkspaceManager from "./manager/WorkspaceManager";
+import { TeyoraPatrol } from "./ui/workspace/patrol/TeyoraPatrol";
 
 // Interfaces
 
@@ -199,7 +200,10 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
         // We're logged in
 
-        // TODO: Check if the user has a workspace, and if not, show the workspace creation screen.
+        // TODO: Link handler (open workspaces, etc)
+
+        // TEMP: Show the patrol screen
+        return <TeyoraPatrol />;
         
         // If no workspace is selected, show the workspace selector
         return <WorkplaceSelector />;
@@ -210,8 +214,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     }
 
     public OpenWorkspace(workspaceID: string) : void {
-        TeyoraUI.showAlertBox(`Todo: Open workspace ${workspaceID}`);
-        //this.setState({activeWindow: <UIPatrolWindow />, currentWorkspaceID: workspaceID});
+        this.setState({activeWindow: <TeyoraPatrol />, currentWorkspaceID: workspaceID});
     }
 
     // Application components.
