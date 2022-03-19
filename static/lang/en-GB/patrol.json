@@ -15,6 +15,29 @@
     "feed": {
       "titlePaused": " (paused)"
     },
-    "toggleButton": "Toggle Feed Drawer"
+    "toggleButton": "Toggle Feed Drawer",
+    "oresGoodFaithTooltip": "Good faith likeliness",
+    "oresExplainer": {
+      "title": "About ORES scores",
+      "description": "ORES is a machine learning service that automatically grades edits. Depending on the wiki, $t(ui:teyora) shows two percentage scores by default. The first informs you of how likely ORES thinks the edit was made in good faith, and the second showing how damaging the edit may be. You should remember that ORES is only a guide and may not be accurate in all cases."
+    },
+    "oresDamagingTooltip": "Damaging Likeliness",
+    "edit": {
+      "tagTooltip": "Tagged by a filter"
+    },
+    "feedEnd": "You can increase your feed limit in settings",
+    "noEditSummary": "(no edit summary)"
+  },
+  "minorEdit": {
+    "short": "m",
+    "shortHelper": "This edit was marked as minor"
+  },
+  "botEdit": {
+    "short": "b",
+    "shortHelper": "This edit was made by a bot"
+  },
+  "userEditCount": {
+    "short": "UEC: {{count}}",
+    "shortHelper": "Contributors edit count"
   }
 }

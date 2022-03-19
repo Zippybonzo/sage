@@ -10,6 +10,19 @@ export default interface FeedEdit {
     pageTitle: string;
     // The user that made this edit
     user: string;
+
+    // The edit count of the user
+    userEditCount?: number;
+
+    // The edit summary
+    summary: string;
+
+    // Edit marked as minor
+    minor?: boolean;
+
+    // Edit marked as bot
+    bot?: boolean;
+
     // The timestamp of when this edit was made
     timestamp: Date; // for "10 seconds ago" etc.
 
