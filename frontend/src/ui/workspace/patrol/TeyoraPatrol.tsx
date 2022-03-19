@@ -1,7 +1,7 @@
 // This is Teyora's main screen/UI - it needs a workspace to work with
 // which it will load its configuration from.
 
-import { Box, CssBaseline, Drawer, Toolbar } from "@mui/material";
+import { Box, Container, CssBaseline, Drawer, Toolbar, Typography } from "@mui/material";
 import * as React from "react";
 import FeedDrawerContent from "./feeddrawer/DrawerContent";
 import PatrolAppBar from "./PatrolAppBar";
@@ -16,6 +16,7 @@ interface TeyoraPatrolState {
     isReady: boolean;
     feedDrawerOpen: boolean; // Left
     actionDrawerOpen: boolean; // Right
+    jobsDrawerOpen: boolean; // Bottom
 }
 
 export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatrolState> {
@@ -27,6 +28,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             isReady: false,
             feedDrawerOpen: true,
             actionDrawerOpen: true,
+            jobsDrawerOpen: true,
         };
 
         TeyoraPatrol.TP = this; // For use in other components
@@ -52,10 +54,10 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             {/* Top app bar */}
             <PatrolAppBar />
 
-            {/* Left drawer */}
+            {/* Left feed drawer */}
             <Drawer
                 sx={{
-                    width: "20vw",
+                    width: "25vw",
                     flexShrink: 0,
                     "& .MuiDrawer-paper": {
                         width: "25vw",
@@ -70,7 +72,59 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 <FeedDrawerContent />
             </Drawer>
 
-            
+            {/* Right action drawer */}
+            <Drawer
+                sx={{
+                    width: "25vw",
+                    flexShrink: 0,
+                    "& .MuiDrawer-paper": {
+                        width: "25vw",
+                        boxSizing: "border-box",
+                    },
+                }}
+                variant="persistent"
+                anchor="right"
+                open={this.state.actionDrawerOpen}
+            >
+                <Toolbar />
+                <Typography variant="h6">
+                    Actions todo
+                </Typography>
+            </Drawer>
+
+            {/* Bottom jobs drawer */}
+            <Drawer
+                sx={{
+                    height: "10vh",
+                    width: "100vw",
+                    flexShrink: 0,
+                    "& .MuiDrawer-paper": {
+                        height: "10vh",
+                        width: "100vw",
+                        boxSizing: "border-box",
+                    },
+                }}
+                variant="persistent"
+                anchor="bottom"
+                open={this.state.jobsDrawerOpen}
+            >
+                <Toolbar />
+                <Typography variant="h6">
+                    jobs todo
+                </Typography>
+            </Drawer>
+
+            {/* Main content */}
+            <Box sx={{
+                // Shrink for feed drawer on the left
+                paddingLeft: this.state.feedDrawerOpen ? "26vw" : 0,
+                paddingRight: this.state.actionDrawerOpen ? "26vw" : 0,
+            }}>
+                <Toolbar />
+                <Typography variant="h6">
+                    Teyora FTW!
+                </Typography>
+            </Box>
 
         </Box>;
     }
