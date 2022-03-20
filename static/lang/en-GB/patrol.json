@@ -52,8 +52,15 @@
       "seeDetailsButton": "See details",
       "dismissButton": "Ignore",
       "cancelAllFailedButton": "Cancel all failed jobs"
-    }
+    },
+    "moreInfo": "More Info",
+    "lessInfo": "Less Info",
+    "failedAlert": "One of more jobs have failed and require your attention.",
+    "workspaceNameTooltip": "Current Workspace"
   },
   "currentTimeUTC": "Current Time (UTC)",
-  "currentTimeUser": "Local Time"
+  "currentTimeUser": "Local Time",
+  "workspaceSettings": "Workspace Settings",
+  "currentWiki": "Current Wiki",
+  "exitWorkspace": "Exit Workspace"
 }

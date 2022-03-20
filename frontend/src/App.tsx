@@ -201,9 +201,6 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         // We're logged in
 
         // TODO: Link handler (open workspaces, etc)
-
-        // TEMP: Show the patrol screen
-        return <TeyoraPatrol />;
         
         // If no workspace is selected, show the workspace selector
         return <WorkplaceSelector />;

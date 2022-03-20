@@ -1,10 +1,11 @@
-import { Box, Button, Container, IconButton, Popover, Stack, Tooltip, Typography } from "@mui/material";
+import { Alert, AlertTitle, Box, Button, Container, IconButton, Popover, Stack, Tooltip, Typography } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import TeyoraUI from "../../../TeyoraUI";
+import Teyora from "../../../../App";
 import { TeyoraPatrol } from "../TeyoraPatrol";
 import { DateTime } from "luxon";
-import { ExpandLess, ExpandMore } from "@mui/icons-material";
+import { ExpandLess, ExpandMore, Error, Settings, ExitToApp } from "@mui/icons-material";
 
 export interface JobsDrawerContentProps {
     isInFooterMode: boolean; // Whether the drawer is acting as a footer
@@ -126,7 +127,38 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                     paddingRight: "1rem",
                 }}>
                     <Stack spacing={1} direction="row">
-                        {/* Clocks are boxed seperately to stop them being pushed up by icons */}
+                        {/* Text is boxed seperately to stop them being pushed up by icons */}
+
+                        
+
+                        {/* Workspace Name */}
+                        <Box sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            alignContent: "center",
+                        }}>
+                            <Tooltip title={t("patrol:jobs.workspaceNameTooltip")}>
+                                <Typography variant="body2" sx={{
+                                    fontVariantCaps: "all-small-caps",
+                                }}>
+                                    English Wikipedia Counter Vandalism
+                                </Typography>
+                            </Tooltip>
+                        </Box>
+
+                        {/* Current Wiki */}
+                        <Box sx={{ display: "flex", alignContent: "center", alignItems: "center" }}>
+                            <Tooltip title={t("patrol:currentWiki")}>
+                                <Typography variant="body2" sx={{
+                                    fontVariantCaps: "all-small-caps",
+                                    color: "info.dark",
+                                }}>
+                                    {Teyora.TY.CurrentUser.username.split(":")[1]}@enwiki
+                                </Typography>
+                            </Tooltip>
+                        </Box>
+
+                        {/* Clock */}
                         <Box sx={{ display: "flex", alignContent: "center", alignItems: "center" }}>
                             <Tooltip title={t("patrol:currentTimeUTC")}>
                                 <Typography variant="body2" sx={{
@@ -151,14 +183,62 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                         </Box>
 
                         {/* Expand/collapse button */}
-                        <IconButton size={"small"} onClick={()=>{
-                            TeyoraPatrol.TP.toggleJobsDrawerFooterMode();
-                        }}>
-                            { props.isInFooterMode ? <ExpandMore fontSize={"small"} /> : <ExpandLess fontSize={"small"} /> }
-                        </IconButton>
+                        <Tooltip title={props.isInFooterMode ? t("patrol:jobs.moreInfo") : t("patrol:jobs.lessInfo")}>
+                            <IconButton size={"small"} onClick={()=>{
+                                TeyoraPatrol.TP.toggleJobsDrawerFooterMode();
+                            }}>
+                                { props.isInFooterMode ? <ExpandMore fontSize={"small"} /> : <ExpandLess fontSize={"small"} /> }
+                            </IconButton>
+                        </Tooltip>
+
+                        {/* Test failed job button */}
+                        <Tooltip title={"Debug: Test failed job"}>
+                            <IconButton size={"small"} onClick={()=>{
+                                setJobHasFailed(true);
+                            }}>
+                                <Error fontSize={"small"} />
+                            </IconButton>
+                        </Tooltip>
+
+                        {/* Workspace Settings button */}
+                        <Tooltip title={t("patrol:workspaceSettings")}>
+                            <IconButton size={"small"} onClick={()=>{
+                                TeyoraUI.showAlertBox("Todo: Implement this");
+                            }}>
+                                <Settings fontSize={"small"} />
+                            </IconButton>
+                        </Tooltip>
+
+                        {/* Exit workspace button */}
+                        <Tooltip title={t("patrol:exitWorkspace")}>
+                            <IconButton size={"small"} onClick={()=>{
+                                TeyoraUI.showAlertBox("you can't leave omg");
+                            }}>
+                                <ExitToApp fontSize={"small"} />
+                            </IconButton>
+                        </Tooltip>
                     </Stack>
                 </Box>
             </Box>
+
+            {/* Visible when not in footer mode */}
+            {!props.isInFooterMode && (<Box sx={{
+                height: "100%",
+                width: "100%",
+                overflowY: "auto",
+                paddingLeft: "1rem",
+                paddingRight: "1rem",
+            }}>
+                {/* Alert on failed jobs */}
+                {jobHasFailed && <Alert variant="outlined" severity="error" onClose={() => {
+                    setJobHasFailed(false);
+                }}>{t("patrol:jobs.failedAlert")}</Alert>}
+
+                {/* Job list // TODO //*/}
+                <Typography variant="h6">
+                    There will be a job list here once thats working :)
+                </Typography>
+            </Box>)}
         </>
     );
 }
