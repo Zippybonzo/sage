@@ -1,4 +1,3 @@
-import { DynamicFeed } from "@mui/icons-material";
 import { Box, Button, Container, Paper, Stack, Typography } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
@@ -35,7 +34,7 @@ export default function FeedDrawerContent() {
             </Container>
         ) :
         
-            (
+            ( // Todo, list feeds here and arange them properly
                 <Stack spacing={1}>
                     <Feed />
                 </Stack>

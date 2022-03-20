@@ -1,9 +1,10 @@
 // This is Teyora's main screen/UI - it needs a workspace to work with
 // which it will load its configuration from.
 
-import { Box, Container, CssBaseline, Drawer, Toolbar, Typography } from "@mui/material";
+import { Box, Container, CssBaseline, Drawer, SwipeableDrawer, Toolbar, Typography } from "@mui/material";
 import * as React from "react";
 import FeedDrawerContent from "./feeddrawer/DrawerContent";
+import JobsDrawerContent from "./jobsdrawer/DrawerContent";
 import PatrolAppBar from "./PatrolAppBar";
 
 export interface TeyoraPatrolProps { // Only do specific stuff, the rest is handled by the WorkspaceManager
@@ -17,6 +18,7 @@ interface TeyoraPatrolState {
     feedDrawerOpen: boolean; // Left
     actionDrawerOpen: boolean; // Right
     jobsDrawerOpen: boolean; // Bottom
+    jobsDrawerFooterMode: boolean; // Bottom drawer, whether it's a footer or a drawer
 }
 
 export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatrolState> {
@@ -29,6 +31,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             feedDrawerOpen: true,
             actionDrawerOpen: true,
             jobsDrawerOpen: true,
+            jobsDrawerFooterMode: true
         };
 
         TeyoraPatrol.TP = this; // For use in other components
@@ -37,6 +40,24 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
     public toggleFeedDrawer() {
         this.setState({
             feedDrawerOpen: !this.state.feedDrawerOpen,
+        });
+    }
+
+    public toggleActionDrawer() {
+        this.setState({
+            actionDrawerOpen: !this.state.actionDrawerOpen,
+        });
+    }
+
+    public toggleJobsDrawer() {
+        this.setState({
+            jobsDrawerOpen: !this.state.jobsDrawerOpen,
+        });
+    }
+
+    public toggleJobsDrawerFooterMode() {
+        this.setState({
+            jobsDrawerFooterMode: !this.state.jobsDrawerFooterMode,
         });
     }
 
@@ -95,34 +116,36 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             {/* Bottom jobs drawer */}
             <Drawer
                 sx={{
-                    height: "10vh",
+                    height: this.state.jobsDrawerFooterMode ? "2rem" : "30vh",
                     width: "100vw",
                     flexShrink: 0,
                     "& .MuiDrawer-paper": {
-                        height: "10vh",
+                        height: this.state.jobsDrawerFooterMode ? "2rem" : "30vh",
                         width: "100vw",
                         boxSizing: "border-box",
                     },
                 }}
-                variant="persistent"
                 anchor="bottom"
+                variant="persistent"
                 open={this.state.jobsDrawerOpen}
             >
-                <Toolbar />
-                <Typography variant="h6">
-                    jobs todo
-                </Typography>
+                <JobsDrawerContent isInFooterMode={this.state.jobsDrawerFooterMode} />
             </Drawer>
 
             {/* Main content */}
             <Box sx={{
                 // Shrink for feed drawer on the left
                 paddingLeft: this.state.feedDrawerOpen ? "26vw" : 0,
+                // Shrink for action drawer on the right
                 paddingRight: this.state.actionDrawerOpen ? "26vw" : 0,
+                // Shrink for jobs drawer on the bottom
+                paddingBottom: this.state.jobsDrawerOpen ? "30vh" : 0,
+
+                overflow: "auto",
             }}>
                 <Toolbar />
                 <Typography variant="h6">
-                    Teyora FTW!
+                    Content will go here
                 </Typography>
             </Box>
 

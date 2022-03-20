@@ -39,5 +39,21 @@
   "userEditCount": {
     "short": "UEC: {{count}}",
     "shortHelper": "Contributors edit count"
-  }
+  },
+  "jobs": {
+    "inProgress": "In Progress: {{count}}",
+    "status": "Job Status",
+    "pending": "Pending: {{count}}",
+    "completed": "Complete: {{count}}",
+    "failed": "Failed: {{count}}",
+    "failedPopover": {
+      "title": "Action required: Job failed",
+      "description": "One or more jobs have failed. Click the see more button to see more and fix this issue, or click the dismiss button to hide this message.",
+      "seeDetailsButton": "See details",
+      "dismissButton": "Ignore",
+      "cancelAllFailedButton": "Cancel all failed jobs"
+    }
+  },
+  "currentTimeUTC": "Current Time (UTC)",
+  "currentTimeUser": "Local Time"
 }
