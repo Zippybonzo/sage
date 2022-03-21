@@ -5,6 +5,7 @@ import { Box, Container, CssBaseline, Drawer, SwipeableDrawer, Toolbar, Typograp
 import * as React from "react";
 import FeedDrawerContent from "./feeddrawer/DrawerContent";
 import JobsDrawerContent from "./jobsdrawer/DrawerContent";
+import PatrolLoading from "./Loading";
 import PatrolAppBar from "./PatrolAppBar";
 
 export interface TeyoraPatrolProps { // Only do specific stuff, the rest is handled by the WorkspaceManager
@@ -62,6 +63,8 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
     }
 
     render() {
+        if (!this.state.isReady) return ( <PatrolLoading /> );
+
         return <Box
             sx={{
                 margin: 0,

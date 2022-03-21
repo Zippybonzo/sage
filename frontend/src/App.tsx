@@ -199,6 +199,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         if (this.CurrentUser.isLocked || Object.keys(this.CurrentProfile).length === 0) return <FirstTimeSetup />;
 
         // We're logged in
+        return <TeyoraPatrol />;
 
         // TODO: Link handler (open workspaces, etc)
         
