@@ -1,5 +1,5 @@
 // The page that is displayed while the patrol is loading
-import { Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, Button } from "@mui/material";
+import { Popover, Button, Container } from "@mui/material";
 import * as React from "react";
 import FullPageImage from "../../components/FullPageImage";
 
@@ -25,20 +25,23 @@ export default function PatrolLoading() {
     // Select a random backdrop
     const backdrop = backdrops[Math.floor(Math.random() * backdrops.length)];
 
+    // Ref for div
+    const divRef = React.useRef<HTMLDivElement>(null);
+
+    // Popover open state
+    const [open, setOpen] = React.useState(true);
+
     return (
-        <div>
+        <div ref={divRef}>
             <FullPageImage image={`/images/backdrops/${backdrop}.jpg`} />
-            <Dialog open={true}>
-                <DialogTitle>Loading workspace here</DialogTitle>
-                <DialogContent>
-                    <DialogContentText>
-                            localise this
-                    </DialogContentText>
-                </DialogContent>
-                <DialogActions>
-                    <Button onClick={()=>window.location.reload()}>Cancel</Button>
-                </DialogActions>
-            </Dialog>
+            <Popover
+                anchorEl={divRef.current}
+                open={open}
+            >
+                <Container>
+                    <h1>Loading...</h1>
+                </Container>
+            </Popover>
         </div>
     );
 }
