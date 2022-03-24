@@ -1,7 +1,9 @@
 // The page that is displayed while the patrol is loading
-import { Popover, Button, Container } from "@mui/material";
+import { Popover, Button, Container, LinearProgress, Typography, Stack, Box } from "@mui/material";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import FullPageImage from "../../components/FullPageImage";
+import { LocalisedButtons } from "../../LocalisedButtons";
 
 export default function PatrolLoading() {
     // Pick a random backdrop
@@ -31,15 +33,48 @@ export default function PatrolLoading() {
     // Popover open state
     const [open, setOpen] = React.useState(true);
 
+    const { t } = useTranslation();
+
+    const lB = LocalisedButtons();
+
     return (
         <div ref={divRef}>
             <FullPageImage image={`/images/backdrops/${backdrop}.jpg`} />
             <Popover
                 anchorEl={divRef.current}
                 open={open}
+                anchorOrigin={{
+                    vertical: "bottom",
+                    horizontal: "left",
+                }}
+
+                // slow it down
+                TransitionProps={{
+                    timeout: {
+                        enter: 500,
+                        exit: 500,
+                    },
+                }}
             >
-                <Container>
-                    <h1>Loading...</h1>
+                <Container sx={{
+                    p: 2,
+                }}>
+                    <Stack spacing={1}>
+                        <Box>
+                            <Typography variant="h6">{t("patrol:loading.title")}</Typography>
+                            <Typography variant="body1" noWrap>
+                                Downloading extension &quot;Teyora Feeds&quot;...
+                            </Typography>
+                        </Box>
+                        
+                        <LinearProgress sx={{
+                            width: "30rem"
+                        }}/>
+
+                        <Button>
+                            {lB.CANCEL}
+                        </Button>
+                    </Stack>
                 </Container>
             </Popover>
         </div>
