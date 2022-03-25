@@ -29,6 +29,7 @@ import AdminHome from "./ui/admin/AdminHome";
 import PreferenceManager from "./manager/PreferenceManager";
 import WorkspaceManager from "./manager/WorkspaceManager";
 import { TeyoraPatrol } from "./ui/workspace/patrol/TeyoraPatrol";
+import LinkHandler from "./LinkHandler";
 
 // Interfaces
 
@@ -42,6 +43,7 @@ interface ITYProps {
     currentProfile: ProfileEntry,
     preferencesManager: PreferenceManager,
     wikiSupport: Record<string, WikiSupportInfo>,
+    linkHandler: LinkHandler,
 }
 
 /**
@@ -102,6 +104,8 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     public WorkspaceManager: WorkspaceManager;
 
+    public LinkHandler: LinkHandler;
+
     // eslint-disable-next-line no-unused-vars
     public SetFullPageLoaderOpen: (setOpen : boolean) => void = (setOpen) => {
         this.setState({isFullPageLoaderOpen: setOpen});
@@ -156,6 +160,9 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         // The workspace manager is loaded when needed, so is created but not initialized
         this.WorkspaceManager = new WorkspaceManager();
 
+        // Set linkHandler on props
+        this.LinkHandler = props.linkHandler;
+
         // There can only be one Teyora.
         if (Teyora.TY != null && !Teyora.TY.dead) {
             console.error("Two Teyora instances cannot exist at the same time!");
@@ -188,9 +195,16 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
      * @returns The first window to show the user (a JSX Element).
      **/
     public determineFirstWindow() : JSX.Element {
+        // Handle links that don't need login here
+
         // If not authorized, show the login window.
         if (this.CurrentUser == null) {
-            return <PublicHomePage loginError={this.queryParams.error} />;
+            return <PublicHomePage
+                loginError={this.queryParams.error || (
+                    this.LinkHandler.namespace != "") && "login:loginRequiredForLink"
+                }
+                loginErrorSeverity={this.LinkHandler.namespace == "" ? "error" : "info"}
+            />;
         }
 
         if (this.CurrentUser.isSuspended) return <this.AccountSuspendedError />;
@@ -313,6 +327,8 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     // Wait for the current language to load
     await initLangs();
 
+    const linkH = new LinkHandler().parseCurrentURL();
+
     // Render Teyora wrapped in an error handler
     ReactDOM.render(
         (   
@@ -323,6 +339,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
                     currentProfile={CurrentProfile}
                     preferencesManager={prefMan}
                     wikiSupport={WikiSupport}
+                    linkHandler={linkH}
                 />
             </ErrorBoundary>
         ),

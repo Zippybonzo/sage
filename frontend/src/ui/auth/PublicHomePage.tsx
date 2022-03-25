@@ -22,6 +22,7 @@ import NewUserWarningDialog from "./NewUserWarningDialog";
 export interface PublicHomePageProps extends ITYWindowProps {
     loginError?: string;
     hideLoginButton?: boolean;
+    loginErrorSeverity?: "error" | "warning" | "info";
 }
 
 class PublicHomePage extends React.Component<PublicHomePageProps> {
@@ -79,7 +80,6 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                 {/* The top login pane */}
 
                 <Container className={"TY-login-container"} maxWidth="lg">
-
                     {/* Main content */}
                     <Grid
                         container
@@ -122,7 +122,10 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                                         (
                                             <span>
                                                 <br/><br/>
-                                                <Alert severity="error" variant="filled">
+                                                <Alert
+                                                    severity={this.props.loginErrorSeverity || "error"}
+                                                    variant={this.props.loginErrorSeverity == "info" ? "outlined" : "filled"}
+                                                >
                                                     {t(this.props.loginError)}
                                                 </Alert>
                                             </span>    
