@@ -86,6 +86,8 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     static TY : Teyora;
 
+    public KeepSplashOpen = false;
+
     public queryParams : Record<string, string>;
 
     public authManager : AuthorizationManager;
@@ -357,6 +359,6 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     // Show the splash screen for a set amount of time.
     setTimeout(() => {
-        document.getElementById("loading").classList.remove("active");
+        if (!Teyora.TY.KeepSplashOpen) document.getElementById("loading").classList.remove("active");
     }, TY_FRONTEND_SPLASH_DELAY);
 })();

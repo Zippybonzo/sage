@@ -79,5 +79,6 @@
     "updatingLastAccessed": "Updating user configuration...",
     "loading": "Processing configuration..."
   },
-  "exitWorkspaceConfirm": "Are you sure you want to exit?"
+  "exitWorkspaceConfirm": "Are you sure you want to exit? Any unsaved changes may be lost.",
+  "exitWorkspaceConfirmTitle": "Exit this workspace?"
 }

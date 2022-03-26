@@ -12,40 +12,23 @@ let hasStartedLoading = false;
 function startLoading() {
     if (!hasStartedLoading) {
         hasStartedLoading = true;
+        Teyora.TY.KeepSplashOpen = true;
         Teyora.TY.WorkspaceManager.loadWorkspace();
     }
 }
 
 export default function PatrolLoading() {
-    // Pick a random backdrop
-    const backdrops = [
-        "BigOldDam",
-        "RedTunnel",
-        "Friends",
-        "Hilkeston",
-        "Training",
-        "BTECGherkin",
-        "Hell",
-        "Hell2",
-        "Hell3",
-        "PhillyOverTheHill",
-        "Chaos",
-        "GenericAmerica",
-        "Fart",
-        "FallingApart",
-    ];
-
-    // Select a random backdrop
-    const backdrop = backdrops[Math.floor(Math.random() * backdrops.length)];
-
+    // This is all overlayed over the loading splash screen
     // Ref for div
     const divRef = React.useRef<HTMLDivElement>(null);
 
     return (
-        <div ref={divRef}>
-            <FullPageImage image={`/images/backdrops/${backdrop}.jpg`} />
+        <Box ref={divRef} sx={{
+            width: "100%",
+            height: "100%",
+        }}>
             <LoadingStatusPopover divRef={divRef} />
-        </div>
+        </Box>
     );
 }
 
@@ -57,6 +40,7 @@ function LoadingStatusPopover(props: { divRef: React.RefObject<HTMLDivElement> }
 
     // Popover open state
     const [open, setOpen] = React.useState(true);
+    const [error, setError] = React.useState<string | undefined>(undefined);
 
     const [loadingState, setLoadingState] = React.useState<string>(
         t("patrol:loading.status.gettingWorkspace")
@@ -67,20 +51,14 @@ function LoadingStatusPopover(props: { divRef: React.RefObject<HTMLDivElement> }
     };
 
     Teyora.TY.WorkspaceManager.onLoadError = async (error: string) => {
-        setOpen(false);
-        const msgBoxResult = await TeyoraUI.showAlertBox(error, t("patrol:loading.error.title"), [
-            lB.CANCEL,
-            lB.RELOAD
-        ]);
-
-        if (msgBoxResult == lB.CANCEL) Teyora.TY.LinkHandler.setURL("", []);
-        
-        window.location.reload();
+        setError(error);
     };
 
     Teyora.TY.WorkspaceManager.onLoadFinishedHandler = () => {
         setOpen(false);
         setTimeout(() => {
+            Teyora.TY.KeepSplashOpen = false;
+            document.getElementById("loading").classList.remove("active");
             TeyoraPatrol.TP.ready();
         }, 750);
     };
@@ -105,29 +83,57 @@ function LoadingStatusPopover(props: { divRef: React.RefObject<HTMLDivElement> }
                     exit: 500,
                 },
             }}
+
+            sx={{
+                zIndex: 9999999, // Keep above loading splash
+                maxWidth: "31rem"
+            }}
         >
             <Container sx={{
                 p: 2,
             }}>
                 <Stack spacing={1}>
-                    <Box>
-                        <Typography variant="h6">{t("patrol:loading.title")}</Typography>
-                        <Typography variant="body1" noWrap>
-                            {loadingState}
-                        </Typography>
-                    </Box>
+                    {error ? (
+                        <>
+                            <Typography variant="h6">
+                                {t("patrol:loading.error.title")}
+                            </Typography>
+                            <Typography variant="body1">
+                                {error}
+                            </Typography>
+                            <Button variant="outlined" onClick={()=>{
+                                window.location.reload();
+                            }}>
+                                {lB.RELOAD}
+                            </Button>
+                            <Button onClick={()=>{
+                                window.location.href = "/";
+                            }}>
+                                {lB.CANCEL}
+                            </Button>
+                        </>
+                    ): (
+                        <>
+                            <Box>
+                                <Typography variant="h6">{t("patrol:loading.title")}</Typography>
+                                <Typography variant="body1" noWrap>
+                                    {loadingState}
+                                </Typography>
+                            </Box>
                         
-                    <LinearProgress sx={{
-                        width: "30rem"
-                    }}/>
+                            <LinearProgress sx={{
+                                width: "30rem"
+                            }}/>
 
-                    <Button onClick={()=>{
-                        // This takes us back to the workspace selector
-                        Teyora.TY.LinkHandler.setURL("", []);
-                        window.location.reload();
-                    }}>
-                        {lB.CANCEL}
-                    </Button>
+                            <Button onClick={()=>{
+                                // This takes us back to the workspace selector
+                                Teyora.TY.LinkHandler.setURL("", []);
+                                window.location.reload();
+                            }}>
+                                {lB.CANCEL}
+                            </Button>
+                        </>
+                    )}
                 </Stack>
             </Container>
         </Popover>

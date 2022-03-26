@@ -6,6 +6,7 @@ import Teyora from "../../../../App";
 import { TeyoraPatrol } from "../TeyoraPatrol";
 import { DateTime } from "luxon";
 import { ExpandLess, ExpandMore, Error, Settings, ExitToApp } from "@mui/icons-material";
+import { LocalisedButtons } from "../../../LocalisedButtons";
 
 export interface JobsDrawerContentProps {
     isInFooterMode: boolean; // Whether the drawer is acting as a footer
@@ -28,6 +29,7 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
     }, []);
 
     const { t } = useTranslation();
+    const lB = LocalisedButtons();
     const jobFailedPoperOverRef = React.useRef(); // Used for "Job failed" popover
 
     return (
@@ -153,7 +155,7 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                                     fontVariantCaps: "all-small-caps",
                                     color: "info.dark",
                                 }}>
-                                    {Teyora.TY.CurrentUser.username.split(":")[1]}@enwiki
+                                    {Teyora.TY.CurrentUser.username.split(":")[1]}@wikihere
                                 </Typography>
                             </Tooltip>
                         </Box>
@@ -211,8 +213,12 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
 
                         {/* Exit workspace button */}
                         <Tooltip title={t("patrol:exitWorkspace")}>
-                            <IconButton size={"small"} onClick={()=>{
-                                const confirmExit = window.confirm(t("patrol:exitWorkspaceConfirm"));
+                            <IconButton size={"small"} onClick={async ()=>{
+                                const confirmExit = await TeyoraUI.showAlertBox(t("patrol:exitWorkspaceConfirm"), t("patrol:exitWorkspaceConfirmTitle"), [
+                                    lB.NO,
+                                    lB.YES,
+                                ]);
+                                if (confirmExit == lB.YES) window.location.href = "/";
                             }}>
                                 <ExitToApp fontSize={"small"} />
                             </IconButton>
