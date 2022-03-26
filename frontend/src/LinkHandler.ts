@@ -22,4 +22,9 @@ export default class LinkHandler {
 
         return this;
     }
+
+    public setURL(namespace: string, params: string[]) : void {
+        window.location.hash = `#/${namespace}/${params.join("/")}`;
+        this.parseCurrentURL();
+    }
 }

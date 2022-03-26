@@ -141,7 +141,7 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                                 <Typography variant="body2" sx={{
                                     fontVariantCaps: "all-small-caps",
                                 }}>
-                                    English Wikipedia Counter Vandalism
+                                    { Teyora.TY.WorkspaceManager.currentWorkspace.meta.workspaceName }
                                 </Typography>
                             </Tooltip>
                         </Box>
@@ -212,7 +212,7 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                         {/* Exit workspace button */}
                         <Tooltip title={t("patrol:exitWorkspace")}>
                             <IconButton size={"small"} onClick={()=>{
-                                TeyoraUI.showAlertBox("you can't leave omg");
+                                const confirmExit = window.confirm(t("patrol:exitWorkspaceConfirm"));
                             }}>
                                 <ExitToApp fontSize={"small"} />
                             </IconButton>

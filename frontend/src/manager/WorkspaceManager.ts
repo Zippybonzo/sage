@@ -18,10 +18,15 @@ export interface WorkspaceMeta {
 
 // This is the workspace object
 export interface Workspace {
-    wikis: string[];
     meta: WorkspaceMeta;
-    perWikiConfig: { [wiki: string]: Record<string, any> };
     workspaceConfig: Record<string, any>;
+}
+
+export enum WorkspaceConfigScope {
+    Default = "default", // Automatically according to below hierarchy
+    UserWorkspace = "workspace", // User specific overrides for this workspace
+    UserGlobal = "global", // For every workspace this user opens
+    Workspace = "workspace", // Workspace default settings
 }
 
 export default class WorkspaceManager {
@@ -30,6 +35,9 @@ export default class WorkspaceManager {
     public workspaces: WorkspaceMeta[] = [];
     public hasLoaded = false;
     public currentWorkspace: Workspace | null = null;
+    public onLoadFinishedHandler: (workspace: Workspace) => void;
+    public onLoadStatusChanged: (newState: string) => void;
+    public onLoadError: (error: string) => void;
 
 
     public async fetchWorkspaceMeta(): Promise<WorkspaceMeta[]> {
@@ -164,4 +172,82 @@ export default class WorkspaceManager {
 
         }
     }
+
+    public async loadWorkspace(): Promise<void> {
+        const { t } = i18n;
+        try {
+            // Get the workspace ID from the URL
+            const workspaceID = Teyora.TY.LinkHandler.params[0];
+            
+            // Fetch workspace contents
+            const fR = await fetch(`/api/workspace/get/?workspaceID=${workspaceID}`);
+
+            if (fR.status == 404) {
+                throw new Error(t("patrol:load.notFound"));
+            } else if (fR.status == 403) {
+                throw new Error(t("patrol:load.forbidden"));
+            } else if (fR.status != 200) {
+                throw new Error(t("patrol:load.serverError"));
+            }
+
+            // Update last accessed date since this was successful
+            this.onLoadStatusChanged(t("patrol:load.updatingLastAccessed"));
+            Teyora.TY.PreferencesManager.setPreference(`workspaceAccess/${workspaceID}`, new Date());
+            await Teyora.TY.PreferencesManager.commitPreferences();
+
+            this.onLoadStatusChanged(t("patrol:load.loading"));
+            const workspaceResponse = (await fR.json()).workspace;
+
+            // Get the workspace details
+            const cWorkspace: Workspace = {
+                meta: {
+                    teyoraWorkspaceID: workspaceResponse.teyoraWorkspaceID,
+                    workspaceName: workspaceResponse.workspaceName,
+                    workspaceDescription: workspaceResponse.workspaceDescription,
+                    workspaceOwner: workspaceResponse.workspaceOwner,
+                    workspaceParticipants: workspaceResponse.workspaceParticipants,
+                    lastOpenedByUser: new Date(workspaceResponse.lastOpenedByUser),
+                    workspaceLastActive: new Date(workspaceResponse.workspaceLastActive),
+                    workspaceIsDeleted: workspaceResponse.workspaceIsDeleted,
+                    workspaceIsLocked: workspaceResponse.workspaceIsLocked,
+                    workspaceIsPublic: workspaceResponse.workspaceIsPublic,
+                },
+                workspaceConfig: workspaceResponse.workspaceConfig,
+            };
+
+            this.currentWorkspace = cWorkspace;
+
+            // TODO: Load and setup extensions here
+
+            // All done
+            this.onLoadFinishedHandler(this.currentWorkspace);
+        } catch (error) {
+            this.onLoadError(error.message);
+        }
+    }
+
+    // Grabs details from config
+    public getConfigValue(key: string, defaultValue : any, scope : WorkspaceConfigScope): any {
+        if (scope == WorkspaceConfigScope.Default) {
+            // Order, check user, check global, then check workspace
+            Teyora.TY.PreferencesManager.getPreference(
+                `workspaceConfigOverride/${this.currentWorkspace.meta.teyoraWorkspaceID}/${key}`,
+                Teyora.TY.PreferencesManager.getPreference(`workspaceConfigGlobal/${key}`, (
+                    this.currentWorkspace.workspaceConfig[key] || defaultValue
+                )));
+        } else if (scope == WorkspaceConfigScope.Workspace) {
+            return this.currentWorkspace.workspaceConfig[key] || defaultValue;
+        } else if (scope == WorkspaceConfigScope.UserGlobal) {
+            return Teyora.TY.PreferencesManager.getPreference(
+                `workspaceConfigGlobal/${this.currentWorkspace.meta.teyoraWorkspaceID}/${key}`,
+                defaultValue
+            );
+        } else if (scope == WorkspaceConfigScope.UserWorkspace) {
+            return Teyora.TY.PreferencesManager.getPreference(
+                `workspaceConfigOverride/${this.currentWorkspace.meta.teyoraWorkspaceID}/${key}`,
+                defaultValue
+            );
+        }
+    }
+
 }

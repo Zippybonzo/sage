@@ -64,6 +64,20 @@
   "currentWiki": "Current Wiki",
   "exitWorkspace": "Exit Workspace",
   "loading": {
-    "title": "Preparing workspace..."
-  }
+    "title": "Preparing workspace...",
+    "status": {
+      "gettingWorkspace": "Downloading workspace configuration..."
+    },
+    "error": {
+      "title": "Error loading workspace"
+    }
+  },
+  "load": {
+    "notFound": "This workspace was not found. This may be because the workspace has been deleted or you do not have access to it. If you know the workspace owner, you can ask them to give you access to the workspace. If this is a public workspace, you'll need to join it from the workspace market first before you can use a direct link. Otherwise, make sure you're logged in to the correct account. If you need any support, get in touch on our talk page.",
+    "serverError": "There was a server error whilst downloading the workspace configuration.",
+    "forbidden": "This workspace is locked and cannot be opened.",
+    "updatingLastAccessed": "Updating user configuration...",
+    "loading": "Processing configuration..."
+  },
+  "exitWorkspaceConfirm": "Are you sure you want to exit?"
 }

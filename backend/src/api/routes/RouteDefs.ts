@@ -34,6 +34,7 @@ const RouteDefs:Record <string, Record <string, any>> = { // todo: fix the "any"
     "workspace": {
         "PUT create": (import("./workspace/create")),
         "GET joined": (import("./workspace/joined")),
+        "GET get": (import("./workspace/get")),
     }
 };
 

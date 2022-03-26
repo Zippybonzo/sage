@@ -212,13 +212,15 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         // Check profile exists, or account is locked (i.e. not proven eligible)
         if (this.CurrentUser.isLocked || Object.keys(this.CurrentProfile).length === 0) return <FirstTimeSetup />;
 
-        // We're logged in
-        return <TeyoraPatrol />;
-
-        // TODO: Link handler (open workspaces, etc)
-        
-        // If no workspace is selected, show the workspace selector
-        return <WorkplaceSelector />;
+        // We're logged in, handle links
+        if (this.LinkHandler.namespace == "workspace") {
+            return <TeyoraPatrol />;
+        } else if (this.LinkHandler.namespace == "admin") {
+            return <AdminHome />;
+        } else {
+            // If no workspace is selected, show the workspace selector
+            return <WorkplaceSelector />;
+        }
     }
 
     public AccountSuspendedError() : JSX.Element {
@@ -226,7 +228,9 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     }
 
     public OpenWorkspace(workspaceID: string) : void {
-        this.setState({activeWindow: <TeyoraPatrol />, currentWorkspaceID: workspaceID});
+        // Open the workspace, reloads the page
+        this.LinkHandler.setURL("workspace", [workspaceID]);
+        window.location.reload();
     }
 
     // Application components.

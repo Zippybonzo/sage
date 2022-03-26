@@ -115,4 +115,25 @@ export default class WorkspaceHelper {
 
         return metas;
     }
+
+    public static async getWorkspace(db: TeyoraDB, workspaceID: string, userID: string) : Promise<WorkspaceEntry> {
+        const WorkspaceEntry: MangoResponse<WorkspaceEntry> = await db.Workspace.find({
+            "selector": {
+                "teyoraWorkspaceID": workspaceID,
+                "workspaceParticipants": {
+                    "$elemMatch": {
+                        "$eq": userID
+                    },
+                },
+
+                "workspaceOwner": userID,
+            },
+        });
+
+        if (WorkspaceEntry.docs.length === 0) {
+            throw new Error("Workspace not found under this user");
+        }
+
+        return WorkspaceEntry.docs[0];
+    }
 }

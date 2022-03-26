@@ -4,12 +4,12 @@ import { Avatar, Box, Button, Container, Grid, IconButton, List, ListItem, ListI
 import * as React from "react";
 import { withTranslation } from "react-i18next";
 import Teyora, { ITYWindowProps } from "../../App";
-import i18n from "../../i18n";
 import WorkspaceSelectorAppBar from "../workspace/WorkspaceSelectorAppBar";
 
 class AdminHome extends React.Component<ITYWindowProps> {
     render() {
         if (!Teyora.TY.CurrentUser.isAdmin) throw new Error("You do not have permission to access this page.");
+        Teyora.TY.LinkHandler.setURL("admin", []);
 
         const { t } = this.props; // These are filled in by the withTranslation() decorator.
         return (

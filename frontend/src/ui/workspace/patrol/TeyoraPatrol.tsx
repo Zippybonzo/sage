@@ -56,6 +56,12 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
         });
     }
 
+    public ready() {
+        this.setState({
+            isReady: true,
+        });
+    }
+
     public toggleJobsDrawerFooterMode() {
         this.setState({
             jobsDrawerFooterMode: !this.state.jobsDrawerFooterMode,
