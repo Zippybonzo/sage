@@ -2,10 +2,8 @@
 import { Popover, Button, Container, LinearProgress, Typography, Stack, Box } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import FullPageImage from "../../components/FullPageImage";
 import { LocalisedButtons } from "../../LocalisedButtons";
 import Teyora from "../../../App";
-import TeyoraUI from "../../TeyoraUI";
 import { TeyoraPatrol } from "./TeyoraPatrol";
 
 let hasStartedLoading = false;
@@ -20,19 +18,12 @@ function startLoading() {
 export default function PatrolLoading() {
     // This is all overlayed over the loading splash screen
     // Ref for div
-    const divRef = React.useRef<HTMLDivElement>(null);
-
     return (
-        <Box ref={divRef} sx={{
-            width: "100%",
-            height: "100%",
-        }}>
-            <LoadingStatusPopover divRef={divRef} />
-        </Box>
+        <LoadingStatusPopover />
     );
 }
 
-function LoadingStatusPopover(props: { divRef: React.RefObject<HTMLDivElement> }) {
+function LoadingStatusPopover() {
 
     const { t } = useTranslation();
 
@@ -69,7 +60,6 @@ function LoadingStatusPopover(props: { divRef: React.RefObject<HTMLDivElement> }
     
     return (
         <Popover
-            anchorEl={props.divRef.current}
             open={open}
             anchorOrigin={{
                 vertical: "bottom",
@@ -86,8 +76,11 @@ function LoadingStatusPopover(props: { divRef: React.RefObject<HTMLDivElement> }
 
             sx={{
                 zIndex: 9999999, // Keep above loading splash
-                maxWidth: "31rem"
+                maxWidth: "30rem"
             }}
+
+            anchorReference="anchorPosition"
+            anchorPosition={{ top: 0, left: 0 }}
         >
             <Container sx={{
                 p: 2,
@@ -122,7 +115,7 @@ function LoadingStatusPopover(props: { divRef: React.RefObject<HTMLDivElement> }
                             </Box>
                         
                             <LinearProgress sx={{
-                                width: "30rem"
+                                width: "25rem"
                             }}/>
 
                             <Button onClick={()=>{

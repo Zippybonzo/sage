@@ -1,0 +1,37 @@
+/*
+Teyora Default Feed Extension
+(c) 2020-2022 Teyora, Ed6767, RedWarn Team
+*/
+
+// Add Teyora extension framework
+import FeedExtension from './tef/FeedExtension.mjs';
+
+const i18n = {
+    en: {
+
+    }
+};
+
+export default class TeyoraFeedExtension extends FeedExtension {
+    stream = null;
+
+    async init() {
+        // Connect to stream
+        this.stream = new EventSource("https://stream.wikimedia.org/v2/stream/recentchange");
+        this.stream.onmessage = this.onmessage;
+        this.stream.onerror = ()=>this.ExtensionFail("Error connecting to stream");
+        this.stream.onopen = ()=>{
+            this.TeyoraUI.showSnackbar("Connected to stream", {
+                variant: "success"
+            });
+        };
+
+        return; // All done
+    }
+
+    async onmessage(event) {
+        const data = JSON.parse(event.data);
+        console.log(data.wiki);
+
+    }
+}

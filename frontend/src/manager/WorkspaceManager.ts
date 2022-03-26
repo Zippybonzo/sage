@@ -2,6 +2,7 @@ import Teyora from "../App";
 import i18n from "../i18n";
 import { LocalisedButtons } from "../ui/LocalisedButtons";
 import TeyoraUI from "../ui/TeyoraUI";
+import FeedExtension from "./tef/FeedExtension";
 
 export interface WorkspaceMeta {
     teyoraWorkspaceID: string;
@@ -218,10 +219,12 @@ export default class WorkspaceManager {
             this.currentWorkspace = cWorkspace;
 
             // TODO: Load and setup extensions here
+            const test = await (new FeedExtension("FeedTest", "Feed Test Extension", ["enwiki"], ["todo"])).init();
 
             // All done
             this.onLoadFinishedHandler(this.currentWorkspace);
         } catch (error) {
+            console.error(error);
             this.onLoadError(error.message);
         }
     }

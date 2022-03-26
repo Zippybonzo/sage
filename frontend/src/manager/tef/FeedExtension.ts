@@ -1,0 +1,68 @@
+// Loads and handles feed extensions
+// Feed extensions are modules
+
+import Teyora from "../../App";
+import TeyoraUI from "../../ui/TeyoraUI";
+import FeedEdit from "../../ui/workspace/patrol/feeddrawer/FeedEdit";
+import { TeyoraPatrol } from "../../ui/workspace/patrol/TeyoraPatrol";
+import i18n from "../../i18n";
+
+export interface iFeedExtension {
+    // Passed through args
+    Teyora: Teyora;
+    TeyoraUI: TeyoraUI;
+    TeyoraPatrol: TeyoraPatrol;
+    ExtensionFail: (message: string) => void;
+
+    // Extension specific
+    ActiveWikis: string[];
+    NewFeedEdit: (edit: FeedEdit) => void;
+
+    init: () => Promise<void>;
+}
+
+export default class FeedExtension {
+    public extensionID: string;
+    public extensionName: string;
+    public activeWikis: string[] = [];
+    public associatedFeeds: string[] = [];
+    public extension: iFeedExtension;
+
+    constructor(extensionID: string, extensionName: string, activeWikis: string[], associatedFeeds: string[]) {
+        this.extensionID = extensionID;
+        this.activeWikis = activeWikis;
+        this.associatedFeeds = associatedFeeds;
+        this.extensionName = extensionName;
+    }
+
+    public async init() {
+        const { t } = i18n;
+        // TODO: Impliment caching
+        // Import extension class
+        const extensionModule = await import(/* webpackIgnore: true */ `/extensions/${this.extensionID}.mjs`);
+        // Create a new extension instance
+        // Requires Teyora, TeyoraUI, TeyoraPatrol
+        this.extension = new extensionModule.default({
+            Teyora,
+            TeyoraUI,
+            TeyoraPatrol,
+            ActiveWikis: this.activeWikis,
+        });
+
+        this.extension.ExtensionFail = (message: string) => {
+            TeyoraUI.showSnackbar(t("errors:extensionfail", { extension: this.extensionName, message }), {
+                variant: "error",
+                title: t("errors:extensionfailTitle"),
+            });
+
+        };
+
+        this.extension.NewFeedEdit = (edit: FeedEdit) => {
+            alert("New Feed Edit");
+        };
+
+
+
+        await this.extension.init();
+    }
+}

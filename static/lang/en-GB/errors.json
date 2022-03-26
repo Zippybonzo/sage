@@ -1,5 +1,5 @@
 {
-    "fatalErrorDialog": {
-
-    }
+  "fatalErrorDialog": {},
+  "extensionfail": "{{extension}} has encountered an error: {{message}}",
+  "extensionfailTitle": "Extension Error"
 }

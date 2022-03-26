@@ -1,8 +1,8 @@
 {
     "compilerOptions": {
         "noImplicitAny": true,
-        "module": "es2015", // do NOT use CommonJS - this breaks hot reloading
-        "target": "es6",
+        "module": "es2022", // do NOT use CommonJS - this breaks hot reloading
+        "target": "es2022",
         "jsx": "react",
         "outDir": "./build",
         "rootDir": "../",
