@@ -6,12 +6,14 @@ import TeyoraUI from "../../ui/TeyoraUI";
 import FeedEdit from "../../ui/workspace/patrol/feeddrawer/FeedEdit";
 import { TeyoraPatrol } from "../../ui/workspace/patrol/TeyoraPatrol";
 import i18n from "../../i18n";
+import * as MUI from "@mui/material"; // For UI components
 
 export interface iFeedExtension {
     // Passed through args
     Teyora: Teyora;
     TeyoraUI: TeyoraUI;
     TeyoraPatrol: TeyoraPatrol;
+    MUI: typeof MUI;
     ExtensionFail: (message: string) => void;
 
     // Extension specific
@@ -46,6 +48,7 @@ export default class FeedExtension {
             Teyora,
             TeyoraUI,
             TeyoraPatrol,
+            MUI,
             ActiveWikis: this.activeWikis,
         });
 

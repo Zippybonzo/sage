@@ -6,6 +6,14 @@ export default class LinkHandler {
     public namespace: string;
     public params: string[];
 
+    constructor() {
+        // Set up the page to reload when the hash changes
+        window.addEventListener("hashchange", () => {
+            window.location.reload();
+        }
+        );
+    }
+
     public parseCurrentURL() : LinkHandler {
         this.urlParts = window.location.hash.split("/");
         if (this.urlParts.length < 2) {

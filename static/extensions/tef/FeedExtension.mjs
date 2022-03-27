@@ -10,6 +10,7 @@ export default class FeedExtension {
     Teyora = null;
     TeyoraUI = null;
     TeyoraPatrol = null;
+    MUI = null;
     ExtensionFail = null;
     NewFeedEdit = null;
     ActiveWikis = null;
@@ -18,6 +19,7 @@ export default class FeedExtension {
         this.Teyora = imports.Teyora.TY;
         this.TeyoraUI = imports.TeyoraUI;
         this.TeyoraPatrol = imports.TeyoraPatrol.TP;
+        this.MUI = imports.MUI;
         this.ActiveWikis = imports.ActiveWikis;
     }
 }
