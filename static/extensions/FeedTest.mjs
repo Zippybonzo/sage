@@ -12,7 +12,7 @@ export default class TeyoraFeedExtension extends FeedExtension {
         const { TeyoraUI } = this;
         
         // Connect to stream
-        this.stream = new EventSource("https://stream.wikimedia.org/v2/stream/recentchange");
+        this.stream = new EventSource("https://stream.wikimedia.org/v2/stream/mediawiki.revision-create");
         this.stream.onmessage = this.onmessage;
         this.stream.onerror = ()=>this.ExtensionFail("Error connecting to stream");
         this.stream.onopen = ()=>{
@@ -30,7 +30,7 @@ export default class TeyoraFeedExtension extends FeedExtension {
 
     async onmessage(event) {
         const data = JSON.parse(event.data);
-        console.log(data);
+        console.log(data.database);
 
     }
 }

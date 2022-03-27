@@ -4,10 +4,12 @@
  * 
  * To generate a new support map, copy the code from scripts/WikiSupportFormatter.js into a browser console and run it.
  * 
+ * Only Wikis that support both advanced ORES are listed as supported
+ * 
  * TODO: Add ORES wikis and let this replace the old support map, condense this and probably make it backend only because it's a lot of data.
  */
 
-import { WikiSupportInfo } from "../../../../common/src/objects/WikiSupportMap";
+import { FeatureSupportStatus, WikiSupportInfo } from "../../../../common/src/objects/WikiSupportMap";
 
 export const WikiSupport: Record<string, WikiSupportInfo> = {
     "abwiki": {
@@ -554,7 +556,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "bosanski",
         "langNameEN": "Bosnian",
         "name": "Wikipedia",
-        "url": "https://bs.wikipedia.org"
+        "url": "https://bs.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "bswiktionary": {
         "langCode": "bs",
@@ -610,7 +615,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "català",
         "langNameEN": "Catalan",
         "name": "Viquipèdia",
-        "url": "https://ca.wikipedia.org"
+        "url": "https://ca.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "cawiktionary": {
         "langCode": "ca",
@@ -743,7 +751,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "čeština",
         "langNameEN": "Czech",
         "name": "Wikipedie",
-        "url": "https://cs.wikipedia.org"
+        "url": "https://cs.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "cswiktionary": {
         "langCode": "cs",
@@ -904,7 +915,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "Deutsch",
         "langNameEN": "German",
         "name": "Wikipedia",
-        "url": "https://de.wikipedia.org"
+        "url": "https://de.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "dewiktionary": {
         "langCode": "de",
@@ -1086,7 +1100,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "English",
         "langNameEN": "English",
         "name": "Wikipedia",
-        "url": "https://en.wikipedia.org"
+        "url": "https://en.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "enwiktionary": {
         "langCode": "en",
@@ -1191,7 +1208,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "español",
         "langNameEN": "Spanish",
         "name": "Wikipedia",
-        "url": "https://es.wikipedia.org"
+        "url": "https://es.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "eswiktionary": {
         "langCode": "es",
@@ -1205,7 +1225,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "español",
         "langNameEN": "Spanish",
         "name": "Wikilibros",
-        "url": "https://es.wikibooks.org"
+        "url": "https://es.wikibooks.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "eswikinews": {
         "langCode": "es",
@@ -1219,7 +1242,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "español",
         "langNameEN": "Spanish",
         "name": "Wikiquote",
-        "url": "https://es.wikiquote.org"
+        "url": "https://es.wikiquote.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "eswikisource": {
         "langCode": "es",
@@ -1247,7 +1273,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "eesti",
         "langNameEN": "Estonian",
         "name": "Vikipeedia",
-        "url": "https://et.wikipedia.org"
+        "url": "https://et.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "etwiktionary": {
         "langCode": "et",
@@ -1324,7 +1353,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "فارسی",
         "langNameEN": "Persian",
         "name": "ویکی‌پدیا",
-        "url": "https://fa.wikipedia.org"
+        "url": "https://fa.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "fawiktionary": {
         "langCode": "fa",
@@ -1380,7 +1412,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "suomi",
         "langNameEN": "Finnish",
         "name": "Wikipedia",
-        "url": "https://fi.wikipedia.org"
+        "url": "https://fi.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "fiwiktionary": {
         "langCode": "fi",
@@ -1478,7 +1513,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "français",
         "langNameEN": "French",
         "name": "Wikipédia",
-        "url": "https://fr.wikipedia.org"
+        "url": "https://fr.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "frwiktionary": {
         "langCode": "fr",
@@ -1779,7 +1817,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "עברית",
         "langNameEN": "Hebrew",
         "name": "ויקיפדיה",
-        "url": "https://he.wikipedia.org"
+        "url": "https://he.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "hewiktionary": {
         "langCode": "he",
@@ -1947,7 +1988,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "magyar",
         "langNameEN": "Hungarian",
         "name": "Wikipédia",
-        "url": "https://hu.wikipedia.org"
+        "url": "https://hu.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "huwiktionary": {
         "langCode": "hu",
@@ -2171,7 +2215,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "italiano",
         "langNameEN": "Italian",
         "name": "Wikipedia",
-        "url": "https://it.wikipedia.org"
+        "url": "https://it.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "itwiktionary": {
         "langCode": "it",
@@ -2241,7 +2288,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "日本語",
         "langNameEN": "Japanese",
         "name": "Wikipedia",
-        "url": "https://ja.wikipedia.org"
+        "url": "https://ja.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "jawiktionary": {
         "langCode": "ja",
@@ -2493,7 +2543,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "한국어",
         "langNameEN": "Korean",
         "name": "위키백과",
-        "url": "https://ko.wikipedia.org"
+        "url": "https://ko.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "kowiktionary": {
         "langCode": "ko",
@@ -2885,7 +2938,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "latviešu",
         "langNameEN": "Latvian",
         "name": "Vikipēdija",
-        "url": "https://lv.wikipedia.org"
+        "url": "https://lv.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "lvwiktionary": {
         "langCode": "lv",
@@ -3305,7 +3361,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "Nederlands",
         "langNameEN": "Dutch",
         "name": "Wikipedia",
-        "url": "https://nl.wikipedia.org"
+        "url": "https://nl.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "nlwiktionary": {
         "langCode": "nl",
@@ -3375,7 +3434,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "norsk",
         "langNameEN": "Norwegian",
         "name": "Wikipedia",
-        "url": "https://no.wikipedia.org"
+        "url": "https://no.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "nowiktionary": {
         "langCode": "no",
@@ -3613,7 +3675,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "polski",
         "langNameEN": "Polish",
         "name": "Wikipedia",
-        "url": "https://pl.wikipedia.org"
+        "url": "https://pl.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "plwiktionary": {
         "langCode": "pl",
@@ -3718,7 +3783,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "português",
         "langNameEN": "Portuguese",
         "name": "Wikipédia",
-        "url": "https://pt.wikipedia.org"
+        "url": "https://pt.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "ptwiktionary": {
         "langCode": "pt",
@@ -3816,7 +3884,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "română",
         "langNameEN": "Romanian",
         "name": "Wikipedia",
-        "url": "https://ro.wikipedia.org"
+        "url": "https://ro.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "rowiktionary": {
         "langCode": "ro",
@@ -3886,7 +3957,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "русский",
         "langNameEN": "Russian",
         "name": "Википедия",
-        "url": "https://ru.wikipedia.org"
+        "url": "https://ru.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "ruwiktionary": {
         "langCode": "ru",
@@ -4152,7 +4226,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "Simple English",
         "langNameEN": "Simple English",
         "name": "Wikipedia",
-        "url": "https://simple.wikipedia.org"
+        "url": "https://simple.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "simplewiktionary": {
         "langCode": "simple",
@@ -4299,7 +4376,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "shqip",
         "langNameEN": "Albanian",
         "name": "Wikipedia",
-        "url": "https://sq.wikipedia.org"
+        "url": "https://sq.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "sqwiktionary": {
         "langCode": "sq",
@@ -4334,7 +4414,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "српски / srpski",
         "langNameEN": "Serbian",
         "name": "Википедија",
-        "url": "https://sr.wikipedia.org"
+        "url": "https://sr.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "srwiktionary": {
         "langCode": "sr",
@@ -4439,7 +4522,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "svenska",
         "langNameEN": "Swedish",
         "name": "Wikipedia",
-        "url": "https://sv.wikipedia.org"
+        "url": "https://sv.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "svwiktionary": {
         "langCode": "sv",
@@ -4761,7 +4847,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "Türkçe",
         "langNameEN": "Turkish",
         "name": "Vikipedi",
-        "url": "https://tr.wikipedia.org"
+        "url": "https://tr.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "trwiktionary": {
         "langCode": "tr",
@@ -5216,7 +5305,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "langName": "中文",
         "langNameEN": "Chinese",
         "name": "Wikipedia",
-        "url": "https://zh.wikipedia.org"
+        "url": "https://zh.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "zhwiktionary": {
         "langCode": "zh",
@@ -5464,7 +5556,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
     "testwiki": {
         "langName": "Special",
         "name": "Test Wikipedia",
-        "url": "https://test.wikipedia.org"
+        "url": "https://test.wikipedia.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "test2wiki": {
         "langName": "Special",
@@ -5489,7 +5584,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
     "wikidatawiki": {
         "langName": "Special",
         "name": "Wikidata",
-        "url": "https://www.wikidata.org"
+        "url": "https://www.wikidata.org",
+        "supportMap" : {
+            "supportsORES": FeatureSupportStatus.FirstPartySupport,
+        }
     },
     "wikimaniawiki": {
         "langName": "Special",
