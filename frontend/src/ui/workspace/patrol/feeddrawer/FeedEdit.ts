@@ -2,7 +2,7 @@
 // Interface for edit information that is shown in a feed entry
 // This is also used as a state
 export default interface FeedEdit {
-    // The edit ID
+    // The edit ID /
     id: string;
     // The WikiID of the wiki that this edit is for
     wikiId: string;

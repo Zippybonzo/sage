@@ -4,6 +4,7 @@
 import { Box, Container, CssBaseline, Drawer, SwipeableDrawer, Toolbar, Typography } from "@mui/material";
 import * as React from "react";
 import FeedDrawerContent from "./feeddrawer/DrawerContent";
+import FeedEdit from "./feeddrawer/FeedEdit";
 import JobsDrawerContent from "./jobsdrawer/DrawerContent";
 import PatrolLoading from "./Loading";
 import PatrolAppBar from "./PatrolAppBar";
@@ -36,6 +37,10 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
         };
 
         TeyoraPatrol.TP = this; // For use in other components
+    }
+
+    public tempOnNewFeedEdit(edit: FeedEdit) {
+        // Set elsewhere - this is temporary
     }
 
     public toggleFeedDrawer() {

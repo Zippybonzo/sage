@@ -1,11 +1,13 @@
 import { FormatListBulleted, Pause, PlayArrow, Settings, ViewList } from "@mui/icons-material";
-import { Paper, Typography, Stack, Box, IconButton, Tooltip, ButtonBase } from "@mui/material";
+import { Paper, Typography, Stack, Box, IconButton, Tooltip, ButtonBase, Collapse } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "../../../../i18n";
 import TeyoraUI from "../../../TeyoraUI";
 import FeedEdit from "./FeedEdit";
 import { DateTime } from "luxon";
+import { TeyoraPatrol } from "../TeyoraPatrol";
+import { TransitionGroup } from "react-transition-group";
 
 interface FeedEntryProps {
     condensed: boolean;
@@ -241,34 +243,13 @@ export default function Feed() {
     const [isPaused, setPaused] = React.useState(false); 
     const [compactMode, setCompactMode] = React.useState(false);
 
-    const [currentFeed, setCurrentFeed] = React.useState([{
-        id: "1",
-        wikiId : "enwiki",
-        pageTitle: "Wikipedia",
-        user: "Ed6767 Lonongshgifughdiughdiughdfihgdfihgidghidfughdfihgdfihgidfuhgdf",
-        userEditCount: 123923,
-        timestamp: new Date(),
-        diff: 200,
-        oresGoodFaith: 0.5,
-        oresDamaging: 0,
-        summary: "",
-    },
-    {
-        id: "2",
-        wikiId : "enwiki",
-        pageTitle: "Some vandalised article",
-        user: "Bad vandal",
-        timestamp: new Date(),
-        diff: -1293,
-        oresGoodFaith: 0,
-        oresDamaging: 1,
-        tagColour: "red",
-        tagName: "Vandalism",
-        summary: "This is a 100% legit edit",
-        minor: true,
-        userEditCount: 12
-    }
-    ] as FeedEdit[]);
+    const [currentFeed, setCurrentFeed] = React.useState([] as FeedEdit[]);
+    
+    TeyoraPatrol.TP.tempOnNewFeedEdit = (feedEdit: FeedEdit) => {
+        if (isPaused) return;
+        // Shortern array to 100 (feed limit soon once that's done)
+        setCurrentFeed([feedEdit, ...currentFeed.splice(0, (currentFeed.length > 99 ? 100 : currentFeed.length))]);
+    };
 
     const { t } = useTranslation();
     return <Paper variant="outlined" square>
@@ -325,9 +306,14 @@ export default function Feed() {
         <Stack spacing={0.25} direction={"column"} sx={{
             overflowY: "auto",
         }}>
-            {currentFeed.map((entry, i) => (
-                <FeedEntry condensed={compactMode} edit={entry} key={i} />
-            ))}
+            <TransitionGroup>
+                {currentFeed.map((entry, i) => (
+                    <Collapse key={entry.id}>
+                        <FeedEntry condensed={compactMode} edit={entry} key={entry.id} />
+                    </Collapse>
+                ))}
+            </TransitionGroup>
+            
         </Stack>
     </Paper>;
 }

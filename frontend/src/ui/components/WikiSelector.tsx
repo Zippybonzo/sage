@@ -41,7 +41,7 @@ function SupportIcon(props: SupportIconProps): JSX.Element {
                 t("ui:WikiSelector.supportLevel.2"),
                 t("ui:WikiSelector.supportLevel.3"),
                 t("ui:WikiSelector.supportLevel.4")
-            ][props.supportLevel]
+            ][props.supportLevel == null ? 0 : props.supportLevel]
         }>
             {
                 ([
@@ -55,7 +55,7 @@ function SupportIcon(props: SupportIconProps): JSX.Element {
                     <CheckCircle htmlColor="green"/>,
                     // eslint-disable-next-line react/jsx-key
                     <GppGood htmlColor="green"/>
-                ])[props.supportLevel]
+                ])[props.supportLevel == null ? 0 : props.supportLevel]
             }
         </Tooltip>
     );

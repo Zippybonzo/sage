@@ -61,7 +61,7 @@ export default class FeedExtension {
         };
 
         this.extension.NewFeedEdit = (edit: FeedEdit) => {
-            alert("New Feed Edit");
+            TeyoraPatrol.TP.tempOnNewFeedEdit(edit);
         };
 
 
