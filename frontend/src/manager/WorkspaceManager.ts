@@ -219,7 +219,7 @@ export default class WorkspaceManager {
             this.currentWorkspace = cWorkspace;
 
             // TODO: Load and setup extensions here
-            const test = await (new FeedExtension("FeedTest", "Feed Test Extension", ["enwiki"], ["todo"])).init();
+            const test = await (new FeedExtension("FeedTest", "Feed Test Extension", ["wikidatawiki"], ["todo"])).init();
 
             // All done
             this.onLoadFinishedHandler(this.currentWorkspace);

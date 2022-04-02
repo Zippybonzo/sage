@@ -121,7 +121,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     public async OpenAdminHome(): Promise<void> {
         // Opens where Teyora admins work
         const lB = LocalisedButtons();
-        const t = i18n.t;
+        const { t } = i18n;
         if (await TeyoraUI.showAlertBox(
             t("ui:admin.accessWarning.text"),
             t("ui:admin.accessWarning.title"),

@@ -30,6 +30,8 @@ export default class FeedExtension {
     public associatedFeeds: string[] = [];
     public extension: iFeedExtension;
 
+    private enquedEdits: FeedEdit[] = [];
+
     constructor(extensionID: string, extensionName: string, activeWikis: string[], associatedFeeds: string[]) {
         this.extensionID = extensionID;
         this.activeWikis = activeWikis;
@@ -61,11 +63,30 @@ export default class FeedExtension {
         };
 
         this.extension.NewFeedEdit = (edit: FeedEdit) => {
-            TeyoraPatrol.TP.tempOnNewFeedEdit(edit);
+            // Add to enqued edits
+            this.enquedEdits.push(edit);
         };
 
 
 
         await this.extension.init();
+
+        setTimeout(() => this.releaseEditTick(), 1000);
+    }
+
+    private async releaseEditTick() {
+        // Run on tick, which is determined
+        if (this.enquedEdits.length === 0) {
+            setTimeout(() => this.releaseEditTick(), 1000);
+            return;
+        }
+
+        // Release the oldest edit
+        const edit = this.enquedEdits.shift();
+        TeyoraPatrol.TP.tempOnNewFeedEdit(edit);
+
+        // Wait for between 1 and 0.3 seconds depending on how many edits are left
+        const waitTime = Math.min(1000, Math.min(300, this.enquedEdits.length * 100));
+        setTimeout(() => this.releaseEditTick(), waitTime);
     }
 }

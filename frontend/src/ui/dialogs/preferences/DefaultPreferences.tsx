@@ -1,5 +1,5 @@
 // These are the default preferences built into Teyora for the preferences dialog.
-import { Alert, AlertTitle } from "@mui/material";
+import { Alert, AlertTitle, Slider, Stack, Typography } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { ProfileEntry } from "../../../../../backend/src/db/dbcollections/profile";
@@ -11,8 +11,11 @@ import SelectLangButtonAndDialog from "../SelectLangButtonAndDialog";
 import { CustomPreferenceProps, PreferenceGroup, PreferenceType } from "./Preference";
 
 export default class DefaultPreferences {
+    // Todo: Add approval group for user to approve their account.
+
+
     static generalGroup() : PreferenceGroup {
-        const t = i18n.t;
+        const { t } = i18n;
         return {
             groupId: "general",
             name: t("ui:preferences.general.name"),
@@ -27,6 +30,8 @@ export default class DefaultPreferences {
                     render: (crProps: CustomPreferenceProps) => {
                         return <SelectLangButtonAndDialog buttonColor="primary" onChange={async lang=>{
                             crProps.setValue(lang);
+
+                            // TODO: This is bugged due to languages changing
                             await TeyoraUI.showAlertBox(t("ui:preferences.general.locale.alert.message"), t("ui:preferences.general.locale.alert.title"));
                         }} />;
                     }
@@ -36,7 +41,7 @@ export default class DefaultPreferences {
     }
 
     static apperanceGroup() : PreferenceGroup {
-        const t = i18n.t;
+        const { t } = i18n;
         return {
             groupId: "apperance",
             name: t("ui:preferences.apperance.name"),
@@ -90,7 +95,7 @@ export default class DefaultPreferences {
     }
 
     static profileGroup() : PreferenceGroup {
-        const t = i18n.t;
+        const { t } = i18n;
         return {
             groupId: "profile",
             name: t("ui:preferences.profile.name"),
@@ -133,6 +138,103 @@ export default class DefaultPreferences {
         };
     }
 
+    static performanceGroup() : PreferenceGroup {
+        const { t } = i18n;
+        return {
+            groupId: "performance",
+            name: t("ui:preferences.performance.name"),
+            description: t("ui:preferences.performance.description"),
+            preferences: [
+                {
+                    id: "feedThrottling",
+                    name: t("ui:preferences.performance.feedThrottling.name"),
+                    description: t("ui:preferences.performance.feedThrottling.description"),
+                    type: PreferenceType.RADIO,
+                    default: "enabled", // Todo
+                    options: [
+                        {
+                            id: "enabled",
+                            label: t("ui:preferences.performance.feedThrottling.enabled")
+                        },
+                        {
+                            id: "disabled",
+                            label: t("ui:preferences.performance.feedThrottling.disabled")
+                        }
+                    ]
+                },
+
+                {
+                    id: "feedThrottlingDelayMin",
+                    name: t("ui:preferences.performance.feedThrottlingDelayMin.name"),
+                    description: t("ui:preferences.performance.feedThrottlingDelayMin.description"),
+                    type: PreferenceType.CUSTOM,
+                    default: 300,
+                    validate: (value: number) => {
+                        // Get the max value (either the one that is being set or from prefs)
+                        const max = Teyora.TY.PreferencesManager.PreferenceChangesQueue["performance/feedThrottlingDelayMax"] ||
+                            Teyora.TY.PreferencesManager.getPreference("performance/feedThrottlingDelayMax", 1000);
+                        return value > max ? t("ui:preferences.performance.feedThrottlingDelayMin.overmaxError") as string : false;
+                    },
+
+                    render: (crProps: CustomPreferenceProps) => {
+                        // A slider from 100ms to 5s
+                        return <Stack>
+                            <Slider
+                                value={crProps.getValue()}
+                                onChange={(event, value) => {
+                                    crProps.setValue(value);
+                                }}
+                                step={100}
+                                marks
+                                min={100}
+                                max={5000}
+                            />
+                            <Typography variant="caption">
+                                {crProps.getValue()} ms
+                            </Typography>
+                        </Stack>;
+                    }
+                },
+
+                {
+                    id: "feedThrottlingDelayMax",
+                    name: t("ui:preferences.performance.feedThrottlingDelayMax.name"),
+                    description: t("ui:preferences.performance.feedThrottlingDelayMax.description"),
+                    type: PreferenceType.CUSTOM,
+                    default: 1000,
+
+                    validate: (value: number) => {
+                        // Get the min value (either the one that is being set or from prefs)
+                        const min = Teyora.TY.PreferencesManager.PreferenceChangesQueue["performance/feedThrottlingDelayMin"] ||
+                            Teyora.TY.PreferencesManager.getPreference("performance/feedThrottlingDelayMin", 300);
+                        return value < min ? t("ui:preferences.performance.feedThrottlingDelayMax.underminError") as string : false;
+                    },
+
+                    render: (crProps: CustomPreferenceProps) => {
+                        // A slider from 100ms to 5s
+                        return <Stack>
+                            <Slider
+                                value={crProps.getValue()}
+                                onChange={(event, value) => {
+                                    crProps.setValue(value);
+                                }}
+                                aria-labelledby="discrete-slider-always"
+                                step={100}
+                                marks
+                                min={100}
+                                max={5000}
+                            />
+                            <Typography variant="caption">
+                                {crProps.getValue()} ms
+                            </Typography>
+                        </Stack>;
+                    }
+                },
+
+            ]
+        };
+    }
+
 
 
     // Gets the preferences the user can see with their permissions
@@ -140,7 +242,8 @@ export default class DefaultPreferences {
         return [
             this.generalGroup(),
             this.apperanceGroup(),
-            this.profileGroup()
+            this.profileGroup(),
+            this.performanceGroup(),
         ];
     }
 }

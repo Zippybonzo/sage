@@ -224,7 +224,27 @@
     "notApproved": "Some options may be disabled or ignored as your account has not yet been approved.",
     "onchange": "$t(ui:teyora) must reload to update your preferences. Unsaved changes may be lost.",
     "save": "Save settings and reload",
-    "noChanges": "You haven't made any changes to your settings."
+    "noChanges": "You haven't made any changes to your settings.",
+    "performance": {
+      "name": "Performance",
+      "description": "Modify settings to make $t(ui:teyora) run more efficiently",
+      "feedThrottling": {
+        "name": "Feed Throttling",
+        "description": "This setting applies to your entire account across all workspaces and feeds. Enable or disable feed throttling. Feed throttling is a performance tool that is aimed at making high volume feeds much more readable and reduce the strain on your browser and computer. This is performed by limiting the number of edits you can see per second and releasing edits at a steady rate. However, this comes at the sacrifice of latency and some feeds may fall behind quickly.",
+        "enabled": "Enable Feed Throttling",
+        "disabled": "Disable Feed Throttling (not recommended)"
+      },
+      "feedThrottlingDelayMin": {
+        "name": "Minimum Throttle Time (ms)",
+        "description": "Minimum amount of time $t(ui:teyora) should wait before releasing an edit from the queue",
+        "overmaxError": "Value must be less than or equal to the maximum time"
+      },
+      "feedThrottlingDelayMax": {
+        "name": "Maximum Throttle Time (ms)",
+        "description": "Maximum amount of time $t(ui:teyora) should wait before releasing an edit from the queue",
+        "underminError": "Value must be more than or equal to the minimum value"
+      }
+    }
   },
   "loadPreferencesError": {
     "message": "An error prevented your user settings from being loaded. Please reload the page, or try logging out or back in again. If the error persists, there may be an issue with your account.",

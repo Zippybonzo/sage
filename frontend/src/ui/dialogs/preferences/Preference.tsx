@@ -75,10 +75,8 @@ export interface PreferenceGroup {
 }
 
 export function RenderPreference(props: {pref: Preference, prefGroupId: string}) {
-    const { t } = useTranslation();
-    const lB = LocalisedButtons();
-    const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
     const [value, setValue] = React.useState(Teyora.TY.PreferencesManager.getPreference(`${props.prefGroupId}/${props.pref.id}`, props.pref.default));
+    const [error, setError] = React.useState("");
 
     // Generate a random ID for the preference element
     const id = `pref-${Math.random()}`;
@@ -139,11 +137,12 @@ export function RenderPreference(props: {pref: Preference, prefGroupId: string})
 
 
     return (
-        <div>
+        <Stack>
             <InputTitleWithHelp title={props.pref.name} help={props.pref.description} />
 
             <Typography variant="body2">Debug Value:{value}</Typography>
             
+
             {/* This is a placeholder */}
             {props.pref.render({
                 setValue: (value: any) => {
@@ -151,17 +150,22 @@ export function RenderPreference(props: {pref: Preference, prefGroupId: string})
                     if (props.pref.validate) {
                         const error = props.pref.validate(value);
                         if (error) {
-                            TeyoraUI.showAlertBox(error);
+                            setError(error);
                             return;
                         }
                     }
+                    setError("");
                     setValue(value);
                     Teyora.TY.PreferencesManager.setPreference(`${props.prefGroupId}/${props.pref.id}`, value);
+                    
+                    
                 },
                 getValue: () => {
                     return value;
                 },
             })}
-        </div>
+
+            <Typography variant="caption" color="error">{error}</Typography>
+        </Stack>
     );
 }

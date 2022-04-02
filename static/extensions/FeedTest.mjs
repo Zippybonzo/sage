@@ -73,6 +73,14 @@ export default class TeyoraFeedExtension extends FeedExtension {
             this.oresStream.onmessage = event=>this.onORESmessage(event); // pass through to preserve this
         }
 
+        // If we hare not connected over HTTP/2, show a warning
+        if (performance.getEntries()[0].nextHopProtocol != "h2") {
+            this.TeyoraUI.showSnackbar("Warning: Not connected over HTTP/2 - limit of two tabs.", {
+                variant: "warning"
+            });
+        }
+
+
         return; // All done
     }
 

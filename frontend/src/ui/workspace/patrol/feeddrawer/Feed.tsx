@@ -248,8 +248,9 @@ export default function Feed() {
     TeyoraPatrol.TP.tempOnNewFeedEdit = (feedEdit: FeedEdit) => {
         if (isPaused) return;
         // Shortern array to 100 (feed limit soon once that's done)
-        setCurrentFeed([feedEdit, ...currentFeed.splice(0, (currentFeed.length > 99 ? 100 : currentFeed.length))]);
+        setCurrentFeed([feedEdit, ...currentFeed.splice(0, (currentFeed.length > 99 ? 99 : currentFeed.length))]);
     };
+
 
     const { t } = useTranslation();
     return <Paper variant="outlined" square>
@@ -307,7 +308,7 @@ export default function Feed() {
             overflowY: "auto",
         }}>
             <TransitionGroup>
-                {currentFeed.map((entry, i) => (
+                {currentFeed.map((entry) => (
                     <Collapse key={entry.id}>
                         <FeedEntry condensed={compactMode} edit={entry} key={entry.id} />
                     </Collapse>
