@@ -1,5 +1,5 @@
 import { FormatListBulleted, Pause, PlayArrow, Settings, ViewList } from "@mui/icons-material";
-import { Paper, Typography, Stack, Box, IconButton, Tooltip, ButtonBase, Collapse } from "@mui/material";
+import { Paper, Typography, Stack, Box, IconButton, Tooltip, ButtonBase, Collapse, CircularProgress } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "../../../../i18n";
@@ -8,6 +8,30 @@ import FeedEdit from "./FeedEdit";
 import { DateTime } from "luxon";
 import { TeyoraPatrol } from "../TeyoraPatrol";
 import { TransitionGroup } from "react-transition-group";
+import Teyora from "../../../../App";
+
+export interface iFeedWarning {
+    type: "info" | "warning" | "error";
+    message: string;
+    timestamp: DateTime;
+}
+export interface iFeed {
+    id: string;
+    launchMessages: iFeedWarning[];
+    feedExtensionID: string; // Once loaded we actually modify this and call init and subscribe with our wikis
+    wikis: string[];
+    filters: iFeedFilter[]; // Changed to filter type
+    title: string;
+    maxLength: number;
+}
+
+export interface iFeedFilter {
+    id: string;
+    name: string;
+    type: "tag" | "hide",
+    tagColour?: string,
+    tag?: string,
+}
 
 interface FeedEntryProps {
     condensed: boolean;
@@ -239,17 +263,52 @@ export function FeedEntry(props: FeedEntryProps) {
     );
 }
 
-export default function Feed() {
+export default function Feed(props: iFeed) {
+    const [isLoading, setIsLoading] = React.useState(true);
+    const [feedCrashed, setFeedCrashed] = React.useState(false);
+    const [warnings, setWarnings] = React.useState(props.launchMessages);
+
     const [isPaused, setPaused] = React.useState(false); 
     const [compactMode, setCompactMode] = React.useState(false);
 
     const [currentFeed, setCurrentFeed] = React.useState([] as FeedEdit[]);
-    
-    TeyoraPatrol.TP.tempOnNewFeedEdit = (feedEdit: FeedEdit) => {
-        if (isPaused) return;
-        // Shortern array to 100 (feed limit soon once that's done)
-        setCurrentFeed([feedEdit, ...currentFeed.splice(0, (currentFeed.length > 99 ? 99 : currentFeed.length))]);
-    };
+
+    React.useEffect(()=>{
+        // Find our feed extension and launch it
+        const feedExtension = Teyora.TY.WorkspaceManager.FeedExtensions[props.feedExtensionID];
+        const onFail = ()=>{
+            setIsLoading(false);
+            setFeedCrashed(true);
+        };
+        // eslint-disable-next-line @typescript-eslint/no-empty-function
+        let unSub = ()=>{};
+
+        (async ()=>{
+            if (!feedExtension.hasInit) {
+                try {
+                    await feedExtension.init();
+                    setIsLoading(false);
+                } catch {
+                    setFeedCrashed(true);
+                    return;
+                }
+            }
+
+            // Add us to the feed extension listeners
+            feedExtension.extensionFailListeners.push(onFail);
+            unSub = feedExtension.subscribe(props.wikis, (feedEdit: FeedEdit)=>{
+                if (isPaused) return;
+                // Shorten array to limitand add the edit
+                setCurrentFeed([feedEdit, ...currentFeed.splice(0, (currentFeed.length > props.maxLength ? props.maxLength : currentFeed.length))]);
+            });
+        })();
+
+        return ()=>{
+            // Remove us from the feed extension listeners
+            feedExtension.extensionFailListeners = feedExtension.extensionFailListeners.filter(l=>l!==onFail);
+            unSub();
+        };
+    }, [props.feedExtensionID, props.wikis, props.maxLength, isPaused, currentFeed]);
 
 
     const { t } = useTranslation();
@@ -268,8 +327,9 @@ export default function Feed() {
                     letterSpacing: "0.1em",
                     fontSize: "1rem",
                 }} noWrap>
-                    Feed Name
+                    {props.title}
                     {isPaused && t("patrol:feeddrawer.feed.titlePaused")}
+                    {isLoading && t("patrol:feeddrawer.feed.titleLoading")}
                 </Typography>
                 
             </Box>
@@ -281,19 +341,25 @@ export default function Feed() {
             }}
             >
                 <Stack spacing={1} direction={"row"}>
-                    {/* Live updates play/pause */}
-                    <Tooltip title={ isPaused? t("patrol:feeddrawer.tooltip.play") : t("patrol:feeddrawer.tooltip.pause") }>
-                        <IconButton size={"small"} onClick={()=>setPaused(!isPaused)}>
-                            {isPaused ? <PlayArrow /> : <Pause />}
-                        </IconButton>
-                    </Tooltip>
+                    {!isLoading && !feedCrashed ? (
+                        <>
+                            {/* Live updates play/pause */}
+                            <Tooltip title={ isPaused? t("patrol:feeddrawer.tooltip.play") : t("patrol:feeddrawer.tooltip.pause") }>
+                                <IconButton size={"small"} onClick={()=>setPaused(!isPaused)}>
+                                    {isPaused ? <PlayArrow /> : <Pause />}
+                                </IconButton>
+                            </Tooltip>
 
-                    {/* Compact mode */}
-                    <Tooltip title={ compactMode? t("patrol:feeddrawer.tooltip.expand") : t("patrol:feeddrawer.tooltip.compact") }>
-                        <IconButton size={"small"} onClick={()=>setCompactMode(!compactMode)}>
-                            {compactMode ? <ViewList fontSize={"small"} /> : <FormatListBulleted fontSize={"small"} />}
-                        </IconButton>
-                    </Tooltip>
+                            {/* Compact mode */}
+                            <Tooltip title={ compactMode? t("patrol:feeddrawer.tooltip.expand") : t("patrol:feeddrawer.tooltip.compact") }>
+                                <IconButton size={"small"} onClick={()=>setCompactMode(!compactMode)}>
+                                    {compactMode ? <ViewList fontSize={"small"} /> : <FormatListBulleted fontSize={"small"} />}
+                                </IconButton>
+                            </Tooltip>
+                        </>
+                    ) : ( isLoading && <Box sx={{ display: "flex", alignItems: "center" }}>
+                        <CircularProgress size={15} />
+                    </Box> )}
 
                     {/* Settings */}
                     <Tooltip title={ t("patrol:feeddrawer.tooltip.settings") }>
@@ -304,7 +370,7 @@ export default function Feed() {
                 </Stack>
             </Box>
         </Stack>
-        <Stack spacing={0.25} direction={"column"} sx={{
+        {!isLoading && !feedCrashed ? <Stack spacing={0.25} direction={"column"} sx={{
             overflowY: "auto",
         }}>
             <TransitionGroup>
@@ -315,6 +381,18 @@ export default function Feed() {
                 ))}
             </TransitionGroup>
             
-        </Stack>
+        </Stack> : (
+            <Box sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexGrow: 1,
+            }}>
+                <Typography variant="body2" color={feedCrashed ? "error.dark" : "text.secondary"} >
+                    {feedCrashed ? t("patrol:feeddrawer.feed.crashed") :
+                        t("patrol:feeddrawer.feed.loading")}
+                </Typography>
+            </Box>
+        )}
     </Paper>;
 }

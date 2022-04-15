@@ -14,7 +14,10 @@
     },
     "feed": {
       "titlePaused": " (paused)",
-      "trickleMode": "{{count}}"
+      "trickleMode": "{{count}}",
+      "titleLoading": " (starting...)",
+      "loading": "Starting feed...",
+      "crashed": "This feed has suffered a fatal error and is unavailible."
     },
     "toggleButton": "Toggle Feed Drawer",
     "oresGoodFaithTooltip": "Good faith likeliness",

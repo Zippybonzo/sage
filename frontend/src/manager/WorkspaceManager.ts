@@ -2,6 +2,7 @@ import Teyora from "../App";
 import i18n from "../i18n";
 import { LocalisedButtons } from "../ui/LocalisedButtons";
 import TeyoraUI from "../ui/TeyoraUI";
+import { iFeed } from "../ui/workspace/patrol/feeddrawer/Feed";
 import FeedExtension from "./tef/FeedExtension";
 
 export interface WorkspaceMeta {
@@ -21,6 +22,8 @@ export interface WorkspaceMeta {
 export interface Workspace {
     meta: WorkspaceMeta;
     workspaceConfig: Record<string, any>;
+
+    feeds: iFeed[],
 }
 
 export enum WorkspaceConfigScope {
@@ -36,6 +39,8 @@ export default class WorkspaceManager {
     public workspaces: WorkspaceMeta[] = [];
     public hasLoaded = false;
     public currentWorkspace: Workspace | null = null;
+    public FeedExtensions: Record<string, FeedExtension> = {};
+
     public onLoadFinishedHandler: (workspace: Workspace) => void;
     public onLoadStatusChanged: (newState: string) => void;
     public onLoadError: (error: string) => void;
@@ -214,12 +219,26 @@ export default class WorkspaceManager {
                     workspaceIsPublic: workspaceResponse.workspaceIsPublic,
                 },
                 workspaceConfig: workspaceResponse.workspaceConfig,
+
+                feeds : [
+                    {
+                        id: "0",
+                        feedExtensionID: "FeedTest",
+                        title: "Test Feed",
+                        launchMessages: [],
+                        wikis: ["enwiki"],
+                        filters: [],
+                        maxLength: 50,
+                    }
+                ]
             };
 
             this.currentWorkspace = cWorkspace;
 
             // TODO: Load and setup extensions here
-            const test = await (new FeedExtension("FeedTest", "Feed Test Extension", ["wikidatawiki"], ["todo"])).init();
+
+            // For feed extensions, we don't init them as this is done by each feed and then subscribed to
+            this.FeedExtensions["FeedTest"] = new FeedExtension("FeedTest", "Feed Test Extension");
 
             // All done
             this.onLoadFinishedHandler(this.currentWorkspace);

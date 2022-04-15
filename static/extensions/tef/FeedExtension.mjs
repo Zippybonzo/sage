@@ -22,4 +22,5 @@ export default class FeedExtension {
         this.MUI = imports.MUI;
         this.ActiveWikis = imports.ActiveWikis;
     }
+
 }

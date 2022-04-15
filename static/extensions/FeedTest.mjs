@@ -55,23 +55,16 @@ export default class TeyoraFeedExtension extends FeedExtension {
             });
         };
 
-        // Check if any ActiveWikis has ORES support
-        const supportsORES = ActiveWikis.some(wiki=>{
-            return Teyora.WikiSupport[wiki].supportMap.supportsORES == 4;
-        });
-
-        if (supportsORES) {
-            // We need to connect to the ORES stream
-            console.log("ORES is supported");
-            this.oresStream = new EventSource("https://stream.wikimedia.org/v2/stream/mediawiki.revision-score");
-            this.stream.onerror = ()=>this.ExtensionFail("ORES scores not available");
-            this.stream.onopen = ()=>{
-                this.TeyoraUI.showSnackbar("Connected! ORES scores available.", {
-                    variant: "success"
-                });
-            };  
-            this.oresStream.onmessage = event=>this.onORESmessage(event); // pass through to preserve this
-        }
+        
+        this.oresStream = new EventSource("https://stream.wikimedia.org/v2/stream/mediawiki.revision-score");
+        this.stream.onerror = ()=>this.ExtensionFail("ORES scores not available");
+        this.stream.onopen = ()=>{
+            this.TeyoraUI.showSnackbar("Connected! ORES scores available.", {
+                variant: "success"
+            });
+        };  
+        this.oresStream.onmessage = event=>this.onORESmessage(event); // pass through to preserve this
+        
 
         // If we hare not connected over HTTP/2, show a warning
         if (performance.getEntries()[0].nextHopProtocol != "h2") {
@@ -86,6 +79,7 @@ export default class TeyoraFeedExtension extends FeedExtension {
 
     async onmessage(event) {
         const { Teyora, TeyoraUI, ActiveWikis } = this;
+
         const data = JSON.parse(event.data);
 
         // Don't run if not needed
@@ -142,7 +136,6 @@ export default class TeyoraFeedExtension extends FeedExtension {
     async onORESmessage(event) {
         const { ActiveWikis } = this;
         const data = JSON.parse(event.data);
-
         // Don't run if not needed
         if (!ActiveWikis.includes(data.database)) return;
 
@@ -169,9 +162,12 @@ export default class TeyoraFeedExtension extends FeedExtension {
             this.editsAwaitingORES[editID] != null
         ) return;
 
+        console.log("passed dispatch");
+
         // Set the diff info
         this.generalWaiting[editID].diff = this.editsAwaitingDiffInfo[editID];
-
+        
+        console.log("dispaching");
         // Send the edit off and remove it from the general queue
         this.NewFeedEdit(this.generalWaiting[editID]);
         delete this.generalWaiting[editID];

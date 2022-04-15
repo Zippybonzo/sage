@@ -39,10 +39,6 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
         TeyoraPatrol.TP = this; // For use in other components
     }
 
-    public tempOnNewFeedEdit(edit: FeedEdit) {
-        // Set elsewhere - this is temporary
-    }
-
     public toggleFeedDrawer() {
         this.setState({
             feedDrawerOpen: !this.state.feedDrawerOpen,

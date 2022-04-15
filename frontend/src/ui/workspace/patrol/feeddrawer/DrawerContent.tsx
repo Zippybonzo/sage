@@ -2,18 +2,17 @@ import { Box, Button, Container, Paper, Stack, Typography } from "@mui/material"
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import Feed from "./Feed";
+import Teyora from "../../../../App";
 
 export default function FeedDrawerContent() {
     const { t } = useTranslation();
-
-    const feeds = ["blah"]; // todo
 
     return <Box sx={{
         overflow: "auto",
     }}>
         
         {/* Feeds */}
-        {feeds.length < 1 ? (
+        {Teyora.TY.WorkspaceManager.currentWorkspace.feeds.length < 1 ? (
             // Workspace contains no feeds
             <Container sx={{
                 textAlign: "center",
@@ -36,7 +35,11 @@ export default function FeedDrawerContent() {
         
             ( // Todo, list feeds here and arange them properly
                 <Stack spacing={1}>
-                    <Feed />
+                    {
+                        Teyora.TY.WorkspaceManager.currentWorkspace.feeds.map(feed => (
+                            <Feed key={feed.id} {...feed} />
+                        ))
+                    }
                 </Stack>
             )
         }
