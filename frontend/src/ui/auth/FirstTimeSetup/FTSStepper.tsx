@@ -186,7 +186,7 @@ function EligibilityStep(): JSX.Element {
                 const wiki = Teyora.TY.WikiSupport[wikiKey];
                 if (!wiki.supportMap) wiki.supportMap = defaultWikiSupportMap;
                 
-                if (!wiki.supportMap.canBeUsedToAutoApprove) {
+                if (wiki.supportMap.canBeUsedToAutoApprove == false) {
                     // Wiki is not eligible for approval, i.e. testwiki, spam, etc.
                     TeyoraUI.showAlertBox(
                         t("login:firstTimeSetup.eligibility.wikiNotSupported.message"),
