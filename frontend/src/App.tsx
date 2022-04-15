@@ -30,6 +30,7 @@ import PreferenceManager from "./manager/PreferenceManager";
 import WorkspaceManager from "./manager/WorkspaceManager";
 import { TeyoraPatrol } from "./ui/workspace/patrol/TeyoraPatrol";
 import LinkHandler from "./LinkHandler";
+import IntegrityManager from "./manager/IntegrityManager";
 
 // Interfaces
 
@@ -187,6 +188,9 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
             isFullPageLoaderOpen: false,
             isPreferencesDialogOpen: false,
         };
+
+        // Activate integrity protection
+        new IntegrityManager();
     }
 
     /**

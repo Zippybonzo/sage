@@ -1,5 +1,8 @@
 {
   "fatalErrorDialog": {},
   "extensionfail": "{{extension}} has encountered an error: {{message}}",
-  "extensionfailTitle": "Extension Error"
+  "extensionfailTitle": "Extension Error",
+  "im": {
+    "checkFail": "Integrity failure. Please check all extensions and try again."
+  }
 }
