@@ -244,7 +244,8 @@
         "description": "Maximum amount of time $t(ui:teyora) should wait before releasing an edit from the queue",
         "underminError": "Value must be more than or equal to the minimum value"
       }
-    }
+    },
+    "approvalNeededForPref": "Sorry, but your account needs to be approved before you can modify this setting."
   },
   "loadPreferencesError": {
     "message": "An error prevented your user settings from being loaded. Please reload the page, or try logging out or back in again. If the error persists, there may be an issue with your account.",

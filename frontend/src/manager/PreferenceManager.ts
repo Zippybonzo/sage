@@ -1,6 +1,7 @@
 import TeyoraUI from "../ui/TeyoraUI";
 import i18n from "../i18n";
 import { LocalisedButtons } from "../ui/LocalisedButtons";
+import Teyora from "../App";
 
 export default class PreferenceManager {
     // Gets and sets preferences for the current user
@@ -42,7 +43,19 @@ export default class PreferenceManager {
         }
     }
 
-    public getPreference(key: string, defaultValue: any): any {
+    public getPreference(
+        key: string,
+        defaultValue: any,
+        useDefaultIfUserNotApproved = false,
+        useValueIfUserNotApproved: any = "not used here"
+    ): any {
+        // If the user isn't approved, use the default value
+        if (useValueIfUserNotApproved != "not used here" && !Teyora.TY.CurrentUser.isApproved)
+            return useValueIfUserNotApproved;
+        
+        if (useDefaultIfUserNotApproved && !Teyora.TY.CurrentUser.isApproved)
+            return defaultValue;
+        
         return this.PreferenceValues[key] || defaultValue;
     }
 

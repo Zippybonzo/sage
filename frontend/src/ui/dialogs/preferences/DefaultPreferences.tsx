@@ -151,6 +151,13 @@ export default class DefaultPreferences {
                     description: t("ui:preferences.performance.feedThrottling.description"),
                     type: PreferenceType.RADIO,
                     default: "enabled", // Todo
+                    validate: () => {
+                        // Restrict this to approved users only
+                        if (!Teyora.TY.CurrentUser.isApproved) {
+                            return t("ui:preferences.approvalNeededForPref") as string;
+                        }
+                    },
+
                     options: [
                         {
                             id: "enabled",
@@ -170,6 +177,11 @@ export default class DefaultPreferences {
                     type: PreferenceType.CUSTOM,
                     default: 300,
                     validate: (value: number) => {
+                        // The minimum value should not be changed by non-approved users
+                        if (!Teyora.TY.CurrentUser.isApproved) {
+                            return t("ui:preferences.approvalNeededForPref") as string;
+                        }
+
                         // Get the max value (either the one that is being set or from prefs)
                         const max = Teyora.TY.PreferencesManager.PreferenceChangesQueue["performance/feedThrottlingDelayMax"] ||
                             Teyora.TY.PreferencesManager.getPreference("performance/feedThrottlingDelayMax", 1000);
@@ -204,6 +216,7 @@ export default class DefaultPreferences {
                     default: 1000,
 
                     validate: (value: number) => {
+                        // Any user can change the max
                         // Get the min value (either the one that is being set or from prefs)
                         const min = Teyora.TY.PreferencesManager.PreferenceChangesQueue["performance/feedThrottlingDelayMin"] ||
                             Teyora.TY.PreferencesManager.getPreference("performance/feedThrottlingDelayMin", 300);
