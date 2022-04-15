@@ -189,8 +189,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
             isPreferencesDialogOpen: false,
         };
 
-        // Activate integrity protection
-        new IntegrityManager();
+        
     }
 
     /**
@@ -217,6 +216,10 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
         // Check profile exists, or account is locked (i.e. not proven eligible)
         if (this.CurrentUser.isLocked || Object.keys(this.CurrentProfile).length === 0) return <FirstTimeSetup />;
+
+        // Activate integrity protection here
+        // Activate integrity protection
+        new IntegrityManager();
 
         // We're logged in, handle links
         if (this.LinkHandler.namespace == "workspace") {
