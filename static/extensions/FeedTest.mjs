@@ -126,8 +126,14 @@ export default class TeyoraFeedExtension extends FeedExtension {
         // If not an active wiki or data isn't valid, don't run
         if (!ActiveWikis.includes(data.wiki) || !data.length) return;
 
+        let sizeDiff = data.length.new - data.length.old;
+        if (isNaN(sizeDiff)) {
+            sizeDiff = data.length.new;
+            this.generalWaiting[data.wiki + data.id].isNewPage = true;
+        }
+
         // Add to diff queue
-        this.editsAwaitingDiffInfo[data.wiki + data.revision.new] = data.length.new - data.length.old;
+        this.editsAwaitingDiffInfo[data.wiki + data.revision.new] = sizeDiff;
 
         // Attempt to dispatch
         this.dispatchEdit(data.wiki + data.revision.new);
@@ -155,6 +161,8 @@ export default class TeyoraFeedExtension extends FeedExtension {
     }
 
     dispatchEdit(editID) {
+        console.log(`${Object.keys(this.editsAwaitingDiffInfo).length} edits awaiting diff info, ${Object.keys(this.editsAwaitingORES).length} awaiting ORES, ${Object.keys(this.generalWaiting).length} awaiting general`);
+
         // If it is in either the ORES or diff queues, don't do anything
         if (
             this.editsAwaitingDiffInfo[editID] == null ||
@@ -167,7 +175,7 @@ export default class TeyoraFeedExtension extends FeedExtension {
         // Set the diff info
         this.generalWaiting[editID].diff = this.editsAwaitingDiffInfo[editID];
         
-        console.log("dispaching");
+        console.log(`dispaching - latency: ${new Date().getTime() - this.generalWaiting[editID].timestamp.getTime()}`);
         // Send the edit off and remove it from the general queue
         this.NewFeedEdit(this.generalWaiting[editID]);
         delete this.generalWaiting[editID];

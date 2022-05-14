@@ -17,7 +17,6 @@ Teyora's build scripts are written in JavaScript for maximum cross-platform comp
    # From "Teyora/"
    node scripts/setup.js
    ```
-You can now begin developing Teyora.
 
 ## Setting up database
 1. Download and install the latest version of Apache CouchDB from https://couchdb.apache.org/, following the appropriate documentation at https://docs.couchdb.org/en/stable/install/index.html
@@ -32,9 +31,9 @@ Everything else will be set up automatically by the backend scripts when you run
 ## Fill in constants
 Ensure you fill in all constants in teyora/common, this will make sure that the build scripts work correctly
 for your environment.
-1. src/backend/BackendConstants.ts
-2. Constants.ts
-3. Follow the instructions in src/backend/DEMOBackendSecretConstants.ts to add relevant keys
+1. common/src/backend/BackendConstants.ts
+2. common/src/Constants.ts
+3. Follow the instructions in common/src/backend/DEMOBackendSecretConstants.ts to add relevant keys
 
 ## Backend Logging
 In case you want to read the logs of the Teyora Backend (which uses `bunyan` for logging), you'll also have to install `bunyan` globally and pipe the output there.
@@ -116,3 +115,9 @@ If you are using Visual Studio Code, these extensions were used for development 
 - HTTP Status Codes by Beatzoid
 - i18n Ally by Lokalise
 - MUI Snippets by vscodeshift
+
+## Troubleshooting
+### TS2307: Cannot find module 'BackendSecretConstants' or its corresponding type declarations.
+Ensure you have followed the instructions above. Create your backend secrets as needed, then try again.
+### Name or password is incorrect even after updating credentials
+You must rebuild Teyora after changing any constants.

@@ -88,10 +88,10 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             {/* Left feed drawer */}
             <Drawer
                 sx={{
-                    width: "25vw",
+                    width: "22rem",
                     flexShrink: 0,
                     "& .MuiDrawer-paper": {
-                        width: "25vw",
+                        width: "22rem",
                         boxSizing: "border-box",
                     },
                 }}
@@ -145,7 +145,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             {/* Main content */}
             <Box sx={{
                 // Shrink for feed drawer on the left
-                paddingLeft: this.state.feedDrawerOpen ? "26vw" : 0,
+                paddingLeft: this.state.feedDrawerOpen ? "22rem" : 0,
                 // Shrink for action drawer on the right
                 paddingRight: this.state.actionDrawerOpen ? "26vw" : 0,
                 // Shrink for jobs drawer on the bottom

@@ -35,12 +35,3 @@ export const TY_FRONTEND_VERIFICATION_LOADER_DELAY = 2000;
 // If you have a Sentry or GlitchTip instance, put the DSN here
 // If you are setting up your own instance, PLEASE remove the default DSN.
 export const TY_SENTRY_DSN = "https://941665b8251c414aba83773966b5b49f@tyanalytics.wmcloud.org/1";
-
-// The wiki we are currently on. DO NOT KEEP! This must be changed later on!
-export const TY_FRONTEND_WIKI = "enwiki";
-
-/** Wikipedia-related constants **/
-
-// ORES supported Wikis - Taken from "https://ores.wikimedia.org/v3/scores/"
-// This should be replaced soon.
-export const TY_ORES_SUPPORTED_WIKIS = ["arwiki", "bnwiki", "bswiki", "cawiki", "cswiki", "dewiki", "elwiki", "enwiki", "enwiktionary", "eswiki", "eswikibooks", "eswikiquote", "etwiki", "euwiki", "fakewiki", "fawiki", "fiwiki", "frwiki", "frwikisource", "glwiki", "hewiki", "hrwiki", "huwiki", "idwiki", "iswiki", "itwiki", "jawiki", "kowiki", "lvwiki", "nlwiki", "nowiki", "plwiki", "ptwiki", "rowiki", "ruwiki", "simplewiki", "sqwiki", "srwiki", "svwiki", "tawiki", "testwiki", "trwiki", "ukwiki", "viwiki", "wikidatawiki", "zhwiki"];

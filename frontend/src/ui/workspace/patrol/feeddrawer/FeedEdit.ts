@@ -23,6 +23,10 @@ export default interface FeedEdit {
     // Edit marked as bot
     bot?: boolean;
 
+
+    // If the page is new
+    isNewPage?: boolean;
+
     // The timestamp of when this edit was made
     timestamp: Date; // for "10 seconds ago" etc.
 

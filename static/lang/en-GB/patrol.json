@@ -27,7 +27,9 @@
     },
     "oresDamagingTooltip": "Damaging Likeliness",
     "edit": {
-      "tagTooltip": "Tagged by a filter"
+      "tagTooltip": "Tagged by a filter",
+      "newPage": "NEW",
+      "newPageTooltip": "This edit created a new page"
     },
     "feedEnd": "You can increase your feed limit in settings",
     "noEditSummary": "(no edit summary)"

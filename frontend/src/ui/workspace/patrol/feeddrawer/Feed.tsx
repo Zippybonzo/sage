@@ -46,6 +46,7 @@ function ExplainORESScores() {
 export function FeedEntry(props: FeedEntryProps) {
     const { t } = useTranslation();
     const [timeSinceEdit, setTimeSinceEdit] = React.useState(DateTime.fromJSDate(props.edit.timestamp).toRelative());
+    const [mouseOver, setMouseOver] = React.useState(false);
 
     // Update how long ago the edit was every second
     React.useEffect(() => {
@@ -58,7 +59,11 @@ export function FeedEntry(props: FeedEntryProps) {
 
     return props.condensed ? (
         // Condensed
-        <Paper elevation={1} square>
+        <Paper elevation={!mouseOver ? 1 : 4} square sx={{
+            cursor: "pointer",
+        }}
+        onMouseEnter={() => setMouseOver(true)}
+        onMouseLeave={() => setMouseOver(false)}>
             <Stack sx={{
                 paddingLeft: "1rem",
             }}>
@@ -132,7 +137,12 @@ export function FeedEntry(props: FeedEntryProps) {
         </Paper>
     ) : (
         // Normal view
-        <Paper elevation={1} square>
+        <Paper elevation={!mouseOver ? 1 : 4} square sx={{
+            cursor: "pointer",
+        }}
+        onMouseEnter={() => setMouseOver(true)}
+        onMouseLeave={() => setMouseOver(false)}
+        >
             <Stack sx={{
                 paddingLeft: "1rem",
                 paddingRight: "1rem",
@@ -186,6 +196,17 @@ export function FeedEntry(props: FeedEntryProps) {
                         }} noWrap>
                             {props.edit.tagName || t("patrol:feeddrawer.edit.tagTooltip")}
                         </Typography>
+                    )}
+
+                    {/* New page tag (if present) */}
+                    {props.edit.isNewPage && (
+                        <Tooltip title={t("patrol:feeddrawer.edit.newPageTooltip")}>
+                            <Typography variant="caption" sx={{
+                                color: "success.dark",
+                            }} noWrap>
+                                {t("patrol:feeddrawer.edit.newPage")}
+                            </Typography>
+                        </Tooltip>
                     )}
 
                     {/* Minor edit (if present) */}
