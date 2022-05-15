@@ -109,7 +109,7 @@ export default function WorkspaceCreateDialog(props: WorkspaceCreateDialogProps)
 
                                 // Todo: Add open workspace functionality
                             } catch (error) {
-                                console.log(error);
+                                console.error(error);
                                 setCreating(false);
                             }
                             

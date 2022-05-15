@@ -1,10 +1,12 @@
 // This is Teyora's main screen/UI - it needs a workspace to work with
 // which it will load its configuration from.
 
-import { Box, Container, CssBaseline, Drawer, SwipeableDrawer, Toolbar, Typography } from "@mui/material";
+import { Box, Drawer, Toolbar, Typography } from "@mui/material";
 import * as React from "react";
+import i18n from "../../../i18n";
+import TeyoraUI from "../../TeyoraUI";
 import FeedDrawerContent from "./feeddrawer/DrawerContent";
-import FeedEdit from "./feeddrawer/FeedEdit";
+import Homepage from "./Homepage";
 import JobsDrawerContent from "./jobsdrawer/DrawerContent";
 import PatrolLoading from "./Loading";
 import PatrolAppBar from "./PatrolAppBar";
@@ -17,6 +19,21 @@ export interface ContentTab {
     title: string;
     subtitle: string;
     content: React.ReactNode;
+    actionDrawerContent?: React.ReactNode;
+    // eslint-disable-next-line no-unused-vars
+    onSwitch?: (allowSwitch: ()=>void) => void;
+    // eslint-disable-next-line no-unused-vars
+    onClose?: (allowClose: ()=>void) => void;
+    openFeedDrawer?: boolean;
+    openActionDrawer?: boolean;
+
+    // Preserve the state of the tab if requested
+    savedState?: any;
+    savedActionState?: any;
+}
+
+export interface ContentTabContentProps {
+    savedState?: () => any;
 }
 
 interface TeyoraPatrolState {
@@ -35,6 +52,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
     static TP: TeyoraPatrol;
 
     constructor(props: TeyoraPatrolProps) {
+        const { t } = i18n;
         super(props);
         this.state = {
             isReady: false,
@@ -42,7 +60,15 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             actionDrawerOpen: true,
             jobsDrawerOpen: true,
             jobsDrawerFooterMode: true,
-            currentTabs: [],
+            currentTabs: [
+                {
+                    title: t("patrol:home.tabTitle"),
+                    subtitle: t("patrol:home.tabSubtitle"),
+                    content: <Homepage savedState={()=>{
+                        return this.state.currentTabs[this.state.currentTabIndex].savedState;
+                    }} />,
+                }
+            ],
             currentTabIndex: 0,
         };
 
@@ -79,6 +105,61 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
         });
     }
 
+    public saveCurrentTabState(savedState: any) {
+        const { currentTabs } = this.state;
+        currentTabs[this.state.currentTabIndex].savedState = savedState;
+    }
+
+    public addTab(tab: ContentTab, replaceCurrentTab = false, callback?: ()=>void) {
+        const { t } = i18n;
+        const { currentTabs } = this.state;
+        const nextStep = async () => {
+            if (replaceCurrentTab) {
+                currentTabs[this.state.currentTabIndex] = tab;
+                // Update the state
+                this.setState({
+                    currentTabs,
+                    currentTabIndex: this.state.currentTabIndex,
+                });
+                callback();
+            } else {
+                currentTabs.push(tab);
+                if (currentTabs.length > 50) TeyoraUI.showAlertBox(t("patrol:home.tooManyTabs.message"), t("patrol:home.tooManyTabs.title"));
+                this.setTabIndex(currentTabs.length - 1, callback);
+            }
+        };
+
+        if (currentTabs[this.state.currentTabIndex].onClose && replaceCurrentTab) {
+            currentTabs[this.state.currentTabIndex].onClose(nextStep);
+        } else {
+            nextStep();
+        }
+    }
+
+    public setTabIndex(index: number, callback?: ()=>void) {
+        if (this.state.currentTabs[index].onSwitch) {
+            this.state.currentTabs[index].onSwitch(()=>{
+                this.setState({
+                    currentTabIndex: index,
+                });
+                callback();
+            });
+        } else {
+            this.setState({
+                currentTabIndex: index,
+            });
+        }
+    }
+
+    public openWorkspaceSettings() {
+        const { t } = i18n;
+        this.addTab({
+            title: t("patrol:settings.tabTitle"),
+            subtitle: t("patrol:settings.tabSubtitle"),
+            content: <Typography>{t("patrol:settings.tabContent")}</Typography>,
+        });
+    }
+
     render() {
         if (!this.state.isReady) return ( <PatrolLoading /> );
 
@@ -93,7 +174,13 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
 
 
             {/* Top app bar */}
-            <PatrolAppBar />
+            <PatrolAppBar currentTabs={
+                this.state.currentTabs
+            }
+            currentTabIndex={
+                this.state.currentTabIndex
+            }
+            />
 
             {/* Left feed drawer */}
             <Drawer
@@ -164,9 +251,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 overflow: "auto",
             }}>
                 <Toolbar />
-                <Typography variant="h6">
-                    Content will go here
-                </Typography>
+                {this.state.currentTabs[this.state.currentTabIndex].content}
             </Box>
 
         </Box>;

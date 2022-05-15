@@ -7,7 +7,7 @@ import {TY_GIT_HASH} from "./DynamicConstants";
 export const TY_DEBUG = process.env.NODE_ENV === "production" ? "production" : "development";
 
 // Version management
-export const TY_FRONTEND_VERSION = "0.1.0";
+export const TY_FRONTEND_VERSION = "INDEV 0.0.1";
 export const TY_BACKEND_VERSION = "0.1.0";
 
 // Version identifiers

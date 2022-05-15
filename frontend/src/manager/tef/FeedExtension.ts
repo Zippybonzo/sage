@@ -86,7 +86,7 @@ export default class FeedExtension {
         };
 
         this.extension.NewFeedEdit = (edit: FeedEdit) => {
-            console.log("New edit received");
+            // console.log("New edit received");
             // Push if feed is not throttled
             if (!this.feedThrottlingOn) this.releaseEdit(edit);
 
@@ -133,7 +133,7 @@ export default class FeedExtension {
     }
 
     private releaseEdit(edit: FeedEdit) {
-        console.log("Release edit request");
+        // console.log("Release edit request");
         // Release an edit to all listeners
         this.newFeedEditListeners.forEach(listener => {
             if (listener.wikis.includes(edit.wikiId)) listener.call(edit);
@@ -160,11 +160,11 @@ export default class FeedExtension {
         
         const wait = Math.max(delay, this.feedThrottlingMin); // Wait at least the min
 
-        console.log(
-            `Feed throttling info:
-            Enqued edits: ${this.enquedEdits.length}
-            Delay: ${wait} ${wait === this.feedThrottlingMin ? "CAPPED at min" : "not capped"}`
-        );
+        // console.log(
+        //     `Feed throttling info:
+        //     Enqued edits: ${this.enquedEdits.length}
+        //     Delay: ${wait} ${wait === this.feedThrottlingMin ? "CAPPED at min" : "not capped"}`
+        // );
 
         setTimeout(() => this.releaseEditTick(), wait);
     }

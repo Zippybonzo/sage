@@ -1,12 +1,16 @@
 import * as React from "react";
-import { AppBar, Box, Toolbar, Typography, Stack, ButtonBase, Tooltip, IconButton, Menu, ListItemIcon, ListItemText, MenuItem } from "@mui/material";
+import { AppBar, Box, Toolbar, Typography, Stack, ButtonBase, Tooltip, IconButton, Menu, ListItemIcon, ListItemText, MenuItem, Badge } from "@mui/material";
 import { TYWordmarkPrimaryContrasted } from "../../components/TYLogo";
-import { Lock, AddModerator, ConnectWithoutContact, Delete, Difference, Edit, EditNotifications, Forum, Gavel, Send, Warning, DeleteForever, Visibility, ContentPaste } from "@mui/icons-material";
-import { TeyoraPatrol } from "./TeyoraPatrol";
+import { Lock, AddModerator, ConnectWithoutContact, Delete, Difference, Edit, EditNotifications, Forum, Gavel, Send, Warning, DeleteForever, Visibility, ContentPaste, DynamicFeed } from "@mui/icons-material";
+import { ContentTab, TeyoraPatrol } from "./TeyoraPatrol";
 import { useTranslation } from "react-i18next";
+import Teyora from "../../../App";
 
 
-export default function PatrolAppBar() {
+export default function PatrolAppBar(props: {
+    currentTabs: ContentTab[],
+    currentTabIndex: number,
+}) {
     const { t } = useTranslation();
 
     const [isPatrolTabSwitcherOpen, setPatrolTabSwitcherOpen] = React.useState(false);
@@ -14,8 +18,12 @@ export default function PatrolAppBar() {
     // Anchor for tab switcher menu
     const [getAnchorEl, setAnchorElState] = React.useState<null | HTMLElement>(null);
 
-    // Is the mouse in the tab switcher menu? If so, don't close
-    const [isMouseInMenu, setMouseInMenu] = React.useState(false);
+    let currentTabTitle = t("patrol:header.noTabTitle");
+    let currentTabSubtitle = t("patrol:header.noTabSubtitle");
+    if (props.currentTabIndex >= 0 && props.currentTabIndex < props.currentTabs.length) {
+        currentTabTitle = props.currentTabs[props.currentTabIndex].title;
+        currentTabSubtitle = props.currentTabs[props.currentTabIndex].subtitle;
+    }
 
     return (
         <Box sx={{ flexGrow: 1 }}>
@@ -45,50 +53,63 @@ export default function PatrolAppBar() {
                             </ButtonBase>
                         </Tooltip>
                         
-                        {/* Page title and revision */}
+                        {/* Tab switcher */}
                         <Box sx={{
                             display: "flex",
                             alignItems: "center",
                         }}>
                             
-                            <ButtonBase onMouseEnter={(event)=>{
-                                setAnchorElState(event.currentTarget);
-                                setPatrolTabSwitcherOpen(true);
-                            }}
-                            onMouseLeave={()=>{
-                                // If the mouse is not in the menu, close it
-                                if (!isMouseInMenu) setPatrolTabSwitcherOpen(false);
-                            }}
-                            >
-                                <Stack maxWidth={"20vw"} textAlign={"left"}>
-                                    {/* Page title // TODO make something happen on click, probably search // */}
-                                    <Typography variant="h6" noWrap>
-                                        User:Ed6767
-                                    </Typography>
-                                    <Typography variant="caption" noWrap>
-                                        User Page Example
-                                    </Typography>
-                                </Stack>
-                            </ButtonBase>
+                            <Tooltip title={t("patrol:header.openTabSwitcher")}>
+                                <ButtonBase onClick={(event)=>{
+                                    setAnchorElState(event.currentTarget);
+                                    setPatrolTabSwitcherOpen(!isPatrolTabSwitcherOpen); // Toggle menu
+                                }}
+                                >
+                                    <Badge badgeContent={props.currentTabs.length} color={
+                                        props.currentTabs.length > 50 ? "error" : "secondary"
+                                    } anchorOrigin={{
+                                        vertical: "bottom",
+                                        horizontal: "right",
+                                    }}>
+                                        <DynamicFeed /> 
+                                    </Badge>
+                                    <Stack maxWidth={"20vw"} textAlign={"left"} sx={{
+                                        paddingLeft: "1.5rem",
+                                    }}>
+                                        <Typography variant="h6" noWrap>
+                                            {currentTabTitle}
+                                        </Typography>
+                                        <Typography variant="caption" noWrap>
+                                            {currentTabSubtitle}
+                                        </Typography>
+                                    </Stack>
+                                </ButtonBase>
+                            </Tooltip>
                             <Menu anchorEl={getAnchorEl} open={isPatrolTabSwitcherOpen} onClose={()=>{
                                 setPatrolTabSwitcherOpen(false);
                             }}
-                            onMouseEnter={()=>{
-                                setMouseInMenu(true);
-                            }}
-                            onMouseLeave={()=>{
-                                setMouseInMenu(false);
-                            }}
                             >
-                                <MenuItem>
-                                    <ListItemIcon>
-                                        <ContentPaste fontSize="small" />
-                                    </ListItemIcon>
-                                    <ListItemText>Paste</ListItemText>
-                                    <Typography variant="body2" color="text.secondary">
-                                        ⌘V
-                                    </Typography>
-                                </MenuItem>
+                                {props.currentTabs.map((tab, index)=>{
+                                    // Skip current tab
+                                    if (index === props.currentTabIndex) {
+                                        return null;
+                                    }
+                                    return (
+                                        <MenuItem key={index} onClick={()=>{
+                                            setPatrolTabSwitcherOpen(false);
+                                            TeyoraPatrol.TP.setTabIndex(index);
+                                        }}>
+                                            <Stack maxWidth={"20vw"} textAlign={"left"}>
+                                                <Typography variant="h6" noWrap>
+                                                    {tab.title}
+                                                </Typography>
+                                                <Typography variant="caption" noWrap>
+                                                    {tab.subtitle}
+                                                </Typography>
+                                            </Stack>
+                                        </MenuItem>
+                                    );
+                                })}
                             </Menu>
 
                         </Box>

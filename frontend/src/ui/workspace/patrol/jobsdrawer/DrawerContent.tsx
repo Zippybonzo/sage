@@ -205,7 +205,7 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                         {/* Workspace Settings button */}
                         <Tooltip title={t("patrol:workspaceSettings")}>
                             <IconButton size={"small"} onClick={()=>{
-                                TeyoraUI.showAlertBox("Todo: Implement this");
+                                TeyoraPatrol.TP.openWorkspaceSettings();
                             }}>
                                 <Settings fontSize={"small"} />
                             </IconButton>

@@ -75,7 +75,7 @@
         "desc": "Learn the $t(ui:teyora) interface without making edits with a sandbox workspace"
       },
       "migrate": {
-        "title": "Coming from Twinkle, Huggle or RedWarn?",
+        "title": "Coming from Twinkle, Huggle, RedWarn or Ultraviolet?",
         "desc": "Learn what makes $t(ui:teyora) different and how to optimise your workflow with $t(ui:teyora)"
       }
     }

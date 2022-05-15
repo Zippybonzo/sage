@@ -86,5 +86,39 @@
     "loading": "Processing configuration..."
   },
   "exitWorkspaceConfirm": "Are you sure you want to exit? Any unsaved changes may be lost.",
-  "exitWorkspaceConfirmTitle": "Exit this workspace?"
+  "exitWorkspaceConfirmTitle": "Exit this workspace?",
+  "header": {
+    "openTabSwitcher": "Open tab switcher",
+    "noTabTitle": "-",
+    "noTabSubtitle": "-"
+  },
+  "tion": {
+    "patrol": {
+      "home": {
+        "tabTitle": "$t(ui:teyora) Home"
+      }
+    }
+  },
+  "home": {
+    "tabTitle": "$t(ui:teyora) Home",
+    "tabSubtitle": "Welcome",
+    "title": "Welcome to $t(ui:teyora) {{version}}, {{user}}!",
+    "subtitle": "You're working in the {{workspaceName}} workspace.",
+    "quickActions": {
+      "addOrRemoveMembers": {
+        "title": "Manage workspace members",
+        "description": "Work with other editors by sharing your workspace with the community or by inviting specific members.",
+        "actionButton": "Members and Sharing settings"
+      }
+    },
+    "quickOptionsTitle": "Quick Options",
+    "tooManyTabs": {
+      "message": "You have opened a large number of tabs which can result in performance issues. Please use the tab switcher to close tabs you don't need.",
+      "title": "Too many tabs!"
+    }
+  },
+  "settings": {
+    "tabTitle": "Workspace Settings",
+    "tabSubtitle": "Modify how this workspace behaves"
+  }
 }
