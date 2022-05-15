@@ -1,13 +1,21 @@
 import * as React from "react";
-import { AppBar, Box, Toolbar, Typography, Stack, ButtonBase, Tooltip, IconButton } from "@mui/material";
+import { AppBar, Box, Toolbar, Typography, Stack, ButtonBase, Tooltip, IconButton, Menu, ListItemIcon, ListItemText, MenuItem } from "@mui/material";
 import { TYWordmarkPrimaryContrasted } from "../../components/TYLogo";
-import { Lock, AddModerator, ConnectWithoutContact, Delete, Difference, Edit, EditNotifications, Forum, Gavel, Send, Warning, DeleteForever, Visibility } from "@mui/icons-material";
+import { Lock, AddModerator, ConnectWithoutContact, Delete, Difference, Edit, EditNotifications, Forum, Gavel, Send, Warning, DeleteForever, Visibility, ContentPaste } from "@mui/icons-material";
 import { TeyoraPatrol } from "./TeyoraPatrol";
 import { useTranslation } from "react-i18next";
 
 
 export default function PatrolAppBar() {
     const { t } = useTranslation();
+
+    const [isPatrolTabSwitcherOpen, setPatrolTabSwitcherOpen] = React.useState(false);
+
+    // Anchor for tab switcher menu
+    const [getAnchorEl, setAnchorElState] = React.useState<null | HTMLElement>(null);
+
+    // Is the mouse in the tab switcher menu? If so, don't close
+    const [isMouseInMenu, setMouseInMenu] = React.useState(false);
 
     return (
         <Box sx={{ flexGrow: 1 }}>
@@ -42,7 +50,16 @@ export default function PatrolAppBar() {
                             display: "flex",
                             alignItems: "center",
                         }}>
-                            <ButtonBase>
+                            
+                            <ButtonBase onMouseEnter={(event)=>{
+                                setAnchorElState(event.currentTarget);
+                                setPatrolTabSwitcherOpen(true);
+                            }}
+                            onMouseLeave={()=>{
+                                // If the mouse is not in the menu, close it
+                                if (!isMouseInMenu) setPatrolTabSwitcherOpen(false);
+                            }}
+                            >
                                 <Stack maxWidth={"20vw"} textAlign={"left"}>
                                     {/* Page title // TODO make something happen on click, probably search // */}
                                     <Typography variant="h6" noWrap>
@@ -53,6 +70,27 @@ export default function PatrolAppBar() {
                                     </Typography>
                                 </Stack>
                             </ButtonBase>
+                            <Menu anchorEl={getAnchorEl} open={isPatrolTabSwitcherOpen} onClose={()=>{
+                                setPatrolTabSwitcherOpen(false);
+                            }}
+                            onMouseEnter={()=>{
+                                setMouseInMenu(true);
+                            }}
+                            onMouseLeave={()=>{
+                                setMouseInMenu(false);
+                            }}
+                            >
+                                <MenuItem>
+                                    <ListItemIcon>
+                                        <ContentPaste fontSize="small" />
+                                    </ListItemIcon>
+                                    <ListItemText>Paste</ListItemText>
+                                    <Typography variant="body2" color="text.secondary">
+                                        ⌘V
+                                    </Typography>
+                                </MenuItem>
+                            </Menu>
+
                         </Box>
 
                         {/* Action icons */}

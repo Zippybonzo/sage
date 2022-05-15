@@ -13,6 +13,12 @@ export interface TeyoraPatrolProps { // Only do specific stuff, the rest is hand
     beforeLoad?: () => void; // Not used yet
 }
 
+export interface ContentTab {
+    title: string;
+    subtitle: string;
+    content: React.ReactNode;
+}
+
 interface TeyoraPatrolState {
     // Again, only specifics, leave complex things to workspace manager, or *importantly* individual
     // components.
@@ -21,6 +27,8 @@ interface TeyoraPatrolState {
     actionDrawerOpen: boolean; // Right
     jobsDrawerOpen: boolean; // Bottom
     jobsDrawerFooterMode: boolean; // Bottom drawer, whether it's a footer or a drawer
+    currentTabs: ContentTab[];
+    currentTabIndex: number;
 }
 
 export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatrolState> {
@@ -33,7 +41,9 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             feedDrawerOpen: true,
             actionDrawerOpen: true,
             jobsDrawerOpen: true,
-            jobsDrawerFooterMode: true
+            jobsDrawerFooterMode: true,
+            currentTabs: [],
+            currentTabIndex: 0,
         };
 
         TeyoraPatrol.TP = this; // For use in other components
