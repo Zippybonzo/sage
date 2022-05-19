@@ -26,14 +26,6 @@ export interface ContentTab {
     onClose?: (allowClose: ()=>void) => void;
     openFeedDrawer?: boolean;
     openActionDrawer?: boolean;
-
-    // Preserve the state of the tab if requested
-    savedState?: any;
-    savedActionState?: any;
-}
-
-export interface ContentTabContentProps {
-    savedState?: () => any;
 }
 
 interface TeyoraPatrolState {
@@ -64,9 +56,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 {
                     title: t("patrol:home.tabTitle"),
                     subtitle: t("patrol:home.tabSubtitle"),
-                    content: <Homepage savedState={()=>{
-                        return this.state.currentTabs[this.state.currentTabIndex].savedState;
-                    }} />,
+                    content: <Homepage  />,
                 }
             ],
             currentTabIndex: 0,
@@ -105,10 +95,6 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
         });
     }
 
-    public saveCurrentTabState(savedState: any) {
-        const { currentTabs } = this.state;
-        currentTabs[this.state.currentTabIndex].savedState = savedState;
-    }
 
     public addTab(tab: ContentTab, replaceCurrentTab = false, callback?: ()=>void) {
         const { t } = i18n;

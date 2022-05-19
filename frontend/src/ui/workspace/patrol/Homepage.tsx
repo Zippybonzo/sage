@@ -5,12 +5,14 @@ import { useTranslation } from "react-i18next";
 import { TY_FRONTEND_VERSION } from "../../../../../common/src/Constants";
 import Teyora from "../../../App";
 import TeyoraUI from "../../TeyoraUI";
-import { ContentTabContentProps, TeyoraPatrol } from "./TeyoraPatrol";
+import { createState, useState } from "@hookstate/core";
 
-export default function Homepage(props: ContentTabContentProps) {
+const GLtestState = createState(0);
+
+export default function Homepage() {
     const { t } = useTranslation();
-    const savedState = props.savedState() || { testState: 0 };
-    const [testState, setTestState] = React.useState(savedState.testState || 0);
+    const testState = useState(GLtestState);
+    
     return <Container>
         <Typography variant="h4">
             {t("patrol:home.title", {version: TY_FRONTEND_VERSION, user: TeyoraUI.getUserRef()})}
@@ -43,10 +45,9 @@ export default function Homepage(props: ContentTabContentProps) {
             </ListItem>
         </List>
         <Button onClick={()=>{
-            setTestState(testState + 1);
-            TeyoraPatrol.TP.saveCurrentTabState({testState: testState + 1});
+            testState.set(testState.get() + 1);
         }}>
-            Count: {testState}
+            Count: {testState.get()}
         </Button>
         
     </Container>;
