@@ -1,9 +1,11 @@
 // This is Teyora's main screen/UI - it needs a workspace to work with
 // which it will load its configuration from.
 
-import { Box, Drawer, Toolbar, Typography } from "@mui/material";
+import { BrowserNotSupported } from "@mui/icons-material";
+import { autocompleteClasses, Box, Button, Drawer, Grid, Stack, Toolbar, Typography } from "@mui/material";
 import * as React from "react";
 import i18n from "../../../i18n";
+import { LocalisedButtons } from "../../LocalisedButtons";
 import TeyoraUI from "../../TeyoraUI";
 import FeedDrawerContent from "./feeddrawer/DrawerContent";
 import Homepage from "./Homepage";
@@ -147,6 +149,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
     }
 
     render() {
+        const lB = LocalisedButtons();
         if (!this.state.isReady) return ( <PatrolLoading /> );
 
         return <Box
@@ -201,9 +204,36 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 open={this.state.actionDrawerOpen}
             >
                 <Toolbar />
-                <Typography variant="h6">
-                    Actions todo
-                </Typography>
+                {this.state.currentTabs[this.state.currentTabIndex].actionDrawerContent || 
+                // When no actions is present, show the default
+                <Box sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    height: "100%",
+                }}>
+                    <Stack spacing={1} sx={{
+                        alignItems: "center",
+                    }}>
+                        <Typography
+                            color={"text.secondary"}
+                            textAlign={"center"}
+
+                        >
+                            {i18n.t("patrol:noActionDrawerContent")}
+                        </Typography>
+                        {/* Close button for convenience */}
+                        <Button variant="outlined" sx={{
+                            width: `${lB.CANCEL.length * 1.5}rem`,
+                        }}
+                        onClick={()=>{
+                            this.toggleActionDrawer();
+                        }}
+                        >{lB.CLOSE}</Button>
+                    </Stack>
+                </Box>
+                }
             </Drawer>
 
             {/* Bottom jobs drawer */}

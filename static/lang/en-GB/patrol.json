@@ -120,5 +120,6 @@
   "settings": {
     "tabTitle": "Workspace Settings",
     "tabSubtitle": "Modify how this workspace behaves"
-  }
+  },
+  "noActionDrawerContent": "This page doesn't have any actions or information."
 }
