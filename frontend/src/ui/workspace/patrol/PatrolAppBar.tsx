@@ -18,6 +18,11 @@ export default function PatrolAppBar(props: {
     // Anchor for tab switcher menu
     const [getAnchorEl, setAnchorElState] = React.useState<null | HTMLElement>(null);
 
+    // Set up animation
+    TeyoraPatrol.TP.newTabOpenerAnimation = ()=>{
+        setPatrolTabSwitcherOpen(true);
+    };
+
     let currentTabTitle = t("patrol:header.noTabTitle");
     let currentTabSubtitle = t("patrol:header.noTabSubtitle");
     if (props.currentTabIndex >= 0 && props.currentTabIndex < props.currentTabs.length) {

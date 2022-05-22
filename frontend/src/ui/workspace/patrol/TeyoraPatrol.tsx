@@ -97,6 +97,11 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
         });
     }
 
+    public newTabOpenerAnimation() {
+        // This is set to a handler in the appbar which shows a fancy animation when a tab is opened
+        console.log("No new tab animation set");
+    }
+
 
     public addTab(tab: ContentTab, replaceCurrentTab = false, callback?: ()=>void) {
         const { t } = i18n;
@@ -114,6 +119,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 currentTabs.push(tab);
                 if (currentTabs.length > 50) TeyoraUI.showAlertBox(t("patrol:home.tooManyTabs.message"), t("patrol:home.tooManyTabs.title"));
                 this.setTabIndex(currentTabs.length - 1, callback);
+                this.newTabOpenerAnimation();
             }
         };
 
