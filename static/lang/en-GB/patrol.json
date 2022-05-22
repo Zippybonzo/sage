@@ -90,7 +90,8 @@
   "header": {
     "openTabSwitcher": "Open tab switcher",
     "noTabTitle": "-",
-    "noTabSubtitle": "-"
+    "noTabSubtitle": "-",
+    "currentTab": "CURRENT"
   },
   "tion": {
     "patrol": {

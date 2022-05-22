@@ -1,10 +1,10 @@
 import * as React from "react";
-import { AppBar, Box, Toolbar, Typography, Stack, ButtonBase, Tooltip, IconButton, Menu, ListItemIcon, ListItemText, MenuItem, Badge } from "@mui/material";
+import { AppBar, Box, Toolbar, Typography, Stack, ButtonBase, Tooltip, IconButton, Menu, MenuItem, Badge, Collapse } from "@mui/material";
 import { TYWordmarkPrimaryContrasted } from "../../components/TYLogo";
-import { Lock, AddModerator, ConnectWithoutContact, Delete, Difference, Edit, EditNotifications, Forum, Gavel, Send, Warning, DeleteForever, Visibility, ContentPaste, DynamicFeed } from "@mui/icons-material";
+import { Lock, AddModerator, ConnectWithoutContact, Delete, Difference, Edit, EditNotifications, Forum, Gavel, Send, Warning, DeleteForever, Visibility, DynamicFeed } from "@mui/icons-material";
 import { ContentTab, TeyoraPatrol } from "./TeyoraPatrol";
 import { useTranslation } from "react-i18next";
-import Teyora from "../../../App";
+import { TransitionGroup } from "react-transition-group";
 
 
 export default function PatrolAppBar(props: {
@@ -15,12 +15,16 @@ export default function PatrolAppBar(props: {
 
     const [isPatrolTabSwitcherOpen, setPatrolTabSwitcherOpen] = React.useState(false);
 
-    // Anchor for tab switcher menu
-    const [getAnchorEl, setAnchorElState] = React.useState<null | HTMLElement>(null);
+    const tabSwitcherButtonRef = React.useRef<HTMLButtonElement>(null);
 
     // Set up animation
-    TeyoraPatrol.TP.newTabOpenerAnimation = ()=>{
+    TeyoraPatrol.TP.newTabOpenerAnimation = () => {
         setPatrolTabSwitcherOpen(true);
+
+        // Close after 500ms
+        setTimeout(() => {
+            setPatrolTabSwitcherOpen(false);
+        }, 500);
     };
 
     let currentTabTitle = t("patrol:header.noTabTitle");
@@ -47,9 +51,10 @@ export default function PatrolAppBar(props: {
                                 alignItems: "center",
                                 width: "auto",
                             }}
-                            onClick={()=>{
+                            onClick={() => {
                                 TeyoraPatrol.TP.toggleFeedDrawer();
                             }}
+                            ref={tabSwitcherButtonRef}
                             >
                                 <TYWordmarkPrimaryContrasted style={{
                                     height: "35px",
@@ -57,16 +62,15 @@ export default function PatrolAppBar(props: {
                                 }} />
                             </ButtonBase>
                         </Tooltip>
-                        
+
                         {/* Tab switcher */}
                         <Box sx={{
                             display: "flex",
                             alignItems: "center",
                         }}>
-                            
+
                             <Tooltip title={t("patrol:header.openTabSwitcher")}>
-                                <ButtonBase onClick={(event)=>{
-                                    setAnchorElState(event.currentTarget);
+                                <ButtonBase onClick={() => {
                                     setPatrolTabSwitcherOpen(!isPatrolTabSwitcherOpen); // Toggle menu
                                 }}
                                 >
@@ -76,7 +80,7 @@ export default function PatrolAppBar(props: {
                                         vertical: "bottom",
                                         horizontal: "right",
                                     }}>
-                                        <DynamicFeed /> 
+                                        <DynamicFeed />
                                     </Badge>
                                     <Stack maxWidth={"20vw"} textAlign={"left"} sx={{
                                         paddingLeft: "1.5rem",
@@ -90,31 +94,42 @@ export default function PatrolAppBar(props: {
                                     </Stack>
                                 </ButtonBase>
                             </Tooltip>
-                            <Menu anchorEl={getAnchorEl} open={isPatrolTabSwitcherOpen} onClose={()=>{
+                            <Menu anchorEl={tabSwitcherButtonRef.current} open={isPatrolTabSwitcherOpen} onClose={() => {
                                 setPatrolTabSwitcherOpen(false);
                             }}
                             >
-                                {props.currentTabs.map((tab, index)=>{
-                                    // Skip current tab
-                                    if (index === props.currentTabIndex) {
-                                        return null;
-                                    }
-                                    return (
-                                        <MenuItem key={index} onClick={()=>{
-                                            setPatrolTabSwitcherOpen(false);
-                                            TeyoraPatrol.TP.setTabIndex(index);
-                                        }}>
-                                            <Stack maxWidth={"20vw"} textAlign={"left"}>
-                                                <Typography variant="h6" noWrap>
-                                                    {tab.title}
-                                                </Typography>
-                                                <Typography variant="caption" noWrap>
-                                                    {tab.subtitle}
-                                                </Typography>
-                                            </Stack>
-                                        </MenuItem>
-                                    );
-                                })}
+
+
+                                <TransitionGroup>
+                                    {props.currentTabs.map((tab, index) => {
+                                        return (
+                                            <Collapse key={index} in={true}>
+                                                <MenuItem key={index} onClick={() => {
+                                                    // TODO: add closing preference on change
+                                                    TeyoraPatrol.TP.setTabIndex(index);
+                                                }}>
+                                                    <Stack maxWidth={"20vw"} textAlign={"left"}>
+                                                        {index === props.currentTabIndex && (
+                                                            <Typography variant="caption" noWrap sx={{
+                                                                fontStyle: "all-small-caps",
+                                                                color: "success.dark",
+                                                            }}>
+                                                                {t("patrol:header.currentTab")}
+                                                            </Typography>
+                                                        )}
+                                                        <Typography variant="h6" noWrap>
+                                                            {tab.title}
+                                                        </Typography>
+                                                        <Typography variant="caption" noWrap>
+                                                            {tab.subtitle}
+                                                        </Typography>
+                                                    </Stack>
+                                                </MenuItem>
+                                            </Collapse>
+                                        );
+                                    })}
+                                </TransitionGroup>
+                                
                             </Menu>
 
                         </Box>
@@ -125,7 +140,7 @@ export default function PatrolAppBar(props: {
                             alignItems: "center",
                             color: "primary.contrastText",
                         }}>
-                            
+
                             <Stack spacing={1} direction={"row"}>
                                 {/* Temporary for design look, these buttons shouldn't be fixed and also can be
                                         pressed by using keyboard keys, all // TODO // */}
@@ -137,18 +152,18 @@ export default function PatrolAppBar(props: {
                                         <Forum key={1429498} />, // Talk page
                                         <Difference key={2342} />, // Go to diff view/latest edit, this changes to read in diff mode
                                         <EditNotifications key={23423} />, // Alert on edit
-                                        
+
 
                                         // Spacer - user options
                                         <></>,
-                                        
+
                                         <Send key={3423423432} />, // New talk page message/email
                                         <ConnectWithoutContact key={4243} />, // Welcome editor
                                         <AddModerator key={3423423432} />, // Change a users rights (admin only)
                                         <Visibility key={3423423432} />, // Watch a user (restricted)
                                         <Warning key={533534} />, // Warn user
                                         <Gavel key={35346} />, // Ban/report user
-                                        
+
 
                                         // Spacer - main page options
                                         <></>,
@@ -200,5 +215,5 @@ export default function PatrolAppBar(props: {
             </AppBar>
         </Box>
     );
-            
+
 }

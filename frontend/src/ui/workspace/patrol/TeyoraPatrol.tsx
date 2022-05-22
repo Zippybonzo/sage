@@ -116,10 +116,13 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 });
                 callback();
             } else {
+                this.newTabOpenerAnimation();
+
+                // Wait for animation (250ms)
+                await new Promise((resolve) => setTimeout(resolve, 250));
                 currentTabs.push(tab);
                 if (currentTabs.length > 50) TeyoraUI.showAlertBox(t("patrol:home.tooManyTabs.message"), t("patrol:home.tooManyTabs.title"));
                 this.setTabIndex(currentTabs.length - 1, callback);
-                this.newTabOpenerAnimation();
             }
         };
 
