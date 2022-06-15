@@ -187,7 +187,7 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                             }}
                         >
                             <Grid container justifyContent = "center">
-                                <IconButton aria-label="more" size="medium" onClick={()=>TeyoraUI.showAlertBox("Welp, somebody forgot to make this work.")}>
+                                <IconButton aria-label="more" size="large" onClick={()=>TeyoraUI.showAlertBox("Welp, somebody forgot to make this work.")}>
                                     <KeyboardArrowDown />
                                 </IconButton>
                             </Grid>
