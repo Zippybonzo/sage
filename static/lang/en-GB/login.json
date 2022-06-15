@@ -1,6 +1,6 @@
 {
   "title": "Welcome to $t(ui:teyora)",
-  "welcome": "The web based patrol tool you've always wanted",
+  "welcome": "$t(ui:teyora) is the web based patrol tool you've always wanted",
   "welcome2": "Get started today by logging in with your Wikimedia account. No downloads or special permissions required.",
   "disclaimer": "You are responsible for all edits you make with $t(ui:teyora). By logging in, you agree to our Terms of Service and Privacy Policy. A restricted mode is available for any editor with auto-confirmed status on any Wikimedia project. Full access can be obtained by request, or by having rollback or administrator rights on any Wikimedia project.",
   "serviceProviders": {
