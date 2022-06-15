@@ -141,66 +141,7 @@ export default function PatrolAppBar(props: {
                             color: "primary.contrastText",
                         }}>
 
-                            <Stack spacing={1} direction={"row"}>
-                                {/* Temporary for design look, these buttons shouldn't be fixed and also can be
-                                        pressed by using keyboard keys, all // TODO // */}
-                                {
-                                    ([ // keys are random
-
-                                        // Page basic options
-                                        <Edit key={482734927} />, // Edit page
-                                        <Forum key={1429498} />, // Talk page
-                                        <Difference key={2342} />, // Go to diff view/latest edit, this changes to read in diff mode
-                                        <EditNotifications key={23423} />, // Alert on edit
-
-
-                                        // Spacer - user options
-                                        <></>,
-
-                                        <Send key={3423423432} />, // New talk page message/email
-                                        <ConnectWithoutContact key={4243} />, // Welcome editor
-                                        <AddModerator key={3423423432} />, // Change a users rights (admin only)
-                                        <Visibility key={3423423432} />, // Watch a user (restricted)
-                                        <Warning key={533534} />, // Warn user
-                                        <Gavel key={35346} />, // Ban/report user
-
-
-                                        // Spacer - main page options
-                                        <></>,
-                                        <Lock key={3423423432} />, // Manage page protection
-                                        <Delete key={4243} />, // Start deletion discussion
-                                        <DeleteForever key={533534} />, // Delete without discussion (admin only)
-
-
-
-
-                                    ]).map((icon, index) => (
-                                        <Tooltip title={[
-                                            "Edit page",
-                                            "Talk page",
-                                            "History",
-                                            "Alert on change",
-                                            "",
-                                            "Send Message",
-                                            "Welcome Editor",
-                                            "Modify Rights",
-                                            "Watch Editor",
-                                            "Warn User",
-                                            "Block User",
-                                            "",
-                                            "Manage page protection",
-                                            "Start deletion discussion",
-                                            "Delete",
-                                        ][index]} key={index}>
-                                            <IconButton sx={{
-                                                color: "primary.contrastText",
-                                            }}>
-                                                {icon}
-                                            </IconButton>
-                                        </Tooltip>
-                                    ))
-                                }
-                            </Stack>
+                            {props.currentTabs[props.currentTabIndex].topControls || []}
 
                         </Box>
 

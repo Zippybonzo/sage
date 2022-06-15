@@ -1,8 +1,7 @@
 // This is Teyora's main screen/UI - it needs a workspace to work with
 // which it will load its configuration from.
 
-import { BrowserNotSupported } from "@mui/icons-material";
-import { autocompleteClasses, Box, Button, Drawer, Grid, Stack, Toolbar, Typography } from "@mui/material";
+import { Box, Button, Drawer, Stack, Toolbar, Typography } from "@mui/material";
 import * as React from "react";
 import i18n from "../../../i18n";
 import { LocalisedButtons } from "../../LocalisedButtons";
@@ -22,6 +21,7 @@ export interface ContentTab {
     subtitle: string;
     content: React.ReactNode;
     actionDrawerContent?: React.ReactNode;
+    topControls?: React.ReactNode;
     // eslint-disable-next-line no-unused-vars
     onSwitch?: (allowSwitch: ()=>void) => void;
     // eslint-disable-next-line no-unused-vars
