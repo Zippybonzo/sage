@@ -1,11 +1,11 @@
-import { Alert, AlertTitle, Box, Button, Container, IconButton, Popover, Stack, Tooltip, Typography } from "@mui/material";
+import { Alert, Box, Button, Container, IconButton, Popover, Stack, Tooltip, Typography } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import TeyoraUI from "../../../TeyoraUI";
 import Teyora from "../../../../App";
 import { TeyoraPatrol } from "../TeyoraPatrol";
 import { DateTime } from "luxon";
-import { ExpandLess, ExpandMore, Error, Settings, ExitToApp } from "@mui/icons-material";
+import { ExpandLess, ExpandMore, Settings, ExitToApp } from "@mui/icons-material";
 import { LocalisedButtons } from "../../../LocalisedButtons";
 
 export interface JobsDrawerContentProps {
@@ -172,8 +172,13 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                             </Tooltip>
                         </Box>
 
-                        {/* User timezone */}
-                        <Box sx={{ display: "flex", alignContent: "center", alignItems: "center" }}>
+                        {/* User timezone - when clicked show timer popover */}
+                        <Box sx={{ display: "flex", alignContent: "center", alignItems: "center", cursor: "pointer" }}
+                            onClick={
+                                ()=>{
+                                    TeyoraUI.showAlertBox("Somehow this is not implemented yet... but when it is you'll be able to set rest timers");
+                                }
+                            }>
                             <Tooltip title={t("patrol:currentTimeUser")}>
                                 <Typography variant="body2" sx={{
                                     fontVariantCaps: "all-small-caps",
@@ -190,15 +195,6 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                                 TeyoraPatrol.TP.toggleJobsDrawerFooterMode();
                             }}>
                                 { props.isInFooterMode ? <ExpandMore fontSize={"small"} /> : <ExpandLess fontSize={"small"} /> }
-                            </IconButton>
-                        </Tooltip>
-
-                        {/* Test failed job button */}
-                        <Tooltip title={"Debug: Test failed job"}>
-                            <IconButton size={"small"} onClick={()=>{
-                                setJobHasFailed(true);
-                            }}>
-                                <Error fontSize={"small"} />
                             </IconButton>
                         </Tooltip>
 

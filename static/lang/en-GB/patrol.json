@@ -65,7 +65,7 @@
     "workspaceNameTooltip": "Current Workspace"
   },
   "currentTimeUTC": "Current Time (UTC)",
-  "currentTimeUser": "Local Time",
+  "currentTimeUser": "Local Time - Click to manage alarms and timers",
   "workspaceSettings": "Workspace Settings",
   "currentWiki": "Current Wiki",
   "exitWorkspace": "Exit Workspace",
@@ -91,7 +91,8 @@
     "openTabSwitcher": "Open tab switcher",
     "noTabTitle": "-",
     "noTabSubtitle": "-",
-    "currentTab": "CURRENT"
+    "currentTab": "CURRENT",
+    "newTab": "New Tab"
   },
   "tion": {
     "patrol": {
@@ -120,7 +121,11 @@
   },
   "settings": {
     "tabTitle": "Workspace Settings",
-    "tabSubtitle": "Modify how this workspace behaves"
+    "tabSubtitle": "Modify how this workspace behaves",
+    "title": "Workspace Settings"
   },
-  "noActionDrawerContent": "This page doesn't have any actions or information."
+  "noActionDrawerContent": "This page doesn't have any actions or information.",
+  "supasearch": {
+    "search": "Search for a page, user, location or setting..."
+  }
 }

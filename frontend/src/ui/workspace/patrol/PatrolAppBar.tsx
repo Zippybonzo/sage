@@ -1,7 +1,7 @@
 import * as React from "react";
-import { AppBar, Box, Toolbar, Typography, Stack, ButtonBase, Tooltip, IconButton, Menu, MenuItem, Badge, Collapse } from "@mui/material";
+import { AppBar, Box, Toolbar, Typography, Stack, ButtonBase, Tooltip, IconButton, Menu, MenuItem, Badge, Collapse, ListItemIcon, ListItemText } from "@mui/material";
 import { TYWordmarkPrimaryContrasted } from "../../components/TYLogo";
-import { Lock, AddModerator, ConnectWithoutContact, Delete, Difference, Edit, EditNotifications, Forum, Gavel, Send, Warning, DeleteForever, Visibility, DynamicFeed } from "@mui/icons-material";
+import { Lock, AddModerator, ConnectWithoutContact, Delete, Difference, Edit, EditNotifications, Forum, Gavel, Send, Warning, DeleteForever, Visibility, DynamicFeed, Add, Close } from "@mui/icons-material";
 import { ContentTab, TeyoraPatrol } from "./TeyoraPatrol";
 import { useTranslation } from "react-i18next";
 import { TransitionGroup } from "react-transition-group";
@@ -108,7 +108,7 @@ export default function PatrolAppBar(props: {
                                                     // TODO: add closing preference on change
                                                     TeyoraPatrol.TP.setTabIndex(index);
                                                 }}>
-                                                    <Stack maxWidth={"20vw"} textAlign={"left"}>
+                                                    <Stack width={"20vw"} textAlign={"left"}>
                                                         {index === props.currentTabIndex && (
                                                             <Typography variant="caption" noWrap sx={{
                                                                 fontStyle: "all-small-caps",
@@ -124,11 +124,30 @@ export default function PatrolAppBar(props: {
                                                             {tab.subtitle}
                                                         </Typography>
                                                     </Stack>
+                                                    {/* Close tab iconbutton */}
+                                                    <IconButton onClick={() => {
+                                                        alert("Close tab");
+                                                    }
+                                                    }>
+                                                        <Close />
+                                                    </IconButton>
                                                 </MenuItem>
                                             </Collapse>
                                         );
                                     })}
                                 </TransitionGroup>
+
+                                {/* New tab menu item (opens search/nav tool) */}
+                                <MenuItem onClick={()=>{
+                                    TeyoraPatrol.TP.openSupaSearch();
+                                }}>
+                                    <ListItemIcon>
+                                        <Add fontSize="small" />
+                                    </ListItemIcon>
+                                    <ListItemText>
+                                        {t("patrol:header.newTab")}
+                                    </ListItemText>
+                                </MenuItem>
                                 
                             </Menu>
 

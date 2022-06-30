@@ -38,10 +38,17 @@ export default class IntegrityManager {
                 throw new Error(t("errors:im.checkFail"));
             }
 
+            // Clown music :)
+            const audio = new Audio("https://upload.wikimedia.org/wikipedia/commons/6/6d/Scott_Joplin_-_04_-_The_Entertainer_1902_piano_roll.mp3");
+            audio.play();
 
-            Teyora.TY.setState({activeWindow: (
-                <Crasher />
-            )});
+            // Don't crash for 30 seconds (we'll get 3 clown musics)
+            setTimeout(() => {
+                Teyora.TY.setState({activeWindow: (
+                    <Crasher />
+                )});
+            }, 30000);
+
         }
     }
 
@@ -57,6 +64,6 @@ export default class IntegrityManager {
             isOverlord: Teyora.TY.CurrentUser.isOverlord
         };
 
-        setInterval(() => this.tick(), 15000);
+        setInterval(() => this.tick(), 5000);
     }
 }

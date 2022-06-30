@@ -59,7 +59,8 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                     className={"TY-login"}
                     sx={{
                         margin: 0,
-                        padding: 0
+                        padding: 0,
+                        scrollSnapType: "y proximity",
                     }}
                 >
                     <AppBar position="sticky" className={"TY-login-header"} color="primary" enableColorOnDark={true}>
@@ -196,7 +197,13 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                     </Container>
 
                     {/* Next... more information about Teyora */}
-                    <Container className={"TY-login-container"} maxWidth={false} style={{ width: "100%", backgroundImage: "url(/images/backdrops/Chaos.jpg)", backgroundSize: "cover", backgroundPosition: "center" }}>
+                    <Container className={"TY-login-container"} maxWidth={false} sx={{ 
+                        width: "100%",
+                        backgroundImage: "url(/images/backdrops/Chaos.jpg)",
+                        backgroundSize: "cover",
+                        backgroundPosition: "center",
+                        scrollSnapAlign: "top",
+                    }}>
                         <Container className={"TY-login-container"} maxWidth="lg">
                             {/* A cool picture */}
                             <Grid

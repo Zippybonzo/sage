@@ -11,6 +11,8 @@ import Homepage from "./Homepage";
 import JobsDrawerContent from "./jobsdrawer/DrawerContent";
 import PatrolLoading from "./Loading";
 import PatrolAppBar from "./PatrolAppBar";
+import WorkspaceSettings from "./settings/WorkspaceSettings";
+import SupaSearch from "./supasearch/SupaSearch";
 
 export interface TeyoraPatrolProps { // Only do specific stuff, the rest is handled by the WorkspaceManager
     beforeLoad?: () => void; // Not used yet
@@ -40,6 +42,7 @@ interface TeyoraPatrolState {
     jobsDrawerFooterMode: boolean; // Bottom drawer, whether it's a footer or a drawer
     currentTabs: ContentTab[];
     currentTabIndex: number;
+    supaSearchOpen: boolean;
 }
 
 export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatrolState> {
@@ -62,6 +65,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 }
             ],
             currentTabIndex: 0,
+            supaSearchOpen: false,
         };
 
         TeyoraPatrol.TP = this; // For use in other components
@@ -82,6 +86,12 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
     public toggleJobsDrawer() {
         this.setState({
             jobsDrawerOpen: !this.state.jobsDrawerOpen,
+        });
+    }
+
+    public openSupaSearch() {
+        this.setState({
+            supaSearchOpen: true,
         });
     }
 
@@ -153,7 +163,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
         this.addTab({
             title: t("patrol:settings.tabTitle"),
             subtitle: t("patrol:settings.tabSubtitle"),
-            content: <Typography>{t("patrol:settings.tabContent")}</Typography>,
+            content: <WorkspaceSettings />,
         });
     }
 
@@ -279,6 +289,12 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 {this.state.currentTabs[this.state.currentTabIndex].content}
             </Box>
 
+            {/* Supasearch */}
+            <SupaSearch open={this.state.supaSearchOpen} onClose={()=>{
+                this.setState({
+                    supaSearchOpen: false,
+                });
+            }} />
         </Box>;
     }
 }
