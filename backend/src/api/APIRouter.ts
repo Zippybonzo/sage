@@ -47,23 +47,47 @@ export default class APIRouter {
                 const routeSplit = route.split(" ");
                 const method = routeSplit[0];
                 const routeName = routeSplit[1];
-                
-                if (method == "GET") {
-                    this.router.get(`/api/${baseKey}/${routeName}`, async (req, res)=>{
-                        (await routeDef).default({
-                            db: this.db,
-                            req: req,
-                            res: res,
+
+                switch (method) {
+                    case "GET":
+                        this.router.get(`/api/${baseKey}/${routeName}`, async (req, res)=>{
+                            (await routeDef).default({
+                                db: this.db,
+                                req: req,
+                                res: res,
+                            });
                         });
-                    });
-                } else if (method == "PUT") {
-                    this.router.put(`/api/${baseKey}/${routeName}`, async (req, res)=>{
-                        (await routeDef).default({
-                            db: this.db,
-                            req: req,
-                            res: res,
+                        break;
+                    case "PUT":
+                        this.router.put(`/api/${baseKey}/${routeName}`, async (req, res)=>{
+                            (await routeDef).default({
+                                db: this.db,
+                                req: req,
+                                res: res,
+                            });
                         });
-                    });
+                        break;
+                    case "POST":
+                        this.router.post(`/api/${baseKey}/${routeName}`, async (req, res)=>{
+                            (await routeDef).default({
+                                db: this.db,
+                                req: req,
+                                res: res,
+                            });
+                        });
+                        break;
+                    case "DELETE":
+                        this.router.delete(`/api/${baseKey}/${routeName}`, async (req, res)=>{
+                            (await routeDef).default({
+                                db: this.db,
+                                req: req,
+                                res: res,
+                            });
+                        });
+                        break;
+                    default:
+                        Sentry.captureMessage(`Unknown method ${method} for route ${route}`);
+                        break;
                 }
             });
         });

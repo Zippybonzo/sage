@@ -12,7 +12,7 @@ export interface RouteParams {
     db: TeyoraDB
 }
 
-const RouteDefs:Record <string, Record <string, any>> = { // todo: fix the "any" here
+const RouteDefs:Record <string, Record <string, Promise<any>>> = { // todo: fix the "any" here
     "info": {
         "GET wikisupport": (import("./info/wikisupport")),
     },
