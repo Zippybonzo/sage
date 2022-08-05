@@ -2,11 +2,8 @@ import * as Sentry from "@sentry/node";
 import { Router } from "express";
 import WMFOAuthDriver from "./WMFOAuthDriver";
 import TeyoraDB from "../db/TeyoraDB";
-import UserAuth from "../helpers/UserAuth";
 import { TY_BACKEND_IDENTIFIER } from "../../../common/src/Constants";
-import { WikiSupport } from "../info/wikis/WikiSupport";
-import { ProfileEntry, UserProfile } from "../db/dbcollections/profile";
-import RouteDefs, { RouteParams } from "./routes/RouteDefs";
+import RouteDefs from "./routes/RouteDefs";
 
 // This is the main API router, it handles all API points and what they do.
 export default class APIRouter {

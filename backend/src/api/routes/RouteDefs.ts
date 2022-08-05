@@ -35,7 +35,8 @@ const RouteDefs:Record <string, Record <string, Promise<any>>> = { // todo: fix 
         "PUT create": (import("./workspace/create")),
         "GET joined": (import("./workspace/joined")),
         "GET get": (import("./workspace/get")),
-    }
+        "PUT supasearch": (import("./workspace/supasearch")),
+    },
 };
 
 export default RouteDefs;
