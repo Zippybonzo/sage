@@ -114,11 +114,9 @@ export default async (props: RouteParams) => {
                 const authxios = APIRouter.wmfOAuth.getAuthedAxios(CRI.WMFOAuthToken);
 
 
-                // Let's build the queue of async functions to run
-                // Todo: 
-                const queue: (()=>Promise<void>)[] = wikiIDs.map(wikiID => {
-                    return async () => {
-                        console.log("Running for wiki", wikiID);
+                // Let's build the queue of promisses
+                const queue: Promise<void>[] = wikiIDs.map(wikiID => {
+                    return (async () => {
                         // Get the WikiInfo for the wiki
                         const wikiInfo = WikiSupport[wikiID];
                         if (!wikiInfo) {
@@ -133,8 +131,6 @@ export default async (props: RouteParams) => {
                         
                         // Parse the results
                         const wikiResults = wikiResultsRaw.query.search;
-
-                        console.log(wikiResults);
 
                         // If we don't have a result for the wiki, create an empty array
                         if (!wikiSearchResults[wikiID]) {
@@ -156,7 +152,7 @@ export default async (props: RouteParams) => {
                                 timestamp: result.timestamp,
                             });
                         });
-                    };
+                    })();
                 });
 
                 await Promise.all(queue);

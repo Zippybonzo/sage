@@ -69,6 +69,7 @@ class PreferenceDialog extends React.Component<ITYWindowProps> {
                         scrollButtons="auto"
                     >
                         {Teyora.TY.RenderablePreferences.map((pref, index) => {
+                            if (!pref) return; // We can't render things that are falsey.
                             return (
                                 <Tab
                                     key={index}
@@ -78,6 +79,7 @@ class PreferenceDialog extends React.Component<ITYWindowProps> {
                         })}
                     </Tabs>
                     {Teyora.TY.RenderablePreferences.map((prefGroup, index) => {
+                        if (!prefGroup) return; // We can't render things that are falsey.
                         return (
                             <this.tabContainer key={index} index={index} value={this.state.currentTab}>
                                 {prefGroup.preferences.map((pref, index) => {

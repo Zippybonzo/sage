@@ -248,6 +248,69 @@ export default class DefaultPreferences {
         };
     }
 
+    // Debug group (ALWAYS LAST)
+    // For debuggers only - enable through #debugprefs in the URL or enabling it in prefs
+    static debugGroup() : PreferenceGroup {
+        const { t } = i18n;
+        return {
+            groupId: "debug",
+            name: t("ui:preferences.debug.name"),
+            description: t("ui:preferences.debug.description"),
+            preferences: [
+                {
+                    id: "debugModeEnabled",
+                    name: t("ui:preferences.debug.debugModeEnabled.name"),
+                    description: t("ui:preferences.debug.debugModeEnabled.description"),
+                    type: PreferenceType.RADIO,
+                    default: "disabled",
+                    validate: () => {
+                        // Show warning dialog
+                        TeyoraUI.showAlertBox(
+                            t("ui:preferences.debug.debugModeEnabled.warning"),
+                            t("ui:preferences.debug.debugModeEnabled.warningTitle")
+                        );
+
+                        return false;
+                    },
+
+                    options: [
+                        {
+                            id: "enabled",
+                            label: t("ui:preferences.debug.debugModeEnabled.enabled")
+                        },
+                        {
+                            id: "disabled",
+                            label: t("ui:preferences.debug.debugModeEnabled.disabled")
+                        }
+                    ]
+                },
+
+                // Custom preference that just shows text
+                // {
+                //     id: "debugModeText",
+                //     name: t("ui:preferences.debug.debugModeText.name"),
+                //     description: t("ui:preferences.debug.debugModeText.description"),
+                //     type: PreferenceType.CUSTOM,
+                //     default: "",
+                //     render: (crProps: CustomPreferenceProps) => {
+                //         return <Typography variant="body1">
+                //             I think... <br/>
+                //             User information is as follows: <br/>
+                //             <ul>
+                //                 {Object.keys(Teyora.TY.CurrentUser).map(key => {
+                //                     return <li key={key}>{key}: {
+                //                         Teyora.TY.CurrentUser[key] && "☑️"
+                //                     }</li>;
+                //                 }).reduce((prev, curr) => [prev, " ", curr])}
+                //             </ul>
+
+                //         </Typography>;
+                //     }
+                // }
+            ]
+        };
+    }
+
 
 
     // Gets the preferences the user can see with their permissions
@@ -257,6 +320,9 @@ export default class DefaultPreferences {
             this.apperanceGroup(),
             this.profileGroup(),
             this.performanceGroup(),
+
+            // Debug group
+            window.location.hash == "#debugprefs" && this.debugGroup(),
         ];
     }
 }

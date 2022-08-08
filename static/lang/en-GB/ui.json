@@ -245,7 +245,23 @@
         "underminError": "Value must be more than or equal to the minimum value"
       }
     },
-    "approvalNeededForPref": "Sorry, but your account needs to be approved before you can modify this setting."
+    "approvalNeededForPref": "Sorry, but your account needs to be approved before you can modify this setting.",
+    "debug": {
+      "name": "Debug Settings",
+      "description": "$t(ui:teyora) settings for developers. Please don't change settings here unless you know what you're doing! They're hidden for a reason ;)",
+      "debugModeEnabled": {
+        "name": "Enable Debug Mode for this user",
+        "description": "Debug mode is a $t(ui:teyora) mode for developers that allows them to test technical parts of the $t(ui:teyora) UI. Please don't enable it unless you know what you're doing!",
+        "warningTitle": "Woah!!!",
+        "warning": "Enabling or disabling debug mode can cause serious issues... make sure you want to make your changes!",
+        "enabled": "Let's code!",
+        "disabled": "I actually go outside"
+      },
+      "debugModeText": {
+        "name": "Debugger information",
+        "description": "Info that may be useful"
+      }
+    }
   },
   "loadPreferencesError": {
     "message": "An error prevented your user settings from being loaded. Please reload the page, or try logging out or back in again. If the error persists, there may be an issue with your account.",
