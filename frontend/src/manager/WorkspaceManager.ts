@@ -273,25 +273,29 @@ export default class WorkspaceManager {
 
     // Grabs details from config
     public getConfigValue(key: string, defaultValue : any, scope : WorkspaceConfigScope): any {
-        if (scope == WorkspaceConfigScope.Default) {
-            // Order, check user, check global, then check workspace
-            Teyora.TY.PreferencesManager.getPreference(
-                `workspaceConfigOverride/${this.currentWorkspace.meta.teyoraWorkspaceID}/${key}`,
-                Teyora.TY.PreferencesManager.getPreference(`workspaceConfigGlobal/${key}`, (
-                    this.currentWorkspace.workspaceConfig[key] || defaultValue
-                )));
-        } else if (scope == WorkspaceConfigScope.Workspace) {
-            return this.currentWorkspace.workspaceConfig[key] || defaultValue;
-        } else if (scope == WorkspaceConfigScope.UserGlobal) {
-            return Teyora.TY.PreferencesManager.getPreference(
-                `workspaceConfigGlobal/${this.currentWorkspace.meta.teyoraWorkspaceID}/${key}`,
-                defaultValue
-            );
-        } else if (scope == WorkspaceConfigScope.UserWorkspace) {
-            return Teyora.TY.PreferencesManager.getPreference(
-                `workspaceConfigOverride/${this.currentWorkspace.meta.teyoraWorkspaceID}/${key}`,
-                defaultValue
-            );
+        // Same as above but as a switch statement
+        switch (scope) {
+            case WorkspaceConfigScope.Default:
+                return Teyora.TY.PreferencesManager.getPreference(
+                    `workspaceConfigOverride/${this.currentWorkspace.meta.teyoraWorkspaceID}/${key}`,
+                    Teyora.TY.PreferencesManager.getPreference(`workspaceConfigGlobal/${key}`, (
+                        this.currentWorkspace.workspaceConfig[key] || defaultValue
+                    )));
+            case WorkspaceConfigScope.Workspace:
+                return this.currentWorkspace.workspaceConfig[key] || defaultValue;
+            case WorkspaceConfigScope.UserGlobal:
+                return Teyora.TY.PreferencesManager.getPreference(
+                    `workspaceConfigGlobal/${this.currentWorkspace.meta.teyoraWorkspaceID}/${key}`,
+                    defaultValue
+                );
+            case WorkspaceConfigScope.UserWorkspace:
+                return Teyora.TY.PreferencesManager.getPreference(
+                    `workspaceConfigOverride/${this.currentWorkspace.meta.teyoraWorkspaceID}/${key}`,
+                    defaultValue
+                );
+            default:
+                console.warn("Warning: You are calling getConfigValue with an invalid scope. The default value will be returned.");
+                return defaultValue;
         }
     }
 
