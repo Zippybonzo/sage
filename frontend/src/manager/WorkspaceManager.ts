@@ -236,6 +236,9 @@ export default class WorkspaceManager {
 
             this.currentWorkspace = cWorkspace;
 
+
+            // For each wiki, we need to grab appropriate info about namespaces and pages
+
             // TODO: Load and setup extensions here
 
             // For feed extensions, we don't init them as this is done by each feed and then subscribed to

@@ -105,8 +105,6 @@ export default async (props: RouteParams) => {
                     return;
                 }
 
-                console.log("wikiIDs", wikiIDs);
-
                 // Record for search result storage
                 const wikiSearchResults:SupasearchResults = {};
 
@@ -121,7 +119,6 @@ export default async (props: RouteParams) => {
                         const wikiInfo = WikiSupport[wikiID];
                         if (!wikiInfo) {
                             // We obviously can't run on a wiki we have no record of
-                            console.log(`No record of wiki ${wikiID}`);
                             return;
                         }
 
@@ -139,7 +136,6 @@ export default async (props: RouteParams) => {
 
                         // For each result
                         wikiResults.forEach((result : MWAPIResponseContent) => {
-                            console.log(result);
                             // If we don't have a result for the namespace, create an empty array
                             if (!wikiSearchResults[wikiID][result.ns]) {
                                 wikiSearchResults[wikiID][result.ns] = [];
