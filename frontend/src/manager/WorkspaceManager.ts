@@ -33,6 +33,11 @@ export enum WorkspaceConfigScope {
     Workspace = "workspace", // Workspace default settings
 }
 
+export type NSInfoAPIResponse = Record<string, Record<string, {
+    title: string;
+    prefix: string;
+}>>;
+
 export default class WorkspaceManager {
     // Unlike others, this is only loaded when needed and not on load
 
@@ -40,6 +45,9 @@ export default class WorkspaceManager {
     public hasLoaded = false;
     public currentWorkspace: Workspace | null = null;
     public FeedExtensions: Record<string, FeedExtension> = {};
+
+    // Namespace details
+    public namespaceInfo:NSInfoAPIResponse = {};
 
     public onLoadFinishedHandler: (workspace: Workspace) => void;
     public onLoadStatusChanged: (newState: string) => void;
@@ -236,8 +244,19 @@ export default class WorkspaceManager {
 
             this.currentWorkspace = cWorkspace;
 
-
+            // Update the UI
+            this.onLoadStatusChanged(t("patrol:load.requestingNSInfo"));
             // For each wiki, we need to grab appropriate info about namespaces and pages
+            const nsInfoReq = await (fetch(`/api/workspace/nsinfo?workspaceID=${workspaceID}`) as Promise<Response>);
+            const nsInfo: NSInfoAPIResponse = await nsInfoReq.json();
+            // Add info for namespace 0 (mainspace). What the "name" value is
+            // depends on our locale in Teyora so we do this here instead of on the backend
+            for (const wiki in nsInfo) {
+                nsInfo[wiki]["0"] = {
+                    title: t("patrol:wiki.mainspaceTitle"),
+                    prefix: "",
+                };
+            }
 
             // TODO: Load and setup extensions here
 

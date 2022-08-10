@@ -83,7 +83,8 @@
     "serverError": "There was a server error whilst downloading the workspace configuration.",
     "forbidden": "This workspace is locked and cannot be opened.",
     "updatingLastAccessed": "Updating user configuration...",
-    "loading": "Processing configuration..."
+    "loading": "Processing configuration...",
+    "requestingNSInfo": "Getting namespace config from Wikis..."
   },
   "exitWorkspaceConfirm": "Are you sure you want to exit? Any unsaved changes may be lost.",
   "exitWorkspaceConfirmTitle": "Exit this workspace?",
@@ -127,5 +128,8 @@
   "noActionDrawerContent": "This page doesn't have any actions or information.",
   "supasearch": {
     "search": "Search for a page, user, location or setting..."
+  },
+  "wiki": {
+    "mainspaceTitle": "Main"
   }
 }
