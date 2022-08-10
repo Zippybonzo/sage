@@ -6,7 +6,6 @@ import axios from "axios";
 import { WorkspaceEntry } from "../../../db/dbcollections/workspace";
 import WorkspaceHelper from "../../../helpers/WorkspaceHelper";
 import { WikiSupport } from "../../../info/wikis/WikiSupport";
-import APIRouter from "../../APIRouter";
 import AuthedRoute, { AuthedRouteExit } from "../../AuthedRoute";
 import { RouteParams } from "../RouteDefs";
 
@@ -104,7 +103,7 @@ export default async (props: RouteParams) => {
                             }
 
                             namespaceResults[wikiID][namespaceID] = {
-                                title: wikiNamespace.name,
+                                title: wikiNamespace["*"],
                                 prefix: wikiNamespace.canonical,
                             };
 

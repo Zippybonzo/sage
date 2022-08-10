@@ -116,6 +116,12 @@ export default class WorkspaceHelper {
         return metas;
     }
 
+    /*
+        Get workspace from DB - here we already only check if the user has access to the workspace
+        otherwise, no results to the query means that it doesn't exist to the user
+        Even for admins they need to let themselves in to the workspace FIRST and
+        can't just find it by ID
+    */
     public static async getWorkspace(db: TeyoraDB, workspaceID: string, userID: string) : Promise<WorkspaceEntry> {
         const WorkspaceEntry: MangoResponse<WorkspaceEntry> = await db.Workspace.find({
             "selector": {

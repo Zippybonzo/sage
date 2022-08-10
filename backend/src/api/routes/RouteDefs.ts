@@ -50,7 +50,7 @@ const RouteDefs:Record <string, Record <string, Promise<any>>> = { // todo: fix 
         // Search Wikis in a workspace
         "PUT supasearch": (import("./workspace/supasearch")),
         // Get namespace infos for all wikis in a workspace
-        "GET nsinfo": (import("./workspace/getnsinfo")),
+        "GET nsinfo": (import("./workspace/nsinfo")),
     },
 };
 
