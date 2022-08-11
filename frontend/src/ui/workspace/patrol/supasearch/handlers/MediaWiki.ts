@@ -32,7 +32,7 @@ export default async function MediaWikiHandler(searchQuery: string) : Promise<Me
     // Get the current workspace ID... it's a bit deeply nested
     const workspaceID = Teyora.TY.WorkspaceManager.currentWorkspace.meta.teyoraWorkspaceID;
     // Make a PUT request to the SupaSearch API endpoint
-    const response = await fetch("/api/workspace/supasearch", {
+    const response = await fetch("/api/workspace/wiki/supasearch", {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",

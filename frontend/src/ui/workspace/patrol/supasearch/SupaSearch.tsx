@@ -13,6 +13,7 @@ import i18n from "../../../../i18n";
 import TeyoraUI from "../../../TeyoraUI";
 import MediaWikiHanlder, { MediawikiSearchResults } from "./handlers/MediaWiki";
 import MWResultComponent from "./MWResultComponent";
+import { TeyoraPatrol } from "../TeyoraPatrol";
 
 interface SupaSearchProps extends ITYWindowProps {
     open: boolean;
@@ -109,8 +110,8 @@ class SupaSearch extends React.Component<SupaSearchProps, SupaSearchState> {
                             results={state.currentMWSearchResults[wiki]}
                             key={wiki}
                             onSelect={(result) => {
-                                alert(`Selected ${result.page} on ${wiki}!`);
                                 props.onClose();
+                                TeyoraPatrol.TP.openWikiPage(wiki, result.page, true);
                             }}
                         />;
                     })}

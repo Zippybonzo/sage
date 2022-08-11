@@ -1,12 +1,14 @@
 // This is Teyora's main screen/UI - it needs a workspace to work with
 // which it will load its configuration from.
 
-import { Box, Button, Drawer, Stack, Toolbar, Typography } from "@mui/material";
+import { Alert, Box, Button, Drawer, Stack, Toolbar, Typography } from "@mui/material";
 import * as React from "react";
+import { ErrorBoundary } from "react-error-boundary";
 import Teyora from "../../../App";
 import i18n from "../../../i18n";
 import { LocalisedButtons } from "../../LocalisedButtons";
 import TeyoraUI from "../../TeyoraUI";
+import RenderWikiPage from "./content/RenderWikiPage";
 import FeedDrawerContent from "./feeddrawer/DrawerContent";
 import Homepage from "./Homepage";
 import JobsDrawerContent from "./jobsdrawer/DrawerContent";
@@ -175,9 +177,11 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
 
         this.addTab({
             title: pageTitle,
-            subtitle: wikiSupport.name,
-            content: <h1>Todo</h1>,
-        }, openInNewTab);
+            // Wiki name here, we should probably extract this into its own format func
+            subtitle: ((wikiSupport.langName !== "Special") && wikiSupport.langName + " ") + wikiSupport.name,
+            content: <RenderWikiPage wikiID={wikiID} pageTitle={pageTitle} />,
+            actionDrawerContent: <p>Loading here!</p>, // TODO: Add loading spinner
+        }, !openInNewTab);
     }
 
     render() {
@@ -299,7 +303,32 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 overflow: "auto",
             }}>
                 <Toolbar />
-                {this.state.currentTabs[this.state.currentTabIndex].content}
+                {/*
+                We don't want a tab crashing to crash the entire app.
+                We render the tab like this so 1. the error boundary is tied to the tab
+                and 2. if there is no tab at the current index we just don't render anything.
+                 */}
+                {this.state.currentTabs[this.state.currentTabIndex] && <ErrorBoundary
+                    key={this.state.currentTabIndex}
+                    FallbackComponent={
+                        (error)=>{
+                            return <Box sx={{
+                                display: "flex",
+                                flexDirection: "column",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                height: "100%",
+                            }}>
+                                <Alert severity="error">
+                                    {i18n.t("patrol:tabContentErrorBoundaryFallback")}
+                                    <br/>
+                                    {error.error.message}
+                                </Alert>
+                            </Box>;
+                        }
+                    }>
+                    {this.state.currentTabs[this.state.currentTabIndex].content}
+                </ErrorBoundary>}
             </Box>
 
             {/* Supasearch */}

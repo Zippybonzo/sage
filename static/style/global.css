@@ -57,6 +57,25 @@ noscript div img {
     width: auto;
 }
 
+/* Supasearch */
 .searchmatch {
     font-weight: bold;
+}
+
+/* Contained iframes that need to take up the size of the containing div */
+.responive-frame-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.responive-frame-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
 }

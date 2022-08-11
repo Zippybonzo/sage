@@ -48,9 +48,11 @@ const RouteDefs:Record <string, Record <string, Promise<any>>> = { // todo: fix 
         // Get the content of a workspace
         "GET get": (import("./workspace/get")),
         // Search Wikis in a workspace
-        "PUT supasearch": (import("./workspace/supasearch")),
+        "PUT wiki/supasearch": (import("./workspace/wiki/supasearch")),
         // Get namespace infos for all wikis in a workspace
-        "GET nsinfo": (import("./workspace/nsinfo")),
+        "GET wiki/nsinfo": (import("./workspace/wiki/nsinfo")),
+        // Get Wiki page HTML content
+        "GET wiki/getpagehtml": (import("./workspace/wiki/getpagehtml")),
     },
 };
 

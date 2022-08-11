@@ -3,11 +3,11 @@ Get NS Info - this grabs all the details needed for each Wiki in the project lik
 */
 
 import axios from "axios";
-import { WorkspaceEntry } from "../../../db/dbcollections/workspace";
-import WorkspaceHelper from "../../../helpers/WorkspaceHelper";
-import { WikiSupport } from "../../../info/wikis/WikiSupport";
-import AuthedRoute, { AuthedRouteExit } from "../../AuthedRoute";
-import { RouteParams } from "../RouteDefs";
+import { WorkspaceEntry } from "../../../../db/dbcollections/workspace";
+import WorkspaceHelper from "../../../../helpers/WorkspaceHelper";
+import { WikiSupport } from "../../../../info/wikis/WikiSupport";
+import AuthedRoute, { AuthedRouteExit } from "../../../AuthedRoute";
+import { RouteParams } from "../../RouteDefs";
 
 export default async (props: RouteParams) => {
     const route = new AuthedRoute({

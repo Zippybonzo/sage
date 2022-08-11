@@ -1,9 +1,9 @@
-import { WorkspaceEntry } from "../../../db/dbcollections/workspace";
-import WorkspaceHelper from "../../../helpers/WorkspaceHelper";
-import { WikiSupport } from "../../../info/wikis/WikiSupport";
-import APIRouter from "../../APIRouter";
-import AuthedRoute, { AuthedRouteExit } from "../../AuthedRoute";
-import { RouteParams } from "../RouteDefs";
+import { WorkspaceEntry } from "../../../../db/dbcollections/workspace";
+import WorkspaceHelper from "../../../../helpers/WorkspaceHelper";
+import { WikiSupport } from "../../../../info/wikis/WikiSupport";
+import APIRouter from "../../../APIRouter";
+import AuthedRoute, { AuthedRouteExit } from "../../../AuthedRoute";
+import { RouteParams } from "../../RouteDefs";
 
 /**
  * Supasearch
