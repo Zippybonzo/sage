@@ -5,15 +5,14 @@ Like Spotlight but for Wikimedia projects
 Each section is handled by a "search handler" which searches each wiki, setting, etc.
 */
 
-import { ExpandMore } from "@mui/icons-material";
-import { Accordion, AccordionDetails, AccordionSummary, Button, CircularProgress, Container, Dialog, Stack, TextField, Typography } from "@mui/material";
-import { Box } from "@mui/system";
 import * as React from "react";
-import { useTranslation, withTranslation } from "react-i18next";
-import Teyora, { ITYWindowProps } from "../../../../App";
+import { CircularProgress, Container, Dialog, Stack, TextField, Typography } from "@mui/material";
+import { withTranslation } from "react-i18next";
+import { ITYWindowProps } from "../../../../App";
 import i18n from "../../../../i18n";
 import TeyoraUI from "../../../TeyoraUI";
-import MediaWikiHanlder, { MediawikiSearchResult, MediawikiSearchResults } from "./handlers/MediaWiki";
+import MediaWikiHanlder, { MediawikiSearchResults } from "./handlers/MediaWiki";
+import MWResultComponent from "./MWResultComponent";
 
 interface SupaSearchProps extends ITYWindowProps {
     open: boolean;
@@ -26,72 +25,9 @@ interface SupaSearchState {
     mwSearchInProgress: boolean;
 }
 
-function MWResultComponent(props: { wikiID: string, results: Record<string, MediawikiSearchResult[]> }) {
-    // Set up the relevant information for the result
-    const { t } = useTranslation();
-    const { wikiID, results } = props;
-    const wikiSupport = Teyora.TY.WikiSupport[wikiID];
-    const wikiNSInfo = Teyora.TY.WorkspaceManager.namespaceInfo[wikiID];
-
-    const resultsOrder = Object.keys(results).sort((a, b) => {
-        // Sort by key with highest number of results
-        const aCount = results[a].length;
-        const bCount = results[b].length;
-        if (aCount > bCount) {
-            return -1;
-        } else if (aCount < bCount) {
-            return 1;
-        } else {
-            return 0;
-        }
-    });
-
-    return (
-        <Box>
-            <Typography variant="h6">{(wikiSupport.langName !== "Special") && wikiSupport.langName} {wikiSupport.name}</Typography>
-            {/* Map the resultsorder to an accordian */}
-            {resultsOrder.length > 0 ? resultsOrder.map((ns, i) => {
-                const nsResults = results[ns.toString()];
-                const nsInfo = wikiNSInfo[ns.toString()];
-                return (
-                    <Box key={ns}>
-                        {/* <Typography variant="body2" sx={{
-                            fontSize: "1.5rem",
-                        }}>{nsInfo.title}</Typography>
-                        {nsResults.map((result) => {
-                            return (
-                                <Box key={result.pID}>
-                                    <Typography variant="body1">{result.page}</Typography>
-                                    <Typography variant="body2">{result.snippet}</Typography>
-                                </Box>
-                            );
-                        })} */}
-                        {/* The first item is always expanded */}
-                        <Accordion
-                            TransitionProps={{ unmountOnExit: true }} // Stop performance from going to hell
-                        >
-                            <AccordionSummary expandIcon={<ExpandMore />}
-                                id={`${wikiID}-${ns}-more`}>
-                                <Typography variant="body2">{nsInfo.title}</Typography>
-                            </AccordionSummary>
-                            <AccordionDetails>
-                                <Typography variant="body1">{nsInfo.title}</Typography>
-                            </AccordionDetails>
-                        </Accordion>
-                    </Box>
-                );
-            }) :
-            // No results
-                <Typography variant="body1" sx={{
-                    color: "text.secondary",
-                    fontStyle: "italic",
-                    textAlign: "center",
-                }}>{t("patrol:supasearch.noresultsmw")}</Typography>}
-        </Box>
-    );
-}
-
 class SupaSearch extends React.Component<SupaSearchProps, SupaSearchState> {
+    private searchActionTimeout: NodeJS.Timeout;
+
     constructor(props: SupaSearchProps) {
         super(props);
         this.state = {
@@ -113,7 +49,7 @@ class SupaSearch extends React.Component<SupaSearchProps, SupaSearchState> {
             this.setState({ mwSearchInProgress: false });
 
             // Send a toast
-            TeyoraUI.showSnackbar(t("patrol:supasearch.MWSearchError"), {
+            TeyoraUI.showSnackbar(t("patrol:supasearch.MWSearchError", { "error" : error.message}), {
                 variant: "error",
             });
         }
@@ -133,15 +69,29 @@ class SupaSearch extends React.Component<SupaSearchProps, SupaSearchState> {
                     fontSize: "2rem",
                     width: "100%"
                 }}
-                value={state.searchQuery} onChange={(e) => this.setState({
-                    searchQuery: e.target.value,
-                })} />
+                value={state.searchQuery} onChange={(e) => {
+                    const newText = e.target.value;
+                    this.setState({
+                        searchQuery: newText,
+                    });
 
-                <Button onClick={async () => {
-                    await this.makeMediaWikiSearch(state.searchQuery);
-                }}>
-                    Test
-                </Button>
+                    // No point in searching if there's no query
+                    if (newText.length === 0 || !newText) {
+                        // Clear the results and timeout
+                        if (this.searchActionTimeout) clearTimeout(this.searchActionTimeout);
+                        this.setState({ currentMWSearchResults: {} });
+                        return;
+                    }
+
+                    // We wait 750ms before doing a search
+                    if (this.searchActionTimeout) {
+                        clearTimeout(this.searchActionTimeout);
+                    }
+                    this.searchActionTimeout = setTimeout(async () => {
+                        // TODO: We need to do something to prevent race conditions
+                        await this.makeMediaWikiSearch(newText);
+                    }, 750);
+                }} />
 
                 {/* MW Search progress indicatior */}
                 {state.mwSearchInProgress && <Stack direction={"row"} spacing={"2rem"}>
@@ -154,7 +104,15 @@ class SupaSearch extends React.Component<SupaSearchProps, SupaSearchState> {
                 {/* MW Search results */}
                 {Object.keys(state.currentMWSearchResults).length > 0 && <Stack spacing={"2rem"}>
                     {Object.keys(state.currentMWSearchResults).map((wiki) => {
-                        return <MWResultComponent wikiID={wiki} results={state.currentMWSearchResults[wiki]} key={wiki} />;
+                        return <MWResultComponent
+                            wikiID={wiki}
+                            results={state.currentMWSearchResults[wiki]}
+                            key={wiki}
+                            onSelect={(result) => {
+                                alert(`Selected ${result.page} on ${wiki}!`);
+                                props.onClose();
+                            }}
+                        />;
                     })}
                 </Stack>}
 

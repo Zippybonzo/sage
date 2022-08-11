@@ -56,3 +56,7 @@ noscript div img {
     height: 20vh;
     width: auto;
 }
+
+.searchmatch {
+    font-weight: bold;
+}

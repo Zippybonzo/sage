@@ -5,6 +5,7 @@ added to the current workspace.
 */
 
 import Teyora from "../../../../../App";
+import i18n from "../../../../../i18n";
 
 export type MediawikiSearchResult = {
     pID: number;
@@ -16,6 +17,18 @@ export type MediawikiSearchResult = {
 export type MediawikiSearchResults = Record<string, Record<string, MediawikiSearchResult[]>>;
 
 export default async function MediaWikiHandler(searchQuery: string) : Promise<MediawikiSearchResults> {
+    const { t } = i18n; // For error messages
+
+    // If searchQuery is empty, throw an error.
+    if (searchQuery.length === 0) {
+        throw new Error(t("patrol:supasearch.emptySearchQuery"));
+    }
+
+    // If searchQuery is too long (over 100 chars), throw an error.
+    if (searchQuery.length > 100) {
+        throw new Error(t("patrol:supasearch.queryTooLong"));
+    }
+
     // Get the current workspace ID... it's a bit deeply nested
     const workspaceID = Teyora.TY.WorkspaceManager.currentWorkspace.meta.teyoraWorkspaceID;
     // Make a PUT request to the SupaSearch API endpoint

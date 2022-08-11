@@ -3,6 +3,7 @@
 
 import { Box, Button, Drawer, Stack, Toolbar, Typography } from "@mui/material";
 import * as React from "react";
+import Teyora from "../../../App";
 import i18n from "../../../i18n";
 import { LocalisedButtons } from "../../LocalisedButtons";
 import TeyoraUI from "../../TeyoraUI";
@@ -165,6 +166,18 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             subtitle: t("patrol:settings.tabSubtitle"),
             content: <WorkspaceSettings />,
         });
+    }
+
+    // Open a Wiki page
+    public openWikiPage(wikiID: string, pageTitle: string, openInNewTab: boolean) {
+        // Get Wikisupport for this wiki
+        const wikiSupport = Teyora.TY.WikiSupport[wikiID];
+
+        this.addTab({
+            title: pageTitle,
+            subtitle: wikiSupport.name,
+            content: <h1>Todo</h1>,
+        }, openInNewTab);
     }
 
     render() {
