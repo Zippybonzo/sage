@@ -5,7 +5,8 @@ Like Spotlight but for Wikimedia projects
 Each section is handled by a "search handler" which searches each wiki, setting, etc.
 */
 
-import { Button, CircularProgress, Container, Dialog, Stack, TextField, Typography } from "@mui/material";
+import { ExpandMore } from "@mui/icons-material";
+import { Accordion, AccordionDetails, AccordionSummary, Button, CircularProgress, Container, Dialog, Stack, TextField, Typography } from "@mui/material";
 import { Box } from "@mui/system";
 import * as React from "react";
 import { useTranslation, withTranslation } from "react-i18next";
@@ -27,6 +28,7 @@ interface SupaSearchState {
 
 function MWResultComponent(props: { wikiID: string, results: Record<string, MediawikiSearchResult[]> }) {
     // Set up the relevant information for the result
+    const { t } = useTranslation();
     const { wikiID, results } = props;
     const wikiSupport = Teyora.TY.WikiSupport[wikiID];
     const wikiNSInfo = Teyora.TY.WorkspaceManager.namespaceInfo[wikiID];
@@ -42,18 +44,20 @@ function MWResultComponent(props: { wikiID: string, results: Record<string, Medi
         } else {
             return 0;
         }
-    }).reverse();
+    });
 
     return (
         <Box>
             <Typography variant="h6">{(wikiSupport.langName !== "Special") && wikiSupport.langName} {wikiSupport.name}</Typography>
             {/* Map the resultsorder to an accordian */}
-            {resultsOrder.map((ns) => {
+            {resultsOrder.length > 0 ? resultsOrder.map((ns, i) => {
                 const nsResults = results[ns.toString()];
                 const nsInfo = wikiNSInfo[ns.toString()];
                 return (
                     <Box key={ns}>
-                        <Typography variant="h6">{nsInfo.title}</Typography>
+                        {/* <Typography variant="body2" sx={{
+                            fontSize: "1.5rem",
+                        }}>{nsInfo.title}</Typography>
                         {nsResults.map((result) => {
                             return (
                                 <Box key={result.pID}>
@@ -61,10 +65,28 @@ function MWResultComponent(props: { wikiID: string, results: Record<string, Medi
                                     <Typography variant="body2">{result.snippet}</Typography>
                                 </Box>
                             );
-                        })}
+                        })} */}
+                        {/* The first item is always expanded */}
+                        <Accordion
+                            TransitionProps={{ unmountOnExit: true }} // Stop performance from going to hell
+                        >
+                            <AccordionSummary expandIcon={<ExpandMore />}
+                                id={`${wikiID}-${ns}-more`}>
+                                <Typography variant="body2">{nsInfo.title}</Typography>
+                            </AccordionSummary>
+                            <AccordionDetails>
+                                <Typography variant="body1">{nsInfo.title}</Typography>
+                            </AccordionDetails>
+                        </Accordion>
                     </Box>
                 );
-            })}
+            }) :
+            // No results
+                <Typography variant="body1" sx={{
+                    color: "text.secondary",
+                    fontStyle: "italic",
+                    textAlign: "center",
+                }}>{t("patrol:supasearch.noresultsmw")}</Typography>}
         </Box>
     );
 }

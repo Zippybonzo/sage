@@ -129,7 +129,8 @@
   "supasearch": {
     "search": "Search for a page, user, location or setting...",
     "searchingMW": "Searching Wikis...",
-    "MWSearchError": "There was an error performing a search. Please try a different query or try again later."
+    "MWSearchError": "There was an error performing a search. Please try a different query or try again later.",
+    "noresultsmw": "No results on this Wiki"
   },
   "wiki": {
     "mainspaceTitle": "Main"
