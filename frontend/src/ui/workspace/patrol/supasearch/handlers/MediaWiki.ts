@@ -1,34 +1,40 @@
 /*
 Search MediaWiki for the requested page.
-First, we search using OpenSearch as this is quicker, then we fall back to the MediaWiki API
-to show rich search results.
+This uses the SupaSearch API endpoint and only searches for Wikis actually
+added to the current workspace.
 */
 
 import Teyora from "../../../../../App";
-import type { ApiOpenSearchParams } from "types-mediawiki/api_params";
 
-export default async function MediaWikiHandler(wikiID: string, searchQuery: string) {
-    const wiki = Teyora.TY.WikiSupport[wikiID];
-    if (wiki === undefined) throw new Error(`Unknown wiki ID: ${wikiID}`);
-    
-    // Fetch the search results from OpenSearch API
-    const openSearchParams: ApiOpenSearchParams = {
-        action: "opensearch",
-        search: searchQuery,
-        format: "json",
-        limit: 10,
-    };
+export type MediawikiSearchResult = {
+    pID: number;
+    page: string;
+    snippet: string;
+    timestamp: string;
+}
 
-    Teyora.TY.CurrentUser.isAdmin = false;
+export type MediawikiSearchResults = Record<string, Record<string, MediawikiSearchResult[]>>;
 
-    return fetch(`${wiki.url}/w/api.php?${
-        new URLSearchParams(openSearchParams as Record<string, string>).toString()
-    }`, {
-        method: "GET",
+export default async function MediaWikiHandler(searchQuery: string) : Promise<MediawikiSearchResults> {
+    // Get the current workspace ID... it's a bit deeply nested
+    const workspaceID = Teyora.TY.WorkspaceManager.currentWorkspace.meta.teyoraWorkspaceID;
+    // Make a PUT request to the SupaSearch API endpoint
+    const response = await fetch("/api/workspace/supasearch", {
+        method: "PUT",
         headers: {
             "Content-Type": "application/json",
-            "Accept": "application/json",
         },
-    }).then(response => response.json());
+        body: JSON.stringify({
+            workspaceID,
+            searchQuery,
+        }),
+    });
 
+    // If the response is unsuccessful, throw an error
+    if (!response.ok) throw new Error(response.statusText);
+    
+    // Parse the response to JSON
+    const responseJSON = await response.json();
+
+    return responseJSON.wikiSearchResults;
 }

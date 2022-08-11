@@ -6,7 +6,7 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import {ITYWindowProps} from "../../App";
 import Button from "@mui/material/Button";
-import { DialogActions } from "@mui/material";
+import { Alert, DialogActions } from "@mui/material";
 import FullPageImage from "../components/FullPageImage";
 import i18n from "../../i18n";
 
@@ -19,7 +19,11 @@ export default class AppCrash extends React.Component<ITYWindowProps> {
      * Renders the window.
      **/
     render() : JSX.Element {
-        if (!i18n.isInitialized) window.location.reload(); // A crash occured before i18n was initialized. Reload the page.
+        if (!i18n.isInitialized) {
+            // A crash occured before i18n was initialized. Reload the page.
+            alert("Teyora crashed before i18n was initialized. Reloading the page.");
+            window.location.reload();
+        } 
 
         return (
             <div>
@@ -27,15 +31,17 @@ export default class AppCrash extends React.Component<ITYWindowProps> {
                 <Dialog open={true}>
                     <DialogTitle>{i18n.t("ui:AppCrash.title")}</DialogTitle>
                     <DialogContent>
-                        <DialogContentText>
-                            {i18n.t("ui:AppCrash.preErrorMessage")}
-                        </DialogContentText><br />
-                        <DialogContentText>
-                            {this.props.message || i18n.t("ui:AppCrash.noErrorMessage")} 
-                        </DialogContentText><br/>
-                        <DialogContentText>
-                            {i18n.t("ui:AppCrash.postErrorMessage")}
-                        </DialogContentText>
+                        <Alert severity="error">
+                            <DialogContentText>
+                                {i18n.t("ui:AppCrash.preErrorMessage")}
+                            </DialogContentText><br />
+                            <DialogContentText>
+                                {this.props.message || i18n.t("ui:AppCrash.noErrorMessage")} 
+                            </DialogContentText><br/>
+                            <DialogContentText>
+                                {i18n.t("ui:AppCrash.postErrorMessage")}
+                            </DialogContentText>
+                        </Alert>
                     </DialogContent>
                     <DialogActions>
                         <Button onClick={()=>window.location.reload()}>{i18n.t("ui:AppCrash.reloadButton")}</Button>

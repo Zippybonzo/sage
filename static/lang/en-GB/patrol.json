@@ -127,7 +127,9 @@
   },
   "noActionDrawerContent": "This page doesn't have any actions or information.",
   "supasearch": {
-    "search": "Search for a page, user, location or setting..."
+    "search": "Search for a page, user, location or setting...",
+    "searchingMW": "Searching Wikis...",
+    "MWSearchError": "There was an error performing a search. Please try a different query or try again later."
   },
   "wiki": {
     "mainspaceTitle": "Main"

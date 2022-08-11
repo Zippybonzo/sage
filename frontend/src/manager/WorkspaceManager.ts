@@ -248,7 +248,7 @@ export default class WorkspaceManager {
             this.onLoadStatusChanged(t("patrol:load.requestingNSInfo"));
             // For each wiki, we need to grab appropriate info about namespaces and pages
             const nsInfoReq = await (fetch(`/api/workspace/nsinfo?workspaceID=${workspaceID}`) as Promise<Response>);
-            const nsInfo: NSInfoAPIResponse = await nsInfoReq.json();
+            const nsInfo: NSInfoAPIResponse = (await nsInfoReq.json()).namespaceResults;
             // Add info for namespace 0 (mainspace). What the "name" value is
             // depends on our locale in Teyora so we do this here instead of on the backend
             for (const wiki in nsInfo) {
@@ -257,6 +257,8 @@ export default class WorkspaceManager {
                     prefix: "",
                 };
             }
+
+            this.namespaceInfo = nsInfo;
 
             // TODO: Load and setup extensions here
 
