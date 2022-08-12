@@ -14,6 +14,7 @@ import TeyoraUI from "../../../TeyoraUI";
 import MediaWikiHanlder, { MediawikiSearchResults } from "./handlers/MediaWiki";
 import MWResultComponent from "./MWResultComponent";
 import { TeyoraPatrol } from "../TeyoraPatrol";
+import { ErrorBoundary } from "react-error-boundary";
 
 interface SupaSearchProps extends ITYWindowProps {
     open: boolean;
@@ -50,7 +51,7 @@ class SupaSearch extends React.Component<SupaSearchProps, SupaSearchState> {
             this.setState({ mwSearchInProgress: false });
 
             // Send a toast
-            TeyoraUI.showSnackbar(t("patrol:supasearch.MWSearchError", { "error" : error.message}), {
+            TeyoraUI.showSnackbar(t("patrol:supasearch.MWSearchError", { "error": error.message }), {
                 variant: "error",
             });
         }
@@ -102,20 +103,22 @@ class SupaSearch extends React.Component<SupaSearchProps, SupaSearchState> {
                     </Typography>
                 </Stack>}
 
-                {/* MW Search results */}
-                {Object.keys(state.currentMWSearchResults).length > 0 && <Stack spacing={"2rem"}>
-                    {Object.keys(state.currentMWSearchResults).map((wiki) => {
-                        return <MWResultComponent
-                            wikiID={wiki}
-                            results={state.currentMWSearchResults[wiki]}
-                            key={wiki}
-                            onSelect={(result) => {
-                                props.onClose();
-                                TeyoraPatrol.TP.openWikiPage(wiki, result.page, true);
-                            }}
-                        />;
-                    })}
-                </Stack>}
+                {/* MW Search results. We error boundary this in case something goes wrong. */}
+                <ErrorBoundary key={state.searchQuery} FallbackComponent={() => <div>{t("patrol:supasearch.MWSearchError")}</div>}>
+                    {Object.keys(state.currentMWSearchResults).length > 0 && <Stack spacing={"2rem"}>
+                        {Object.keys(state.currentMWSearchResults).map((wiki) => {
+                            return <MWResultComponent
+                                wikiID={wiki}
+                                results={state.currentMWSearchResults[wiki]}
+                                key={wiki}
+                                onSelect={(result) => {
+                                    props.onClose();
+                                    TeyoraPatrol.TP.openWikiPage(wiki, result.page, true);
+                                }}
+                            />;
+                        })}
+                    </Stack>}
+                </ErrorBoundary>
 
             </Container>
         </Dialog>;

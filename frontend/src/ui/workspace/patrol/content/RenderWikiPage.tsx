@@ -58,15 +58,37 @@ export default function RenderWikiPage(props: RenderWikiPageProps) {
         </Stack>
     </Box>;
 
+    // Build the page HTML
+    const pageHTML = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${props.pageTitle}</title>
+    <!-- Add CSS and JS patches -->
+    <script defer type="module" src="${window.location.origin}/pageviewerframe/script.mjs"></script>
+    <link rel="stylesheet" href="${window.location.origin}/pageviewerframe/style.css" />
+</head>
+<body>
+    ${pageHTMLState.value}
+</body>
+</html>
+    `;
+
     // Generate a blob URL from the page HTML
-    const blobURL = URL.createObjectURL(new Blob([pageHTMLState.value], { type: "text/html" }));
+    const blobURL = URL.createObjectURL(new Blob([pageHTML], { type: "text/html" }));
 
     // Render the page through an iframe
-    return <div className="responive-frame-container">
+    return <div className="responive-frame-container" style={{
+        height: "100%",
+        width: "100%",
+    }}>
         <iframe src={blobURL} style={{
             width: "100%",
             height: "100%",
             border: "none",
+            background: "white",
         }}> </iframe>
     </div>;
 }
