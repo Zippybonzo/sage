@@ -264,9 +264,6 @@ export default class WorkspaceManager {
             // These will be loaded into the iframes later
             this.onLoadStatusChanged(t("patrol:load.requestingCSS"));
 
-            // Wait 10 seconds
-            await new Promise(resolve => setTimeout(resolve, 10000));
-
             // TODO: Load and setup extensions here
 
             // For feed extensions, we don't init them as this is done by each feed and then subscribed to

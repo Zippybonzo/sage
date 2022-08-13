@@ -124,13 +124,13 @@ export default function PatrolAppBar(props: {
                                                             {tab.subtitle}
                                                         </Typography>
                                                     </Stack>
-                                                    {/* Close tab iconbutton */}
-                                                    <IconButton onClick={() => {
-                                                        alert("Close tab");
+                                                    {/* Close tab iconbutton (not on homepage */}
+                                                    {index !== 0 && <IconButton onClick={() => {
+                                                        TeyoraPatrol.TP.closeTab(index);
                                                     }
                                                     }>
                                                         <Close />
-                                                    </IconButton>
+                                                    </IconButton>}
                                                 </MenuItem>
                                             </Collapse>
                                         );

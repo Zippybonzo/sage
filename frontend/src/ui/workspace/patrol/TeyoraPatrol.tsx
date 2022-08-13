@@ -120,7 +120,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
         const { t } = i18n;
         const { currentTabs } = this.state;
         const nextStep = async () => {
-            if (replaceCurrentTab) {
+            if (replaceCurrentTab && this.state.currentTabIndex !== 0) { // Replace current tab is ignored on homepage
                 currentTabs[this.state.currentTabIndex] = tab;
                 // Update the state
                 this.setState({
@@ -144,6 +144,35 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
         } else {
             nextStep();
         }
+    }
+
+    public closeTab(index: number, callback?: ()=>void) {
+        if (index === 0) return; // Don't close the homepage
+        const nextStep = async () => {
+            currentTabs.splice(index, 1);
+            // Recalculate the current tab index.
+            // If close tab is the current tab, switch to the previous tab (if present)
+            // Else, if tab index is lower than the current tab index, subtract 1
+            const newTabIndex = 
+                (this.state.currentTabIndex === index || this.state.currentTabIndex > index) ?
+                    this.state.currentTabIndex - 1 :
+                    this.state.currentTabIndex;
+
+
+            this.setState({
+                currentTabs,
+                currentTabIndex: newTabIndex,
+            });
+            callback();
+        };
+
+        const { currentTabs } = this.state;
+        if (currentTabs[index].onClose) {
+            currentTabs[index].onClose(nextStep);
+        } else {
+            nextStep();
+        }
+        
     }
 
     public setTabIndex(index: number, callback?: ()=>void) {
@@ -240,36 +269,39 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 open={this.state.actionDrawerOpen}
             >
                 <Toolbar />
-                {this.state.currentTabs[this.state.currentTabIndex].actionDrawerContent || 
-                // When no actions is present, show the default
-                <Box sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    height: "100%",
-                }}>
-                    <Stack spacing={1} sx={{
-                        alignItems: "center",
-                    }}>
-                        <Typography
-                            color={"text.secondary"}
-                            textAlign={"center"}
+                {/* Like for the main content, if something crashes here we don't want to crash the whole app */}
+                <ErrorBoundary fallback={<p>Something went wrong</p>} key={this.state.currentTabIndex}>
+                    {this.state.currentTabs[this.state.currentTabIndex].actionDrawerContent || 
+                        // When no actions is present, show the default
+                        <Box sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            height: "100%",
+                        }}>
+                            <Stack spacing={1} sx={{
+                                alignItems: "center",
+                            }}>
+                                <Typography
+                                    color={"text.secondary"}
+                                    textAlign={"center"}
 
-                        >
-                            {i18n.t("patrol:noActionDrawerContent")}
-                        </Typography>
-                        {/* Close button for convenience */}
-                        <Button variant="outlined" sx={{
-                            width: `${lB.CANCEL.length * 1.5}rem`,
-                        }}
-                        onClick={()=>{
-                            this.toggleActionDrawer();
-                        }}
-                        >{lB.CLOSE}</Button>
-                    </Stack>
-                </Box>
-                }
+                                >
+                                    {i18n.t("patrol:noActionDrawerContent")}
+                                </Typography>
+                                {/* Close button for convenience */}
+                                <Button variant="outlined" sx={{
+                                    width: `${lB.CANCEL.length * 1.5}rem`,
+                                }}
+                                onClick={()=>{
+                                    this.toggleActionDrawer();
+                                }}
+                                >{lB.CLOSE}</Button>
+                            </Stack>
+                        </Box>
+                    }
+                </ErrorBoundary>
             </Drawer>
 
             {/* Bottom jobs drawer */}
