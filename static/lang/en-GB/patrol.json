@@ -84,7 +84,8 @@
     "forbidden": "This workspace is locked and cannot be opened.",
     "updatingLastAccessed": "Updating user configuration...",
     "loading": "Processing configuration...",
-    "requestingNSInfo": "Getting namespace config from Wikis..."
+    "requestingNSInfo": "Getting namespace config from Wikis...",
+    "requestingCSS": "Getting styles from Wikis..."
   },
   "exitWorkspaceConfirm": "Are you sure you want to exit? Any unsaved changes may be lost.",
   "exitWorkspaceConfirmTitle": "Exit this workspace?",

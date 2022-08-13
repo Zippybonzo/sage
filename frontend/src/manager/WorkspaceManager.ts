@@ -260,6 +260,13 @@ export default class WorkspaceManager {
 
             this.namespaceInfo = nsInfo;
 
+            // So we can display pages correctly, we need to pull the stylesheet URLs for each wiki.
+            // These will be loaded into the iframes later
+            this.onLoadStatusChanged(t("patrol:load.requestingCSS"));
+
+            // Wait 10 seconds
+            await new Promise(resolve => setTimeout(resolve, 10000));
+
             // TODO: Load and setup extensions here
 
             // For feed extensions, we don't init them as this is done by each feed and then subscribed to
