@@ -132,7 +132,8 @@
     "MWSearchError": "There was an error performing a search ({{error}}). Please try a different query or try again later.",
     "noresultsmw": "No results on this Wiki",
     "emptySearchQuery": "The search query is empty.",
-    "queryTooLong": "Search queries must be under 100 characters long."
+    "queryTooLong": "Search queries must be under 100 characters long.",
+    "noWikisInWorkspace": "You must add at least one Wiki to the workspace prior to performing a search."
   },
   "wiki": {
     "mainspaceTitle": "Main"

@@ -6,7 +6,7 @@ Each section is handled by a "search handler" which searches each wiki, setting,
 */
 
 import * as React from "react";
-import { CircularProgress, Container, Dialog, Stack, TextField, Typography } from "@mui/material";
+import { Alert, CircularProgress, Container, Dialog, Stack, TextField, Typography } from "@mui/material";
 import { withTranslation } from "react-i18next";
 import { ITYWindowProps } from "../../../../App";
 import i18n from "../../../../i18n";
@@ -104,7 +104,11 @@ class SupaSearch extends React.Component<SupaSearchProps, SupaSearchState> {
                 </Stack>}
 
                 {/* MW Search results. We error boundary this in case something goes wrong. */}
-                <ErrorBoundary key={state.searchQuery} FallbackComponent={() => <div>{t("patrol:supasearch.MWSearchError")}</div>}>
+                <ErrorBoundary key={state.searchQuery} FallbackComponent={e => <div>
+                    <Alert severity="error">
+                        {t("patrol:supasearch.MWSearchError", {error: e.error.message})}
+                    </Alert>
+                </div>}>
                     {Object.keys(state.currentMWSearchResults).length > 0 && <Stack spacing={"2rem"}>
                         {Object.keys(state.currentMWSearchResults).map((wiki) => {
                             return <MWResultComponent
