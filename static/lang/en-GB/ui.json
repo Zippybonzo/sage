@@ -181,13 +181,25 @@
     "title": "$t(ui:teyora) Settings",
     "general": {
       "name": "General",
-      "description": "Language, about and other options",
+      "description": "Language, wellbeing, about and other options",
       "locale": {
         "name": "Language",
         "description": "Change your language or locale",
         "alert": {
           "title": "Language changed for this browser",
           "message": "You've changed your language for this browser. To update the language for your account, don't forget to save this new setting to your account. The language of some elements may not update until you reload."
+        }
+      },
+      "break_interval": {
+        "name": "Remind me to take a break every...",
+        "description": "$t(ui:teyora) can remind you to take a break from editing at a set interval. By default, this is set to every 30 mins. You cannot override this option if you are not approved.",
+        "never": "Don't remind me to take breaks",
+        "options": {
+          "15": "15 mins",
+          "30": "30 mins",
+          "45": "45 mins",
+          "60": "60 mins",
+          "90": "90 mins"
         }
       }
     },
@@ -245,7 +257,7 @@
         "underminError": "Value must be more than or equal to the minimum value"
       }
     },
-    "approvalNeededForPref": "Sorry, but your account needs to be approved before you can modify this setting.",
+    "approvalNeededForPref": "Your change to this setting won't be saved as your account needs to be approved before you can use this option.",
     "debug": {
       "name": "Debug Settings",
       "description": "$t(ui:teyora) settings for developers. Please don't change settings here unless you know what you're doing! They're hidden for a reason ;)",

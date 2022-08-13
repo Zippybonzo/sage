@@ -2,7 +2,8 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { createState, useState } from "@hookstate/core"; // Persist state across tabs
-import { Container, Typography } from "@mui/material";
+import { Button, Container, Typography } from "@mui/material";
+import TeyoraUI from "../../../TeyoraUI";
 
 // Keep a list of our setting groups and their rendering components.
 interface SettingsGroup {
@@ -27,5 +28,11 @@ export default function WorkspaceSettings() {
         <Typography variant="h6">
             {t("patrol:settings.description")}
         </Typography>
+        <Button onClick={() => {
+            // Open the users settings
+            TeyoraUI.openPreferences();
+        }}>
+            Open user prefs
+        </Button>
     </Container>;
 }

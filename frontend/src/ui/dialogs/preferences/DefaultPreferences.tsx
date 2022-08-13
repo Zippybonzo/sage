@@ -21,6 +21,7 @@ export default class DefaultPreferences {
             name: t("ui:preferences.general.name"),
             description: t("ui:preferences.general.description"),
             preferences: [
+                // Language
                 {
                     id: "locale",
                     name: t("ui:preferences.general.locale.name"),
@@ -34,6 +35,47 @@ export default class DefaultPreferences {
                             // TODO: This is bugged due to languages changing
                             await TeyoraUI.showAlertBox(t("ui:preferences.general.locale.alert.message"), t("ui:preferences.general.locale.alert.title"));
                         }} />;
+                    }
+                },
+
+                // Remind me to take a break every...
+                {
+                    id: "break_interval",
+                    name: t("ui:preferences.general.break_interval.name"),
+                    description: t("ui:preferences.general.break_interval.description"),
+                    type: PreferenceType.RADIO,
+                    default: "30",
+                    options: [
+                        {
+                            id: "never",
+                            label: t("ui:preferences.general.break_interval.never"),
+                        },
+                        {
+                            id: "15",
+                            label: t("ui:preferences.general.break_interval.options.15"),
+                        },
+                        {
+                            id: "30",
+                            label: t("ui:preferences.general.break_interval.options.30"),
+                        },
+                        {
+                            id: "45",
+                            label: t("ui:preferences.general.break_interval.options.45"),
+                        },
+                        {
+                            id: "60",
+                            label: t("ui:preferences.general.break_interval.options.60"),
+                        },
+                        {
+                            id: "90",
+                            label: t("ui:preferences.general.break_interval.options.90"),
+                        }
+                    ],
+
+                    validate: (value: any) => {
+                        return !Teyora.TY.CurrentUser.isApproved && value !== "30" && value !== "15"
+                            ? t("ui:preferences.approvalNeededForPref") as string
+                            : false;
                     }
                 }
             ]
