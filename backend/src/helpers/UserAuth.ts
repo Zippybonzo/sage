@@ -168,13 +168,13 @@ export default class UserAuth {
             if (security.OverlordOnly && !user.isOverlord) return false;
 
             // If the request is Admin only, reject if the user isn't an admin or overlord
-            if (security.AdminOnly && (!user.isAdmin || !user.isOverlord)) return false;
+            if (security.AdminOnly && (!user.isAdmin && !user.isOverlord)) return false;
 
             // If the request is Verified only, reject if the user isn't verified
-            if (security.VerifiedOnly && (!user.isVerified || !user.isAdmin || !user.isOverlord)) return false;
+            if (security.VerifiedOnly && (!user.isVerified && !user.isAdmin && !user.isOverlord)) return false;
 
             // If the request is Approved only, reject if the user isn't approved
-            if (security.ApprovedUsersOnly && (!user.isApproved || !user.isAdmin || !user.isOverlord)) return false;
+            if (security.ApprovedUsersOnly && (!user.isApproved && !user.isAdmin && !user.isOverlord)) return false;
 
             // No other limitations, return the info
             return CRI;
