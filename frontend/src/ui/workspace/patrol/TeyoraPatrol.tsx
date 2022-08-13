@@ -153,11 +153,16 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             // Recalculate the current tab index.
             // If close tab is the current tab, switch to the previous tab (if present)
             // Else, if tab index is lower than the current tab index, subtract 1
-            const newTabIndex = 
-                (this.state.currentTabIndex === index || this.state.currentTabIndex > index) ?
-                    this.state.currentTabIndex - 1 :
-                    this.state.currentTabIndex;
+            let newTabIndex = this.state.currentTabIndex;
+            if (index === this.state.currentTabIndex) {
+                newTabIndex--;
+            }
 
+            if (this.state.currentTabIndex > index) {
+                newTabIndex--;
+            } else if (this.state.currentTabIndex < index) {
+                newTabIndex++;
+            }
 
             this.setState({
                 currentTabs,
@@ -223,6 +228,8 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 padding: 0,
                 bgcolor: "background.default",
                 color: "text.primary",
+                height: "100%",
+                overflow: "hidden", // Prevent scrollbars from showing up. Each area should have its own scrollbar.
             }}
         >
 
@@ -328,11 +335,17 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 // Shrink for feed drawer on the left
                 paddingLeft: this.state.feedDrawerOpen ? "22rem" : 0,
                 // Shrink for action drawer on the right
-                paddingRight: this.state.actionDrawerOpen ? "26vw" : 0,
-                // Shrink for jobs drawer on the bottom
-                paddingBottom: this.state.jobsDrawerOpen ? "30vh" : 0,
+                paddingRight: this.state.actionDrawerOpen ? "24vw" : 0,
 
                 overflow: "auto",
+
+                // Height is 100%, or if the jobs drawer is open 100% - 30vh, or if the footer is closed 100% - 2rem
+                height: !this.state.jobsDrawerOpen ? "100%" : this.state.jobsDrawerFooterMode ? "calc(100% - 2rem)" : "calc(100% - 30vh)",
+                width: "100%",
+
+                position: "absolute",
+                top: 0,
+                left: 0,
             }}>
                 <Toolbar />
                 {/*

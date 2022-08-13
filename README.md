@@ -7,10 +7,9 @@ This repository contains both frontend and backend. You can find them in their r
 ## Contributors
 Teyora is primarily maintained and developed by [@ed_E](https://gitlab.com/ed_e)** ([\[\[User:Ed6767\]\]](https://en.wikipedia.org/wiki/User:Ed6767))
 
-However, it wouldn't have been possible without:
-* **[@pr0mpted](https://gitlab.com/pr0mpted)** - ([\[\[User:Prompt0259\]\]](https://en.wikipedia.org/wiki/User:Prompt0259)) - additional development and design
-* **[@ChlodAlejandro](https://gitlab.com/ChlodAlejandro)** - ([\[\[User:Chlod\]\]](https://en.wikipedia.org/wiki/User:Chlod)) - additional development and design
-* leijurv
+However, it wouldn't have been possible without the ground work laid out for RedWarn React by the ([original RedWarn team](https://en.wikipedia.org/wiki/Wikipedia:RedWarn)).
+
+The dark mode when viewing a page is thanks to contributors to the Wikimedia Design teams' [Dark Mode](https://en.wikipedia.org/wiki/User:Volker_E._(WMF)/dark-mode) gadget. All other styles loaded in the page are pulled from the active Wiki - see there for attribution.
 
 Development has been assisted by GitHub Copilot.
 

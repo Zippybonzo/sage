@@ -6,6 +6,7 @@ import { TY_FRONTEND_VERSION } from "../../../../../common/src/Constants";
 import Teyora from "../../../App";
 import TeyoraUI from "../../TeyoraUI";
 import { createState, useState } from "@hookstate/core";
+import { TeyoraPatrol } from "./TeyoraPatrol";
 
 const GLtestState = createState(0);
 
@@ -48,6 +49,12 @@ export default function Homepage() {
             testState.set(testState.get() + 1);
         }}>
             Count: {testState.get()}
+        </Button>
+
+        <Button onClick={()=>{
+            TeyoraPatrol.TP.openWikiPage("enwiki", "Vincent van Gogh", true);
+        }}>
+            Open test page
         </Button>
         
     </Container>;

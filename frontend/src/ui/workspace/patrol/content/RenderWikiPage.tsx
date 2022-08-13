@@ -72,8 +72,17 @@ export default function RenderWikiPage(props: RenderWikiPageProps) {
     <!-- Add CSS and JS patches -->
     <script defer type="module" src="/pageviewerframe/script.mjs"></script>
     <link rel="stylesheet" href="/pageviewerframe/style.css" />
+
+    ${
+    // Dark mode ONLY styling
+    (Teyora.TY.state.theme.palette?.mode === "dark") ? `
+        <style>
+            @import "https://en.wikipedia.org/w/index.php?title=MediaWiki:Gadget-dark-mode.css&action=raw&ctype=text/css";
+        </style>
+        ` : "" /* If you want lightmode CSS, add it here */}
 </head>
 <body>
+
     ${pageHTMLState.value}
 </body>
 </html>
@@ -86,6 +95,8 @@ export default function RenderWikiPage(props: RenderWikiPageProps) {
     return <div className="responive-frame-container" style={{
         height: "100%",
         width: "100%",
+        display: "flex",
+        alignItems: "stretch",
     }}>
         <iframe src={blobURL} style={{
             width: "100%",
@@ -94,7 +105,14 @@ export default function RenderWikiPage(props: RenderWikiPageProps) {
             background: "white",
         }} onLoad={(e) => {
             // Get the URL of the page
-            const url = (e.target as HTMLIFrameElement).contentWindow.location.href;
+            let url = ""; // We set this empty first
+            try {
+                // We try this as if the fram is inaccesible it will throw an error
+                // (probably because the page is blocked by security policies)
+                url = (e.target as HTMLIFrameElement).contentWindow.location.href;
+            } catch (error) {
+                console.warn(error);
+            }
             // If the URL is not the same as the page we are loading, return to our blob URL
             if (url !== blobURL) {
                 (e.target as HTMLIFrameElement).src = blobURL;

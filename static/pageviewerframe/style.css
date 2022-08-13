@@ -2,3 +2,6 @@
 static/pageviewerframe/style.css
 Styling for internal MediaWiki page viewer frame
 */
+/* MediaWiki styles */
+@import "https://en.wikipedia.org/w/load.php?lang=en&modules=site.styles&only=styles&skin=vector";
+@import "https://en.wikipedia.org/w/load.php?lang=en&modules=ext.uls.interlanguage%7Cext.visualEditor.desktopArticleTarget.noscript%7Cext.wikimediaBadges%7Cskins.vector.styles.legacy&only=styles&skin=vector";
