@@ -4,14 +4,14 @@ Module that contains patches and scripts for the pageviewerframe.
 */
 
 window.onload = async () => {
-    // For each element on the page with an src attribute, add https to the beginning of the src attribute.
-    const elements = document.body.querySelectorAll('[src]');
-    console.log(elements);
-    for (const element of elements) {
-        if (element.src.startsWith('//')) {
-            element.src = element.src.replace('//', 'https://');
-            // Push the updated src attribute to the console.
-            console.log(element.src);
+    // Select all anchor tags and prevent them from redirecting externally.
+    // There's also an extra message in the front end if it happens anyway
+    const anchors = document.querySelectorAll('a');
+    for (const anchor of anchors) {
+        anchor.onclick = (e) => {
+            // e.preventDefault();
+            // alert(anchor.href);
+            // window.location.href = anchor.href;
         }
     }
 };

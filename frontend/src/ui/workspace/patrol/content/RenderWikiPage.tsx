@@ -7,6 +7,7 @@ import { createState, useHookstate, useState } from "@hookstate/core"; // Persis
 import { Box, CircularProgress, Stack } from "@mui/material";
 import Teyora from "../../../../App";
 import WikiAPI from "../utils/WikiAPI";
+import TeyoraUI from "../../../TeyoraUI";
 
 interface RenderWikiPageProps {
     pageTitle: string;
@@ -21,6 +22,7 @@ pageHTML: the page content
 */
 
 export default function RenderWikiPage(props: RenderWikiPageProps) {
+    const { t } = useTranslation();
     // We can use local state here as when the user switches
     // back he might as well refresh anyway
     const loadingState = useHookstate(true);
@@ -65,10 +67,11 @@ export default function RenderWikiPage(props: RenderWikiPageProps) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="${window.location.origin}" /> <!-- This is needed for relative links to work -->
     <title>${props.pageTitle}</title>
     <!-- Add CSS and JS patches -->
-    <script defer type="module" src="${window.location.origin}/pageviewerframe/script.mjs"></script>
-    <link rel="stylesheet" href="${window.location.origin}/pageviewerframe/style.css" />
+    <script defer type="module" src="/pageviewerframe/script.mjs"></script>
+    <link rel="stylesheet" href="/pageviewerframe/style.css" />
 </head>
 <body>
     ${pageHTMLState.value}
@@ -89,6 +92,17 @@ export default function RenderWikiPage(props: RenderWikiPageProps) {
             height: "100%",
             border: "none",
             background: "white",
+        }} onLoad={(e) => {
+            // Get the URL of the page
+            const url = (e.target as HTMLIFrameElement).contentWindow.location.href;
+            // If the URL is not the same as the page we are loading, return to our blob URL
+            if (url !== blobURL) {
+                (e.target as HTMLIFrameElement).src = blobURL;
+                // Show a toast message
+                TeyoraUI.showSnackbar(t("patrol:wikiPage.cantLoadPage"), {
+                    variant: "info",
+                });
+            }
         }}> </iframe>
     </div>;
 }
