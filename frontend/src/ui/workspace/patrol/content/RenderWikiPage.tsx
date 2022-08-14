@@ -35,12 +35,26 @@ export default function RenderWikiPage(props: RenderWikiPageProps) {
             requestPromiseState.set(async () => {
                 // Set the loading state to true
                 loadingState.set(true);
-                // Load the page
-                const pageHTML = await WikiAPI.getPageHTML(props.wikiID, props.pageTitle);
-                // Set the page HTML
-                pageHTMLState.set(pageHTML.text);
-                // Set the loading state to false
-                loadingState.set(false);
+                try {
+                    // Load the page
+                    const pageHTML = await WikiAPI.getPageHTML(props.wikiID, props.pageTitle);
+                    // Set the page HTML
+                    pageHTMLState.set(pageHTML.text);
+                    // Set the loading state to false
+                    loadingState.set(false);
+                } catch (error) {
+                    // Get the error message
+                    const errorMsg = t("patrol:MWPageLoadError", { "error": error.message });
+                    // Set the page HTML to the error message
+                    pageHTMLState.set(`<span style="color:red">${errorMsg}</span>`);
+                    // Set the loading state to false
+                    loadingState.set(false);
+                    console.error(error);
+                    // Send a toast
+                    TeyoraUI.showSnackbar(errorMsg, {
+                        variant: "error",
+                    });
+                }
             });
         }
     })();
