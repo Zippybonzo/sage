@@ -131,7 +131,29 @@ export default class DefaultPreferences {
                             label: t("ui:preferences.apperance.themeVariant.dark")
                         }
                     ]
-                }
+                },
+
+                {
+                    id: "useDarkCSSForPages",
+                    name: t("ui:preferences.apperance.useDarkCSSForPages.name"),
+                    description: t("ui:preferences.apperance.useDarkCSSForPages.description"),
+                    type: PreferenceType.RADIO,
+                    default: "respectTheme", 
+                    options: [
+                        {
+                            id: "respectTheme",
+                            label: t("ui:preferences.apperance.useDarkCSSForPages.respectTheme")
+                        },
+                        {
+                            id: "alwaysLight",
+                            label: t("ui:preferences.apperance.useDarkCSSForPages.alwaysLight")
+                        },
+                        {
+                            id: "alwaysDark",
+                            label: t("ui:preferences.apperance.useDarkCSSForPages.alwaysDark")
+                        }
+                    ]
+                },
             ]
         };
     }

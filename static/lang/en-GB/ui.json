@@ -219,6 +219,17 @@
         "system": "Use System theme (default)",
         "light": "Light Mode",
         "dark": "Dark Mode"
+      },
+      "useDarkCSSForPages": {
+        "name": "Use dark mode when rendering Wiki pages",
+        "description": "$t(ui:teyora) can render Wiki pages in dark mode or light mode depending on your preference. By default, this respects the pallete of your current $t(ui:teyora) theme.",
+        "respectTheme": "Respect my theme choice",
+        "alwaysLight": "Always render in light mode",
+        "alwaysDark": "Always render in dark mode"
+      },
+      "authenticateCSSRequests": {
+        "name": "Use user CSS in Wiki previews",
+        "description": "Authenticates CSS requests to Wikis. Doing this means whenever you see a page preview, your user CSS will be loaded alongside the default CSS. Please note that if you have changed your skin this may cause visual issues."
       }
     },
     "profile": {

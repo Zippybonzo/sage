@@ -53,6 +53,8 @@ const RouteDefs:Record <string, Record <string, Promise<any>>> = { // todo: fix 
         "GET wiki/nsinfo": (import("./workspace/wiki/nsinfo")),
         // Get Wiki page HTML content
         "GET wiki/getpagehtml": (import("./workspace/wiki/getpagehtml")),
+        // Get Wiki CSS
+        "GET wiki/getcss": (import("./workspace/wiki/getcss")),
     },
 };
 
