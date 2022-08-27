@@ -74,6 +74,8 @@ export default function RenderWikiPage(props: RenderWikiPageProps) {
         </Stack>
     </Box>;
 
+    // Get preference for rendering in dark mode
+    const darkModePref = Teyora.TY.PreferencesManager.getPreference("appearance/useDarkCSSForPages", "default");
     // Build the page HTML
     const pageHTML = `
 <!DOCTYPE html>
@@ -88,8 +90,12 @@ export default function RenderWikiPage(props: RenderWikiPageProps) {
     <link rel="stylesheet" href="/pageviewerframe/style.css" />
 
     ${
-    // Dark mode ONLY styling
-    (Teyora.TY.state.theme.palette?.mode === "dark") ? `
+    // Dark mode ONLY styling. Respect preferences
+    (
+        (darkModePref === "default" &&
+        Teyora.TY.state.theme.palette?.mode === "dark") ||
+        darkModePref === "alwaysDark"
+    ) ? `
         <style>
             @import "https://en.wikipedia.org/w/index.php?title=MediaWiki:Gadget-dark-mode.css&action=raw&ctype=text/css";
         </style>

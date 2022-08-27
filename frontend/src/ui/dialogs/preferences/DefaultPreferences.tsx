@@ -82,75 +82,75 @@ export default class DefaultPreferences {
         };
     }
 
-    static apperanceGroup() : PreferenceGroup {
+    static appearanceGroup() : PreferenceGroup {
         const { t } = i18n;
         return {
-            groupId: "apperance",
-            name: t("ui:preferences.apperance.name"),
-            description: t("ui:preferences.apperance.description"),
+            groupId: "appearance",
+            name: t("ui:preferences.appearance.name"),
+            description: t("ui:preferences.appearance.description"),
             preferences: [
                 {
                     id: "theme",
-                    name: t("ui:preferences.apperance.theme.name"),
-                    description: t("ui:preferences.apperance.theme.description"),
+                    name: t("ui:preferences.appearance.theme.name"),
+                    description: t("ui:preferences.appearance.theme.description"),
                     type: PreferenceType.DROPDOWN,
                     default: "teyora", // Todo
                     options: [
                         {
                             id: "teyora",
-                            label: t("ui:preferences.apperance.theme.teyora")
+                            label: t("ui:preferences.appearance.theme.teyora")
                         },
                         {
                             id: "monotone",
-                            label: t("ui:preferences.apperance.theme.monotone")
+                            label: t("ui:preferences.appearance.theme.monotone")
                         },
                         {
                             id: "redwarning",
-                            label: t("ui:preferences.apperance.theme.redwarning")
+                            label: t("ui:preferences.appearance.theme.redwarning")
                         }
                     ]
                 },
 
                 {
                     id: "themeVariant",
-                    name: t("ui:preferences.apperance.themeVariant.name"),
-                    description: t("ui:preferences.apperance.themeVariant.description"),
+                    name: t("ui:preferences.appearance.themeVariant.name"),
+                    description: t("ui:preferences.appearance.themeVariant.description"),
                     type: PreferenceType.RADIO, 
                     default: "system", // Todo
                     options: [
                         {
                             id: "system",
-                            label: t("ui:preferences.apperance.themeVariant.system")
+                            label: t("ui:preferences.appearance.themeVariant.system")
                         },
                         {
                             id: "light",
-                            label: t("ui:preferences.apperance.themeVariant.light")
+                            label: t("ui:preferences.appearance.themeVariant.light")
                         },
                         {
                             id: "dark",
-                            label: t("ui:preferences.apperance.themeVariant.dark")
+                            label: t("ui:preferences.appearance.themeVariant.dark")
                         }
                     ]
                 },
 
                 {
                     id: "useDarkCSSForPages",
-                    name: t("ui:preferences.apperance.useDarkCSSForPages.name"),
-                    description: t("ui:preferences.apperance.useDarkCSSForPages.description"),
+                    name: t("ui:preferences.appearance.useDarkCSSForPages.name"),
+                    description: t("ui:preferences.appearance.useDarkCSSForPages.description"),
                     type: PreferenceType.RADIO,
                     default: "respectTheme", 
                     options: [
                         {
                             id: "respectTheme",
-                            label: t("ui:preferences.apperance.useDarkCSSForPages.respectTheme")
+                            label: t("ui:preferences.appearance.useDarkCSSForPages.respectTheme")
                         },
                         {
                             id: "alwaysLight",
-                            label: t("ui:preferences.apperance.useDarkCSSForPages.alwaysLight")
+                            label: t("ui:preferences.appearance.useDarkCSSForPages.alwaysLight")
                         },
                         {
                             id: "alwaysDark",
-                            label: t("ui:preferences.apperance.useDarkCSSForPages.alwaysDark")
+                            label: t("ui:preferences.appearance.useDarkCSSForPages.alwaysDark")
                         }
                     ]
                 },
@@ -381,7 +381,7 @@ export default class DefaultPreferences {
     static getElegiblePreferences() : PreferenceGroup[] {
         return [
             this.generalGroup(),
-            this.apperanceGroup(),
+            this.appearanceGroup(),
             this.profileGroup(),
             this.performanceGroup(),
 

@@ -56,6 +56,12 @@ export default function Homepage() {
         }}>
             Open test page
         </Button>
+
+        <Button onClick={()=>{
+            TeyoraUI.playSound("cough");
+        }}>
+            Test sound
+        </Button>
         
     </Container>;
 }

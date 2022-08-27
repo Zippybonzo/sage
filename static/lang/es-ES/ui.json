@@ -126,7 +126,7 @@
     "title": "Suscribirse a Sentry"
   },
   "preferences": {
-    "apperance": {
+    "appearance": {
       "description": "Cambia tu tema, habilita o deshabilita el modo oscuro y otras opciones de personalización",
       "name": "apariencia",
       "theme": {

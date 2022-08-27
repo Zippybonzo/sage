@@ -205,8 +205,8 @@
         }
       }
     },
-    "apperance": {
-      "name": "Apperance",
+    "appearance": {
+      "name": "Appearance",
       "description": "Change your theme, enable or disable dark mode and other personalisation options",
       "theme": {
         "name": "Theme",

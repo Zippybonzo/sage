@@ -7,7 +7,7 @@ import {OptionsObject} from "notistack";
 import { MessageBoxProps } from "./dialogs/MessageBox";
 import { LocalisedButtons } from "./LocalisedButtons";
 import i18n from "../i18n";
-import { Howl, Howler } from "howler";
+import { Howl } from "howler";
 
 /**
  * The Teyora UI controller. Just a container class for a lot of UI features.
@@ -20,21 +20,21 @@ export default class TeyoraUI {
         preload: true,
         sprite: {
             dong: [0, 3690],
-            dinkdink: [3711, 4937],
-            urgentdinkdink: [4937, 6701],
-            notpermitted: [6884, 7446],
-            plink: [7537, 7814],
-            tick: [7831, 7920],
-            success: [8213, 8591],
-            info: [8606, 8994],
-            infolite: [9025, 9340],
-            fail: [9419, 9742],
-            lowplink: [9771, 10009],
-            good: [10023, 10308],
-            newthing: [10338, 11551],
-            bleepbloop: [12716, 13145],
-            doop: [13318, 13654],
-            cough: [13968, 14554],
+            dinkdink: [3711, 1226],
+            urgentdinkdink: [4937, 1764],
+            notpermitted: [6884, 562],
+            plink: [7537, 227],
+            tick: [7831, 89],
+            success: [8213, 378],
+            info: [8606, 388],
+            infolite: [9025, 315],
+            fail: [9419, 323],
+            lowplink: [9771, 238],
+            good: [10023, 285],
+            newthing: [10338, 1213],
+            bleepbloop: [12716, 429],
+            doop: [13318, 336],
+            cough: [13968, 586],
         }
     });
 

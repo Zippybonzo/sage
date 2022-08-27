@@ -124,8 +124,8 @@ export const RedWarningTheme : ThemeOptions[] = [
 
 // Sets the theme to light or dark based on what the browser prefers
 export const UserTheme = (): ThemeOptions => {
-    const userThemePrefKey:string = Teyora.TY.PreferencesManager.getPreference("apperance/theme", "teyora");
-    const userDarkModePref = Teyora.TY.PreferencesManager.getPreference("apperance/themeVariant", "system");
+    const userThemePrefKey:string = Teyora.TY.PreferencesManager.getPreference("appearance/theme", "teyora");
+    const userDarkModePref = Teyora.TY.PreferencesManager.getPreference("appearance/themeVariant", "system");
     const systemPrefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
 
     const UserThemePref: ThemeOptions[] = ({
