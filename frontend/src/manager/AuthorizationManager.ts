@@ -7,7 +7,7 @@ export default class AuthorizationManager {
     /**
      * Gets the current user (also checks if logged in)
      **/
-    public async getUser() : Promise<UserEntry | null> {
+    public async getUser(noExit?: boolean) : Promise<UserEntry | null> {
         // Todo: Check if token present, if so try to get profile and if this fails reauth is needed.
         // TODO: Restructure needed
         return new Promise((resolve, reject) => {
@@ -16,7 +16,8 @@ export default class AuthorizationManager {
                 // If not authed don't send user info
                 if (response.status === 403) {
                     // Account is probably locked, no point continuing as they'd just be an error
-                    window.location.replace("/api/logout");
+                    if (!noExit) window.location.replace("/api/logout");
+                    throw new Error("Account locked or session expired");
                 }
                 if (response.status !== 200) resolve(null); else response.json().then(data => {
                     resolve(data);

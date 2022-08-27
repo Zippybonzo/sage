@@ -36,7 +36,9 @@
     "rename": "Rename",
     "logout": "Log out",
     "select": "Select",
-    "skip": "Skip"
+    "skip": "Skip",
+    "login": "Log in",
+    "retry": "Try again"
   },
   "optInToSentry": {
     "title": "Opt-in to Sentry",

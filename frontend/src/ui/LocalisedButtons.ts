@@ -28,6 +28,7 @@ export interface LocalisedButtonTypes {
     IMPORT: string;
     RELOAD: string;
     REFRESH: string;
+    RETRY: string;
     OPEN: string;
     READ: string;
     WRITE: string;
@@ -36,6 +37,7 @@ export interface LocalisedButtonTypes {
     MOVE: string;
     RENAME: string;
     LOGOUT: string;
+    LOGIN: string;
     SELECT: string;
     SKIP: string;
 }
@@ -68,6 +70,7 @@ export function LocalisedButtons() : LocalisedButtonTypes {
         IMPORT: i18n.t("ui:commonButtons.import"),
         RELOAD: i18n.t("ui:commonButtons.reload"),
         REFRESH: i18n.t("ui:commonButtons.refresh"),
+        RETRY: i18n.t("ui:commonButtons.retry"),
         READ: i18n.t("ui:commonButtons.read"),
         WRITE: i18n.t("ui:commonButtons.write"),
         EXECUTE: i18n.t("ui:commonButtons.execute"),
@@ -76,6 +79,7 @@ export function LocalisedButtons() : LocalisedButtonTypes {
         RENAME: i18n.t("ui:commonButtons.rename"),
         OPEN: i18n.t("ui:commonButtons.open"),
         LOGOUT: i18n.t("ui:commonButtons.logout"),
+        LOGIN: i18n.t("ui:commonButtons.login"),
         SELECT: i18n.t("ui:commonButtons.select"),
         SKIP: i18n.t("ui:commonButtons.skip"),
     };

@@ -7,11 +7,42 @@ import {OptionsObject} from "notistack";
 import { MessageBoxProps } from "./dialogs/MessageBox";
 import { LocalisedButtons } from "./LocalisedButtons";
 import i18n from "../i18n";
+import { Howl, Howler } from "howler";
 
 /**
  * The Teyora UI controller. Just a container class for a lot of UI features.
  **/
 export default class TeyoraUI {
+
+    // This plays sounds using howler. Use the wrapper to respect user preference.
+    static TeyoraSoundProvider = new Howl({
+        src: ["/sound/teyora.wav"],
+        preload: true,
+        sprite: {
+            dong: [0, 3690],
+            dinkdink: [3711, 4937],
+            urgentdinkdink: [4937, 6701],
+            notpermitted: [6884, 7446],
+            plink: [7537, 7814],
+            tick: [7831, 7920],
+            success: [8213, 8591],
+            info: [8606, 8994],
+            infolite: [9025, 9340],
+            fail: [9419, 9742],
+            lowplink: [9771, 10009],
+            good: [10023, 10308],
+            newthing: [10338, 11551],
+            bleepbloop: [12716, 13145],
+            doop: [13318, 13654],
+            cough: [13968, 14554],
+        }
+    });
+
+    static playSound(sound : string) : void {
+        // Todo: Add check for sound preference
+        this.TeyoraSoundProvider.play(sound);
+    }
+
 
     static snackbarHandler : Component;
 
