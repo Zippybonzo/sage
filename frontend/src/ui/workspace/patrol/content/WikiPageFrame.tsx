@@ -57,7 +57,7 @@ export default function WikiPageFrame(props: {
             width: "100%",
             height: "100%",
             border: "none",
-            background: "white",
+            background: "black",
         }} onLoad={(e) => {
             // Get the URL of the page
             let url = ""; // We set this empty first
