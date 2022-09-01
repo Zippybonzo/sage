@@ -145,10 +145,14 @@ export default class UserAuth {
             const CRI: CurrentRequestInfo = await JWTVerify.verify(db, req);
 
             const user = CRI.user;
-
-            // Update the user's last online time
-            user.lastOnline = new Date();
-            await UserAuth.modifyUserNPV(db, user);
+            
+            // Check if the user was last online more than two minutes ago
+            // This is so we don't have to do this every time a user is online
+            if (user.lastOnline.getTime() < (new Date()).getTime() - 120000) {
+                // Update the user's last online time
+                user.lastOnline = new Date();
+                await UserAuth.modifyUserNPV(db, user);
+            }
 
             // Verify if the user can run the request
 
