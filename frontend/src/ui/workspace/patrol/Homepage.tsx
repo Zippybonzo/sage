@@ -67,6 +67,10 @@ class Homepage extends TPTab<HomepagePState, RequiredTabProps, HomepageRState> {
                     />
                 </ListItem>
             </List>
+
+            <Typography variant="h6">
+                TabID: {this.props.tabID}
+            </Typography>
             
             <StateFragment state={testState}>{s =>
                 <Button onClick={() => {

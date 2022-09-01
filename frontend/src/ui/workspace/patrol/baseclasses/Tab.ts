@@ -8,21 +8,26 @@ If you don't do this then a state won't be created or retrieved properly.
 */
 
 import * as React from "react";
-import { createState, State, useHookstate } from "@hookstate/core";
+import { createState, State, StateMethodsDestroy } from "@hookstate/core";
 import { WithTranslation } from "react-i18next";
 
 enum TabDeveloperWarnings {
-    INVALID_TAB_TYPE = "Invalid tab type. TabID is required.",
+    INVALID_TAB_TYPE = "Invalid tab type. TabID is required and you must super to the tab.",
     STATE_VALIDATION_FAILED = "State validation failed",
     INVALID_SIDEBAR_TYPE = "Invalid sidebar type. Should be a component or FALSE if no sidebar",
 }
 
 export interface RequiredTabProps extends WithTranslation { // Extending withTranslation for i18n
     tabID: string;
+    // eslint-disable-next-line no-unused-vars
+    setTPTab?: (current: TPTab<any, any, any>) => void;
 }
 
 // Map for storing persistent states
 const persistentStates: Map<string, Record<string, State<any>>> = new Map();
+
+// Map for storing if tabs are valid
+export const validTabs: string[] = [];
 
 /*
 Types:
@@ -54,10 +59,12 @@ export class TPTab<PStateType, PropsType extends RequiredTabProps, ReactStateTyp
         }
 
         this.__TPVALIDTAB = "yes";
+        if (props.setTPTab) props.setTPTab(this); // If requested we can send an instance of ourselves back
     }
 
     // Get the persistent state (hookstate)
     public getPState(key: string) {
+        if (this.__TPVALIDTAB !== "yes") throw new Error(TabDeveloperWarnings.INVALID_TAB_TYPE);
         const { tabID } = this.props;
         if (!persistentStates.has(tabID)) throw new Error(TabDeveloperWarnings.STATE_VALIDATION_FAILED);
         return persistentStates.get(tabID)[key];
@@ -65,5 +72,14 @@ export class TPTab<PStateType, PropsType extends RequiredTabProps, ReactStateTyp
 
     public __disposePState(): void {
         // Dispose of persistent state. Internal use only for when the tab is closed.
+        const { tabID } = this.props;
+        if (!persistentStates.has(tabID)) return;
+        // For each key in the state, dispose of the state
+        const states = persistentStates.get(tabID);
+        for (const key in states) {
+            // Type casting here is a bit weird but looks like this is how it's done in their docs so
+            const state = states[key] as unknown;
+            (state as StateMethodsDestroy).destroy();
+        }
     }
 }

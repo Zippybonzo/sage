@@ -4,20 +4,22 @@ validation for erros and other issues
 */
 
 import * as React from "react";
-import { ContentTab } from "../TeyoraPatrol";
+import { ContentTab, TeyoraPatrol } from "../TeyoraPatrol";
+import { TPTab } from "./Tab";
 
 interface RenderTabProps {
-    tab: ContentTab
+    tab: ContentTab,
 }
 
 export default function RenderTab(props: RenderTabProps) {
     const { tab } = props;
     // Create the tab
     const tabContent = tab.content({
-        tabID: tab.id
+        tabID: tab.id,
+        setTPTab: (cTab) => {
+            TeyoraPatrol.TP.__tabPStateDisposals[tab.id] = cTab.__disposePState;
+        }
     });
-    
-    console.log(tabContent);
 
     // Render the tab
     return <>

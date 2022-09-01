@@ -9,7 +9,7 @@ import i18n from "../../../i18n";
 import { LocalisedButtons } from "../../LocalisedButtons";
 import TeyoraUI from "../../TeyoraUI";
 import RenderTab, { createTabID } from "./baseclasses/RenderTab";
-import { RequiredTabProps } from "./baseclasses/Tab";
+import { RequiredTabProps, TPTab } from "./baseclasses/Tab";
 import RenderWikiPage from "./content/RenderWikiPage";
 import FeedDrawerContent from "./feeddrawer/DrawerContent";
 import Homepage from "./Homepage";
@@ -30,6 +30,8 @@ export interface ContentTab {
     // eslint-disable-next-line no-unused-vars
     content: (tabmeta: {
         tabID: string;
+        // eslint-disable-next-line no-unused-vars
+        setTPTab: (tab: TPTab<any, any, any>) => void;
     }) => React.ReactNode;
     actionDrawerContent?: React.ReactNode;
     topControls?: React.ReactNode;
@@ -153,9 +155,17 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
         }
     }
 
+    // Array that holds the state disposal functions for each tab ID
+    // Internal use only
+    public __tabPStateDisposals: {[key: string]: ()=>void} = {};
+
     public closeTab(index: number, callback?: ()=>void) {
         if (index === 0) return; // Don't close the homepage
         const nextStep = async () => {
+            // Dispose of the state
+            this.__tabPStateDisposals[this.state.currentTabs[index].id]();
+
+            // Remove the tab from the array
             currentTabs.splice(index, 1);
             // Recalculate the current tab index.
             // If close tab is the current tab, switch to the previous tab (if present)
@@ -208,7 +218,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             id: createTabID(),
             title: t("patrol:settings.tabTitle"),
             subtitle: t("patrol:settings.tabSubtitle"),
-            content: (tm)=><WorkspaceSettings />,
+            content: (tm)=><WorkspaceSettings />, //todo
         });
     }
 
