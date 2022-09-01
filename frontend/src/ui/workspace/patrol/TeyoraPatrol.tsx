@@ -228,10 +228,11 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
         const wikiSupport = Teyora.TY.WikiSupport[wikiID];
 
         this.addTab({
+            id: createTabID(),
             title: pageTitle,
             // Wiki name here, we should probably extract this into its own format func
             subtitle: ((wikiSupport.langName !== "Special") && wikiSupport.langName + " ") + wikiSupport.name,
-            content: <RenderWikiPage wikiID={wikiID} pageTitle={pageTitle} />,
+            content: (tm)=>{return <RenderWikiPage {...tm} wikiID={wikiID} pageTitle={pageTitle} />;},
             actionDrawerContent: <p>Loading here!</p>, // TODO: Add loading spinner
         }, !openInNewTab);
     }
