@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import Teyora from "../../../../App";
-import TeyoraUI from "../../../TeyoraUI";
+import Teyora from "../../../../../App";
+import TeyoraUI from "../../../../TeyoraUI";
 
 export default function WikiPageFrame(props: {
     pageHTML: string,

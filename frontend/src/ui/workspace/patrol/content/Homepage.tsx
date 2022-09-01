@@ -2,12 +2,12 @@ import { People } from "@mui/icons-material";
 import { Avatar, Button, Container, Link, List, ListItem, ListItemAvatar, ListItemText, Stack, Typography } from "@mui/material";
 import * as React from "react";
 import { withTranslation } from "react-i18next";
-import { TY_FRONTEND_VERSION } from "../../../../../common/src/Constants";
-import Teyora from "../../../App";
-import TeyoraUI from "../../TeyoraUI";
+import { TY_FRONTEND_VERSION } from "../../../../../../common/src/Constants";
+import Teyora from "../../../../App";
+import TeyoraUI from "../../../TeyoraUI";
 import { StateFragment } from "@hookstate/core";
-import { TeyoraPatrol } from "./TeyoraPatrol";
-import { RequiredTabProps, TPTab } from "./baseclasses/Tab";
+import { TeyoraPatrol } from "../TeyoraPatrol";
+import { RequiredTabProps, TPTab } from "../baseclasses/Tab";
 
 interface HomepagePState {
     // Test count

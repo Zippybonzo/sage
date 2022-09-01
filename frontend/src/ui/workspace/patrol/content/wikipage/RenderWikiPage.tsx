@@ -5,9 +5,9 @@ import * as React from "react";
 import { withTranslation } from "react-i18next";
 import { StateFragment } from "@hookstate/core"; // Persist state across tabs
 import { Box, CircularProgress, Stack } from "@mui/material";
-import WikiAPI from "../utils/WikiAPI";
-import TeyoraUI from "../../../TeyoraUI";
-import { RequiredTabProps, TPTab } from "../baseclasses/Tab";
+import WikiAPI from "../../utils/WikiAPI";
+import TeyoraUI from "../../../../TeyoraUI";
+import { RequiredTabProps, TPTab } from "../../baseclasses/Tab";
 import WikiPageFrame from "./WikiPageFrame";
 
 interface RenderWikiPageProps extends RequiredTabProps {

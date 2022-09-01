@@ -38,11 +38,13 @@ export class TPTab<PStateType, PropsType extends RequiredTabProps, ReactStateTyp
     // Component flag to stop invalid elements being mounted as tabs.
     // Also makes sure that the extending component calls super(), if not it is invalid
     public __TPVALIDTAB = "notsupered"; 
+    public tabID = "";
 
     constructor(props: PropsType, initialPState: PStateType) {
         super(props); // This supers to react
 
         const { tabID } = props;
+        this.tabID = tabID;
 
         // We need the tabID to be set
         if (!tabID) throw new Error(TabDeveloperWarnings.INVALID_TAB_TYPE);
@@ -72,7 +74,7 @@ export class TPTab<PStateType, PropsType extends RequiredTabProps, ReactStateTyp
 
     public __disposePState(): void {
         // Dispose of persistent state. Internal use only for when the tab is closed.
-        const { tabID } = this.props;
+        const { tabID } = this;
         if (!persistentStates.has(tabID)) return;
         // For each key in the state, dispose of the state
         const states = persistentStates.get(tabID);

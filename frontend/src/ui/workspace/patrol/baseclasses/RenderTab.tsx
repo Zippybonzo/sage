@@ -5,7 +5,6 @@ validation for erros and other issues
 
 import * as React from "react";
 import { ContentTab, TeyoraPatrol } from "../TeyoraPatrol";
-import { TPTab } from "./Tab";
 
 interface RenderTabProps {
     tab: ContentTab,

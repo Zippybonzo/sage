@@ -9,10 +9,10 @@ import i18n from "../../../i18n";
 import { LocalisedButtons } from "../../LocalisedButtons";
 import TeyoraUI from "../../TeyoraUI";
 import RenderTab, { createTabID } from "./baseclasses/RenderTab";
-import { RequiredTabProps, TPTab } from "./baseclasses/Tab";
-import RenderWikiPage from "./content/RenderWikiPage";
+import { TPTab } from "./baseclasses/Tab";
+import RenderWikiPage from "./content/wikipage/RenderWikiPage";
 import FeedDrawerContent from "./feeddrawer/DrawerContent";
-import Homepage from "./Homepage";
+import Homepage from "./content/Homepage";
 import JobsDrawerContent from "./jobsdrawer/DrawerContent";
 import PatrolLoading from "./Loading";
 import PatrolAppBar from "./PatrolAppBar";
@@ -162,6 +162,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
     public closeTab(index: number, callback?: ()=>void) {
         if (index === 0) return; // Don't close the homepage
         const nextStep = async () => {
+            console.log(this.__tabPStateDisposals);
             // Dispose of the state
             this.__tabPStateDisposals[this.state.currentTabs[index].id]();
 
