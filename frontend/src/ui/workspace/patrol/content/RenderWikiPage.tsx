@@ -75,7 +75,7 @@ export default function RenderWikiPage(props: RenderWikiPageProps) {
     </Box>;
 
     // Get preference for rendering in dark mode
-    const darkModePref = Teyora.TY.PreferencesManager.getPreference("appearance/useDarkCSSForPages", "default");
+    const darkModePref = Teyora.TY.PreferencesManager.getPreference("appearance/useDarkCSSForPages", "respectTheme");
     // Build the page HTML
     const pageHTML = `
 <!DOCTYPE html>
@@ -92,7 +92,7 @@ export default function RenderWikiPage(props: RenderWikiPageProps) {
     ${
     // Dark mode ONLY styling. Respect preferences
     (
-        (darkModePref === "default" &&
+        (darkModePref === "respectTheme" &&
         Teyora.TY.state.theme.palette?.mode === "dark") ||
         darkModePref === "alwaysDark"
     ) ? `

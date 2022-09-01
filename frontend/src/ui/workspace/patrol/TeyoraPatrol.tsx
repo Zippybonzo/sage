@@ -8,6 +8,8 @@ import Teyora from "../../../App";
 import i18n from "../../../i18n";
 import { LocalisedButtons } from "../../LocalisedButtons";
 import TeyoraUI from "../../TeyoraUI";
+import RenderTab, { createTabID } from "./baseclasses/RenderTab";
+import { RequiredTabProps } from "./baseclasses/Tab";
 import RenderWikiPage from "./content/RenderWikiPage";
 import FeedDrawerContent from "./feeddrawer/DrawerContent";
 import Homepage from "./Homepage";
@@ -22,9 +24,13 @@ export interface TeyoraPatrolProps { // Only do specific stuff, the rest is hand
 }
 
 export interface ContentTab {
+    id: string;
     title: string;
     subtitle: string;
-    content: React.ReactNode;
+    // eslint-disable-next-line no-unused-vars
+    content: (tabmeta: {
+        tabID: string;
+    }) => React.ReactNode;
     actionDrawerContent?: React.ReactNode;
     topControls?: React.ReactNode;
     // eslint-disable-next-line no-unused-vars
@@ -62,9 +68,10 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             jobsDrawerFooterMode: true,
             currentTabs: [
                 {
+                    id: createTabID(),
                     title: t("patrol:home.tabTitle"),
                     subtitle: t("patrol:home.tabSubtitle"),
-                    content: <Homepage  />,
+                    content: (tm)=>{ return <Homepage {...tm}  />; },
                 }
             ],
             currentTabIndex: 0,
@@ -198,9 +205,10 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
     public openWorkspaceSettings() {
         const { t } = i18n;
         this.addTab({
+            id: createTabID(),
             title: t("patrol:settings.tabTitle"),
             subtitle: t("patrol:settings.tabSubtitle"),
-            content: <WorkspaceSettings />,
+            content: (tm)=><WorkspaceSettings />,
         });
     }
 
@@ -372,7 +380,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                             </Box>;
                         }
                     }>
-                    {this.state.currentTabs[this.state.currentTabIndex].content}
+                    <RenderTab tab={this.state.currentTabs[this.state.currentTabIndex]} />
                 </ErrorBoundary>}
             </Box>
 
