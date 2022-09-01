@@ -83,5 +83,6 @@
   },
   "title": "Bienvenido a $t(ui:teyora)",
   "welcome": "La herramienta de patrulla basada en la web que siempre has querido",
-  "welcome2": "Comience hoy iniciando sesión con su cuenta de Wikimedia. \nNo se requieren descargas ni permisos especiales."
+  "welcome2": "Comience hoy iniciando sesión con su cuenta de Wikimedia. \nNo se requieren descargas ni permisos especiales.",
+  "loginRequiredForLink": "El enlace que acaba de seguir requiere que inicie sesión en $t(ui:teyora). \nInicie sesión con una cuenta Wikimedia elegible para ver este contenido."
 }

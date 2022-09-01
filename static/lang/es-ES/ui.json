@@ -115,7 +115,9 @@
     "update": "Actualizar",
     "upload": "Subir",
     "write": "Escribe",
-    "yes": "sí"
+    "yes": "sí",
+    "login": "Iniciar sesión",
+    "retry": "Intentar otra vez"
   },
   "loadPreferencesError": {
     "message": "Un error impidió que se cargara su configuración de usuario. \nVuelva a cargar la página o intente cerrar la sesión o volver a iniciarla. \nSi el error persiste, puede haber un problema con su cuenta.",
@@ -142,6 +144,17 @@
         "light": "Modo de luz",
         "name": "Modo oscuro",
         "system": "Usar tema del sistema (predeterminado)"
+      },
+      "authenticateCSSRequests": {
+        "description": "Autentica las solicitudes de CSS a Wikis. \nHacer esto significa que cada vez que vea una vista previa de la página, su CSS de usuario se cargará junto con el CSS predeterminado. \nTenga en cuenta que si ha cambiado su piel, esto puede causar problemas visuales.",
+        "name": "Usar CSS de usuario en las vistas previas de Wiki"
+      },
+      "useDarkCSSForPages": {
+        "alwaysDark": "Renderizar siempre en modo oscuro",
+        "alwaysLight": "Renderizar siempre en modo claro",
+        "description": "$t(ui:teyora) puede representar páginas Wiki en modo oscuro o en modo claro, según sus preferencias. \nPor defecto, esto respeta la paleta de su tema $t(ui:teyora) actual.",
+        "name": "Use el modo oscuro al renderizar páginas Wiki",
+        "respectTheme": "Respeta mi elección de tema"
       }
     },
     "general": {
@@ -154,7 +167,19 @@
         "description": "Cambiar su idioma o configuración regional",
         "name": "Idioma"
       },
-      "name": "General"
+      "name": "General",
+      "break_interval": {
+        "description": "$t(ui:teyora) puede recordarle que se tome un descanso de la edición en un intervalo determinado. \nDe forma predeterminada, esto se establece en cada 30 minutos. \nNo puede anular esta opción si no está aprobado.",
+        "name": "Recuérdame tomar un descanso cada...",
+        "never": "No me recuerdes tomar descansos",
+        "options": {
+          "15": "15 minutos",
+          "30": "30 minutos",
+          "45": "45 minutos",
+          "60": "60 minutos",
+          "90": "90 minutos"
+        }
+      }
     },
     "noChanges": "No ha realizado ningún cambio en su configuración.",
     "notApproved": "Algunas opciones pueden estar deshabilitadas o ignoradas ya que su cuenta aún no ha sido aprobada.",
@@ -172,7 +197,44 @@
       }
     },
     "save": "Guardar configuración y recargar",
-    "title": "Configuración de $t(ui:teyora)"
+    "title": "Configuración de $t(ui:teyora)",
+    "approvalNeededForPref": "Su cambio a esta configuración no se guardará ya que su cuenta debe ser aprobada antes de poder usar esta opción.",
+    "debug": {
+      "debugModeEnabled": {
+        "description": "El modo de depuración es un modo $t(ui:teyora) para desarrolladores que les permite probar partes técnicas de la interfaz de usuario $t(ui:teyora). \n¡Por favor, no lo habilites a menos que sepas lo que estás haciendo!",
+        "disabled": "en realidad salgo afuera",
+        "enabled": "¡Vamos a codificar!",
+        "name": "Habilitar el modo de depuración para este usuario",
+        "warning": "Habilitar o deshabilitar el modo de depuración puede causar serios problemas... ¡asegúrese de querer hacer sus cambios!",
+        "warningTitle": "¡Guau!"
+      },
+      "debugModeText": {
+        "description": "Información que puede ser útil",
+        "name": "Información del depurador"
+      },
+      "description": "Configuración de $t(ui:teyora) para desarrolladores. \n¡No cambie la configuración aquí a menos que sepa lo que está haciendo! \nEstán ocultos por una razón;)",
+      "name": "Configuración de depuración"
+    },
+    "performance": {
+      "description": "Modifique la configuración para que $t(ui:teyora) se ejecute de manera más eficiente",
+      "feedThrottling": {
+        "description": "Esta configuración se aplica a toda su cuenta en todos los espacios de trabajo y fuentes. \nHabilite o deshabilite la limitación de alimentación. \nLa limitación de feeds es una herramienta de rendimiento que tiene como objetivo hacer que los feeds de gran volumen sean mucho más legibles y reducir la tensión en su navegador y computadora. \nEsto se realiza limitando la cantidad de ediciones que puede ver por segundo y publicando ediciones a un ritmo constante. \nSin embargo, esto conlleva el sacrificio de la latencia y algunos feeds pueden quedarse atrás rápidamente.",
+        "disabled": "Deshabilitar la limitación de alimentación (no recomendado)",
+        "enabled": "Habilitar limitación de alimentación",
+        "name": "Estrangulamiento de alimentación"
+      },
+      "feedThrottlingDelayMax": {
+        "description": "Cantidad máxima de tiempo que $t(ui:teyora) debe esperar antes de liberar una edición de la cola",
+        "name": "Tiempo máximo de aceleración (ms)",
+        "underminError": "El valor debe ser mayor o igual que el valor mínimo"
+      },
+      "feedThrottlingDelayMin": {
+        "description": "Cantidad mínima de tiempo que $t(ui:teyora) debe esperar antes de liberar una edición de la cola",
+        "name": "Tiempo mínimo de aceleración (ms)",
+        "overmaxError": "El valor debe ser menor o igual al tiempo máximo"
+      },
+      "name": "Actuación"
+    }
   },
   "profile": {
     "userSince": "$t(ui:teyora) usuario desde {{fecha}}"
