@@ -36,7 +36,9 @@ class Homepage extends TPTab<HomepagePState, RequiredTabProps, HomepageRState> {
         const testState = this.getPState("testCount");
         const testRState = this.state.testCount;
 
-        return <Container>
+        return <Container sx={{
+            paddingTop: "1rem",
+        }}>
             <Typography variant="h4">
                 {t("patrol:home.title", { version: TY_FRONTEND_VERSION, user: TeyoraUI.getUserRef() })}
             </Typography>

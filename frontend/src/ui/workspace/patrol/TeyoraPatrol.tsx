@@ -8,8 +8,7 @@ import Teyora from "../../../App";
 import i18n from "../../../i18n";
 import { LocalisedButtons } from "../../LocalisedButtons";
 import TeyoraUI from "../../TeyoraUI";
-import RenderTab, { createTabID } from "./baseclasses/RenderTab";
-import { TPTab } from "./baseclasses/Tab";
+import RenderTab, { createTabID, TabElement } from "./baseclasses/RenderTab";
 import RenderWikiPage from "./content/wikipage/RenderWikiPage";
 import FeedDrawerContent from "./feeddrawer/DrawerContent";
 import Homepage from "./content/Homepage";
@@ -18,6 +17,7 @@ import PatrolLoading from "./Loading";
 import PatrolAppBar from "./PatrolAppBar";
 import WorkspaceSettings from "./settings/WorkspaceSettings";
 import SupaSearch from "./supasearch/SupaSearch";
+import WikiPageInfo from "./content/wikipage/WikiPageInfo";
 
 export interface TeyoraPatrolProps { // Only do specific stuff, the rest is handled by the WorkspaceManager
     beforeLoad?: () => void; // Not used yet
@@ -28,13 +28,9 @@ export interface ContentTab {
     title: string;
     subtitle: string;
     // eslint-disable-next-line no-unused-vars
-    content: (tabmeta: {
-        tabID: string;
-        // eslint-disable-next-line no-unused-vars
-        setTPTab: (tab: TPTab<any, any, any>) => void;
-    }) => React.ReactNode;
-    actionDrawerContent?: React.ReactNode;
-    topControls?: React.ReactNode;
+    content: TabElement;
+    actionDrawerContent?: TabElement;
+    topControls?: TabElement; // todo
     // eslint-disable-next-line no-unused-vars
     onSwitch?: (allowSwitch: ()=>void) => void;
     // eslint-disable-next-line no-unused-vars
@@ -130,6 +126,9 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
         const { currentTabs } = this.state;
         const nextStep = async () => {
             if (replaceCurrentTab && this.state.currentTabIndex !== 0) { // Replace current tab is ignored on homepage
+                // Dispose of the state
+                this.__tabPStateDisposals[this.state.currentTabs[this.state.currentTabIndex].id]();
+                // Replace
                 currentTabs[this.state.currentTabIndex] = tab;
                 // Update the state
                 this.setState({
@@ -234,7 +233,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             // Wiki name here, we should probably extract this into its own format func
             subtitle: ((wikiSupport.langName !== "Special") && wikiSupport.langName + " ") + wikiSupport.name,
             content: (tm)=>{return <RenderWikiPage {...tm} wikiID={wikiID} pageTitle={pageTitle} />;},
-            actionDrawerContent: <p>Loading here!</p>, // TODO: Add loading spinner
+            actionDrawerContent: (tm)=>{return <WikiPageInfo {...tm} wikiID={wikiID} pageTitle={pageTitle} />;}, 
         }, !openInNewTab);
     }
 
@@ -298,36 +297,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 <Toolbar />
                 {/* Like for the main content, if something crashes here we don't want to crash the whole app */}
                 <ErrorBoundary fallback={<p>Something went wrong</p>} key={this.state.currentTabIndex}>
-                    {this.state.currentTabs[this.state.currentTabIndex].actionDrawerContent || 
-                        // When no actions is present, show the default
-                        <Box sx={{
-                            display: "flex",
-                            flexDirection: "column",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            height: "100%",
-                        }}>
-                            <Stack spacing={1} sx={{
-                                alignItems: "center",
-                            }}>
-                                <Typography
-                                    color={"text.secondary"}
-                                    textAlign={"center"}
-
-                                >
-                                    {i18n.t("patrol:noActionDrawerContent")}
-                                </Typography>
-                                {/* Close button for convenience */}
-                                <Button variant="outlined" sx={{
-                                    width: `${lB.CANCEL.length * 1.5}rem`,
-                                }}
-                                onClick={()=>{
-                                    this.toggleActionDrawer();
-                                }}
-                                >{lB.CLOSE}</Button>
-                            </Stack>
-                        </Box>
-                    }
+                    {<RenderTab tab={this.state.currentTabs[this.state.currentTabIndex]} renderType={"sidebar"} />}
                 </ErrorBoundary>
             </Drawer>
 

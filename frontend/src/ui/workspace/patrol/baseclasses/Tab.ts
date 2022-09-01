@@ -3,6 +3,9 @@ Tab base class
 This is where all tabs are extended from. It contains handlers for setting up and disposing of
 persistent states in tabs.
 
+The sidebar and top icons also use this class as it provides a common interface for them
+(their ID is modified, see RenderTab.tsx).
+
 The initialPState *MUST* initialise the default values FOR ALL states used by a tab.
 If you don't do this then a state won't be created or retrieved properly.
 */
