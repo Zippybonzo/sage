@@ -1,14 +1,14 @@
-import {createTheme, Theme as MUITheme, ThemeOptions} from "@mui/material/styles";
+import { createTheme, Theme as MUITheme, ThemeOptions } from "@mui/material/styles";
 import Teyora from "../App";
 
-export const TeyoraTheme : ThemeOptions[] = [
+export const TeyoraTheme: ThemeOptions[] = [
     /*
     YellowxGrey Teyora themes (default) - see https://material.io/resources/color 
     Index 0 = Light
     Index 1 = Dark
     */
     {
-    
+
         palette: {
             mode: "light",
             primary: { // Yellow
@@ -43,7 +43,7 @@ export const TeyoraTheme : ThemeOptions[] = [
     }
 ];
 
-export const MonotoneTheme : ThemeOptions[] = [
+export const MonotoneTheme: ThemeOptions[] = [
     // Monotone themes (basically all black/all white)
     {
         palette: {
@@ -88,7 +88,7 @@ export const MonotoneTheme : ThemeOptions[] = [
     }
 ];
 
-export const RedWarningTheme : ThemeOptions[] = [
+export const RedWarningTheme: ThemeOptions[] = [
     // Red-warning themes
     {
         palette: {
@@ -123,9 +123,17 @@ export const RedWarningTheme : ThemeOptions[] = [
 
 
 // Sets the theme to light or dark based on what the browser prefers
-export const UserTheme = (): ThemeOptions => {
-    const userThemePrefKey:string = Teyora.TY.PreferencesManager.getPreference("appearance/theme", "teyora");
-    const userDarkModePref = Teyora.TY.PreferencesManager.getPreference("appearance/themeVariant", "system");
+// We also provide preview options here to allow users to preview themes before applying them
+export const UserTheme = (previewOptions?: {
+    userPreviewThemePrefKey: string | null,
+    userPreviewDarkModePref: string | null,
+}): ThemeOptions => {
+    const { PreferencesManager } = Teyora.TY;
+    const userThemePrefKey: string = previewOptions?.userPreviewThemePrefKey
+        || PreferencesManager.getPreference("appearance/theme", "teyora");
+    const userDarkModePref = previewOptions?.userPreviewDarkModePref
+        || PreferencesManager.getPreference("appearance/themeVariant", "system");
+
     const systemPrefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
 
     const UserThemePref: ThemeOptions[] = ({
@@ -142,6 +150,6 @@ export const UserTheme = (): ThemeOptions => {
 };
 
 // Todo: Swap for user preference for this workspace
-export function getTheme(theme : ThemeOptions) : MUITheme {
+export function getTheme(theme: ThemeOptions): MUITheme {
     return createTheme(theme);
 } 

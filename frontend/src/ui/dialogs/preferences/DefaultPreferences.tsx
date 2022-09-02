@@ -7,6 +7,7 @@ import Teyora from "../../../App";
 import i18n from "../../../i18n";
 import ProfileEditor from "../../components/profile/ProfileEditor";
 import TeyoraUI from "../../TeyoraUI";
+import { UserTheme } from "../../Themes";
 import SelectLangButtonAndDialog from "../SelectLangButtonAndDialog";
 import { CustomPreferenceProps, PreferenceGroup, PreferenceType } from "./Preference";
 
@@ -108,7 +109,17 @@ export default class DefaultPreferences {
                             id: "redwarning",
                             label: t("ui:preferences.appearance.theme.redwarning")
                         }
-                    ]
+                    ],
+
+                    // Validate is called on every change, so we set the theme here.
+                    validate: (value: string) => {
+                        Teyora.TY.setState({ theme: UserTheme({
+                            userPreviewThemePrefKey: value,
+                            userPreviewDarkModePref: Teyora.TY.PreferencesManager.PreferenceChangesQueue["appearance/themeVariant"] || null,
+                        }) });
+                        return false;
+                    }
+                    
                 },
 
                 {
@@ -130,7 +141,16 @@ export default class DefaultPreferences {
                             id: "dark",
                             label: t("ui:preferences.appearance.themeVariant.dark")
                         }
-                    ]
+                    ],
+
+                    // Validate is called on every change, so we set the theme here.
+                    validate: (value: string) => {
+                        Teyora.TY.setState({ theme: UserTheme({
+                            userPreviewThemePrefKey: Teyora.TY.PreferencesManager.PreferenceChangesQueue["appearance/theme"] || null,
+                            userPreviewDarkModePref: value, 
+                        }) });
+                        return false;
+                    }
                 },
 
                 {

@@ -75,7 +75,8 @@ export interface PreferenceGroup {
 }
 
 export function RenderPreference(props: {pref: Preference, prefGroupId: string}) {
-    const [value, setValue] = React.useState(Teyora.TY.PreferencesManager.getPreference(`${props.prefGroupId}/${props.pref.id}`, props.pref.default));
+    const key = `${props.prefGroupId}/${props.pref.id}`;
+    const [value, setValue] = React.useState(Teyora.TY.PreferencesManager.PreferenceChangesQueue[key] || Teyora.TY.PreferencesManager.getPreference(key, props.pref.default));
     const [error, setError] = React.useState("");
 
     // Generate a random ID for the preference element
