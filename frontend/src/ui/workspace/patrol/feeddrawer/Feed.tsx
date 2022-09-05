@@ -3,7 +3,7 @@ import { Paper, Typography, Stack, Box, IconButton, Tooltip, ButtonBase, Collaps
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "../../../../i18n";
-import TeyoraUI from "../../../TeyoraUI";
+import TeyoraUI, { TeyoraUISounds } from "../../../TeyoraUI";
 import FeedEdit from "./FeedEdit";
 import { DateTime } from "luxon";
 import { TeyoraPatrol } from "../TeyoraPatrol";
@@ -23,6 +23,7 @@ export interface iFeed {
     filters: iFeedFilter[]; // Changed to filter type
     title: string;
     maxLength: number;
+    soundOnNewEdit?: TeyoraUISounds;
 }
 
 export interface iFeedFilter {
@@ -319,6 +320,8 @@ export default function Feed(props: iFeed) {
             feedExtension.extensionFailListeners.push(onFail);
             unSub = feedExtension.subscribe(props.wikis, (feedEdit: FeedEdit)=>{
                 if (isPaused) return;
+                // If sound set, play it
+                if (props.soundOnNewEdit) TeyoraUI.playSound(props.soundOnNewEdit);
                 // Shorten array to limitand add the edit
                 setCurrentFeed([feedEdit, ...currentFeed.splice(0, (currentFeed.length > props.maxLength ? props.maxLength : currentFeed.length))]);
             });

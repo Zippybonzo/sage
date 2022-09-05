@@ -230,15 +230,16 @@ export default class WorkspaceManager {
 
                 feeds : [
                     // Todo later
-                    // {
-                    //     id: "0",
-                    //     feedExtensionID: "FeedTest",
-                    //     title: "Test Feed",
-                    //     launchMessages: [],
-                    //     wikis: ["enwiki"],
-                    //     filters: [],
-                    //     maxLength: 50,
-                    // }
+                    {
+                        id: "0",
+                        feedExtensionID: "FeedTest",
+                        title: "Test Feed",
+                        launchMessages: [],
+                        wikis: ["enwiki"],
+                        filters: [],
+                        maxLength: 50,
+                        //soundOnNewEdit: "dong",
+                    }
                 ]
             };
 
@@ -267,7 +268,7 @@ export default class WorkspaceManager {
             // TODO: Load and setup extensions here
 
             // For feed extensions, we don't init them as this is done by each feed and then subscribed to
-            // this.FeedExtensions["FeedTest"] = new FeedExtension("FeedTest", "Feed Test Extension");
+            this.FeedExtensions["FeedTest"] = new FeedExtension("FeedTest", "Feed Test Extension");
 
             // All done
             this.onLoadFinishedHandler(this.currentWorkspace);
