@@ -5,10 +5,11 @@ NOTE: This is a tab element, *DO NOT* use React's state as it will be temporary 
 */
 
 import { Stack, CircularProgress } from "@mui/material";
-import { Box } from "@mui/system";
+import { Box, Container } from "@mui/system";
 import * as React from "react";
 import { withTranslation } from "react-i18next";
 import { RequiredTabProps, TPTab } from "../../baseclasses/Tab";
+import PageInfoCard from "./PageInfoCard";
 
 interface WikiPageInfoSidebarProps extends RequiredTabProps {
     pageTitle: string;
@@ -28,19 +29,29 @@ class WikiPageInfoSidebar extends TPTab<WikiPageInfoSidebarPState, WikiPageInfoS
     }
 
     render() {
-        return <Box sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            height: "100%",
-        }}>
+        // Loading
+        // return <Box sx={{
+        //     display: "flex",
+        //     flexDirection: "column",
+        //     alignItems: "center",
+        //     justifyContent: "center",
+        //     height: "100%",
+        // }}>
+        //     <Stack spacing={1} sx={{
+        //         alignItems: "center",
+        //     }}>
+        //         <CircularProgress />
+        //     </Stack>
+        // </Box>;
+
+
+        return <Container>
             <Stack spacing={1} sx={{
-                alignItems: "center",
+                paddingTop: 1,
             }}>
-                <CircularProgress />
+                <PageInfoCard isLoading={true} />
             </Stack>
-        </Box>;
+        </Container>;
     }
 }
 

@@ -18,6 +18,7 @@ import PatrolAppBar from "./PatrolAppBar";
 import WorkspaceSettings from "./settings/WorkspaceSettings";
 import SupaSearch from "./supasearch/SupaSearch";
 import WikiPageInfo from "./content/wikipage/WikiPageInfo";
+import { BrokenImage } from "@mui/icons-material";
 
 export interface TeyoraPatrolProps { // Only do specific stuff, the rest is handled by the WorkspaceManager
     beforeLoad?: () => void; // Not used yet
@@ -32,9 +33,9 @@ export interface ContentTab {
     actionDrawerContent?: TabElement;
     topControls?: TabElement; // todo
     // eslint-disable-next-line no-unused-vars
-    onSwitch?: (allowSwitch: ()=>void) => void;
+    onSwitch?: (allowSwitch: () => void) => void;
     // eslint-disable-next-line no-unused-vars
-    onClose?: (allowClose: ()=>void) => void;
+    onClose?: (allowClose: () => void) => void;
     openFeedDrawer?: boolean;
     openActionDrawer?: boolean;
 }
@@ -69,7 +70,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                     id: createTabID(),
                     title: t("patrol:home.tabTitle"),
                     subtitle: t("patrol:home.tabSubtitle"),
-                    content: (tm)=>{ return <Homepage {...tm}  />; },
+                    content: (tm) => { return <Homepage {...tm} />; },
                 }
             ],
             currentTabIndex: 0,
@@ -121,7 +122,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
     }
 
 
-    public addTab(tab: ContentTab, replaceCurrentTab = false, callback?: ()=>void) {
+    public addTab(tab: ContentTab, replaceCurrentTab = false, callback?: () => void) {
         const { t } = i18n;
         const { currentTabs } = this.state;
         const nextStep = async () => {
@@ -156,9 +157,9 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
 
     // Array that holds the state disposal functions for each tab ID
     // Internal use only
-    public __tabPStateDisposals: {[key: string]: ()=>void} = {};
+    public __tabPStateDisposals: { [key: string]: () => void } = {};
 
-    public closeTab(index: number, callback?: ()=>void) {
+    public closeTab(index: number, callback?: () => void) {
         if (index === 0) return; // Don't close the homepage
         const nextStep = async () => {
             console.log(this.__tabPStateDisposals);
@@ -194,12 +195,12 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
         } else {
             nextStep();
         }
-        
+
     }
 
-    public setTabIndex(index: number, callback?: ()=>void) {
+    public setTabIndex(index: number, callback?: () => void) {
         if (this.state.currentTabs[index].onSwitch) {
-            this.state.currentTabs[index].onSwitch(()=>{
+            this.state.currentTabs[index].onSwitch(() => {
                 this.setState({
                     currentTabIndex: index,
                 });
@@ -218,7 +219,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             id: createTabID(),
             title: t("patrol:settings.tabTitle"),
             subtitle: t("patrol:settings.tabSubtitle"),
-            content: (tm)=><WorkspaceSettings />, //todo
+            content: (tm) => <WorkspaceSettings />, //todo
         });
     }
 
@@ -232,14 +233,14 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             title: pageTitle,
             // Wiki name here, we should probably extract this into its own format func
             subtitle: ((wikiSupport.langName !== "Special") && wikiSupport.langName + " ") + wikiSupport.name,
-            content: (tm)=>{return <RenderWikiPage {...tm} wikiID={wikiID} pageTitle={pageTitle} />;},
-            actionDrawerContent: (tm)=>{return <WikiPageInfo {...tm} wikiID={wikiID} pageTitle={pageTitle} />;}, 
+            content: (tm) => { return <RenderWikiPage {...tm} wikiID={wikiID} pageTitle={pageTitle} />; },
+            actionDrawerContent: (tm) => { return <WikiPageInfo {...tm} wikiID={wikiID} pageTitle={pageTitle} />; },
         }, !openInNewTab);
     }
 
     render() {
         const lB = LocalisedButtons();
-        if (!this.state.isReady) return ( <PatrolLoading /> );
+        if (!this.state.isReady) return (<PatrolLoading />);
 
         return <Box
             sx={{
@@ -296,7 +297,20 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             >
                 <Toolbar />
                 {/* Like for the main content, if something crashes here we don't want to crash the whole app */}
-                <ErrorBoundary fallback={<p>Something went wrong</p>} key={this.state.currentTabIndex}>
+                <ErrorBoundary fallback={<Box sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    height: "100%",
+                }}>
+                    <Stack spacing={1} sx={{
+                        alignItems: "center",
+                    }}>
+                        <BrokenImage />
+                        <Typography variant="body2">{i18n.t("patrol:home.actionDrawerError")}</Typography>
+                    </Stack>
+                </Box>} key={this.state.currentTabIndex}>
                     {<RenderTab tab={this.state.currentTabs[this.state.currentTabIndex]} renderType={"sidebar"} />}
                 </ErrorBoundary>
             </Drawer>
@@ -346,7 +360,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 {this.state.currentTabs[this.state.currentTabIndex] && <ErrorBoundary
                     key={this.state.currentTabIndex}
                     FallbackComponent={
-                        (error)=>{
+                        (error) => {
                             return <Box sx={{
                                 display: "flex",
                                 flexDirection: "column",
@@ -356,7 +370,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                             }}>
                                 <Alert severity="error">
                                     {i18n.t("patrol:tabContentErrorBoundaryFallback")}
-                                    <br/>
+                                    <br />
                                     {error.error.message}
                                 </Alert>
                             </Box>;
@@ -367,7 +381,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             </Box>
 
             {/* Supasearch */}
-            <SupaSearch open={this.state.supaSearchOpen} onClose={()=>{
+            <SupaSearch open={this.state.supaSearchOpen} onClose={() => {
                 this.setState({
                     supaSearchOpen: false,
                 });

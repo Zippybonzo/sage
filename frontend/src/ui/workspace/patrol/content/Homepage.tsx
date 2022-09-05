@@ -4,7 +4,7 @@ import * as React from "react";
 import { withTranslation } from "react-i18next";
 import { TY_FRONTEND_VERSION } from "../../../../../../common/src/Constants";
 import Teyora from "../../../../App";
-import TeyoraUI from "../../../TeyoraUI";
+import TeyoraUI, { TeyoraUISoundRecord, TeyoraUISounds } from "../../../TeyoraUI";
 import { StateFragment } from "@hookstate/core";
 import { TeyoraPatrol } from "../TeyoraPatrol";
 import { RequiredTabProps, TPTab } from "../baseclasses/Tab";
@@ -96,11 +96,17 @@ class Homepage extends TPTab<HomepagePState, RequiredTabProps, HomepageRState> {
                 Open test page
             </Button>
 
-            <Button onClick={() => {
-                TeyoraUI.playSound("cough");
-            }}>
-                Test sound
-            </Button>
+            {
+                // Sound tests
+                Object.keys(TeyoraUISoundRecord).map((soundName, i) => {
+                    return <Button key={i} onClick={() => {
+                        TeyoraUI.playSound(soundName as TeyoraUISounds);
+                    }}>
+                        Play {soundName}
+                    </Button>;
+                })
+            }
+
 
         </Container>;
     }

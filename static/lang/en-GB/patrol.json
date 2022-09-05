@@ -119,7 +119,8 @@
     "tooManyTabs": {
       "message": "You have opened a large number of tabs which can result in performance issues. Please use the tab switcher to close tabs you don't need.",
       "title": "Too many tabs!"
-    }
+    },
+    "actionDrawerError": "Something went wrong with the actions for this tab."
   },
   "settings": {
     "tabTitle": "Workspace Settings",
