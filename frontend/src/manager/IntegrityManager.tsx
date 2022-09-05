@@ -39,6 +39,7 @@ export default class IntegrityManager {
         if (JSON.stringify(currentPrivileges) !== JSON.stringify(this.expectedPrivileges)) {
             const { t } = i18n;
 
+            // eslint-disable-next-line no-inner-declarations
             function Crasher(): JSX.Element {
                 throw new Error(t("errors:im.checkFail"));
             }
@@ -76,8 +77,10 @@ export default class IntegrityManager {
 
             // If the user has been suspended reload the page
             if (thisUser.isSuspended) {
-                await TeyoraUI.showAlertBox(t("errors:im.suspended"));
-                window.location.reload();
+                Teyora.TY.setState({activeWindow: (
+                    <h1>{t("errors:im.suspended")}</h1>
+                )});
+                setTimeout(()=>window.location.reload(), 10000);
                 return;
             }
 

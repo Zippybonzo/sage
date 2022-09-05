@@ -365,6 +365,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     // Show the splash screen for a set amount of time.
     setTimeout(() => {
-        if (!Teyora.TY.KeepSplashOpen) document.getElementById("loading").classList.remove("active");
+        const { KeepSplashOpen } = Teyora.TY;
+        if (!KeepSplashOpen) document.getElementById("loading").classList.remove("active");
     }, TY_FRONTEND_SPLASH_DELAY);
 })();

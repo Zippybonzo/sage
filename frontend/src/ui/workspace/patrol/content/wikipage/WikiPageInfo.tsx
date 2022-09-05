@@ -4,6 +4,8 @@ The actions sidebar content for any Wiki page.
 NOTE: This is a tab element, *DO NOT* use React's state as it will be temporary and disposed when the user exits the tab
 */
 
+import { Stack, CircularProgress } from "@mui/material";
+import { Box } from "@mui/system";
 import * as React from "react";
 import { withTranslation } from "react-i18next";
 import { RequiredTabProps, TPTab } from "../../baseclasses/Tab";
@@ -26,7 +28,19 @@ class WikiPageInfoSidebar extends TPTab<WikiPageInfoSidebarPState, WikiPageInfoS
     }
 
     render() {
-        return <h1>Loading!</h1>;
+        return <Box sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            height: "100%",
+        }}>
+            <Stack spacing={1} sx={{
+                alignItems: "center",
+            }}>
+                <CircularProgress />
+            </Stack>
+        </Box>;
     }
 }
 
