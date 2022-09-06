@@ -56,14 +56,14 @@ export default class UserAuth {
                 userID, // User ID
                 userSource, // User Source
                 preferredLocale, // Preferred Locale
-                new Date(), // Last Online now, account is created
+                (new Date() as unknown) as string, // Last Online now, account is created
                 SuperOverlord == null, // Is Admin (if no superoverlord, they are)
                 false, // Is Suspended
                 SuperOverlord == null, // Is Verified (if no superoverlord, they are)
                 false, // Is Approved, always false, this is sorted later in first login
                 true, // Is Locked until proven eligible
                 SuperOverlord == null, // Is Overlord
-                new Date(),
+                (new Date() as unknown) as string,
                 creationSource
             ));
 
@@ -148,9 +148,9 @@ export default class UserAuth {
             
             // Check if the user was last online more than two minutes ago
             // This is so we don't have to do this every time a user is online
-            if (user.lastOnline.getTime() < (new Date()).getTime() - 120000) {
+            if ((new Date(user.lastOnline).getTime()) < (new Date()).getTime() - 120000) {
                 // Update the user's last online time
-                user.lastOnline = new Date();
+                user.lastOnline = (new Date() as unknown) as string;
                 await UserAuth.modifyUserNPV(db, user);
             }
 
@@ -183,7 +183,7 @@ export default class UserAuth {
             // No other limitations, return the info
             return CRI;
         } catch (error) {
-            return false;
+            throw error; // pass this down, the authedroute is wrapped so it won't run
         }
     }
 

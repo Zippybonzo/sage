@@ -1,6 +1,7 @@
 import { UserEntry } from "../../../backend/src/db/dbcollections/user";
 import { ProfileEntry, UserProfile } from "../../../backend/src/db/dbcollections/profile";
 import Teyora from "../App";
+import TeyoraUI from "../ui/TeyoraUI";
 
 export default class AuthorizationManager {
 
@@ -15,9 +16,17 @@ export default class AuthorizationManager {
             fetch("/api/user/info").then(response => { 
                 // If not authed don't send user info
                 if (response.status === 403) {
-                    // Account is probably locked, no point continuing as they'd just be an error
-                    if (!noExit) window.location.replace("/api/logout");
-                    throw new Error("Account locked or session expired");
+                    // Really weird bug if we get to this point, but it can happens
+                    if (!noExit) {
+                        TeyoraUI.playSound("notpermitted");
+
+                        // We go back to the primative API
+                        (window as any).loadError(`
+                        unexpected 403 during getUser whilst loading. The service may be offline?
+                        Click <a href="/api/logout">here</a> to log out and try again.`, "LOAD403");
+                        TeyoraUI.showAlertBox("error load403 occured");
+                    }
+                    throw new Error("Probably fatal error, 403 during getUser");
                 }
                 if (response.status !== 200) resolve(null); else response.json().then(data => {
                     resolve(data);
@@ -53,7 +62,7 @@ export default class AuthorizationManager {
     /**
      * Gets the profile of the user
      */
-    public async getProfile() : Promise<ProfileEntry> {
+    public getProfile() : Promise<ProfileEntry> {
         // Todo: Check if token present, if so try to get profile and if this fails reauth is needed.
         // TODO: Restructure needed
         return new Promise((resolve, reject) => {

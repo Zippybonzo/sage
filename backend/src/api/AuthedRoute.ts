@@ -32,7 +32,7 @@ export default class AuthedRoute {
         const { db, security, okayRoute } = this.route;
         try {
             const canRun = await UserAuth.getAndVerifyRequestInfo(db, req, res, security);
-            if (typeof canRun == "boolean") throw new Error(); // Unauthorized
+            if (typeof canRun == "boolean") throw new Error("unauth (typeof canRun is bool)"); // Unauthorized
 
             try {
                 // Send the request through
@@ -55,7 +55,8 @@ export default class AuthedRoute {
             if (res.destroyed) return; // Response already sent
             res.status(403).json({
                 error: "Forbidden",
-                message: "You don't have sufficent permissions for this endpoint. You may need to log in again."
+                message: "You don't have sufficent permissions for this endpoint. You may need to log in again.",
+                details: error.message,
             });
         }
     }
