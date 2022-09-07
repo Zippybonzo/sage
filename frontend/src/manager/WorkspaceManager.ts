@@ -49,8 +49,11 @@ export default class WorkspaceManager {
     // Namespace details
     public namespaceInfo:NSInfoAPIResponse = {};
 
+    // eslint-disable-next-line no-unused-vars
     public onLoadFinishedHandler: (workspace: Workspace) => void;
+    // eslint-disable-next-line no-unused-vars
     public onLoadStatusChanged: (newState: string) => void;
+    // eslint-disable-next-line no-unused-vars
     public onLoadError: (error: string) => void;
 
 
@@ -75,15 +78,16 @@ export default class WorkspaceManager {
 
         // Sort the workspaces by last accessed date
         workspacesToSet.sort((a, b) => {
-            if (a.lastOpenedByUser.getTime == null && b.lastOpenedByUser.getTime == null) {
+            if (a.lastOpenedByUser.getTime == null && b.lastOpenedByUser.getTime == null)
                 return 0;
-            } else if (a.lastOpenedByUser == null) {
+
+            if (a.lastOpenedByUser == null)
                 return 1;
-            } else if (b.lastOpenedByUser == null) {
+
+            if (b.lastOpenedByUser == null)
                 return -1;
-            } else {
-                return b.lastOpenedByUser.getTime() - a.lastOpenedByUser.getTime();
-            }
+
+            return b.lastOpenedByUser.getTime() - a.lastOpenedByUser.getTime();
         });
 
         this.workspaces = workspacesToSet;
@@ -99,8 +103,7 @@ export default class WorkspaceManager {
         }
 
         // Basic validation
-        if (
-            workspaceTitle.length > 50 ||
+        if (workspaceTitle.length > 50 ||
             workspaceTitle.length < 10 ||
             workspaceDescription.length > 1500 ||
             workspaceDescription.length < 10) {
@@ -196,13 +199,13 @@ export default class WorkspaceManager {
             // Fetch workspace contents
             const fR = await fetch(`/api/workspace/get/?workspaceID=${workspaceID}`);
 
-            if (fR.status == 404) {
+            if (fR.status == 404)
                 throw new Error(t("patrol:load.notFound"));
-            } else if (fR.status == 403) {
+            if (fR.status == 403)
                 throw new Error(t("patrol:load.forbidden"));
-            } else if (fR.status != 200) {
+            if (fR.status != 200) 
                 throw new Error(t("patrol:load.serverError"));
-            }
+            
 
             // Update last accessed date since this was successful
             this.onLoadStatusChanged(t("patrol:load.updatingLastAccessed"));
@@ -230,16 +233,16 @@ export default class WorkspaceManager {
 
                 feeds : [
                     // Todo later
-                    {
-                        id: "0",
-                        feedExtensionID: "FeedTest",
-                        title: "Test Feed",
-                        launchMessages: [],
-                        wikis: ["enwiki"],
-                        filters: [],
-                        maxLength: 50,
-                        //soundOnNewEdit: "dong",
-                    }
+                    // {
+                    //     id: "0",
+                    //     feedExtensionID: "FeedTest",
+                    //     title: "Test Feed",
+                    //     launchMessages: [],
+                    //     wikis: ["enwiki"],
+                    //     filters: [],
+                    //     maxLength: 50,
+                    //     //soundOnNewEdit: "dong",
+                    // }
                 ]
             };
 
