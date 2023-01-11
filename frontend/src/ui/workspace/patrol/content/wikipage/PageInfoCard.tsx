@@ -11,8 +11,9 @@ If this is a diff page it'll show that this isn't the latest revision too.
 */
 
 import * as React from "react";
-import { Box, Card, Container, Divider, Stack, Typography } from "@mui/material";
+import { Box, Card, Container, Divider, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Stack, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import { AccessTime } from "@mui/icons-material";
 
 export interface PageInfoCardProps {
     isLoading: boolean;
@@ -43,24 +44,26 @@ export default function PageInfoCard(props: PageInfoCardProps) {
             }}>
                 <Stack>
                     {/* Todo: Consider if clicking the Wiki name will let you go to different langs of this */}
-                    <Typography variant="h5" sx={{
-                        fontWeight: 300,
-                    }}>
+                    <Typography variant="h5">
                         Page Title
                     </Typography>
                     <Typography variant="body2" sx={{
                         fontVariant: "all-small-caps"
                     }}>
-                        English Wikipedia
+                        @ English Wikipedia
                     </Typography>
-                    <Divider sx={{
-                        marginTop: "1em"
-                    }} />
-                    <Typography variant="body2" sx={{
-                        fontVariant: "all-small-caps"
-                    }}>
-                        LAST EDIT
-                    </Typography>
+                    <Divider sx={{ margin: "1em" }} />
+                    {/* List of channels */}
+                    <List>
+                        <ListItem disablePadding>
+                            <ListItemButton>
+                                <ListItemIcon>
+                                    <AccessTime />
+                                </ListItemIcon>
+                                <ListItemText primary="Last edited: 24 Oct 2022" />
+                            </ListItemButton>
+                        </ListItem>
+                    </List>
                 </Stack>
             </Container>
         </Card>

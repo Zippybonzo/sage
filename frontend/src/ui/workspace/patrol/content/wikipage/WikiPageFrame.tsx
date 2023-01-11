@@ -58,6 +58,7 @@ export default function WikiPageFrame(props: {
             height: "100%",
             border: "none",
             background: "black",
+        // eslint-disable-next-line react/no-unknown-property
         }} onLoad={(e) => {
             // Get the URL of the page
             let url = ""; // We set this empty first

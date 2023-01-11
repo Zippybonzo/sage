@@ -45,13 +45,13 @@ class WikiPageInfoSidebar extends TPTab<WikiPageInfoSidebarPState, WikiPageInfoS
         // </Box>;
 
 
-        return <Container>
+        return <Box>
             <Stack spacing={1} sx={{
                 paddingTop: 1,
             }}>
                 <PageInfoCard isLoading={true} />
             </Stack>
-        </Container>;
+        </Box>;
     }
 }
 
