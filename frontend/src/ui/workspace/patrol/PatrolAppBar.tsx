@@ -74,7 +74,8 @@ export default function PatrolAppBar(props: {
                                     setPatrolTabSwitcherOpen(!isPatrolTabSwitcherOpen); // Toggle menu
                                 }}
                                 >
-                                    <Badge badgeContent={props.currentTabs.length} color={
+                                    {/* Badge: -1 to ignore homepage in count */}
+                                    <Badge badgeContent={props.currentTabs.length - 1} color={
                                         props.currentTabs.length > 50 ? "error" : "secondary"
                                     } anchorOrigin={{
                                         vertical: "bottom",
@@ -102,6 +103,7 @@ export default function PatrolAppBar(props: {
 
                                 <TransitionGroup>
                                     {props.currentTabs.map((tab, index) => {
+                                        if (index === 0) return null; // Don't list the homepage
                                         return (
                                             <Collapse key={index} in={true}>
                                                 <MenuItem key={index} onClick={() => {

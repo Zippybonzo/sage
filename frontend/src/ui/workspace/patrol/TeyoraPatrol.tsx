@@ -172,7 +172,6 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
         const { t } = i18n;
         if (index === 0) return; // Don't close the homepage
         const nextStep = async () => {
-            console.log(this.__tabPStateDisposals);
             // Dispose of the state
             try {
                 this.__tabPStateDisposals[this.state.currentTabs[this.state.currentTabIndex].id]();
