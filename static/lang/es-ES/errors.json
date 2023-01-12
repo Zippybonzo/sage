@@ -9,6 +9,6 @@
       "message": "Su sesión ha caducado. \nHaga clic en $t(ui:commonButtons.login) para volver a iniciar sesión.",
       "title": "Has sido desconectado"
     },
-    "suspended": "Has sido suspendido de $t(ui:teyora)."
+    "suspended": ""
   }
 }

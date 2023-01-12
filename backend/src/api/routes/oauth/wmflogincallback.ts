@@ -89,6 +89,21 @@ export default async (props: RouteParams) => {
     res.cookie("DONOTSHARE_teyoraJWT", jwtToken, {
         httpOnly: true, // We don't set a domain as by default it's the current domain
     });
+
+    // If the user has a "after" cookie, delete it.
+    // ONLY handle the after cookie if it has a valid action (add more here).
+    // DO NOT add user inputted URL redirection as this may cause a security issue.
+    if (req.cookies.TEMPOAuthAfter) {
+        const after = req.cookies.TEMPOAuthAfter;
+        res.clearCookie("TEMPOAuthAfter");
+        if (after == "closetab") {
+            res.send(`
+                You're logged in to Teyora.
+                You can now return to your previous session, or <a href='/'>click here</a> to start a new one.
+                <script>window.close();</script>`); // Script will only work if opened properly
+            return;
+        }
+    }
         
     // Head to the frontend
     res.redirect("/");

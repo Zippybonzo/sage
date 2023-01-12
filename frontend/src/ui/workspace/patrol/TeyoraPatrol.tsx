@@ -128,7 +128,16 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
         const nextStep = async () => {
             if (replaceCurrentTab && this.state.currentTabIndex !== 0) { // Replace current tab is ignored on homepage
                 // Dispose of the state
-                this.__tabPStateDisposals[this.state.currentTabs[this.state.currentTabIndex].id]();
+                try {
+                    this.__tabPStateDisposals[this.state.currentTabs[this.state.currentTabIndex].id]();
+                } catch (error) {
+                    // Somebody has been silly and forgot to add a disposal route for this tab
+                    console.error(error);
+                    // This can cause memory leaks, so warn the user
+                    TeyoraUI.showSnackbar(t("patrol:home.tabDisposeError"), {
+                        variant: "warning",
+                    });
+                }
                 // Replace
                 currentTabs[this.state.currentTabIndex] = tab;
                 // Update the state
@@ -160,11 +169,19 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
     public __tabPStateDisposals: { [key: string]: () => void } = {};
 
     public closeTab(index: number, callback?: () => void) {
+        const { t } = i18n;
         if (index === 0) return; // Don't close the homepage
         const nextStep = async () => {
             console.log(this.__tabPStateDisposals);
             // Dispose of the state
-            this.__tabPStateDisposals[this.state.currentTabs[index].id]();
+            try {
+                this.__tabPStateDisposals[this.state.currentTabs[this.state.currentTabIndex].id]();
+            } catch (error) {
+                // Somebody has been silly and forgot to add a disposal route for this tab
+                console.error(error);
+                // This can cause memory leaks, so warn the user
+                TeyoraUI.showAlertBox(t("patrol:home.tabDisposeError"));
+            }
 
             // Remove the tab from the array
             currentTabs.splice(index, 1);
@@ -204,7 +221,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 this.setState({
                     currentTabIndex: index,
                 });
-                callback();
+                if (callback) callback();
             });
         } else {
             this.setState({
@@ -219,7 +236,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             id: createTabID(),
             title: t("patrol:settings.tabTitle"),
             subtitle: t("patrol:settings.tabSubtitle"),
-            content: (tm) => <WorkspaceSettings />, //todo
+            content: (tm) => <WorkspaceSettings {...tm} />, //todo
         });
     }
 

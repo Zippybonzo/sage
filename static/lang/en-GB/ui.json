@@ -223,8 +223,8 @@
         "dark": "Dark Mode"
       },
       "useDarkCSSForPages": {
-        "name": "Use dark mode when rendering Wiki pages",
-        "description": "$t(ui:teyora) can render Wiki pages in dark mode or light mode depending on your preference. By default, this respects the pallete of your current $t(ui:teyora) theme.",
+        "name": "Render Wiki pages in Dark Mode",
+        "description": "$t(ui:teyora) can render Wiki pages in dark mode or the original light mode depending on your preference. By default, this respects the pallete of your current $t(ui:teyora) theme. Compatibility varies depending on Wiki. Dark mode CSS courtesy of the Wikimedia Design Team.",
         "respectTheme": "Respect my theme choice",
         "alwaysLight": "Always render in light mode",
         "alwaysDark": "Always render in dark mode"
@@ -232,6 +232,17 @@
       "authenticateCSSRequests": {
         "name": "Use user CSS in Wiki previews",
         "description": "Authenticates CSS requests to Wikis. Doing this means whenever you see a page preview, your user CSS will be loaded alongside the default CSS. Please note that if you have changed your skin this may cause visual issues."
+      },
+      "wikiPagePadding": {
+        "name": "Wiki Page Padding",
+        "description": "Change the amount of padding around the contents when viewing a Wiki page.",
+        "options": {
+          "0": "None",
+          "05rem": "Tight",
+          "1rem": "Comfortable",
+          "2rem": "Spacious",
+          "3rem": "Huge"
+        }
       }
     },
     "profile": {

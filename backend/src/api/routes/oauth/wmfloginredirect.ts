@@ -8,6 +8,11 @@ export default async (props: RouteParams) => {
         // Store the client secret as a cookie
         res.cookie("TEMPOAuthSecret", authURL.oauthTokenSecret);
         res.cookie("TEMPOAuthToken", authURL.oauthToken);
+
+        // Record the value of the get param "after" if present
+        // This handles things like redirects etc.
+        if (props.req.query.after) res.cookie("TEMPOAuthAfter", props.req.query.after);
+        
         res.redirect(authURL.authURL);
     } catch (error) {
         res.status(500).json({

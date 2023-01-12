@@ -44,16 +44,12 @@ export default class IntegrityManager {
                 throw new Error(t("errors:im.checkFail"));
             }
 
-            // Clown music :)
-            const audio = new Audio("https://upload.wikimedia.org/wikipedia/commons/6/6d/Scott_Joplin_-_04_-_The_Entertainer_1902_piano_roll.mp3");
-            audio.play();
-
-            // Don't crash for 30 seconds (we'll get 3 clown musics)
-            setTimeout(() => {
-                Teyora.TY.setState({activeWindow: (
+            Teyora.TY.setState({
+                activeWindow: (
                     <Crasher />
-                )});
-            }, 30000);
+                )
+            });
+
 
         }
     }
@@ -77,10 +73,12 @@ export default class IntegrityManager {
 
             // If the user has been suspended reload the page
             if (thisUser.isSuspended) {
-                Teyora.TY.setState({activeWindow: (
-                    <h1>{t("errors:im.suspended")}</h1>
-                )});
-                setTimeout(()=>window.location.reload(), 10000);
+                Teyora.TY.setState({
+                    activeWindow: (
+                        <h1>{t("errors:im.suspended")}</h1>
+                    )
+                });
+                window.location.reload();
                 return;
             }
 
@@ -98,14 +96,21 @@ export default class IntegrityManager {
             setTimeout(() => this.checkSessionTick(), 60000);
         } catch (error) {
             // Warn the user if the session is invalid and get them to sign in again
-            
-            await TeyoraUI.showAlertBox(t("errors:im.sessionInvalid.message"), t("errors:im.sessionInvalid.title"), [
+
+            const result = await TeyoraUI.showAlertBox(t("errors:im.sessionInvalid.message"), t("errors:im.sessionInvalid.title"), [
                 lB.LOGIN,
                 lB.RETRY
             ]);
 
-            alert("Todo");
+            if (result === lB.LOGIN) {
+                // Open the reauthorisation endpoint (/api/oauth/wmf/redirect?after=closetab)
+                // in a new window
+                window.open("/api/oauth/wmf/redirect?after=closetab", "_blank");
+                return;
+            }
 
+            // Retry the check after 5 seconds
+            setTimeout(() => this.checkSessionTick(), 5000);
         }
     }
 
@@ -124,6 +129,6 @@ export default class IntegrityManager {
         };
 
         setInterval(() => this.tickProtection(), 5000);
-        setTimeout(() => this.checkSessionTick(), 60000);
+        setTimeout(() => this.checkSessionTick(), 30000);
     }
 }

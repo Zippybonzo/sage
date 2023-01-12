@@ -1,0 +1,5 @@
+{
+  "im": {
+    "suspended": "The text that is displayed when the Integrity Manager detects that the currently logged in account is now suspended. Only seen for a short time whilst the page reloads."
+  }
+}

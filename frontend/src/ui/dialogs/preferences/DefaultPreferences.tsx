@@ -174,6 +174,36 @@ export default class DefaultPreferences {
                         }
                     ]
                 },
+
+                {
+                    id: "wikiPagePadding",
+                    name: t("ui:preferences.appearance.wikiPagePadding.name"),
+                    description: t("ui:preferences.appearance.wikiPagePadding.description"),
+                    type: PreferenceType.RADIO,
+                    default: "1rem",
+                    options: [
+                        {
+                            id: "0",
+                            label: t("ui:preferences.appearance.wikiPagePadding.options.0")
+                        },
+                        {
+                            id: "0.5rem",
+                            label: t("ui:preferences.appearance.wikiPagePadding.options.05rem")
+                        },
+                        {
+                            id: "1rem",
+                            label: t("ui:preferences.appearance.wikiPagePadding.options.1rem")
+                        },
+                        {
+                            id: "2rem",
+                            label: t("ui:preferences.appearance.wikiPagePadding.options.2rem")
+                        },
+                        {
+                            id: "3rem",
+                            label: t("ui:preferences.appearance.wikiPagePadding.options.3rem")
+                        }
+                    ]
+                }
             ]
         };
     }

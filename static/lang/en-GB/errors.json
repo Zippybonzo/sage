@@ -9,7 +9,7 @@
       "title": "You've been logged out"
     },
     "otherUserLoggedIn": "You've changed accounts in a different window. $t(ui:teyora) only supports one account at any given time. Please be aware the using undisclosed alternative accounts is a violation of the $t(ui:teyora) terms of service.",
-    "suspended": "🛑 You have been suspended from $t(ui:teyora).",
+    "suspended": "Please wait...",
     "privilegesChanged": "Hey! Your account permissions have been changed. You should save your work and reload this page ASAP to prevent issues."
   }
 }

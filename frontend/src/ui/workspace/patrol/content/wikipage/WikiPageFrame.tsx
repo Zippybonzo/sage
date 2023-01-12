@@ -23,18 +23,25 @@ export default function WikiPageFrame(props: {
                <!-- Add CSS and JS patches -->
                <script defer type="module" src="/pageviewerframe/script.mjs"></script>
                <link rel="stylesheet" href="/pageviewerframe/style.css" />
-           
+
+               <style>
+
                ${
     // Dark mode ONLY styling. Respect preferences
     (
-        (darkModePref === "respectTheme" &&
-                           Teyora.TY.state.theme.palette?.mode === "dark") ||
+        (darkModePref === "respectTheme" && Teyora.TY.state.theme.palette?.mode === "dark") ||
                        darkModePref === "alwaysDark"
     ) ? `
-                   <style>
                        @import "https://en.wikipedia.org/w/index.php?title=MediaWiki:Gadget-dark-mode.css&action=raw&ctype=text/css";
-                   </style>
                    ` : "" /* If you want lightmode CSS, add it here */}
+
+
+
+               /* Add room to breathe (user preference) */
+               body {
+                   padding: ${Teyora.TY.PreferencesManager.getPreference("appearance/wikiPagePadding", "1rem")}; 
+               }
+                </style>
            </head>
            <body>
            

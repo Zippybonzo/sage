@@ -120,12 +120,14 @@
       "message": "You have opened a large number of tabs which can result in performance issues. Please use the tab switcher to close tabs you don't need.",
       "title": "Too many tabs!"
     },
-    "actionDrawerError": "Something went wrong with the actions for this tab."
+    "actionDrawerError": "Something went wrong with the actions for this tab.",
+    "tabDisposeError": "There was an error whilst trying to close the previous page which may cause issues. If the page was provided by an extension, please let the extension developer know."
   },
   "settings": {
     "tabTitle": "Workspace Settings",
     "tabSubtitle": "Modify how this workspace behaves",
-    "title": "Workspace Settings"
+    "title": "Workspace Settings",
+    "description": "Some explainer here"
   },
   "noActionDrawerContent": "This page doesn't have any actions or information.",
   "supasearch": {

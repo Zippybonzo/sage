@@ -1,8 +1,8 @@
 // The main WorkspaceSettings view. Each section may be divided off into a separate component.
 import * as React from "react";
-import { useTranslation } from "react-i18next";
-import { createState, useState } from "@hookstate/core"; // Persist state across tabs
+import { withTranslation } from "react-i18next";
 import { Button, Container, Typography } from "@mui/material";
+import { RequiredTabProps, TPTab } from "../baseclasses/Tab";
 import TeyoraUI from "../../../TeyoraUI";
 
 // Keep a list of our setting groups and their rendering components.
@@ -18,21 +18,32 @@ const settingsGroups: SettingsGroup[] = [
     }
 ];
 
-export default function WorkspaceSettings() {
-    const { t } = useTranslation();
-    return <Container>
-        <Typography variant="h4">
-            {t("patrol:settings.title")}
-        </Typography>
-        {/* Explain what "workspace", "local" and "user" settings mean */}
-        <Typography variant="h6">
-            {t("patrol:settings.description")}
-        </Typography>
-        <Button onClick={() => {
-            // Open the users settings
-            TeyoraUI.openPreferences();
+class WorkspaceSettings extends TPTab<unknown, RequiredTabProps, unknown> {
+    constructor(props: RequiredTabProps) {
+        // Set our base state (nothing for now)
+        super(props, {});
+    }
+
+    render() {
+        const { t } = this.props;
+
+        return <Container sx={{
+            paddingTop: "1rem",
         }}>
-            Open user prefs
-        </Button>
-    </Container>;
+            <Typography variant="h4">
+                {t("patrol:settings.title")}
+            </Typography>
+            <Typography variant="h6">
+                {t("patrol:settings.description")}
+            </Typography>
+            <Button onClick={()=>TeyoraUI.openPreferences()}>
+                Open user prefs
+            </Button>
+
+
+
+        </Container>;
+    }
 }
+
+export default withTranslation()(WorkspaceSettings);
