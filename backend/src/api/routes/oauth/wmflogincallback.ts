@@ -96,8 +96,9 @@ export default async (props: RouteParams) => {
     if (req.cookies.TEMPOAuthAfter) {
         const after = req.cookies.TEMPOAuthAfter;
         res.clearCookie("TEMPOAuthAfter");
-        if (after == "closetab") {
+        if (after === "closetab") {
             res.send(`
+                <!-- After: ${after} -->
                 You're logged in to Teyora.
                 You can now return to your previous session, or <a href='/'>click here</a> to start a new one.
                 <script>window.close();</script>`); // Script will only work if opened properly

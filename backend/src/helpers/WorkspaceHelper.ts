@@ -21,8 +21,6 @@ export default class WorkspaceHelper {
         workspaceDescription: string,
         workspaceOwner: string,
     ) : Promise<string> {
-        // TODO: MAKE SURE THE REQUEST IS DENIED IF THE USER IS IN MORE THAN 100 WORKSPACES
-
         // Get the users current workspace count
         const WorkspaceMetas = await WorkspaceHelper.getWorkspaces(db, workspaceOwner);
 
