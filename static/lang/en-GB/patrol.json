@@ -127,7 +127,10 @@
     "tabTitle": "Workspace Settings",
     "tabSubtitle": "Modify how this workspace behaves",
     "title": "Workspace Settings",
-    "description": "Some explainer here"
+    "description": "Modify settings for this workspace on a user or global basis.",
+    "global": "My global overrides",
+    "workspace": "Everyone",
+    "user": "My Overrides"
   },
   "noActionDrawerContent": "This page doesn't have any actions or information.",
   "supasearch": {
