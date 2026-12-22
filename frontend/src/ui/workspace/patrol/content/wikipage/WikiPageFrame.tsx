@@ -2,14 +2,14 @@
 
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import Teyora from "../../../../../App";
-import TeyoraUI from "../../../../TeyoraUI";
+import Sage from "../../../../../App";
+import SageUI from "../../../../SageUI";
 
 export default function WikiPageFrame(props: {
     pageHTML: string,
 }) {
     const { t } = useTranslation();
-    const darkModePref = Teyora.TY.PreferencesManager.getPreference("appearance/useDarkCSSForPages", "respectTheme");
+    const darkModePref = Sage.SG.PreferencesManager.getPreference("appearance/useDarkCSSForPages", "respectTheme");
 
     // Build the page HTML
     const pageHTML = `
@@ -19,7 +19,7 @@ export default function WikiPageFrame(props: {
                <meta charset="UTF-8">
                <meta name="viewport" content="width=device-width, initial-scale=1.0">
                <base href="${window.location.origin}" /> <!-- This is needed for relative links to work -->
-               <title>TY Page Viewer frame</title>
+               <title>SG Page Viewer frame</title>
                <!-- Add CSS and JS patches -->
                <script defer type="module" src="/pageviewerframe/script.mjs"></script>
                <link rel="stylesheet" href="/pageviewerframe/style.css" />
@@ -29,7 +29,7 @@ export default function WikiPageFrame(props: {
                ${
     // Dark mode ONLY styling. Respect preferences
     (
-        (darkModePref === "respectTheme" && Teyora.TY.state.theme.palette?.mode === "dark") ||
+        (darkModePref === "respectTheme" && Sage.SG.state.theme.palette?.mode === "dark") ||
                        darkModePref === "alwaysDark"
     ) ? `
                        @import "https://en.wikipedia.org/w/index.php?title=MediaWiki:Gadget-dark-mode.css&action=raw&ctype=text/css";
@@ -39,7 +39,7 @@ export default function WikiPageFrame(props: {
 
                /* Add room to breathe (user preference) */
                body {
-                   padding: ${Teyora.TY.PreferencesManager.getPreference("appearance/wikiPagePadding", "1rem")}; 
+                   padding: ${Sage.SG.PreferencesManager.getPreference("appearance/wikiPagePadding", "1rem")}; 
                }
                 </style>
            </head>
@@ -80,7 +80,7 @@ export default function WikiPageFrame(props: {
             if (url !== blobURL) {
                 (e.target as HTMLIFrameElement).src = blobURL;
                 // Show a toast message
-                TeyoraUI.showSnackbar(t("patrol:wikiPage.cantLoadPage"), {
+                SageUI.showSnackbar(t("patrol:wikiPage.cantLoadPage"), {
                     variant: "info",
                 });
             }

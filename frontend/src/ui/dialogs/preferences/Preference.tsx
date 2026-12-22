@@ -5,10 +5,10 @@ import { FormControl, FormControlLabel, IconButton, InputLabel, MenuItem, Popove
 import { Box } from "@mui/system";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import Teyora from "../../../App";
+import Sage from "../../../App";
 import InputTitleWithHelp from "../../components/InputTitleWithHelp";
 import { LocalisedButtons } from "../../LocalisedButtons";
-import TeyoraUI from "../../TeyoraUI";
+import SageUI from "../../SageUI";
 
 export enum PreferenceType {
     RADIO = "radio",
@@ -76,7 +76,7 @@ export interface PreferenceGroup {
 
 export function RenderPreference(props: {pref: Preference, prefGroupId: string}) {
     const key = `${props.prefGroupId}/${props.pref.id}`;
-    const [value, setValue] = React.useState(Teyora.TY.PreferencesManager.PreferenceChangesQueue[key] || Teyora.TY.PreferencesManager.getPreference(key, props.pref.default));
+    const [value, setValue] = React.useState(Sage.SG.PreferencesManager.PreferenceChangesQueue[key] || Sage.SG.PreferencesManager.getPreference(key, props.pref.default));
     const [error, setError] = React.useState("");
 
     // Generate a random ID for the preference element
@@ -157,7 +157,7 @@ export function RenderPreference(props: {pref: Preference, prefGroupId: string})
                     }
                     setError("");
                     setValue(value);
-                    Teyora.TY.PreferencesManager.setPreference(`${props.prefGroupId}/${props.pref.id}`, value);
+                    Sage.SG.PreferencesManager.setPreference(`${props.prefGroupId}/${props.pref.id}`, value);
                     
                     
                 },

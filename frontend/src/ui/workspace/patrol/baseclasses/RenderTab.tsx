@@ -9,7 +9,7 @@ import { Box } from "@mui/system";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { LocalisedButtons } from "../../../LocalisedButtons";
-import { ContentTab, TeyoraPatrol } from "../TeyoraPatrol";
+import { ContentTab, SagePatrol } from "../SagePatrol";
 import { TPTab } from "./Tab";
 
 export type TabElement = (tabmeta: {
@@ -33,7 +33,7 @@ export default function RenderTab(props: RenderTabProps) {
     })[renderType] || tab.content)({
         tabID: tab.id + (props.renderType ? "-" + props.renderType : ""),
         setTPTab: (cTab: TPTab<any, any, any>) => {
-            TeyoraPatrol.TP.__tabPStateDisposals[tab.id] = cTab.__disposePState;
+            SagePatrol.TP.__tabPStateDisposals[tab.id] = cTab.__disposePState;
         }
     });
 
@@ -75,7 +75,7 @@ export function DefaultEmptySidebar() {
                 width: `${lB.CANCEL.length * 1.5}rem`,
             }}
             onClick={()=>{
-                TeyoraPatrol.TP.toggleActionDrawer();
+                SagePatrol.TP.toggleActionDrawer();
             }}
             >{lB.CLOSE}</Button>
         </Stack>

@@ -1,18 +1,18 @@
 import * as React from "react";
-import {TYWordmarkPrimaryContrasted} from "../../components/TYLogo";
+import {SageWordmarkPrimaryContrasted} from "../../components/SageLogo";
 import "../../style/FirstTimeSetup.css";
 import { withTranslation } from "react-i18next";
 import { Box, AppBar, Toolbar, Container, Grid, Paper, IconButton, Tooltip } from "@mui/material";
 import SelectLangButtonAndDialog from "../../dialogs/SelectLangButtonAndDialog";
-import TeyoraUI from "../../TeyoraUI";
+import SageUI from "../../SageUI";
 import { LocalisedButtons } from "../../LocalisedButtons";
 import FTSStepper from "./FTSStepper";
 import { Logout } from "@mui/icons-material";
 
 
 /**
- * The FirstTimeSetup is a Teyora's landing page after a user, featuring a FirstTimeSetup button that leads to a verification page,
- * which is used to request access from a Wikipedia user to use their account for Teyora's tools.
+ * The FirstTimeSetup is a Sage's landing page after a user, featuring a FirstTimeSetup button that leads to a verification page,
+ * which is used to request access from a Wikipedia user to use their account for sage's tools.
  **/
 
 export default class FirstTimeSetup extends React.Component {
@@ -25,7 +25,7 @@ export default class FirstTimeSetup extends React.Component {
 
         return (
             <Box
-                className={"TY-FirstTimeSetup"}
+                className={"sage-FirstTimeSetup"}
                 sx={{
                     margin: 0,
                     padding: 0,
@@ -33,21 +33,21 @@ export default class FirstTimeSetup extends React.Component {
                     color: "text.primary",
                 }}
             >
-                <AppBar position="static" className={"TY-FirstTimeSetup-header"} color="primary" enableColorOnDark={true}>
+                <AppBar position="static" className={"sage-FirstTimeSetup-header"} color="primary" enableColorOnDark={true}>
                     <Toolbar
                         disableGutters={true}
-                        className={"TY-FirstTimeSetup-header-toolbar"}
+                        className={"sage-FirstTimeSetup-header-toolbar"}
                         color="primary">
-                        <div className={"TY-FirstTimeSetup-header-left"}>
-                            <TYWordmarkPrimaryContrasted />
+                        <div className={"sage-FirstTimeSetup-header-left"}>
+                            <SageWordmarkPrimaryContrasted />
                         </div>
-                        <div className={"TY-FirstTimeSetup-header-right"}>
+                        <div className={"sage-FirstTimeSetup-header-right"}>
                             <SelectLangButtonAndDialog />
                             {/* Logout button */}
                             <Tooltip title={lB.LOGOUT}>
                                 <IconButton
-                                    onClick={()=>TeyoraUI.confirmLogout()}
-                                    color="secondary"
+                                    onClick={()=>SageUI.confirmLogout()}
+                                    color="inherit"
                                 >
                                     <Logout />
                                 </IconButton>
@@ -56,7 +56,7 @@ export default class FirstTimeSetup extends React.Component {
                     </Toolbar>
                 </AppBar>
 
-                <Container className={"TY-FirstTimeSetup-container"} maxWidth="lg">
+                <Container className={"sage-FirstTimeSetup-container"} maxWidth="lg">
 
 
                     {/* Main content */}

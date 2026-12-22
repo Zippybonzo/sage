@@ -12,7 +12,8 @@ node_modules/
 build/
 */build/
 tsconfig.tsbuildinfo
-static/Teyora.js
+static/sage.js
+static/assets/
 common/src/DynamicConstants.ts
 
 # Secrets

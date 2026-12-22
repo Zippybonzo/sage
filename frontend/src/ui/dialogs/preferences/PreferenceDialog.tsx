@@ -2,10 +2,10 @@ import { Close } from "@mui/icons-material";
 import { Box, Button, Dialog, DialogTitle, IconButton, Stack, Tab, Tabs, Tooltip, Typography } from "@mui/material";
 import * as React from "react";
 import { withTranslation } from "react-i18next";
-import Teyora, { ITYWindowProps } from "../../../App";
+import Sage, { ISageWindowProps } from "../../../App";
 import i18n from "../../../i18n";
 import { LocalisedButtons } from "../../LocalisedButtons";
-import TeyoraUI from "../../TeyoraUI";
+import SageUI from "../../SageUI";
 import { RenderPreference } from "./Preference";
 
 interface TabContainerProps {
@@ -14,7 +14,7 @@ interface TabContainerProps {
     value: number;
   }
 
-class PreferenceDialog extends React.Component<ITYWindowProps> {
+class PreferenceDialog extends React.Component<ISageWindowProps> {
     state = {
         currentTab: 0
     };
@@ -49,7 +49,7 @@ class PreferenceDialog extends React.Component<ITYWindowProps> {
             <Dialog open={this.props.open} maxWidth="md" fullWidth={true}>
                 <DialogTitle sx={{ m: 0, p: 2 }}>
                     {t("ui:preferences.title")}
-                    {!Teyora.TY.CurrentUser.isApproved && (
+                    {!Sage.SG.CurrentUser.isApproved && (
                         <Typography variant="caption" sx={{paddingLeft: "1vh"}}>
                             {t("ui:preferences.notApproved")}
                         </Typography>
@@ -68,7 +68,7 @@ class PreferenceDialog extends React.Component<ITYWindowProps> {
                         variant="scrollable"
                         scrollButtons="auto"
                     >
-                        {Teyora.TY.RenderablePreferences.map((pref, index) => {
+                        {Sage.SG.RenderablePreferences.map((pref, index) => {
                             if (!pref) return; // We can't render things that are falsey.
                             return (
                                 <Tab
@@ -78,7 +78,7 @@ class PreferenceDialog extends React.Component<ITYWindowProps> {
                             );
                         })}
                     </Tabs>
-                    {Teyora.TY.RenderablePreferences.map((prefGroup, index) => {
+                    {Sage.SG.RenderablePreferences.map((prefGroup, index) => {
                         if (!prefGroup) return; // We can't render things that are falsey.
                         return (
                             <this.tabContainer key={index} index={index} value={this.state.currentTab}>
@@ -105,14 +105,14 @@ class PreferenceDialog extends React.Component<ITYWindowProps> {
                 >
                     <Button variant="contained" onClick={
                         async () => {
-                            if (Teyora.TY.PreferencesManager.PreferenceChangesQueue.length < 1) {
-                                TeyoraUI.showAlertBox(t("ui:preferences.noChanges"));
+                            if (Sage.SG.PreferencesManager.PreferenceChangesQueue.length < 1) {
+                                SageUI.showAlertBox(t("ui:preferences.noChanges"));
                                 return;
                             }
 
                             // Save the changes.
-                            Teyora.TY.SetFullPageLoaderOpen(true);
-                            await Teyora.TY.PreferencesManager.commitPreferences();
+                            Sage.SG.SetFullPageLoaderOpen(true);
+                            await Sage.SG.PreferencesManager.commitPreferences();
                             window.location.reload();
                         }
                     }>

@@ -1,14 +1,14 @@
 {
-    "name": "Teyora-common",
+    "name": "sage-common",
     "version": "1.0.0",
-    "description": "Common definitions used by both Teyora Frontend and Backend.",
+    "description": "Common definitions used by both Sage frontend and backend.",
     "main": "src/App.js",
     "scripts": {},
     "repository": {
         "type": "git",
-        "url": "git+https://gitlab.com/Teyora/Teyora.git"
+        "url": "git+https://github.com/zippybonzo/sage.git"
     },
-    "author": "The Teyora contributors",
+    "author": "The Sage contributors",
     "license": "Apache-2.0",
     "devDependencies": {
         "@types/node": "^14.17.34",

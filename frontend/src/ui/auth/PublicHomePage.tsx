@@ -1,13 +1,13 @@
 import * as React from "react";
-import {TYWordmark, TYWordmarkAuto, TYWordmarkPrimaryContrasted} from "../components/TYLogo";
-import {ITYWindowProps} from "../../App";
+import {SageWordmark, SageWordmarkAuto, SageWordmarkPrimaryContrasted} from "../components/SageLogo";
+import {ISageWindowProps} from "../../App";
 import Button from "@mui/material/Button";
 import "../style/PublicHomePage.css";
 import { withTranslation } from "react-i18next";
 import { Box, AppBar, Toolbar, Typography, Container, Grid, Card, CardActions, CardContent, IconButton } from "@mui/material";
 import Alert from "@mui/material/Alert";
 import SelectLangButtonAndDialog from "../dialogs/SelectLangButtonAndDialog";
-import TeyoraUI from "../TeyoraUI";
+import SageUI from "../SageUI";
 import { LocalisedButtons } from "../LocalisedButtons";
 import { KeyboardArrowDown } from "@mui/icons-material";
 import NewUserWarningDialog from "./NewUserWarningDialog";
@@ -15,12 +15,12 @@ import { Parallax, ParallaxProvider } from "react-scroll-parallax";
 
 
 /**
- * The PublicHomePage is a Teyora's landing page, featuring a login button that leads to an OAuth verification page,
- * which is used to request access from a Wikipedia user to use their account for Teyora's tools.
- * It also has lots of cool information about Teyora :)
+ * The PublicHomePage is Sage's landing page, featuring a login button that leads to an OAuth verification page,
+ * which is used to request access from a Wikipedia user to use their account for Sage's tools.
+ * It also has lots of cool information about Sage :)
  **/
 
-export interface PublicHomePageProps extends ITYWindowProps {
+export interface PublicHomePageProps extends ISageWindowProps {
     loginError?: string;
     hideLoginButton?: boolean;
     loginErrorSeverity?: "error" | "warning" | "info";
@@ -42,7 +42,7 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
         // This is where WMF logins happen, including showing the disclaimer is not already shown
         const WMFlogin =  async () : Promise<void> => {
             // Check if the disclaimer has been shown in localStorage
-            if (localStorage.getItem("TYWMFLogindisclaimerShown") === null) {
+            if (localStorage.getItem("sageWMFLogindisclaimerShown") === null) {
                 // If not, show it
                 this.setState({newUserWarningDialogOpen: true});
             } else {
@@ -56,30 +56,30 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
         return (
             <ParallaxProvider>
                 <Box
-                    className={"TY-login"}
+                    className={"sage-login"}
                     sx={{
                         margin: 0,
                         padding: 0,
                         scrollSnapType: "y proximity",
                     }}
                 >
-                    <AppBar position="sticky" className={"TY-login-header"} color="primary" enableColorOnDark={true}>
+                    <AppBar position="sticky" className={"sage-login-header"} color="primary" enableColorOnDark={true}>
                         <Toolbar
                             disableGutters={true}
-                            className={"TY-login-header-toolbar"}
+                            className={"sage-login-header-toolbar"}
                             color="primary">
-                            <div className={"TY-login-header-left"}>
-                                <TYWordmarkPrimaryContrasted />
+                            <div className={"sage-login-header-left"}>
+                                <SageWordmarkPrimaryContrasted />
                             </div>
-                            <div className={"TY-login-header-right"}>
-                                <SelectLangButtonAndDialog buttonColor="secondary" />
+                            <div className={"sage-login-header-right"}>
+                                <SelectLangButtonAndDialog buttonColor="inherit" />
                             </div>
                         </Toolbar>
                     </AppBar>
 
                     {/* The top login pane */}
-                    <Container className={"TY-login-container"} maxWidth={false} style={{ width: "100%", backgroundImage: "url(/images/backdrops/ColdTower.jpg)", backgroundSize: "cover", backgroundPosition: "center" }}>
-                        <Container className={"TY-login-container"} maxWidth="lg" sx={{
+                    <Container className={"sage-login-container"} maxWidth={false} style={{ width: "100%", backgroundImage: "url(/images/backdrops/ColdTower.jpg)", backgroundSize: "cover", backgroundPosition: "center" }}>
+                        <Container className={"sage-login-container"} maxWidth="lg" sx={{
                             backgroundImage: "url(/images/backdrops/ColdTower.jpg)",
                             width: "100%",
                         }}>
@@ -92,7 +92,7 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                                     
                                     {/* Add a box that's centered horizontally and vertically */}
                                     <Box
-                                        className={"TY-login-box"}
+                                        className={"sage-login-box"}
                                         sx={{
                                             display: "flex",
                                             flexDirection: "column",
@@ -105,7 +105,7 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                                     >
                                         {/* Add a logo */}
                                         <Parallax speed={-10}>
-                                            <TYWordmark />
+                                            <SageWordmark />
                                         </Parallax>
                                     </Box> 
                                 </Grid>
@@ -169,7 +169,7 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                                         open={this.state.newUserWarningDialogOpen}
                                         onClose={() => this.setState({newUserWarningDialogOpen: false})}
                                         onLoginButtonClick={() => {
-                                            localStorage.setItem("TYWMFLogindisclaimerShown", "true");
+                                            localStorage.setItem("sageWMFLogindisclaimerShown", "true");
                                             WMFlogin();
                                         }}
                                     />
@@ -188,7 +188,7 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                             }}
                         >
                             <Grid container justifyContent = "center">
-                                <IconButton aria-label="more" size="large" onClick={()=>TeyoraUI.showAlertBox("Welp, somebody forgot to make this work.")}>
+                                <IconButton aria-label="more" size="large" onClick={()=>SageUI.showAlertBox("Welp, somebody forgot to make this work.")}>
                                     <KeyboardArrowDown />
                                 </IconButton>
                             </Grid>
@@ -196,15 +196,15 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                         </Container>
                     </Container>
 
-                    {/* Next... more information about Teyora */}
-                    <Container className={"TY-login-container"} maxWidth={false} sx={{ 
+                    {/* Next... more information about Sage */}
+                    <Container className={"sage-login-container"} maxWidth={false} sx={{ 
                         width: "100%",
                         backgroundImage: "url(/images/backdrops/Chaos.jpg)",
                         backgroundSize: "cover",
                         backgroundPosition: "center",
                         scrollSnapAlign: "top",
                     }}>
-                        <Container className={"TY-login-container"} maxWidth="lg">
+                        <Container className={"sage-login-container"} maxWidth="lg">
                             {/* A cool picture */}
                             <Grid
                                 container

@@ -1,24 +1,24 @@
-.TY-patrol .TY-patrol-review {
+.sage-patrol .sage-patrol-review {
     flex: 1;
     width: 100%;
 
     display: flex;
-    background-color: var(--TY-background-default);
+    background-color: var(--sage-background-default);
 }
 
-.TY-patrol .TY-patrol-review .TY-patrol-review-pageinfo {
+.sage-patrol .sage-patrol-review .sage-patrol-review-pageinfo {
     flex: initial;
     max-width: 0;
     width: 100%;
 
-    transition: max-width var(--TY-transition-duration-standard) var(--TY-transition-easing-easeInOut);
+    transition: max-width var(--sage-transition-duration-standard) var(--sage-transition-easing-easeInOut);
 }
 
-.TY-patrol .TY-patrol-review .TY-patrol-review-pageinfo.open {
+.sage-patrol .sage-patrol-review .sage-patrol-review-pageinfo.open {
     max-width: 35%;
 }
 
-.TY-patrol .TY-patrol-review-rev {
+.sage-patrol .sage-patrol-review-rev {
     flex: 1;
     width: 100%;
     padding: 16px;
@@ -29,10 +29,10 @@
     text-align: center;
 }
 
-.TY-patrol .TY-patrol-review-rev-editinfo span {
+.sage-patrol .sage-patrol-review-rev-editinfo span {
     margin: 0 2px;
 }
 
-.TY-patrol .TY-patrol-review-rev-editsummary {
+.sage-patrol .sage-patrol-review-rev-editsummary {
     font-style: italic;
 }

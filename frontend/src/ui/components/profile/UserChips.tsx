@@ -1,9 +1,9 @@
 // Generate chips for the current user
-// Todo: Add option for Wiki information rather than just Teyora user information, however this will only
+// Todo: Add option for Wiki information rather than just Sage user information, however this will only
 // work in patrol mode
 import * as React from "react";
 import { Chip, Stack, Tooltip } from "@mui/material";
-import { UserEntry } from "../../../../../backend/src/db/dbcollections/user";
+import { UserEntry } from "../../../../../common/src/objects/APIEntries";
 import { useTranslation } from "react-i18next";
 import { AccountCircle, AdminPanelSettings, Domain, Lock, LockOpen, ManageAccounts, NoAccounts, Verified } from "@mui/icons-material";
 

@@ -7,11 +7,11 @@ import PublicHomePage from "./ui/auth/PublicHomePage";
 import AuthorizationManager from "./manager/AuthorizationManager";
 import { ThemeOptions, ThemeProvider } from "@mui/material/styles";
 import {UserTheme, getTheme} from "./ui/Themes";
-import { TY_FRONTEND_SPLASH_DELAY, TY_SENTRY_DSN } from "../../common/src/Constants"; // constants
+import { SAGE_FRONTEND_SPLASH_DELAY, SAGE_SENTRY_DSN } from "../../common/src/Constants"; // constants
 import { SnackbarProvider } from "notistack";
 import SnackbarHandler from "./ui/components/SnackbarHandler";
-import TeyoraUI from "./ui/TeyoraUI";
-import { UserEntry } from "../../backend/src/db/dbcollections/user";
+import SageUI from "./ui/SageUI";
+import { UserEntry } from "../../common/src/objects/APIEntries";
 import MessageBox from "./ui/dialogs/MessageBox";
 import MessageBoxQueue from "./ui/dialogs/MessageBoxQueue";
 import i18n, { initLangs } from "./i18n"; // Internationalisation
@@ -20,7 +20,7 @@ import { LocalisedButtons } from "./ui/LocalisedButtons";
 import { WikiSupportInfo } from "../../common/src/objects/WikiSupportMap";
 import { getWikiSupportInfo } from "./ui/components/WikiSelector";
 import { Backdrop, CircularProgress, CssBaseline } from "@mui/material";
-import { ProfileEntry } from "../../backend/src/db/dbcollections/profile";
+import { ProfileEntry } from "../../common/src/objects/APIEntries";
 import WorkplaceSelector from "./ui/workspace/WorkspaceSelector";
 import PreferenceDialog from "./ui/dialogs/preferences/PreferenceDialog";
 import { PreferenceGroup } from "./ui/dialogs/preferences/Preference";
@@ -28,17 +28,17 @@ import DefaultPreferences from "./ui/dialogs/preferences/DefaultPreferences";
 import AdminHome from "./ui/admin/AdminHome";
 import PreferenceManager from "./manager/PreferenceManager";
 import WorkspaceManager from "./manager/WorkspaceManager";
-import { TeyoraPatrol } from "./ui/workspace/patrol/TeyoraPatrol";
+import { SagePatrol } from "./ui/workspace/patrol/SagePatrol";
 import LinkHandler from "./LinkHandler";
 import IntegrityManager from "./manager/IntegrityManager";
 
 // Interfaces
 
 /**
- *  The properties interface used by the {@link Teyora} component.
+ *  The properties interface used by the {@link sage} component.
  **/
 // eslint-disable-next-line @typescript-eslint/no-empty-interface
-interface ITYProps {
+interface ISageProps {
     authManager: AuthorizationManager,
     currentUser: UserEntry,
     currentProfile: ProfileEntry,
@@ -48,9 +48,9 @@ interface ITYProps {
 }
 
 /**
- * The state interface used by the {@link Teyora} component.
+ * The state interface used by the {@link sage} component.
  **/
-interface ITYState {
+interface ISageState {
 
     theme : ThemeOptions;
     activeWindow : JSX.Element;
@@ -61,13 +61,13 @@ interface ITYState {
 }
 
 /**
- * The properties interface used by Teyora windows. This allows windows the opportunity to
- * grab properties from the main Teyora "app".
+ * The properties interface used by sage windows. This allows windows the opportunity to
+ * grab properties from the main sage "app".
  * 
  * className
  * message (some dialogs only)
  **/
-export interface ITYWindowProps {
+export interface ISageWindowProps {
 
     className? : string;
     message? : string;
@@ -80,12 +80,12 @@ export interface ITYWindowProps {
 }
 
 /**
- * The main Teyora class. This class represents the entire Teyora app as a
+ * The main sage class. This class represents the entire sage app as a
  * whole, and manages renders to the browser screen.
  **/
-export default class Teyora extends React.Component<ITYProps, ITYState> {
+export default class Sage extends React.Component<ISageProps, ISageState> {
 
-    static TY : Teyora;
+    static SG : Sage;
 
     public KeepSplashOpen = false;
 
@@ -120,10 +120,10 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     };
 
     public async OpenAdminHome(): Promise<void> {
-        // Opens where Teyora admins work
+        // Opens where sage admins work
         const lB = LocalisedButtons();
         const { t } = i18n;
-        if (await TeyoraUI.showAlertBox(
+        if (await SageUI.showAlertBox(
             t("ui:admin.accessWarning.text"),
             t("ui:admin.accessWarning.title"),
             [lB.CANCEL, lB.OK],
@@ -135,11 +135,11 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     private dead : boolean;
 
-    static setTeyoraGlobal(TY : Teyora) : void {
-        Teyora.TY = TY;
+    static setSageGlobal(SG : Sage) : void {
+        Sage.SG = SG;
     }
 
-    constructor(props : ITYProps, context : unknown) {
+    constructor(props : ISageProps, context : unknown) {
         super(props, context);
 
         // Set Query Params
@@ -166,15 +166,15 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         // Set linkHandler on props
         this.LinkHandler = props.linkHandler;
 
-        // There can only be one Teyora.
-        if (Teyora.TY != null && !Teyora.TY.dead) {
-            console.error("Two Teyora instances cannot exist at the same time!");
+        // There can only be one sage.
+        if (Sage.SG != null && !Sage.SG.dead) {
+            console.error("Two sage instances cannot exist at the same time!");
             this.dead = true;
-        } else if (Teyora.TY != null) {
-            console.error("Old but dead Teyora instance detected. That instance will be replaced.");
-            Teyora.setTeyoraGlobal(this);
+        } else if (Sage.SG != null) {
+            console.error("Old but dead sage instance detected. That instance will be replaced.");
+            Sage.setSageGlobal(this);
         } else {
-            Teyora.setTeyoraGlobal(this);
+            Sage.setSageGlobal(this);
         }
 
         // Set language based on user preferences, if not set defaults to the current lang (usually browser)
@@ -193,7 +193,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     }
 
     /**
-     * Determines the first window that Teyora will show the user. If the user is already
+     * Determines the first window that sage will show the user. If the user is already
      * authorized (a.k.a. they have logged in with their Wikipedia account), then they should
      * be automatically forwarded to the patrol screen.
      *
@@ -222,7 +222,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
         // We're logged in, handle links
         if (this.LinkHandler.namespace == "workspace") {
-            return <TeyoraPatrol />;
+            return <SagePatrol />;
         } else if (this.LinkHandler.namespace == "admin") {
             return <AdminHome />;
         } else {
@@ -250,14 +250,14 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
         // Loading screen will be removed after render (see below).
 
         // Inject the MUI theme into DOM.
-        TeyoraUI.injectTheme();
+        SageUI.injectTheme();
 
         // Create a new messagebox queue
         this.MsgBoxQueue = new MessageBoxQueue();
 
-        // Show Teyora!
+        // Show sage!
         return <ThemeProvider theme={getTheme(this.state.theme)}>
-            <CssBaseline />
+            <CssBaseline enableColorScheme />
             <SnackbarProvider maxSnack={3}>
                 <SnackbarHandler/>
                 {this.state.activeWindow}
@@ -289,7 +289,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
     switch (localStorage.getItem("sentryEnabled")) {
         case "true":
             Sentry.init({
-                dsn: TY_SENTRY_DSN,
+                dsn: SAGE_SENTRY_DSN,
             });
             sentryEnabled = true;
             break;
@@ -299,7 +299,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
             // Ask if the user wants to opt in to Sentry after the splash screen.
             setTimeout(async () => {
                 const lB = LocalisedButtons();
-                if(await TeyoraUI.showAlertBox(i18n.t("ui:optInToSentry.text"), i18n.t("ui:optInToSentry.title"), [ lB.NO, lB.YES ]) === lB.YES) {
+                if(await SageUI.showAlertBox(i18n.t("ui:optInToSentry.text"), i18n.t("ui:optInToSentry.title"), [ lB.NO, lB.YES ]) === lB.YES) {
                     localStorage.setItem("sentryEnabled", "true");
                     location.reload();
                 } else {
@@ -341,11 +341,11 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     const linkH = new LinkHandler().parseCurrentURL();
 
-    // Render Teyora wrapped in an error handler
+    // Render sage wrapped in an error handler
     ReactDOM.render(
         (   
             <ErrorBoundary FallbackComponent={(error)=><AppCrash message={error.error.message}></AppCrash>}>
-                <Teyora
+                <Sage
                     authManager={loaderAuthManager}
                     currentUser={CurrentUser}
                     currentProfile={CurrentProfile}
@@ -365,7 +365,7 @@ export default class Teyora extends React.Component<ITYProps, ITYState> {
 
     // Show the splash screen for a set amount of time.
     setTimeout(() => {
-        const { KeepSplashOpen } = Teyora.TY;
+        const { KeepSplashOpen } = Sage.SG;
         if (!KeepSplashOpen) document.getElementById("loading").classList.remove("active");
-    }, TY_FRONTEND_SPLASH_DELAY);
+    }, SAGE_FRONTEND_SPLASH_DELAY);
 })();

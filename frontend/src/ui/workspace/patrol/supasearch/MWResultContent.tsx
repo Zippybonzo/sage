@@ -8,14 +8,14 @@ import { Box } from "@mui/system";
 import { DateTime } from "luxon";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import Teyora from "../../../../App";
+import Sage from "../../../../App";
 import { MediawikiSearchResult } from "./handlers/MediaWiki";
 
 export default function MWResultContent(props: { wikiID: string, ns: string, i: number, results: MediawikiSearchResult[], onSelect: (result: MediawikiSearchResult) => void }) {
     const { wikiID, ns, i, results } = props;
     const { t } = useTranslation();
 
-    const wikiNSInfo = Teyora.TY.WorkspaceManager.namespaceInfo[wikiID];
+    const wikiNSInfo = Sage.SG.WorkspaceManager.namespaceInfo[wikiID];
     const nsInfo = wikiNSInfo[ns.toString()];
 
     // Record expanded state for this namespace

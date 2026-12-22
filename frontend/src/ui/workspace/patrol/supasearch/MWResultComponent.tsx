@@ -3,7 +3,7 @@ import { Typography, Accordion, AccordionSummary, AccordionDetails } from "@mui/
 import { Box } from "@mui/system";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import Teyora from "../../../../App";
+import Sage from "../../../../App";
 import { MediawikiSearchResult } from "./handlers/MediaWiki";
 import MWResultContent from "./MWResultContent";
 
@@ -14,7 +14,7 @@ export default function MWResultComponent(props: { wikiID: string, results: Reco
     // Set up the relevant information for the result
     const { t } = useTranslation();
     const { wikiID, results } = props;
-    const wikiSupport = Teyora.TY.WikiSupport[wikiID];
+    const wikiSupport = Sage.SG.WikiSupport[wikiID];
 
     const resultsOrder = Object.keys(results).sort((a, b) => {
         // Sort by key with highest number of results

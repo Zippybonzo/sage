@@ -1,7 +1,7 @@
-import { UserEntry } from "../../../backend/src/db/dbcollections/user";
-import { ProfileEntry, UserProfile } from "../../../backend/src/db/dbcollections/profile";
-import Teyora from "../App";
-import TeyoraUI from "../ui/TeyoraUI";
+import { UserEntry } from "../../../common/src/objects/APIEntries";
+import { ProfileEntry, UserProfile } from "../../../common/src/objects/APIEntries";
+import Sage from "../App";
+import SageUI from "../ui/SageUI";
 
 export default class AuthorizationManager {
 
@@ -18,13 +18,13 @@ export default class AuthorizationManager {
                 if (response.status === 403) {
                     // Really weird bug if we get to this point, but it can happens
                     if (!noExit) {
-                        TeyoraUI.playSound("notpermitted");
+                        SageUI.playSound("notpermitted");
 
                         // We go back to the primative API
                         (window as any).loadError(`
                         unexpected 403 during getUser whilst loading. The service may be offline?
                         Click <a href="/api/logout">here</a> to log out and try again.`, "LOAD403");
-                        TeyoraUI.showAlertBox("error load403 occured");
+                        SageUI.showAlertBox("error load403 occured");
                     }
                     throw new Error("Probably fatal error, 403 during getUser");
                 }
@@ -48,7 +48,7 @@ export default class AuthorizationManager {
             fetch("/api/user/unlock?wikiID="+ wikiID).then(response => {
                 if (response.status !== 200) reject(response.json());
                 else response.json().then((data: UserEntry) => {
-                    Teyora.TY.CurrentUser = data;
+                    Sage.SG.CurrentUser = data;
                     resolve(data);
                 });
             }).catch(err => {

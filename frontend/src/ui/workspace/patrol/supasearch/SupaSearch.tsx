@@ -8,15 +8,15 @@ Each section is handled by a "search handler" which searches each wiki, setting,
 import * as React from "react";
 import { Alert, CircularProgress, Container, Dialog, Stack, TextField, Typography } from "@mui/material";
 import { withTranslation } from "react-i18next";
-import { ITYWindowProps } from "../../../../App";
+import { ISageWindowProps } from "../../../../App";
 import i18n from "../../../../i18n";
-import TeyoraUI from "../../../TeyoraUI";
+import SageUI from "../../../SageUI";
 import MediaWikiHanlder, { MediawikiSearchResults } from "./handlers/MediaWiki";
 import MWResultComponent from "./MWResultComponent";
-import { TeyoraPatrol } from "../TeyoraPatrol";
+import { SagePatrol } from "../SagePatrol";
 import { ErrorBoundary } from "react-error-boundary";
 
-interface SupaSearchProps extends ITYWindowProps {
+interface SupaSearchProps extends ISageWindowProps {
     open: boolean;
     onClose: () => void;
 }
@@ -51,7 +51,7 @@ class SupaSearch extends React.Component<SupaSearchProps, SupaSearchState> {
             this.setState({ mwSearchInProgress: false });
 
             // Send a toast
-            TeyoraUI.showSnackbar(t("patrol:supasearch.MWSearchError", { "error": error.message }), {
+            SageUI.showSnackbar(t("patrol:supasearch.MWSearchError", { "error": error.message }), {
                 variant: "error",
             });
         }
@@ -117,7 +117,7 @@ class SupaSearch extends React.Component<SupaSearchProps, SupaSearchState> {
                                 key={wiki}
                                 onSelect={(result) => {
                                     props.onClose();
-                                    TeyoraPatrol.TP.openWikiPage(wiki, result.page, true);
+                                    SagePatrol.TP.openWikiPage(wiki, result.page, true);
                                 }}
                             />;
                         })}

@@ -3,8 +3,8 @@ import * as React from "react";
 import { withTranslation } from "react-i18next";
 import { Button, Container, Stack, Tab, Tabs, Typography } from "@mui/material";
 import { RequiredTabProps, TPTab } from "../baseclasses/Tab";
-import TeyoraUI from "../../../TeyoraUI";
-import Teyora from "../../../../App";
+import SageUI from "../../../SageUI";
+import Sage from "../../../../App";
 
 // Keep a list of our setting groups and their rendering components.
 interface SettingsGroup {
@@ -39,7 +39,7 @@ class WorkspaceSettings extends TPTab<unknown, RequiredTabProps, unknown> {
             </Typography>
 
             {/* If user isn't approved */
-                Teyora.TY.CurrentUser.isApproved === false ? <Stack>
+                Sage.SG.CurrentUser.isApproved === false ? <Stack>
                     <Typography variant="h6">
                         {t("patrol:settings.notApproved")}
                     </Typography>
@@ -53,7 +53,7 @@ class WorkspaceSettings extends TPTab<unknown, RequiredTabProps, unknown> {
 
 
 
-            <Button onClick={() => TeyoraUI.openPreferences()}>
+            <Button onClick={() => SageUI.openPreferences()}>
                 Open user prefs
             </Button>
 

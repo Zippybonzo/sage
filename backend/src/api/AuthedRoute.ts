@@ -1,6 +1,6 @@
 // Provides an authenticated route for requests
 
-import TeyoraDB from "../db/TeyoraDB";
+import SageDB from "../db/SageDB";
 import UserAuth, { UserSecurityRequirements } from "../helpers/UserAuth";
 import { Request, Response } from "express";
 import * as Sentry from "@sentry/node";
@@ -8,7 +8,7 @@ import { CurrentRequestInfo } from "../helpers/JWTVerify";
 
 // Used to create a route that requires authentication
 export interface AuthedRouteEntry {
-    db: TeyoraDB,
+    db: SageDB,
     security: UserSecurityRequirements,
     // eslint-disable-next-line no-unused-vars
     okayRoute: (reqInfo: AuthedRouteExit) => Promise<void>,
@@ -16,7 +16,7 @@ export interface AuthedRouteEntry {
 
 // Used on exit
 export interface AuthedRouteExit {
-    db: TeyoraDB,
+    db: SageDB,
     res: Response,
     req: Request,
     CRI: CurrentRequestInfo,

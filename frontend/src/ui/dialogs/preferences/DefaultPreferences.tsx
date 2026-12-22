@@ -1,12 +1,12 @@
-// These are the default preferences built into Teyora for the preferences dialog.
+// These are the default preferences built into sage for the preferences dialog.
 import { Alert, AlertTitle, Slider, Stack, Typography } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { ProfileEntry } from "../../../../../backend/src/db/dbcollections/profile";
-import Teyora from "../../../App";
+import { ProfileEntry } from "../../../../../common/src/objects/APIEntries";
+import Sage from "../../../App";
 import i18n from "../../../i18n";
 import ProfileEditor from "../../components/profile/ProfileEditor";
-import TeyoraUI from "../../TeyoraUI";
+import SageUI from "../../SageUI";
 import { UserTheme } from "../../Themes";
 import SelectLangButtonAndDialog from "../SelectLangButtonAndDialog";
 import { CustomPreferenceProps, PreferenceGroup, PreferenceType } from "./Preference";
@@ -34,7 +34,7 @@ export default class DefaultPreferences {
                             crProps.setValue(lang);
 
                             // TODO: This is bugged due to languages changing
-                            await TeyoraUI.showAlertBox(t("ui:preferences.general.locale.alert.message"), t("ui:preferences.general.locale.alert.title"));
+                            await SageUI.showAlertBox(t("ui:preferences.general.locale.alert.message"), t("ui:preferences.general.locale.alert.title"));
                         }} />;
                     }
                 },
@@ -74,7 +74,7 @@ export default class DefaultPreferences {
                     ],
 
                     validate: (value: any) => {
-                        return !Teyora.TY.CurrentUser.isApproved && value !== "30" && value !== "15"
+                        return !Sage.SG.CurrentUser.isApproved && value !== "30" && value !== "15"
                             ? t("ui:preferences.approvalNeededForPref") as string
                             : false;
                     }
@@ -95,8 +95,12 @@ export default class DefaultPreferences {
                     name: t("ui:preferences.appearance.theme.name"),
                     description: t("ui:preferences.appearance.theme.description"),
                     type: PreferenceType.DROPDOWN,
-                    default: "teyora", // Todo
+                    default: "sage", // Todo
                     options: [
+                        {
+                            id: "sage",
+                            label: t("ui:preferences.appearance.theme.sage")
+                        },
                         {
                             id: "teyora",
                             label: t("ui:preferences.appearance.theme.teyora")
@@ -113,9 +117,9 @@ export default class DefaultPreferences {
 
                     // Validate is called on every change, so we set the theme here.
                     validate: (value: string) => {
-                        Teyora.TY.setState({ theme: UserTheme({
+                        Sage.SG.setState({ theme: UserTheme({
                             userPreviewThemePrefKey: value,
-                            userPreviewDarkModePref: Teyora.TY.PreferencesManager.PreferenceChangesQueue["appearance/themeVariant"] || null,
+                            userPreviewDarkModePref: Sage.SG.PreferencesManager.PreferenceChangesQueue["appearance/themeVariant"] || null,
                         }) });
                         return false;
                     }
@@ -145,8 +149,8 @@ export default class DefaultPreferences {
 
                     // Validate is called on every change, so we set the theme here.
                     validate: (value: string) => {
-                        Teyora.TY.setState({ theme: UserTheme({
-                            userPreviewThemePrefKey: Teyora.TY.PreferencesManager.PreferenceChangesQueue["appearance/theme"] || null,
+                        Sage.SG.setState({ theme: UserTheme({
+                            userPreviewThemePrefKey: Sage.SG.PreferencesManager.PreferenceChangesQueue["appearance/theme"] || null,
                             userPreviewDarkModePref: value, 
                         }) });
                         return false;
@@ -227,17 +231,17 @@ export default class DefaultPreferences {
                                 {t("ui:preferences.profile.profile.updateInfo")}
                             </Alert>
                             <ProfileEditor
-                                user={Teyora.TY.CurrentUser}
-                                profile={Teyora.TY.CurrentProfile}
+                                user={Sage.SG.CurrentUser}
+                                profile={Sage.SG.CurrentProfile}
                                 onSave={async (profile: ProfileEntry) => {
-                                    Teyora.TY.SetFullPageLoaderOpen(true);
+                                    Sage.SG.SetFullPageLoaderOpen(true);
                                     try {
-                                        await Teyora.TY.authManager.updateProfile(profile.profile);
-                                        Teyora.TY.SetFullPageLoaderOpen(false);
-                                        await TeyoraUI.showAlertBox(t("ui:preferences.profile.profile.updateSuccess"), t("ui:preferences.profile.profile.updateSuccessTitle"));
+                                        await Sage.SG.authManager.updateProfile(profile.profile);
+                                        Sage.SG.SetFullPageLoaderOpen(false);
+                                        await SageUI.showAlertBox(t("ui:preferences.profile.profile.updateSuccess"), t("ui:preferences.profile.profile.updateSuccessTitle"));
                                     } catch (error) {
-                                        Teyora.TY.SetFullPageLoaderOpen(false);
-                                        TeyoraUI.showAlertBox(
+                                        Sage.SG.SetFullPageLoaderOpen(false);
+                                        SageUI.showAlertBox(
                                             t("login:firstTimeSetup.profile.error.message"),
                                             t("login:firstTimeSetup.profile.error.title")
                                         );
@@ -267,7 +271,7 @@ export default class DefaultPreferences {
                     default: "enabled", // Todo
                     validate: () => {
                         // Restrict this to approved users only
-                        if (!Teyora.TY.CurrentUser.isApproved) {
+                        if (!Sage.SG.CurrentUser.isApproved) {
                             return t("ui:preferences.approvalNeededForPref") as string;
                         }
                     },
@@ -292,13 +296,13 @@ export default class DefaultPreferences {
                     default: 300,
                     validate: (value: number) => {
                         // The minimum value should not be changed by non-approved users
-                        if (!Teyora.TY.CurrentUser.isApproved) {
+                        if (!Sage.SG.CurrentUser.isApproved) {
                             return t("ui:preferences.approvalNeededForPref") as string;
                         }
 
                         // Get the max value (either the one that is being set or from prefs)
-                        const max = Teyora.TY.PreferencesManager.PreferenceChangesQueue["performance/feedThrottlingDelayMax"] ||
-                            Teyora.TY.PreferencesManager.getPreference("performance/feedThrottlingDelayMax", 1000);
+                        const max = Sage.SG.PreferencesManager.PreferenceChangesQueue["performance/feedThrottlingDelayMax"] ||
+                            Sage.SG.PreferencesManager.getPreference("performance/feedThrottlingDelayMax", 1000);
                         return value > max ? t("ui:preferences.performance.feedThrottlingDelayMin.overmaxError") as string : false;
                     },
 
@@ -332,8 +336,8 @@ export default class DefaultPreferences {
                     validate: (value: number) => {
                         // Any user can change the max
                         // Get the min value (either the one that is being set or from prefs)
-                        const min = Teyora.TY.PreferencesManager.PreferenceChangesQueue["performance/feedThrottlingDelayMin"] ||
-                            Teyora.TY.PreferencesManager.getPreference("performance/feedThrottlingDelayMin", 300);
+                        const min = Sage.SG.PreferencesManager.PreferenceChangesQueue["performance/feedThrottlingDelayMin"] ||
+                            Sage.SG.PreferencesManager.getPreference("performance/feedThrottlingDelayMin", 300);
                         return value < min ? t("ui:preferences.performance.feedThrottlingDelayMax.underminError") as string : false;
                     },
 
@@ -379,7 +383,7 @@ export default class DefaultPreferences {
                     default: "disabled",
                     validate: () => {
                         // Show warning dialog
-                        TeyoraUI.showAlertBox(
+                        SageUI.showAlertBox(
                             t("ui:preferences.debug.debugModeEnabled.warning"),
                             t("ui:preferences.debug.debugModeEnabled.warningTitle")
                         );
@@ -411,9 +415,9 @@ export default class DefaultPreferences {
                 //             I think... <br/>
                 //             User information is as follows: <br/>
                 //             <ul>
-                //                 {Object.keys(Teyora.TY.CurrentUser).map(key => {
+                //                 {Object.keys(Sage.SG.CurrentUser).map(key => {
                 //                     return <li key={key}>{key}: {
-                //                         Teyora.TY.CurrentUser[key] && "☑️"
+                //                         Sage.SG.CurrentUser[key] && "☑️"
                 //                     }</li>;
                 //                 }).reduce((prev, curr) => [prev, " ", curr])}
                 //             </ul>

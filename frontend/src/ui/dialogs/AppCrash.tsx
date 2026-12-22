@@ -4,17 +4,17 @@ import DialogTitle from "@mui/material/DialogTitle";
 import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
-import {ITYWindowProps} from "../../App";
+import {ISageWindowProps} from "../../App";
 import Button from "@mui/material/Button";
 import { Alert, DialogActions } from "@mui/material";
 import FullPageImage from "../components/FullPageImage";
 import i18n from "../../i18n";
-import TeyoraUI from "../TeyoraUI";
+import SageUI from "../SageUI";
 
 /**
  * The AppCrash will show if the app has an unexpected error and can't continue.
  **/
-export default class AppCrash extends React.Component<ITYWindowProps> {
+export default class AppCrash extends React.Component<ISageWindowProps> {
 
     /**
      * Renders the window.
@@ -22,7 +22,7 @@ export default class AppCrash extends React.Component<ITYWindowProps> {
     render() : JSX.Element {
         if (!i18n.isInitialized) {
             // A crash occured before i18n was initialized. Reload the page.
-            alert("Teyora crashed before i18n was initialized. Reloading the page.");
+            alert("Sage crashed before i18n was initialized. Reloading the page.");
             window.location.reload();
         } 
 
@@ -56,7 +56,7 @@ export default class AppCrash extends React.Component<ITYWindowProps> {
     */
     componentDidMount() {
         try {
-            TeyoraUI.playSound("cough");
+            SageUI.playSound("cough");
         } catch (error) {
             // Do nothing.
         }

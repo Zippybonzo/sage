@@ -32,7 +32,7 @@
     "noEditSummary": "(sin resumen de edición)",
     "oresDamagingTooltip": "Probabilidad dañina",
     "oresExplainer": {
-      "description": "ORES es un servicio de aprendizaje automático que califica automáticamente las ediciones. \nDependiendo de la wiki, $t(ui:teyora) muestra dos puntajes porcentuales por defecto. \nEl primero le informa qué tan probable es que ORES piense que la edición se realizó de buena fe, y la segunda le muestra cuán dañina puede ser la edición. \nDebe recordar que ORES es solo una guía y puede no ser precisa en todos los casos.",
+      "description": "ORES es un servicio de aprendizaje automático que califica automáticamente las ediciones. \nDependiendo de la wiki, $t(ui:sage) muestra dos puntajes porcentuales por defecto. \nEl primero le informa qué tan probable es que ORES piense que la edición se realizó de buena fe, y la segunda le muestra cuán dañina puede ser la edición. \nDebe recordar que ORES es solo una guía y puede no ser precisa en todos los casos.",
       "title": "Acerca de las puntuaciones de ORES"
     },
     "oresGoodFaithTooltip": "Probabilidad de buena fe",
@@ -63,8 +63,8 @@
     "quickOptionsTitle": "Opciones rápidas",
     "subtitle": "Estás trabajando en el espacio de trabajo {{workspaceName}}.",
     "tabSubtitle": "Bienvenidos",
-    "tabTitle": "$t(ui:teyora) Inicio",
-    "title": "¡Bienvenido a $t(ui:teyora) {{versión}}, {{usuario}}!",
+    "tabTitle": "$t(ui:sage) Inicio",
+    "title": "¡Bienvenido a $t(ui:sage) {{versión}}, {{usuario}}!",
     "tooManyTabs": {
       "message": "Ha abierto una gran cantidad de pestañas que pueden provocar problemas de rendimiento. \nUtilice el conmutador de pestañas para cerrar las pestañas que no necesite.",
       "title": "¡Demasiadas pestañas!"
@@ -129,7 +129,7 @@
   "tion": {
     "patrol": {
       "home": {
-        "tabTitle": "$t(ui:teyora) Inicio"
+        "tabTitle": "$t(ui:sage) Inicio"
       }
     }
   },

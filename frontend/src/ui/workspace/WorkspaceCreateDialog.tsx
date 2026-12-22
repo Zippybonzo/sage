@@ -5,7 +5,7 @@ import { LoadingButton } from "@mui/lab";
 import { Dialog, DialogContent, DialogTitle, IconButton, Stack, TextField, Tooltip } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import Teyora from "../../App";
+import Sage from "../../App";
 import InputTitleWithHelp from "../components/InputTitleWithHelp";
 import { LocalisedButtons } from "../LocalisedButtons";
 
@@ -99,7 +99,7 @@ export default function WorkspaceCreateDialog(props: WorkspaceCreateDialogProps)
                             setCreating(true);
 
                             try {
-                                await Teyora.TY.WorkspaceManager.newWorkspace(name, description);
+                                await Sage.SG.WorkspaceManager.newWorkspace(name, description);
                                 setName("");
                                 setDescription("");
                                 setNameError("");

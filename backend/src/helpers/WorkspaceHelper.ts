@@ -1,9 +1,9 @@
-import { MangoResponse } from "nano";
-import { WorkspaceEntry } from "../db/dbcollections/workspace";
-import TeyoraDB from "../db/TeyoraDB";
+import { and, eq, getTableColumns, inArray } from "drizzle-orm";
+import { WorkspaceEntry, workspaceParticipants, workspaces } from "../db/schema";
+import SageDB from "../db/SageDB";
 
 export interface WorkspaceMeta {
-    teyoraWorkspaceID: string;
+    sageWorkspaceID: string;
     workspaceOwner: string;
     workspaceName: string;
     workspaceDescription: string;
@@ -16,7 +16,7 @@ export interface WorkspaceMeta {
 
 export default class WorkspaceHelper {
     public static async createWorkspace(
-        db: TeyoraDB,
+        db: SageDB,
         workspaceName: string,
         workspaceDescription: string,
         workspaceOwner: string,
@@ -47,71 +47,50 @@ export default class WorkspaceHelper {
         // Generate a random workspace ID
         const workspaceID = Math.random().toString(36).substring(2, 15);
 
-        await db.Workspace.insert(new WorkspaceEntry(
-            workspaceID,
-            workspaceOwner,
-            workspaceName,
-            workspaceDescription,
-            [ workspaceOwner ],
-            {},
-            new Date(),
-            new Date(),
-            new Date(),
+        await db.client.transaction(async (tx) => {
+            await tx.insert(workspaces).values({
+                sageWorkspaceID: workspaceID,
+                workspaceOwner,
+                workspaceName,
+                workspaceDescription,
+                workspaceConfig: {},
+                workspaceCreationDate: new Date(),
+                workspaceLastModified: new Date(),
+                workspaceLastActive: new Date(),
+            });
             // By default make the workspace only for the owner
-            false,
-            false,
-            false,
-            false,
-        ));
+            await tx.insert(workspaceParticipants).values({
+                sageWorkspaceID: workspaceID,
+                userID: workspaceOwner,
+            });
+        });
 
         return workspaceID;
     }
 
-    public static async getWorkspaces(db: TeyoraDB, userID: string) : Promise<WorkspaceMeta[]> {
-        // This may be a bit expensive, so maybe rework this later
+    public static async getWorkspaces(db: SageDB, userID: string) : Promise<WorkspaceMeta[]> {
+        // Only workspaces the user both owns and participates in (sharing isn't implemented yet)
+        const entries = await db.client.select(getTableColumns(workspaces))
+            .from(workspaces)
+            .innerJoin(workspaceParticipants, and(
+                eq(workspaceParticipants.sageWorkspaceID, workspaces.sageWorkspaceID),
+                eq(workspaceParticipants.userID, userID),
+            ))
+            .where(eq(workspaces.workspaceOwner, userID));
 
-        const WorkspaceEntries: MangoResponse<WorkspaceEntry>  = await db.Workspace.find({
-            "fields": [
-                "teyoraWorkspaceID",
-                "workspaceName",
-                "workspaceDescription",
-                "workspaceOwner",
-                "workspaceParticipants",
-                "workspaceIsLocked",
-                "workspaceIsPublic",
-                "workspaceIsDeleted",
-                "workspaceLastActive",
-            ],
+        const participants = await WorkspaceHelper.getParticipants(db, entries.map(e => e.sageWorkspaceID));
 
-            "selector": {
-                "workspaceParticipants": {
-                    "$elemMatch": {
-                        "$eq": userID
-                    },
-                },
-
-                "workspaceOwner": userID,
-            },
-        });
-
-        // Convert workspace entry docs to workspace entries
-        const metas: WorkspaceMeta[] = [];
-
-        for (const entry of WorkspaceEntries.docs) {
-            metas.push({
-                teyoraWorkspaceID: entry.teyoraWorkspaceID,
-                workspaceOwner: entry.workspaceOwner,
-                workspaceName: entry.workspaceName,
-                workspaceDescription: entry.workspaceDescription,
-                workspaceParticipants: entry.workspaceParticipants,
-                workspaceLastActive: entry.workspaceLastActive,
-                workspaceIsLocked: entry.workspaceIsLocked,
-                workspaceIsPublic: entry.workspaceIsPublic,
-                workspaceIsDeleted: entry.workspaceIsDeleted,
-            });
-        }
-
-        return metas;
+        return entries.map((entry) => ({
+            sageWorkspaceID: entry.sageWorkspaceID,
+            workspaceOwner: entry.workspaceOwner,
+            workspaceName: entry.workspaceName,
+            workspaceDescription: entry.workspaceDescription,
+            workspaceParticipants: participants[entry.sageWorkspaceID] ?? [],
+            workspaceLastActive: entry.workspaceLastActive,
+            workspaceIsLocked: entry.workspaceIsLocked,
+            workspaceIsPublic: entry.workspaceIsPublic,
+            workspaceIsDeleted: entry.workspaceIsDeleted,
+        }));
     }
 
     /*
@@ -120,24 +99,34 @@ export default class WorkspaceHelper {
         Even for admins they need to let themselves in to the workspace FIRST and
         can't just find it by ID
     */
-    public static async getWorkspace(db: TeyoraDB, workspaceID: string, userID: string) : Promise<WorkspaceEntry> {
-        const WorkspaceEntry: MangoResponse<WorkspaceEntry> = await db.Workspace.find({
-            "selector": {
-                "teyoraWorkspaceID": workspaceID,
-                "workspaceParticipants": {
-                    "$elemMatch": {
-                        "$eq": userID
-                    },
-                },
+    public static async getWorkspace(db: SageDB, workspaceID: string, userID: string) : Promise<WorkspaceEntry> {
+        const [entry] = await db.client.select(getTableColumns(workspaces))
+            .from(workspaces)
+            .innerJoin(workspaceParticipants, and(
+                eq(workspaceParticipants.sageWorkspaceID, workspaces.sageWorkspaceID),
+                eq(workspaceParticipants.userID, userID),
+            ))
+            .where(and(
+                eq(workspaces.sageWorkspaceID, workspaceID),
+                eq(workspaces.workspaceOwner, userID),
+            ))
+            .limit(1);
 
-                "workspaceOwner": userID,
-            },
-        });
+        if (!entry) throw new Error("Workspace not found under this user");
 
-        if (WorkspaceEntry.docs.length === 0) {
-            throw new Error("Workspace not found under this user");
-        }
+        const participants = await WorkspaceHelper.getParticipants(db, [workspaceID]);
+        return { ...entry, workspaceParticipants: participants[workspaceID] };
+    }
 
-        return WorkspaceEntry.docs[0];
+    // Participant user IDs, keyed by workspace ID
+    private static async getParticipants(db: SageDB, workspaceIDs: string[]) : Promise<Record<string, string[]>> {
+        const result: Record<string, string[]> = {};
+        if (workspaceIDs.length === 0) return result;
+
+        const rows = await db.client.select().from(workspaceParticipants)
+            .where(inArray(workspaceParticipants.sageWorkspaceID, workspaceIDs));
+        for (const row of rows) (result[row.sageWorkspaceID] ??= []).push(row.userID);
+
+        return result;
     }
 }

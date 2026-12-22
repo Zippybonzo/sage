@@ -1,6 +1,6 @@
 import * as React from "react";
 import { AppBar, Box, Toolbar } from "@mui/material";
-import { TYWordmarkPrimaryContrasted } from "../components/TYLogo";
+import { SageWordmarkPrimaryContrasted } from "../components/SageLogo";
 import AppbarUserMenu from "../components/AppbarUserMenu";
 
 
@@ -11,10 +11,9 @@ export default function WorkspaceSelectorAppBar() {
                 <Toolbar>
                     {/* Logo // Todo: On click send back to home */}
                     <Box sx={{ flexGrow: 1 }}>
-                        <TYWordmarkPrimaryContrasted style={{
+                        <SageWordmarkPrimaryContrasted style={{
                             height: "40px",
                             width: "auto",
-                            paddingTop: "6px"
                         }} />
                     </Box>
                     

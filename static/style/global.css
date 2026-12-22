@@ -63,7 +63,7 @@ noscript div img {
 }
 
 /* App needs to fill the page */
-.Teyora-app {
+.sage-app {
     position: absolute;
     top: 0;
     bottom: 0;

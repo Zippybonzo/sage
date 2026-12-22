@@ -1,15 +1,15 @@
-// This is for moderating use of Teyora, not MediaWiki.
+// This is for moderating use of Sage, not MediaWiki.
 import { ExitToApp, Web, Add, Search, Key } from "@mui/icons-material";
 import { Avatar, Box, Button, Container, Grid, IconButton, List, ListItem, ListItemAvatar, ListItemButton, ListItemIcon, ListItemText, Paper, Stack, Tooltip, Typography } from "@mui/material";
 import * as React from "react";
 import { withTranslation } from "react-i18next";
-import Teyora, { ITYWindowProps } from "../../App";
+import Sage, { ISageWindowProps } from "../../App";
 import WorkspaceSelectorAppBar from "../workspace/WorkspaceSelectorAppBar";
 
-class AdminHome extends React.Component<ITYWindowProps> {
+class AdminHome extends React.Component<ISageWindowProps> {
     render() {
-        if (!Teyora.TY.CurrentUser.isAdmin) throw new Error("You do not have permission to access this page.");
-        Teyora.TY.LinkHandler.setURL("admin", []);
+        if (!Sage.SG.CurrentUser.isAdmin) throw new Error("You do not have permission to access this page.");
+        Sage.SG.LinkHandler.setURL("admin", []);
 
         const { t } = this.props; // These are filled in by the withTranslation() decorator.
         return (

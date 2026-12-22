@@ -2,40 +2,32 @@ body {
     overflow-x: hidden; /* Hide horizontal scrollbar */
 }
 
-.TY-login .TY-logo {
+.sage-login .sage-logo {
     width: 75%;
     height: auto;
 }
 
-.TY-login .TY-login-content {
+.sage-login .sage-login-content {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
 }
 
-.TY-login .TY-login-header img.TY-logo-dark {
+.sage-login .sage-login-header svg.sage-logo-increasedSize {
     height: 40px;
     width: auto;
-    margin: 8px;
-    padding-top: 6px;
+    margin: 4px 8px;
 }
 
-.TY-login .TY-login-header img.TY-logo-increasedSize {
-    height: 60px;
-    width: auto;
-    margin: 8px;
-    padding-top: 6px;
-}
-
-.TY-login .TY-login-header .TY-login-header-toolbar {
+.sage-login .sage-login-header .sage-login-header-toolbar {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     justify-content: space-between;
 }
 
-.TY-login .TY-login-header .TY-login-header-toolbar > * {
+.sage-login .sage-login-header .sage-login-header-toolbar > * {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -43,7 +35,7 @@ body {
     margin: 0 8px;
 }
 
-.TY-login .TY-login-header .TY-login-header-center {
+.sage-login .sage-login-header .sage-login-header-center {
     position: absolute;
     left: 50%;
     transform: translate(-50%, 0);

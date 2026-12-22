@@ -1,9 +1,9 @@
 /* eslint-disable camelcase */
 /**
- * Interface that holds the format that Teyora uses for edits and related enumerations.
+ * Interface that holds the format that Sage uses for edits and related enumerations.
  **/
 
-export enum TeyoraEditType {
+export enum SageEditType {
     Edit = "edit",
     New = "new",
     Move = "move",
@@ -17,13 +17,13 @@ export enum TeyoraEditType {
     Unblock = "unblock",
 }
 
-export interface TeyoraEditInfo {
+export interface SageEditInfo {
     wiki: string; // The wiki the edit was made on
     page: string; // The page the edit was made on
-    type: TeyoraEditType; // The type of edit
+    type: SageEditType; // The type of edit
     revID: number; // The revision ID of the edit
     previousRevID: number; // The revision ID of the previous edit
-    teyoraRevID: string; // The associated Teyora revision ID (i.e. enwiki_12345)
+    sageRevID: string; // The associated Sage revision ID (i.e. enwiki_12345)
     user: MediaWikiUser;   // The user who made the edit
     editSummary: string; // The edit summary
     editSummaryFormatted: string; // The edit summary, formatted
@@ -43,7 +43,7 @@ export interface TeyoraEditInfo {
 // END IMPORTANT LICENSING INFORMATION
 
 export interface MediaWikiUser {
-    // THIS IS A MEDIAWIKI USER, NOT A TEYORA USER
+    // THIS IS A MEDIAWIKI USER, NOT A SAGE USER
     /**
      * The user id that performed this change. This is optional, and will
      * not be present for anonymous users.

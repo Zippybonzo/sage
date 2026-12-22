@@ -52,10 +52,10 @@ export default async (props: RouteParams) => {
 
     // If the user doesn't exist, create it
     if (!userInfo) {
-        userInfo = await UserAuth.createUser(db, `WMF:${wmfUsername}`, "Teyora WMF Callback API", "WMF");
+        userInfo = await UserAuth.createUser(db, `WMF:${wmfUsername}`, "Sage WMF Callback API", "WMF");
     } else {
         // The user does exist, so to prevent account hijacking we have to check if this account was renamed prior to
-        // the creation of the user of Teyora. If it was, we cannot allow the user to login for security reasons.
+        // the creation of the user of Sage. If it was, we cannot allow the user to login for security reasons.
 
         // Make a request to the WMF API to get rename logs
         let renameLogs;
@@ -67,7 +67,7 @@ export default async (props: RouteParams) => {
                 const creationTimestamp = new Date(userInfo.creationDate);
                 const actionTimestamp = new Date(renameLogs.logevents[0].timestamp);
                 if (actionTimestamp > creationTimestamp) {
-                    // The user has been renamed since the creation of the user of Teyora, so we cannot allow the user to login
+                    // The user has been renamed since the creation of the user of Sage, so we cannot allow the user to login
                     // Redirect to the issue page
                     res.redirect("/?error=login:siteNotices.renamedAccountIssue");
                     return;
@@ -86,7 +86,7 @@ export default async (props: RouteParams) => {
     const jwtToken = await JWTVerify.newJWT(db, userInfo, token);
 
     // Set a new HttpOnly cookie
-    res.cookie("DONOTSHARE_teyoraJWT", jwtToken, {
+    res.cookie("DONOTSHARE_sageJWT", jwtToken, {
         httpOnly: true, // We don't set a domain as by default it's the current domain
     });
 
@@ -99,7 +99,7 @@ export default async (props: RouteParams) => {
         if (after === "closetab") {
             res.send(`
                 <!-- After: ${after} -->
-                You're logged in to Teyora.
+                You're logged in to Sage.
                 You can now return to your previous session, or <a href='/'>click here</a> to start a new one.
                 <script>window.close();</script>`); // Script will only work if opened properly
             return;

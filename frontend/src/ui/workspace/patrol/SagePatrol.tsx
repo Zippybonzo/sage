@@ -1,13 +1,13 @@
-// This is Teyora's main screen/UI - it needs a workspace to work with
+// This is Sage's main screen/UI - it needs a workspace to work with
 // which it will load its configuration from.
 
 import { Alert, Box, Button, Drawer, Stack, Toolbar, Typography } from "@mui/material";
 import * as React from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import Teyora from "../../../App";
+import Sage from "../../../App";
 import i18n from "../../../i18n";
 import { LocalisedButtons } from "../../LocalisedButtons";
-import TeyoraUI from "../../TeyoraUI";
+import SageUI from "../../SageUI";
 import RenderTab, { createTabID, TabElement } from "./baseclasses/RenderTab";
 import RenderWikiPage from "./content/wikipage/RenderWikiPage";
 import FeedDrawerContent from "./feeddrawer/DrawerContent";
@@ -20,7 +20,7 @@ import SupaSearch from "./supasearch/SupaSearch";
 import WikiPageInfo from "./content/wikipage/WikiPageInfo";
 import { BrokenImage } from "@mui/icons-material";
 
-export interface TeyoraPatrolProps { // Only do specific stuff, the rest is handled by the WorkspaceManager
+export interface SagePatrolProps { // Only do specific stuff, the rest is handled by the WorkspaceManager
     beforeLoad?: () => void; // Not used yet
 }
 
@@ -40,7 +40,7 @@ export interface ContentTab {
     openActionDrawer?: boolean;
 }
 
-interface TeyoraPatrolState {
+interface SagePatrolState {
     // Again, only specifics, leave complex things to workspace manager, or *importantly* individual
     // components.
     isReady: boolean;
@@ -53,10 +53,10 @@ interface TeyoraPatrolState {
     supaSearchOpen: boolean;
 }
 
-export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatrolState> {
-    static TP: TeyoraPatrol;
+export class SagePatrol extends React.Component<SagePatrolProps, SagePatrolState> {
+    static TP: SagePatrol;
 
-    constructor(props: TeyoraPatrolProps) {
+    constructor(props: SagePatrolProps) {
         const { t } = i18n;
         super(props);
         this.state = {
@@ -77,7 +77,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
             supaSearchOpen: false,
         };
 
-        TeyoraPatrol.TP = this; // For use in other components
+        SagePatrol.TP = this; // For use in other components
     }
 
     public toggleFeedDrawer() {
@@ -134,7 +134,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                     // Somebody has been silly and forgot to add a disposal route for this tab
                     console.error(error);
                     // This can cause memory leaks, so warn the user
-                    TeyoraUI.showSnackbar(t("patrol:home.tabDisposeError"), {
+                    SageUI.showSnackbar(t("patrol:home.tabDisposeError"), {
                         variant: "warning",
                     });
                 }
@@ -152,7 +152,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 // Wait for animation (250ms)
                 await new Promise((resolve) => setTimeout(resolve, 250));
                 currentTabs.push(tab);
-                if (currentTabs.length > 50) TeyoraUI.showAlertBox(t("patrol:home.tooManyTabs.message"), t("patrol:home.tooManyTabs.title"));
+                if (currentTabs.length > 50) SageUI.showAlertBox(t("patrol:home.tooManyTabs.message"), t("patrol:home.tooManyTabs.title"));
                 this.setTabIndex(currentTabs.length - 1, callback);
             }
         };
@@ -179,7 +179,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
                 // Somebody has been silly and forgot to add a disposal route for this tab
                 console.error(error);
                 // This can cause memory leaks, so warn the user
-                TeyoraUI.showAlertBox(t("patrol:home.tabDisposeError"));
+                SageUI.showAlertBox(t("patrol:home.tabDisposeError"));
             }
 
             // Remove the tab from the array
@@ -242,7 +242,7 @@ export class TeyoraPatrol extends React.Component<TeyoraPatrolProps, TeyoraPatro
     // Open a Wiki page
     public openWikiPage(wikiID: string, pageTitle: string, openInNewTab: boolean) {
         // Get Wikisupport for this wiki
-        const wikiSupport = Teyora.TY.WikiSupport[wikiID];
+        const wikiSupport = Sage.SG.WikiSupport[wikiID];
 
         this.addTab({
             id: createTabID(),

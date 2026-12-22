@@ -1,17 +1,17 @@
 import * as Sentry from "@sentry/node";
 import { Router } from "express";
 import WMFOAuthDriver from "./WMFOAuthDriver";
-import TeyoraDB from "../db/TeyoraDB";
-import { TY_BACKEND_IDENTIFIER } from "../../../common/src/Constants";
+import SageDB from "../db/SageDB";
+import { SAGE_BACKEND_IDENTIFIER } from "../../../common/src/Constants";
 import RouteDefs from "./routes/RouteDefs";
 
 // This is the main API router, it handles all API points and what they do.
 export default class APIRouter {
     private readonly router: Router;
     static wmfOAuth: WMFOAuthDriver;
-    private db: TeyoraDB;
+    private db: SageDB;
     
-    constructor(db: TeyoraDB) {
+    constructor(db: SageDB) {
         this.router = Router();
         APIRouter.wmfOAuth = new WMFOAuthDriver();
         this.db = db;
@@ -26,14 +26,14 @@ export default class APIRouter {
         // Basic unstructured API endpoints
         this.router.get("/api", (req, res) => {
             res.json({
-                message: "Welcome to the Teyora API!",
-                version: TY_BACKEND_IDENTIFIER
+                message: "Welcome to the Sage API!",
+                version: SAGE_BACKEND_IDENTIFIER
             });
         });
 
         // Logout API
         this.router.get("/api/logout", (req, res) => {
-            res.clearCookie("DONOTSHARE_teyoraJWT");
+            res.clearCookie("DONOTSHARE_sageJWT");
             res.redirect("/"); // Redirect to the homepage
         });
 

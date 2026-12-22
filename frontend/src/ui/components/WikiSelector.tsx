@@ -3,12 +3,12 @@ import { TableContainer, Paper, Table, TableHead, TableRow, TableCell, TableBody
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { defaultWikiSupportMap, WikiSupportInfo } from "../../../../common/src/objects/WikiSupportMap";
-import Teyora from "../../App";
+import Sage from "../../App";
 import { LocalisedButtons } from "../LocalisedButtons";
 
 /* 
     Called during launch, this function sends a request to the server to get the support info for
-    Wikis on this Teyora instance.
+    Wikis on this Sage instance.
 */
 export function getWikiSupportInfo(): Promise<Record<string, WikiSupportInfo>> {
     return new Promise((resolve, reject) => {
@@ -79,8 +79,8 @@ export default function WikiSelector(props: WikiSelectorProps): JSX.Element {
     let rows:JSX.Element[] = [];
 
     // Get filered Wikikeys
-    const wikiKeys = Object.keys(Teyora.TY.WikiSupport).filter(key => {
-        const wiki = Teyora.TY.WikiSupport[key];
+    const wikiKeys = Object.keys(Sage.SG.WikiSupport).filter(key => {
+        const wiki = Sage.SG.WikiSupport[key];
         // Filter if it contains the language name, the Wiki name, or the URL, or key (enwiki, etc.)
         return (wiki.langName && (wiki.langName + " " + wiki.name).toLocaleLowerCase().includes(filterText)) ||
             (wiki.url && wiki.url.toLocaleLowerCase().includes(filterText)) ||
@@ -90,7 +90,7 @@ export default function WikiSelector(props: WikiSelectorProps): JSX.Element {
 
     for(let i = rowOffset; (rows.length <= rowsPerPage) && (i < wikiKeys.length); i++) {
         const wikiKey = wikiKeys[i];
-        const wiki = Teyora.TY.WikiSupport[wikiKey];
+        const wiki = Sage.SG.WikiSupport[wikiKey];
         if (!wiki.supportMap) wiki.supportMap = defaultWikiSupportMap;
         rows.push(
             <TableRow

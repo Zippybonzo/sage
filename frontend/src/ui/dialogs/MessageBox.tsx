@@ -7,7 +7,7 @@ import DialogContentText from "@mui/material/DialogContentText";
 import Button from "@mui/material/Button";
 import { DialogActions } from "@mui/material";
 import MessageBoxQueue from "./MessageBoxQueue";
-import { TY_FRONTEND_DIALOG_DELAY } from "../../../../common/src/Constants";
+import { SAGE_FRONTEND_DIALOG_DELAY } from "../../../../common/src/Constants";
 
 export interface MessageBoxButton {
     label: string;
@@ -38,7 +38,7 @@ export default class MessageBox extends React.Component<MessageBoxQueueProps> {
         open: false,
         buttons: [],
         onClose: () => {console.log("Default onClose");},
-        title: "Teyora",
+        title: "Sage",
         message: "This is the default message. If you see it, let us know.",
     };
 
@@ -105,7 +105,7 @@ export default class MessageBox extends React.Component<MessageBoxQueueProps> {
                             // Open the next dialog after the specificed delay.
                             setTimeout(()=>{
                                 this.props.queue.queueUpdate();
-                            }, TY_FRONTEND_DIALOG_DELAY);
+                            }, SAGE_FRONTEND_DIALOG_DELAY);
 
                             // Call onClose()
                             this.state.onClose();

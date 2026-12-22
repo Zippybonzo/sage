@@ -1,8 +1,8 @@
 import * as React from "react";
 import { AppBar, Box, Toolbar, Typography, Stack, ButtonBase, Tooltip, IconButton, Menu, MenuItem, Badge, Collapse, ListItemIcon, ListItemText } from "@mui/material";
-import { TYWordmarkPrimaryContrasted } from "../../components/TYLogo";
+import { SageWordmarkPrimaryContrasted } from "../../components/SageLogo";
 import { Lock, AddModerator, ConnectWithoutContact, Delete, Difference, Edit, EditNotifications, Forum, Gavel, Send, Warning, DeleteForever, Visibility, DynamicFeed, Add, Close } from "@mui/icons-material";
-import { ContentTab, TeyoraPatrol } from "./TeyoraPatrol";
+import { ContentTab, SagePatrol } from "./SagePatrol";
 import { useTranslation } from "react-i18next";
 import { TransitionGroup } from "react-transition-group";
 
@@ -18,7 +18,7 @@ export default function PatrolAppBar(props: {
     const tabSwitcherButtonRef = React.useRef<HTMLButtonElement>(null);
 
     // Set up animation
-    TeyoraPatrol.TP.newTabOpenerAnimation = () => {
+    SagePatrol.TP.newTabOpenerAnimation = () => {
         setPatrolTabSwitcherOpen(true);
 
         // Close after 500ms
@@ -52,11 +52,11 @@ export default function PatrolAppBar(props: {
                                 width: "auto",
                             }}
                             onClick={() => {
-                                TeyoraPatrol.TP.toggleFeedDrawer();
+                                SagePatrol.TP.toggleFeedDrawer();
                             }}
                             ref={tabSwitcherButtonRef}
                             >
-                                <TYWordmarkPrimaryContrasted style={{
+                                <SageWordmarkPrimaryContrasted style={{
                                     height: "35px",
                                     width: "auto",
                                 }} />
@@ -108,7 +108,7 @@ export default function PatrolAppBar(props: {
                                             <Collapse key={index} in={true}>
                                                 <MenuItem key={index} onClick={() => {
                                                     // TODO: add closing preference on change
-                                                    TeyoraPatrol.TP.setTabIndex(index);
+                                                    SagePatrol.TP.setTabIndex(index);
                                                 }}>
                                                     <Stack width={"20vw"} textAlign={"left"}>
                                                         {index === props.currentTabIndex && (
@@ -128,7 +128,7 @@ export default function PatrolAppBar(props: {
                                                     </Stack>
                                                     {/* Close tab iconbutton (not on homepage */}
                                                     {index !== 0 && <IconButton onClick={() => {
-                                                        TeyoraPatrol.TP.closeTab(index);
+                                                        SagePatrol.TP.closeTab(index);
                                                     }
                                                     }>
                                                         <Close />
@@ -141,7 +141,7 @@ export default function PatrolAppBar(props: {
 
                                 {/* New tab menu item (opens search/nav tool) */}
                                 <MenuItem onClick={()=>{
-                                    TeyoraPatrol.TP.openSupaSearch();
+                                    SagePatrol.TP.openSupaSearch();
                                 }}>
                                     <ListItemIcon>
                                         <Add fontSize="small" />

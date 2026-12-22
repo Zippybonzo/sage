@@ -1,3 +1,4 @@
+import "./api/userAgent";
 import path from "path";
 import express from "express";
 import cookieParser from "cookie-parser";
@@ -8,30 +9,30 @@ import * as Sentry from "@sentry/node";
 import * as http from "http";
 import { AddressInfo } from "net";
 import {
-    TY_BACKEND_IDENTIFIER,
-    TY_DEBUG
+    SAGE_BACKEND_IDENTIFIER,
+    SAGE_DEBUG
 } from "../../common/src/Constants";
-import {TY_BACKEND_SENTRY_DSN, TY_ROOT_PATH} from "../../common/src/backend/BackendConstants";
+import {SAGE_BACKEND_SENTRY_DSN, SAGE_ROOT_PATH} from "../../common/src/backend/BackendConstants";
 import APIRouter from "./api/APIRouter";
-import TeyoraDB from "./db/TeyoraDB";
-import { UserEntry } from "./db/dbcollections/user";
+import SageDB from "./db/SageDB";
+import { UserEntry } from "./db/schema";
 import UserAuth from "./helpers/UserAuth";
 
 /**
- * The Teyora Backend server. This is where the magic happens.
+ * The Sage Backend server. This is where the magic happens.
  */
-export default class TeyoraBackendServer {
+export default class SageBackendServer {
 
     /** The `bunyan` logger. **/
     public log : Logger;
-    /** The timestamp when the TYB Server started. **/
+    /** The timestamp when the Sage backend Server started. **/
     startTime : number;
 
     /** The Express application **/
     private app : express.Express;
 
-    /** The current TeyoraDB **/
-    public db : TeyoraDB;
+    /** The current SageDB **/
+    public db : SageDB;
 
     /**
      *  A collection of observers mapped by name.
@@ -45,12 +46,12 @@ export default class TeyoraBackendServer {
     /**
      *  The HTTP listener.
      *
-     *  Note to homebrew Teyora operators: If you want Teyora to use HTTPS,
+     *  Note to homebrew Sage operators: If you want Sage to use HTTPS,
      *  you can do that by using {@link https.Server} instead.
      **/
     private httpListener? : http.Server;
     /**
-     * The Teyora routers.
+     * The Sage routers.
      *
      * Each router is responsible for an action on a certain group of endpoints. For
      * exaple, all request in the `/api` path will be passed to the API router. This
@@ -59,18 +60,18 @@ export default class TeyoraBackendServer {
     private routers : { [key : string] : express.Router } = {};
 
     /**
-     * Creates a new TeyoraBackendServer.
+     * Creates a new SageBackendServer.
      */
     constructor() {
         // Set the `bunyan` log.
         // Still debating whether a filestream log is required.
         const formatOut = bformat({ outputMode: "short" });
         this.log = Logger.createLogger({
-            name: "Teyora Backend",
+            name: "Sage Backend",
             src: true,
             streams: [
                 {
-                    level: TY_DEBUG ? "debug" : "info",
+                    level: SAGE_DEBUG ? "debug" : "info",
                     stream: formatOut
                 }
             ]
@@ -83,8 +84,8 @@ export default class TeyoraBackendServer {
      * @returns `true` on success, `string` with reason on failure.
      */
     verifyEnvironment() : true | string {
-        return (TY_ROOT_PATH == null) ?
-            "Teyora root path cannot be found. Is Teyora in the right directory, or is the anchor file present?"
+        return (SAGE_ROOT_PATH == null) ?
+            "Sage root path cannot be found. Is Sage in the right directory, or is the anchor file present?"
             : true;
     }
 
@@ -116,7 +117,7 @@ export default class TeyoraBackendServer {
         for (const router of (await this.initializeExpressRouters()))
             this.app.use(router);
 
-        this.app.use("/", express.static(path.resolve(TY_ROOT_PATH, "static")));
+        this.app.use("/", express.static(path.resolve(SAGE_ROOT_PATH, "static")));
 
         // Sentry Error handling pt2
         this.app.use(Sentry.Handlers.errorHandler());
@@ -148,12 +149,12 @@ export default class TeyoraBackendServer {
     }
 
     /**
-     * Starts the Teyora Backend Server.
+     * Starts the Sage Backend Server.
      */
     async startup() : Promise<void> {
         this.startTime = Date.now();
-        this.log.info(`[!] Teyora Backend Server started at ${moment().format()}.`);
-        this.log.info(`Teyora Backend v${TY_BACKEND_IDENTIFIER}`);
+        this.log.info(`[!] Sage Backend Server started at ${moment().format()}.`);
+        this.log.info(`Sage Backend v${SAGE_BACKEND_IDENTIFIER}`);
 
         let environmentOK;
         if ((environmentOK = this.verifyEnvironment()) !== true) {
@@ -162,7 +163,7 @@ export default class TeyoraBackendServer {
 
         // Initialise Sentry
         Sentry.init({
-            dsn: TY_BACKEND_SENTRY_DSN,
+            dsn: SAGE_BACKEND_SENTRY_DSN,
             beforeSend(event) {
                 if (!event.request || !event.request.headers) return event;
                 // Don't leak account tokens
@@ -174,7 +175,7 @@ export default class TeyoraBackendServer {
 
         // Log into the database
         this.log.info("Connecting to database...");
-        this.db = new TeyoraDB();
+        this.db = new SageDB();
         try {
             await this.db.connect();
         } catch (error) {
@@ -211,7 +212,7 @@ export default class TeyoraBackendServer {
     }
 
     /**
-     * Stops the Teyora Backend Server.
+     * Stops the Sage Backend Server.
      */
     async shutdown() : Promise<void> {
         if (this.httpListener != null && this.httpListener.listening) {
@@ -223,6 +224,8 @@ export default class TeyoraBackendServer {
             this.log.info("Web server closed.");
         }
 
+        await this.db?.close();
+
         this.log.info();
         this.log.info(`Total Execution Time: ${moment(Date.now() - this.startTime).format()}`);
         this.log.info();
@@ -232,5 +235,5 @@ export default class TeyoraBackendServer {
 }
 
 // main code
-const rwBackendServer = new TeyoraBackendServer();
+const rwBackendServer = new SageBackendServer();
 rwBackendServer.startup();

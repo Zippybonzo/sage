@@ -10,9 +10,10 @@
  * the build will fail.
  */
 
-export const TY_BACKEND_JWT_SECRET = "YOUR_JWT_SECRET";
-export const TY_BACKEND_OAUTH1A_CLIENT_ID = "YOUR_OAUTH1A_CLIENT_ID";
-export const TY_BACKEND_OAUTH1A_CLIENT_SECRET = "YOUR_OAUTH1A_CLIENT_SECRET";
+export const SAGE_BACKEND_JWT_SECRET = "YOUR_JWT_SECRET";
+export const SAGE_BACKEND_OAUTH1A_CLIENT_ID = "YOUR_OAUTH1A_CLIENT_ID";
+export const SAGE_BACKEND_OAUTH1A_CLIENT_SECRET = "YOUR_OAUTH1A_CLIENT_SECRET";
 
-// Your CouchDB admin password (use port 6767, see CONTRIBUTING.md)
-export const TY_BACKEND_COUCHDB_PASSWORD = "YOUR_COUCHDB_PASSWORD";
+// Your MariaDB connection string (see CONTRIBUTING.md)
+// The SAGE_DATABASE_URL environment variable takes priority over this
+export const SAGE_BACKEND_DATABASE_URL = "mysql://sage:YOUR_DATABASE_PASSWORD@127.0.0.1:3306/sage";

@@ -8,7 +8,7 @@
       "message": "Your session has expired. Please click $t(ui:commonButtons.login) to log in again.",
       "title": "You've been logged out"
     },
-    "otherUserLoggedIn": "You've changed accounts in a different window. $t(ui:teyora) only supports one account at any given time. Please be aware the using undisclosed alternative accounts is a violation of the $t(ui:teyora) terms of service.",
+    "otherUserLoggedIn": "You've changed accounts in a different window. $t(ui:sage) only supports one account at any given time. Please be aware the use of undisclosed alternative accounts is a violation of the $t(ui:sage) terms of service.",
     "suspended": "Please wait...",
     "privilegesChanged": "Hey! Your account permissions have been changed. You should save your work and reload this page ASAP to prevent issues."
   }

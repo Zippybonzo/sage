@@ -1,7 +1,7 @@
 /**
  * Additional ORES data from the ORES API.
  *
- * Schema was manually translated from test output. Since this schema is not Teyora's,
+ * Schema was manually translated from test output. Since this schema is not Sage's,
  * keys are kept as is.
  *
  * We'll only ever need the data for `damaging` and `goodfaith`, but I'll include the

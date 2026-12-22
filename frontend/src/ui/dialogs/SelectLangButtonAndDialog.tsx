@@ -1,7 +1,7 @@
 import * as React from "react";
 import DialogTitle from "@mui/material/DialogTitle";
 import Dialog from "@mui/material/Dialog";
-import {ITYWindowProps} from "../../App";
+import {ISageWindowProps} from "../../App";
 import Button from "@mui/material/Button";
 import TranslateIcon from "@mui/icons-material/Translate";
 import FavIcon from "@mui/icons-material/Favorite";
@@ -61,7 +61,7 @@ function LanguageSelectDialog(props: LangSelectProps): JSX.Element {
     );
 }
 
-export interface SelectLangButtonAndDialogProps extends ITYWindowProps {
+export interface SelectLangButtonAndDialogProps extends ISageWindowProps {
     buttonColor?: "inherit"
     | "primary"
     | "secondary"

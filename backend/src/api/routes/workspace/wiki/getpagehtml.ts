@@ -1,4 +1,4 @@
-import { WorkspaceEntry } from "../../../../db/dbcollections/workspace";
+import { WorkspaceEntry } from "../../../../db/schema";
 import WorkspaceHelper from "../../../../helpers/WorkspaceHelper";
 import { WikiSupport } from "../../../../info/wikis/WikiSupport";
 import APIRouter from "../../../APIRouter";
@@ -36,7 +36,7 @@ export default async (props: RouteParams) => {
             }
 
             // Limit the workspace ID length to prevent DoS
-            if (workspaceID.length > 24 || pageTitle.length > 250 || wikiID.length > 20) {
+            if (String(workspaceID).length > 24 || String(pageTitle).length > 250 || String(wikiID).length > 20) {
                 r.res.status(403).json({
                     error: "Operation not permitted",
                 });

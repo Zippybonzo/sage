@@ -1,20 +1,20 @@
 a {
-    color: var(--TY-primary-main)
+    color: var(--sage-m3-primaryText)
 }
 
 a:focus {
-    color: var(--TY-primary-light)
+    color: var(--sage-m3-primaryText)
 }
 
 a:visited {
-    color: var(--TY-primary-dark)
+    color: var(--sage-m3-primaryText)
 }
 
 .body {
     overflow: hidden;
 }
 
-.TY-anchor {
+.sage-anchor {
     position: absolute;
     top: 0;
     left: 0;

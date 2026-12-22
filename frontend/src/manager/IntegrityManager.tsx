@@ -6,10 +6,10 @@
     This keeps our "online status" indicator up to date.
 */
 
-import Teyora from "../App";
+import Sage from "../App";
 import * as React from "react";
 import i18n from "../i18n";
-import TeyoraUI from "../ui/TeyoraUI";
+import SageUI from "../ui/SageUI";
 import { LocalisedButtons } from "../ui/LocalisedButtons";
 
 interface iPrivileges {
@@ -27,12 +27,12 @@ export default class IntegrityManager {
     private async tickProtection() {
         // Check if current user privileges have changed
         const currentPrivileges = {
-            isAdmin: Teyora.TY.CurrentUser.isAdmin,
-            isSuspended: Teyora.TY.CurrentUser.isSuspended,
-            isVerified: Teyora.TY.CurrentUser.isVerified,
-            isApproved: Teyora.TY.CurrentUser.isApproved,
-            isLocked: Teyora.TY.CurrentUser.isLocked,
-            isOverlord: Teyora.TY.CurrentUser.isOverlord
+            isAdmin: Sage.SG.CurrentUser.isAdmin,
+            isSuspended: Sage.SG.CurrentUser.isSuspended,
+            isVerified: Sage.SG.CurrentUser.isVerified,
+            isApproved: Sage.SG.CurrentUser.isApproved,
+            isLocked: Sage.SG.CurrentUser.isLocked,
+            isOverlord: Sage.SG.CurrentUser.isOverlord
         };
 
         // If the privileges have changed, stop everything
@@ -44,7 +44,7 @@ export default class IntegrityManager {
                 throw new Error(t("errors:im.checkFail"));
             }
 
-            Teyora.TY.setState({
+            Sage.SG.setState({
                 activeWindow: (
                     <Crasher />
                 )
@@ -59,21 +59,21 @@ export default class IntegrityManager {
         const lB = LocalisedButtons();
         // Check if the session is still valid by making a request to get current user
         try {
-            const thisUser = await Teyora.TY.authManager.getUser(true); // true so we don't redirect
+            const thisUser = await Sage.SG.authManager.getUser(true); // true so we don't redirect
             if (thisUser == null) {
                 throw new Error("User not found");
             }
 
             // If the user is not the same as the current user, reload the page
-            if (thisUser.userID !== Teyora.TY.CurrentUser.userID) {
-                await TeyoraUI.showAlertBox(t("errors:im.otherUserLoggedIn"));
+            if (thisUser.userID !== Sage.SG.CurrentUser.userID) {
+                await SageUI.showAlertBox(t("errors:im.otherUserLoggedIn"));
                 window.location.reload();
                 return;
             }
 
             // If the user has been suspended reload the page
             if (thisUser.isSuspended) {
-                Teyora.TY.setState({
+                Sage.SG.setState({
                     activeWindow: (
                         <h1>{t("errors:im.suspended")}</h1>
                     )
@@ -83,12 +83,12 @@ export default class IntegrityManager {
             }
 
             // If any other rights have changed warn the user
-            if (thisUser.isAdmin !== Teyora.TY.CurrentUser.isAdmin ||
-                thisUser.isVerified !== Teyora.TY.CurrentUser.isVerified ||
-                thisUser.isApproved !== Teyora.TY.CurrentUser.isApproved ||
-                thisUser.isLocked !== Teyora.TY.CurrentUser.isLocked ||
-                thisUser.isOverlord !== Teyora.TY.CurrentUser.isOverlord) {
-                await TeyoraUI.showAlertBox(t("errors:im.privilegesChanged"));
+            if (thisUser.isAdmin !== Sage.SG.CurrentUser.isAdmin ||
+                thisUser.isVerified !== Sage.SG.CurrentUser.isVerified ||
+                thisUser.isApproved !== Sage.SG.CurrentUser.isApproved ||
+                thisUser.isLocked !== Sage.SG.CurrentUser.isLocked ||
+                thisUser.isOverlord !== Sage.SG.CurrentUser.isOverlord) {
+                await SageUI.showAlertBox(t("errors:im.privilegesChanged"));
                 return;
             }
 
@@ -97,7 +97,7 @@ export default class IntegrityManager {
         } catch (error) {
             // Warn the user if the session is invalid and get them to sign in again
 
-            const result = await TeyoraUI.showAlertBox(t("errors:im.sessionInvalid.message"), t("errors:im.sessionInvalid.title"), [
+            const result = await SageUI.showAlertBox(t("errors:im.sessionInvalid.message"), t("errors:im.sessionInvalid.title"), [
                 lB.LOGIN,
                 lB.RETRY
             ]);
@@ -115,17 +115,17 @@ export default class IntegrityManager {
     }
 
     constructor() {
-        if (Teyora.TY.CurrentUser == null) return; // Don't run if not logged in
-        if (Teyora.TY.CurrentUser.isSuspended) return; // Don't run if suspended
+        if (Sage.SG.CurrentUser == null) return; // Don't run if not logged in
+        if (Sage.SG.CurrentUser.isSuspended) return; // Don't run if suspended
 
         // Set the expected privileges based on the current user
         this.expectedPrivileges = {
-            isAdmin: Teyora.TY.CurrentUser.isAdmin,
-            isSuspended: Teyora.TY.CurrentUser.isSuspended,
-            isVerified: Teyora.TY.CurrentUser.isVerified,
-            isApproved: Teyora.TY.CurrentUser.isApproved,
-            isLocked: Teyora.TY.CurrentUser.isLocked,
-            isOverlord: Teyora.TY.CurrentUser.isOverlord
+            isAdmin: Sage.SG.CurrentUser.isAdmin,
+            isSuspended: Sage.SG.CurrentUser.isSuspended,
+            isVerified: Sage.SG.CurrentUser.isVerified,
+            isApproved: Sage.SG.CurrentUser.isApproved,
+            isLocked: Sage.SG.CurrentUser.isLocked,
+            isOverlord: Sage.SG.CurrentUser.isOverlord
         };
 
         setInterval(() => this.tickProtection(), 5000);

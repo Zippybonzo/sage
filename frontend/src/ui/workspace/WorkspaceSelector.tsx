@@ -2,20 +2,20 @@
 import * as React from "react";
 import { withTranslation } from "react-i18next";
 import { Box, Container, Paper, Typography, Step, StepLabel, StepContent, Grid, Alert, Stack, ButtonBase, Avatar, List, ListItem, ListItemAvatar, ListItemText, ListItemButton, ListItemIcon, IconButton, Button, Tooltip, LinearProgress } from "@mui/material";
-import TeyoraUI from "../TeyoraUI";
+import SageUI from "../SageUI";
 import { LocalisedButtons } from "../LocalisedButtons";
-import Teyora, { ITYWindowProps } from "../../App";
+import Sage, { ISageWindowProps } from "../../App";
 import WorkspaceSelectorAppBar from "./WorkspaceSelectorAppBar";
 import "../style/WorkspaceSelector.css";
 import { Add, Delete, Edit, ExitToApp, Key, Search, Web, Lock } from "@mui/icons-material";
 import WorkspaceCreateDialog from "./WorkspaceCreateDialog";
-import { CircularProgress } from "@material-ui/core";
+import { CircularProgress } from "@mui/material";
 import InputTitleWithHelp from "../components/InputTitleWithHelp";
 
 
             
 
-class WorkplaceSelector extends React.Component<ITYWindowProps> {
+class WorkplaceSelector extends React.Component<ISageWindowProps> {
     state = {
         createWorkspaceDialogOpen: false,
         loadingWorkspaces: true,
@@ -27,13 +27,13 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
 
         // Load workspaces asynchronously
         (async () => {
-            if (Teyora.TY.WorkspaceManager.hasLoaded && !this.state.shouldReloadWorkspaces) {
+            if (Sage.SG.WorkspaceManager.hasLoaded && !this.state.shouldReloadWorkspaces) {
                 this.setState({ loadingWorkspaces: false });
                 return;
             }
 
             // Load workspaces
-            await Teyora.TY.WorkspaceManager.fetchWorkspaceMeta();
+            await Sage.SG.WorkspaceManager.fetchWorkspaceMeta();
             this.setState({ loadingWorkspaces: false, shouldReloadWorkspaces: false });
         })();
 
@@ -54,14 +54,14 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                         {/* Top "welcome back" bar */}
 
                         <Typography variant="h2">
-                            {t("ui:workspaceSelector.title", { user: TeyoraUI.getUserRef()})}
+                            {t("ui:workspaceSelector.title", { user: SageUI.getUserRef()})}
                         </Typography>
                         <Typography variant="h5">
                             {t("ui:workspaceSelector.description")}
                         </Typography>
 
                         {/* Not approved warning */}
-                        {!Teyora.TY.CurrentUser.isApproved && (
+                        {!Sage.SG.CurrentUser.isApproved && (
                             <Alert severity="warning"> 
                                 {t("ui:workspaceSelector.notApproved")}
                             </Alert>
@@ -83,21 +83,22 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                                                 </Box>
                                             ) : ( // Workspace List
                                                 <List sx={{ width: "100%" }}>
-                                                    {Teyora.TY.WorkspaceManager.workspaces.length === 0 ? ( // No workspaces
+                                                    {Sage.SG.WorkspaceManager.workspaces.length === 0 ? ( // No workspaces
                                                         <ListItem>
                                                             <ListItemText primary={t("ui:workspaceSelector.noWorkspaces")} />
                                                         </ListItem>
                                                     ) : ( // Workspaces list
-                                                        Teyora.TY.WorkspaceManager.workspaces.map((workspace) => ( 
+                                                        Sage.SG.WorkspaceManager.workspaces.map((workspace) => ( 
                                                             <ListItem
-                                                                key={workspace.teyoraWorkspaceID}
+                                                                key={workspace.sageWorkspaceID}
+                                                                sx={{ pr: "272px" }}
                                                                 secondaryAction={
                                                                     <Stack spacing={1} direction="row">
                                                                         {
                                                                             !workspace.workspaceIsLocked ? (
                                                                                 <Button variant="outlined" onClick={()=>{
                                                                                     // Open the workspace
-                                                                                    Teyora.TY.OpenWorkspace(workspace.teyoraWorkspaceID);
+                                                                                    Sage.SG.OpenWorkspace(workspace.sageWorkspaceID);
                                                                                 }}>
                                                                                     {t("ui:workspaceSelector.openWorkspace")}
                                                                                 </Button>
@@ -114,7 +115,7 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                                                                         }
                                                                         {/* The leave button also acts as a transfer/delete for the owner of a workspace */}
                                                                         <Tooltip title={
-                                                                            workspace.workspaceOwner != Teyora.TY.CurrentUser.userID ?
+                                                                            workspace.workspaceOwner != Sage.SG.CurrentUser.userID ?
                                                                                 t("ui:workspaceSelector.leaveWorkspace")
                                                                                 :
                                                                                 t("ui:workspaceSelector.deleteWorkspace")
@@ -122,11 +123,11 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                                                                             <IconButton onClick={
                                                                                 () => {
                                                                                     // Leave or delete the workspace
-                                                                                    Teyora.TY.WorkspaceManager.leaveOrDeleteWorkspace(workspace.teyoraWorkspaceID);
+                                                                                    Sage.SG.WorkspaceManager.leaveOrDeleteWorkspace(workspace.sageWorkspaceID);
                                                                                 }
                                                                             }>
                                                                                 {
-                                                                                    workspace.workspaceOwner != Teyora.TY.CurrentUser.userID ?
+                                                                                    workspace.workspaceOwner != Sage.SG.CurrentUser.userID ?
                                                                                         <ExitToApp />
                                                                                         :   <Delete />
                                                                                 }
@@ -167,10 +168,10 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                                                     <ListItemButton onClick={()=>{
                                                     // Creation is only available to approved users
                                                     // todo: stop creation if more than 100 workspaces joined
-                                                        if (Teyora.TY.CurrentUser.isApproved) {
+                                                        if (Sage.SG.CurrentUser.isApproved) {
                                                             this.setState({createWorkspaceDialogOpen: true});
                                                         } else {
-                                                            TeyoraUI.showAlertBox(t("ui:workspaceSelector.createNotApproved.message"), t("ui:workspaceSelector.createNotApproved.title"));
+                                                            SageUI.showAlertBox(t("ui:workspaceSelector.createNotApproved.message"), t("ui:workspaceSelector.createNotApproved.title"));
                                                         }
                                                     }}>
                                                         <ListItemIcon>
@@ -199,15 +200,15 @@ class WorkplaceSelector extends React.Component<ITYWindowProps> {
                                         </Box>
                                     </Paper>
                                     {/* Quota area */}
-                                    { (Teyora.TY.WorkspaceManager.hasLoaded) && (
+                                    { (Sage.SG.WorkspaceManager.hasLoaded) && (
                                         <Paper>
                                             <Box p={2}>
                                                 <Stack spacing={2}>
                                                     <InputTitleWithHelp title={t("ui:workspaceSelector.quota")} help={t("ui:workspaceSelector.quotaHelp")} />
-                                                    <LinearProgress variant="determinate" value={Teyora.TY.WorkspaceManager.workspaces.length} />
+                                                    <LinearProgress variant="determinate" value={Sage.SG.WorkspaceManager.workspaces.length} />
                                                     <Typography variant="body2">
-                                                        {Teyora.TY.WorkspaceManager.workspaces.length < 100 ? t("ui:workspaceSelector.quotaInfo", {
-                                                            quota: (100 - Teyora.TY.WorkspaceManager.workspaces.length).toString(),
+                                                        {Sage.SG.WorkspaceManager.workspaces.length < 100 ? t("ui:workspaceSelector.quotaInfo", {
+                                                            quota: (100 - Sage.SG.WorkspaceManager.workspaces.length).toString(),
                                                         })
                                                             : t("ui:workspaceSelector.quotaInfoFull")
                                                         }

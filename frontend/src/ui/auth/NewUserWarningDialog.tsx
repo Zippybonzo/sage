@@ -13,7 +13,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import { useTranslation } from "react-i18next";
 import { Alert, AlertTitle } from "@mui/material";
 import { LocalisedButtons } from "../LocalisedButtons";
-import TeyoraUI from "../TeyoraUI";
+import SageUI from "../SageUI";
 
 interface NewUserWarningDialogProps {
     open: boolean;
@@ -46,7 +46,7 @@ export default function NewUserWarningDialog(props: NewUserWarningDialogProps): 
                     severity="info"
                     variant="outlined"
                     action={
-                        <Button color="inherit" size="small" onClick={()=>TeyoraUI.showAlertBox("Please tell the devs to add a link to the final TOS here.")}>
+                        <Button color="inherit" size="small" onClick={()=>SageUI.showAlertBox("Please tell the devs to add a link to the final TOS here.")}>
                             {lB.OPEN}
                         </Button>
                     }

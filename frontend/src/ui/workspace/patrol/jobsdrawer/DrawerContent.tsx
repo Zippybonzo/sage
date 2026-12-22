@@ -1,9 +1,9 @@
 import { Alert, Box, Button, Container, IconButton, Popover, Stack, Tooltip, Typography } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import TeyoraUI from "../../../TeyoraUI";
-import Teyora from "../../../../App";
-import { TeyoraPatrol } from "../TeyoraPatrol";
+import SageUI from "../../../SageUI";
+import Sage from "../../../../App";
+import { SagePatrol } from "../SagePatrol";
 import { DateTime } from "luxon";
 import { ExpandLess, ExpandMore, Settings, ExitToApp } from "@mui/icons-material";
 import { LocalisedButtons } from "../../../LocalisedButtons";
@@ -99,7 +99,7 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                                         {t("patrol:jobs.failedPopover.description")}
                                     </Typography>
                                     <Button variant="contained" onClick={()=>{
-                                        TeyoraPatrol.TP.toggleJobsDrawerFooterMode();
+                                        SagePatrol.TP.toggleJobsDrawerFooterMode();
                                     }}>
                                         {t("patrol:jobs.failedPopover.seeDetailsButton")}
                                     </Button>
@@ -111,7 +111,7 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                                     </Button>
 
                                     <Button variant="text" color={"error"} onClick={()=>{
-                                        TeyoraUI.showAlertBox("TODO: Implement this");
+                                        SageUI.showAlertBox("TODO: Implement this");
                                     }}>
                                         {t("patrol:jobs.failedPopover.cancelAllFailedButton")}
                                     </Button>
@@ -143,7 +143,7 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                                 <Typography variant="body2" sx={{
                                     fontVariantCaps: "all-small-caps",
                                 }}>
-                                    { Teyora.TY.WorkspaceManager.currentWorkspace.meta.workspaceName }
+                                    { Sage.SG.WorkspaceManager.currentWorkspace.meta.workspaceName }
                                 </Typography>
                             </Tooltip>
                         </Box>
@@ -155,7 +155,7 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                                     fontVariantCaps: "all-small-caps",
                                     color: "info.dark",
                                 }}>
-                                    {Teyora.TY.CurrentUser.username.split(":")[1]}@wikihere
+                                    {Sage.SG.CurrentUser.username.split(":")[1]}@wikihere
                                 </Typography>
                             </Tooltip>
                         </Box>
@@ -176,7 +176,7 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                         <Box sx={{ display: "flex", alignContent: "center", alignItems: "center", cursor: "pointer" }}
                             onClick={
                                 ()=>{
-                                    TeyoraUI.showAlertBox("Somehow this is not implemented yet... but when it is you'll be able to set rest timers");
+                                    SageUI.showAlertBox("Somehow this is not implemented yet... but when it is you'll be able to set rest timers");
                                 }
                             }>
                             <Tooltip title={t("patrol:currentTimeUser")}>
@@ -192,7 +192,7 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                         {/* Expand/collapse button */}
                         <Tooltip title={props.isInFooterMode ? t("patrol:jobs.moreInfo") : t("patrol:jobs.lessInfo")}>
                             <IconButton size={"small"} onClick={()=>{
-                                TeyoraPatrol.TP.toggleJobsDrawerFooterMode();
+                                SagePatrol.TP.toggleJobsDrawerFooterMode();
                             }}>
                                 { props.isInFooterMode ? <ExpandMore fontSize={"small"} /> : <ExpandLess fontSize={"small"} /> }
                             </IconButton>
@@ -201,7 +201,7 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                         {/* Workspace Settings button */}
                         <Tooltip title={t("patrol:workspaceSettings")}>
                             <IconButton size={"small"} onClick={()=>{
-                                TeyoraPatrol.TP.openWorkspaceSettings();
+                                SagePatrol.TP.openWorkspaceSettings();
                             }}>
                                 <Settings fontSize={"small"} />
                             </IconButton>
@@ -210,7 +210,7 @@ export default function JobsDrawerContent(props: JobsDrawerContentProps) {
                         {/* Exit workspace button */}
                         <Tooltip title={t("patrol:exitWorkspace")}>
                             <IconButton size={"small"} onClick={async ()=>{
-                                const confirmExit = await TeyoraUI.showAlertBox(t("patrol:exitWorkspaceConfirm"), t("patrol:exitWorkspaceConfirmTitle"), [
+                                const confirmExit = await SageUI.showAlertBox(t("patrol:exitWorkspaceConfirm"), t("patrol:exitWorkspaceConfirmTitle"), [
                                     lB.NO,
                                     lB.YES,
                                 ]);

@@ -12,7 +12,7 @@ module.exports = (async () => {
         const root = path.resolve("/");
         let currentPath = path.resolve(__dirname);
 
-        while (!fs.existsSync(path.join(currentPath, ".teyora-anchor"))) {
+        while (!fs.existsSync(path.join(currentPath, ".sage-anchor"))) {
             if (currentPath === root)
                 return null;
             else
@@ -78,14 +78,14 @@ module.exports = (async () => {
 
     if (require.main === module) {
         console.log();
-        console.log(" ---- Teyora Build Script ---- ");
+        console.log(" ---- Sage Build Script ---- ");
         console.log("          (for backend)         ");
         console.log(" ------------------------------ ");
         console.log();
     }
 
-    // Determine Teyora version
-    const rwVersion = (/TY_BACKEND_VERSION\s?=\s?"(.*)";/g
+    // Determine sage version
+    const rwVersion = (/SAGE_BACKEND_VERSION\s?=\s?"(.*)";/g
         .exec(fs.readFileSync(path.resolve(commonsDir, "src", "Constants.ts")).toString("utf-8")))[1];
 
     // Determine git commit
@@ -98,7 +98,7 @@ module.exports = (async () => {
     }-${gitHash.substr(0, 6)}`;
 
     console.log(`Building for commit: ${gitHash.trim()}...`);
-    console.log(`Teyora (Backend) v${rwIdentifier}`);
+    console.log(`Sage (Backend) v${rwIdentifier}`);
     console.log();
 
     if (require.main === module) {
@@ -107,7 +107,7 @@ module.exports = (async () => {
 
         fs.writeFileSync(
             path.resolve(commonsDir, "src", "DynamicConstants.ts"),
-            `export const TY_GIT_HASH = "${gitHash}";`
+            `export const SAGE_GIT_HASH = "${gitHash}";`
         );
     }
 

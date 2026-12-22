@@ -1,6 +1,6 @@
 import { Stack, Typography } from "@mui/material";
 import * as React from "react";
-import { ProfileEntry } from "../../../../../backend/src/db/dbcollections/profile";
+import { ProfileEntry } from "../../../../../common/src/objects/APIEntries";
 
 interface usernameProps {
     username: string;

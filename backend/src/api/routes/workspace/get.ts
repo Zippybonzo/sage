@@ -1,4 +1,4 @@
-import { WorkspaceEntry } from "../../../db/dbcollections/workspace";
+import { WorkspaceEntry } from "../../../db/schema";
 import WorkspaceHelper from "../../../helpers/WorkspaceHelper";
 import AuthedRoute, { AuthedRouteExit } from "../../AuthedRoute";
 import { RouteParams } from "../RouteDefs";

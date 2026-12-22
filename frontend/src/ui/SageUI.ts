@@ -1,7 +1,7 @@
 import { Component } from "react";
 import { createTheme } from "@mui/material/styles";
 import { getTheme } from "./Themes";
-import Teyora from "../App";
+import Sage from "../App";
 import { SnackbarHandler } from "./components/SnackbarHandler";
 import { OptionsObject } from "notistack";
 import { MessageBoxProps } from "./dialogs/MessageBox";
@@ -10,11 +10,11 @@ import i18n from "../i18n";
 import { Howl } from "howler";
 
 /**
- * The Teyora UI controller. Just a container class for a lot of UI features.
+ * The Sage UI controller. Just a container class for a lot of UI features.
  **/
 
 // For intelisense
-export type TeyoraUISounds =
+export type SageUISounds =
     "dong" |
     "dinkdink" |
     "urgentdinkdink" |
@@ -32,7 +32,7 @@ export type TeyoraUISounds =
     "doop" |
     "cough"
 
-export const TeyoraUISoundRecord: Record<TeyoraUISounds, [number, number]> = {
+export const SageUISoundRecord: Record<SageUISounds, [number, number]> = {
     dong: [0, 3690],
     dinkdink: [3711, 1226],
     urgentdinkdink: [4937, 1764],
@@ -52,37 +52,37 @@ export const TeyoraUISoundRecord: Record<TeyoraUISounds, [number, number]> = {
 };
 
 
-export default class TeyoraUI {
+export default class SageUI {
 
     // This plays sounds using howler. Use the wrapper to respect user preference.
-    static TeyoraSoundProvider = new Howl({
-        src: ["/sound/teyora.wav"],
+    static SageSoundProvider = new Howl({
+        src: ["/sound/sage.wav"],
         preload: true,
-        sprite: TeyoraUISoundRecord
+        sprite: SageUISoundRecord
     });
 
-    static playSound(sound: TeyoraUISounds): void {
+    static playSound(sound: SageUISounds): void {
         // Todo: Add check for sound preference
-        this.TeyoraSoundProvider.play(sound);
+        this.SageSoundProvider.play(sound);
     }
 
 
     static snackbarHandler: Component;
 
     static showSnackbar(text: string, options: OptionsObject): void {
-        (TeyoraUI.snackbarHandler as SnackbarHandler)
+        (SageUI.snackbarHandler as SnackbarHandler)
             .showSnackbar(text, options);
     }
 
     static openPreferences(): void {
-        Teyora.TY.SetPreferencesOpen(true);
+        Sage.SG.SetPreferencesOpen(true);
     }
 
     // Get how the current user is referred to in the UI
     // Nickname (if set) or username
     static getUserRef(): string {
-        if (Teyora.TY.CurrentUser === null) return "";
-        return (Teyora.TY.CurrentProfile.profile && Teyora.TY.CurrentProfile.profile.nickname) || Teyora.TY.CurrentUser.username.split(":")[1];
+        if (Sage.SG.CurrentUser === null) return "";
+        return (Sage.SG.CurrentProfile.profile && Sage.SG.CurrentProfile.profile.nickname) || Sage.SG.CurrentUser.username.split(":")[1];
     }
 
     // Show a very basic alert box with a message and specifed buttons (just OK if not specified)
@@ -99,16 +99,16 @@ export default class TeyoraUI {
                     // Do nothing
                 }
             };
-            Teyora.TY.MsgBoxQueue.enqueueMessageBox(props);
+            Sage.SG.MsgBoxQueue.enqueueMessageBox(props);
         });
     }
 
     // Show an alert box that asks the user if they want to log out.
     static async confirmLogout(): Promise<void> {
         const lB = LocalisedButtons();
-        const result = await TeyoraUI.showAlertBox(
+        const result = await SageUI.showAlertBox(
             i18n.t("login:confirmLogout.text"),
-            i18n.t("login:confirmLogout.title", { user: Teyora.TY.CurrentUser.username }),
+            i18n.t("login:confirmLogout.title", { user: Sage.SG.CurrentUser.username }),
             [lB.CANCEL, lB.LOGOUT]
         );
         if (result === lB.LOGOUT) window.location.href = "/api/logout";
@@ -119,7 +119,7 @@ export default class TeyoraUI {
      * CSS variables.
      **/
     static injectTheme(): void {
-        const muiTheme = createTheme(getTheme(Teyora.TY.state.theme));
+        const muiTheme = createTheme(getTheme(Sage.SG.state.theme));
         const getValues = (prefix: string, object: Record<string, any>, options: {
             numberUnits: "raw" | "ms" | "s" | "px" | "vh" | "vw" | "vmin" | "vmax" | "em" | "rem"
         } = {
@@ -142,12 +142,12 @@ export default class TeyoraUI {
             return foundValues;
         };
         let styleVariables = "";
-        for (const [key, value] of Object.entries(getValues("--TY", muiTheme.palette)))
+        for (const [key, value] of Object.entries(getValues("--sage", muiTheme.palette)))
             styleVariables = styleVariables + `${key}: ${value};`;
         for (const [key, value] of
-            Object.entries(getValues("--TY-transition", muiTheme.transitions, { numberUnits: "ms" })))
+            Object.entries(getValues("--sage-transition", muiTheme.transitions, { numberUnits: "ms" })))
             styleVariables = styleVariables + `${key}: ${value};`;
-        document.getElementById("Teyora-style").innerHTML = `:root{${styleVariables}}`;
+        document.getElementById("sage-style").innerHTML = `:root{${styleVariables}}`;
     }
 
 }

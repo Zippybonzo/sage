@@ -2,14 +2,14 @@
 // /api/{key}/{value}
 // Put your protocol at the start of the url, for example GET wmf/redirect
 import { Response, Request } from "express";
-import TeyoraDB from "../../db/TeyoraDB";
+import SageDB from "../../db/SageDB";
 
 // Routes
 
 export interface RouteParams {
     res: Response,
     req: Request,
-    db: TeyoraDB
+    db: SageDB
 }
 
 const RouteDefs:Record <string, Record <string, Promise<any>>> = { // todo: fix the "any" here

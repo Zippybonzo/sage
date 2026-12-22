@@ -88,10 +88,10 @@ const fs = require("fs");
 
     // Introduction
     console.log();
-    console.log(" ---------------------------- Teyora Setup Script  ---------------------------- ");
+    console.log(" ---------------------------- Sage Setup Script  ---------------------------- ");
     console.log();
-    console.log("(c) 2020 The Teyora contributors.");
-    console.log("Licensed under the Apache License 2.0 - read more at https://gitlab.com/Teyora");
+    console.log("(c) 2020 The Sage contributors.");
+    console.log("Licensed under the Apache License 2.0 - read more at https://github.com/zippybonzo/sage");
     console.log();
 
     // Determine git commit
@@ -104,7 +104,7 @@ const fs = require("fs");
 
     fs.writeFileSync(
         path.resolve(commonsDir, "src", "DynamicConstants.ts"),
-        `export const TY_GIT_HASH = "${gitHash}";`
+        `export const SAGE_GIT_HASH = "${gitHash}";`
     );
 
     console.log("Downloading development script dependencies...");

@@ -3,12 +3,12 @@ import { Paper, Typography, Stack, Box, IconButton, Tooltip, ButtonBase, Collaps
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "../../../../i18n";
-import TeyoraUI, { TeyoraUISounds } from "../../../TeyoraUI";
+import SageUI, { SageUISounds } from "../../../SageUI";
 import FeedEdit from "./FeedEdit";
 import { DateTime } from "luxon";
-import { TeyoraPatrol } from "../TeyoraPatrol";
+import { SagePatrol } from "../SagePatrol";
 import { TransitionGroup } from "react-transition-group";
-import Teyora from "../../../../App";
+import Sage from "../../../../App";
 
 export interface iFeedWarning {
     type: "info" | "warning" | "error";
@@ -23,7 +23,7 @@ export interface iFeed {
     filters: iFeedFilter[]; // Changed to filter type
     title: string;
     maxLength: number;
-    soundOnNewEdit?: TeyoraUISounds;
+    soundOnNewEdit?: SageUISounds;
 }
 
 export interface iFeedFilter {
@@ -41,7 +41,7 @@ interface FeedEntryProps {
 
 function ExplainORESScores() {
     const { t } = i18n; // Don't use useTranslation() here, this isn't a component
-    TeyoraUI.showAlertBox(t("patrol:feeddrawer.oresExplainer.description"), t("patrol:feeddrawer.oresExplainer.title"));
+    SageUI.showAlertBox(t("patrol:feeddrawer.oresExplainer.description"), t("patrol:feeddrawer.oresExplainer.title"));
 }
 
 export function FeedEntry(props: FeedEntryProps) {
@@ -297,7 +297,7 @@ export default function Feed(props: iFeed) {
 
     React.useEffect(()=>{
         // Find our feed extension and launch it
-        const feedExtension = Teyora.TY.WorkspaceManager.FeedExtensions[props.feedExtensionID];
+        const feedExtension = Sage.SG.WorkspaceManager.FeedExtensions[props.feedExtensionID];
         const onFail = ()=>{
             setIsLoading(false);
             setFeedCrashed(true);
@@ -321,7 +321,7 @@ export default function Feed(props: iFeed) {
             unSub = feedExtension.subscribe(props.wikis, (feedEdit: FeedEdit)=>{
                 if (isPaused) return;
                 // If sound set, play it
-                if (props.soundOnNewEdit) TeyoraUI.playSound(props.soundOnNewEdit);
+                if (props.soundOnNewEdit) SageUI.playSound(props.soundOnNewEdit);
                 // Shorten array to limitand add the edit
                 setCurrentFeed([feedEdit, ...currentFeed.splice(0, (currentFeed.length > props.maxLength ? props.maxLength : currentFeed.length))]);
             });

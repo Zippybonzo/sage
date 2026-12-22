@@ -3,15 +3,15 @@ import { Popover, Button, Container, LinearProgress, Typography, Stack, Box } fr
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { LocalisedButtons } from "../../LocalisedButtons";
-import Teyora from "../../../App";
-import { TeyoraPatrol } from "./TeyoraPatrol";
+import Sage from "../../../App";
+import { SagePatrol } from "./SagePatrol";
 
 let hasStartedLoading = false;
 function startLoading() {
     if (!hasStartedLoading) {
         hasStartedLoading = true;
-        Teyora.TY.KeepSplashOpen = true;
-        Teyora.TY.WorkspaceManager.loadWorkspace();
+        Sage.SG.KeepSplashOpen = true;
+        Sage.SG.WorkspaceManager.loadWorkspace();
     }
 }
 
@@ -37,20 +37,20 @@ function LoadingStatusPopover() {
         t("patrol:loading.status.gettingWorkspace")
     );
 
-    Teyora.TY.WorkspaceManager.onLoadStatusChanged = (status: string) => {
+    Sage.SG.WorkspaceManager.onLoadStatusChanged = (status: string) => {
         setLoadingState(status);
     };
 
-    Teyora.TY.WorkspaceManager.onLoadError = async (error: string) => {
+    Sage.SG.WorkspaceManager.onLoadError = async (error: string) => {
         setError(error);
     };
 
-    Teyora.TY.WorkspaceManager.onLoadFinishedHandler = () => {
+    Sage.SG.WorkspaceManager.onLoadFinishedHandler = () => {
         setOpen(false);
         setTimeout(() => {
-            Teyora.TY.KeepSplashOpen = false;
+            Sage.SG.KeepSplashOpen = false;
             document.getElementById("loading").classList.remove("active");
-            TeyoraPatrol.TP.ready();
+            SagePatrol.TP.ready();
         }, 750);
     };
 
@@ -120,7 +120,7 @@ function LoadingStatusPopover() {
 
                             <Button onClick={()=>{
                                 // This takes us back to the workspace selector
-                                Teyora.TY.LinkHandler.setURL("", []);
+                                Sage.SG.LinkHandler.setURL("", []);
                                 window.location.reload();
                             }}>
                                 {lB.CANCEL}

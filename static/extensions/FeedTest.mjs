@@ -1,11 +1,11 @@
 /*
-Teyora Default Feed Extension
+Sage Default Feed Extension
 (c) 2022 Ed6767 and contributors
 */
 
-// Add Teyora extension framework
+// Add Sage extension framework
 import FeedExtension from './tef/FeedExtension.mjs';
-export default class TeyoraFeedExtension extends FeedExtension {
+export default class SageFeedExtension extends FeedExtension {
     stream = null;
     rcStream = null; // Where we get the diff size from
     oresStream = null;
@@ -33,14 +33,14 @@ export default class TeyoraFeedExtension extends FeedExtension {
     editsAwaitingORES = {};
 
     async init() {
-        const { Teyora, TeyoraUI, ActiveWikis } = this;
+        const { Sage, SageUI, ActiveWikis } = this;
         
         // Connect to stream
         this.stream = new EventSource("https://stream.wikimedia.org/v2/stream/mediawiki.revision-create");
         this.stream.onmessage = event=>this.onmessage(event); // pass through to preserve this
         this.stream.onerror = ()=>this.ExtensionFail("Error connecting to stream");
         this.stream.onopen = ()=>{
-            this.TeyoraUI.showSnackbar("Connected to stream", {
+            this.SageUI.showSnackbar("Connected to stream", {
                 variant: "success"
             });
         };  
@@ -50,7 +50,7 @@ export default class TeyoraFeedExtension extends FeedExtension {
         this.rcStream.onmessage = event=>this.onRCmessage(event); // pass through to preserve this
         this.rcStream.onerror = ()=>this.ExtensionFail("Error connecting to RC stream");
         this.rcStream.onopen = ()=>{
-            this.TeyoraUI.showSnackbar("Connected to RC stream", {
+            this.SageUI.showSnackbar("Connected to RC stream", {
                 variant: "success"
             });
         };
@@ -59,7 +59,7 @@ export default class TeyoraFeedExtension extends FeedExtension {
         this.oresStream = new EventSource("https://stream.wikimedia.org/v2/stream/mediawiki.revision-score");
         this.stream.onerror = ()=>this.ExtensionFail("ORES scores not available");
         this.stream.onopen = ()=>{
-            this.TeyoraUI.showSnackbar("Connected! ORES scores available.", {
+            this.SageUI.showSnackbar("Connected! ORES scores available.", {
                 variant: "success"
             });
         };  
@@ -68,7 +68,7 @@ export default class TeyoraFeedExtension extends FeedExtension {
 
         // If we hare not connected over HTTP/2, show a warning
         if (performance.getEntries()[0].nextHopProtocol != "h2") {
-            this.TeyoraUI.showSnackbar("Warning: Not connected over HTTP/2 - limit of two tabs.", {
+            this.SageUI.showSnackbar("Warning: Not connected over HTTP/2 - limit of two tabs.", {
                 variant: "warning"
             });
         }
@@ -78,7 +78,7 @@ export default class TeyoraFeedExtension extends FeedExtension {
     }
 
     async onmessage(event) {
-        const { Teyora, TeyoraUI, ActiveWikis } = this;
+        const { Sage, SageUI, ActiveWikis } = this;
 
         const data = JSON.parse(event.data);
 
@@ -102,8 +102,8 @@ export default class TeyoraFeedExtension extends FeedExtension {
         // Know how to handle this event - if ORES is supported we need to cache it until we
         // recieve the revision score from ORES
         const supportsORES = (
-            Teyora.WikiSupport[data.database].supportMap &&
-            Teyora.WikiSupport[data.database].supportMap.supportsORES == 4
+            Sage.WikiSupport[data.database].supportMap &&
+            Sage.WikiSupport[data.database].supportMap.supportsORES == 4
         ) || false;
 
         // Add to general waiting

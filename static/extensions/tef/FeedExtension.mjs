@@ -1,24 +1,24 @@
 /**
- * Teyora Extension Framework
- * (c) 2020-2022 Teyora, Ed6767, RedWarn Team
+ * Sage Extension Framework
+ * (c) 2020-2022 Sage, Ed6767, RedWarn Team
  * 
  * Defines the framework of a Feed Extension
  * This should be extended by another class
  */
 
 export default class FeedExtension {
-    Teyora = null;
-    TeyoraUI = null;
-    TeyoraPatrol = null;
+    Sage = null;
+    SageUI = null;
+    SagePatrol = null;
     MUI = null;
     ExtensionFail = null;
     NewFeedEdit = null;
     ActiveWikis = null;
 
     constructor(imports) {
-        this.Teyora = imports.Teyora.TY;
-        this.TeyoraUI = imports.TeyoraUI;
-        this.TeyoraPatrol = imports.TeyoraPatrol.TP;
+        this.Sage = imports.Sage.SG;
+        this.SageUI = imports.SageUI;
+        this.SagePatrol = imports.SagePatrol.TP;
         this.MUI = imports.MUI;
         this.ActiveWikis = imports.ActiveWikis;
     }

@@ -1,17 +1,17 @@
-.TY-patrol .TY-patrol-body .TY-patrol-recentchanges-container {
+.sage-patrol .sage-patrol-body .sage-patrol-recentchanges-container {
     height: 100%;
     max-width: 25%;
     width: 100%;
     flex: initial;
 
-    transition: max-width var(--TY-transition-duration-standard) var(--TY-transition-easing-easeInOut);
+    transition: max-width var(--sage-transition-duration-standard) var(--sage-transition-easing-easeInOut);
 }
 
-.TY-patrol .TY-patrol-body .TY-patrol-recentchanges-container.inactive {
+.sage-patrol .sage-patrol-body .sage-patrol-recentchanges-container.inactive {
     max-width: 0;
 }
 
-.TY-patrol .TY-patrol-body .TY-patrol-recentchanges {
+.sage-patrol .sage-patrol-body .sage-patrol-recentchanges {
     position: unset;
     width: 100%;
 
@@ -19,55 +19,55 @@
     border: 0;
 }
 
-.TY-patrol-recentchanges::-webkit-scrollbar {
+.sage-patrol-recentchanges::-webkit-scrollbar {
     width: 0;
     background: transparent;
 }
 
-.TY-patrol .TY-patrol-body .TY-patrol-recentchanges .TY-patrol-recentchanges-entry {
+.sage-patrol .sage-patrol-body .sage-patrol-recentchanges .sage-patrol-recentchanges-entry {
     cursor: pointer;
 
     padding: 8px;
-    background-color: var(--TY-background-default);
+    background-color: var(--sage-background-default);
     border-bottom: 1px solid rgba(0, 0, 0, 0.2);
 }
 
-.TY-patrol .TY-patrol-recentchanges-metainfo span {
+.sage-patrol .sage-patrol-recentchanges-metainfo span {
     margin: 0 4px;
     font-size: 0.9em;
 }
 
-.TY-patrol .TY-patrol-recentchanges-metainfo span:first-child {
+.sage-patrol .sage-patrol-recentchanges-metainfo span:first-child {
     margin-left: 0;
 }
 
-.TY-patrol .TY-patrol-bytes {
+.sage-patrol .sage-patrol-bytes {
     font-weight: normal;
     text-transform: uppercase;
-    color: var(--TY-grey-600);
+    color: var(--sage-grey-600);
 }
 
-.TY-patrol .TY-patrol-bytes-positive {
+.sage-patrol .sage-patrol-bytes-positive {
     color: #006400;
 }
 
-.TY-patrol .TY-patrol-bytes-negative {
+.sage-patrol .sage-patrol-bytes-negative {
     color: #8b0000;
 }
 
-.TY-patrol .TY-patrol-bytes-large {
+.sage-patrol .sage-patrol-bytes-large {
     font-weight: bold;
 }
 
-.TY-patrol .TY-patrol-recentchanges-pagename {
+.sage-patrol .sage-patrol-recentchanges-pagename {
     white-space: nowrap;
     overflow: hidden;
     position: relative;
 }
 
-.TY-patrol .TY-patrol-recentchanges-pagename > div::before {
+.sage-patrol .sage-patrol-recentchanges-pagename > div::before {
     content: "";
-    background: linear-gradient(to right, transparent, var(--TY-background-default));
+    background: linear-gradient(to right, transparent, var(--sage-background-default));
     width: 32px;
     position: absolute;
     display: block;
@@ -75,39 +75,39 @@
     height: 100%;
 }
 
-.TY-patrol .TY-patrol-recentchanges-overlay {
+.sage-patrol .sage-patrol-recentchanges-overlay {
     position: absolute;
     width: 100%;
     height: 100%;
     top: 0;
     left: 0;
-    background: var(--TY-grey-400);
+    background: var(--sage-grey-400);
     z-index: 10;
     pointer-events: none;
     opacity: 0;
 
-    transition: opacity var(--TY-transition-duration-standard) var(--TY-transition-easing-easeInOut);
+    transition: opacity var(--sage-transition-duration-standard) var(--sage-transition-easing-easeInOut);
 }
 
-.TY-patrol .TY-patrol-recentchanges-entry:not([data-ty-rev-active]),
-.TY-patrol .TY-patrol-recentchanges-entry[data-ty-rev-active="false"] {
-    border-right: 1px solid rgba(0, 0, 0, 0.2); /* not using --TY-divider, since it's too light */
+.sage-patrol .sage-patrol-recentchanges-entry:not([data-ty-rev-active]),
+.sage-patrol .sage-patrol-recentchanges-entry[data-ty-rev-active="false"] {
+    border-right: 1px solid rgba(0, 0, 0, 0.2); /* not using --sage-divider, since it's too light */
 }
 
-.TY-patrol .TY-patrol-recentchanges-entry[data-ty-rev-active="false"] .TY-patrol-recentchanges-overlay {
+.sage-patrol .sage-patrol-recentchanges-entry[data-ty-rev-active="false"] .sage-patrol-recentchanges-overlay {
     opacity: 0.5;
 }
 
-.TY-patrol .TY-patrol-recentchanges-entry[data-ty-rev-active="true"] {
+.sage-patrol .sage-patrol-recentchanges-entry[data-ty-rev-active="true"] {
     z-index: 91;
 }
 
-.TY-patrol .TY-patrol-recentchanges-end {
+.sage-patrol .sage-patrol-recentchanges-end {
     text-align: center;
     padding: 16px 0;
     background-color: transparent;
 }
 
-.TY-patrol .TY-patrol-recentchanges-end > * {
+.sage-patrol .sage-patrol-recentchanges-end > * {
     display: inline-block;
 }

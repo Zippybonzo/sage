@@ -1,37 +1,29 @@
-.TY-FirstTimeSetup .TY-logo {
+.sage-FirstTimeSetup .sage-logo {
     width: 50%;
     height: auto;
 }
 
-.TY-FirstTimeSetup .TY-FirstTimeSetup-content {
+.sage-FirstTimeSetup .sage-FirstTimeSetup-content {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
 }
 
-.TY-FirstTimeSetup .TY-FirstTimeSetup-header img.TY-logo-dark {
+.sage-FirstTimeSetup .sage-FirstTimeSetup-header svg.sage-logo-increasedSize {
     height: 40px;
     width: auto;
-    margin: 8px;
-    padding-top: 6px;
+    margin: 4px 8px;
 }
 
-.TY-FirstTimeSetup .TY-FirstTimeSetup-header img.TY-logo-increasedSize {
-    height: 60px;
-    width: auto;
-    margin: 8px;
-    padding-top: 6px;
-}
-
-.TY-FirstTimeSetup .TY-FirstTimeSetup-header .TY-FirstTimeSetup-header-toolbar {
+.sage-FirstTimeSetup .sage-FirstTimeSetup-header .sage-FirstTimeSetup-header-toolbar {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     justify-content: space-between;
 }
 
-.TY-FirstTimeSetup .TY-FirstTimeSetup-header .TY-FirstTimeSetup-header-toolbar > * {
+.sage-FirstTimeSetup .sage-FirstTimeSetup-header .sage-FirstTimeSetup-header-toolbar > * {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -39,7 +31,7 @@
     margin: 0 8px;
 }
 
-.TY-FirstTimeSetup .TY-FirstTimeSetup-header .TY-FirstTimeSetup-header-center {
+.sage-FirstTimeSetup .sage-FirstTimeSetup-header .sage-FirstTimeSetup-header-center {
     position: absolute;
     left: 50%;
     transform: translate(-50%, 0);

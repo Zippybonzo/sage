@@ -4,7 +4,7 @@ This uses the SupaSearch API endpoint and only searches for Wikis actually
 added to the current workspace.
 */
 
-import Teyora from "../../../../../App";
+import Sage from "../../../../../App";
 import i18n from "../../../../../i18n";
 import { WorkspaceConfigScope } from "../../../../../manager/WorkspaceManager";
 
@@ -31,12 +31,12 @@ export default async function MediaWikiHandler(searchQuery: string) : Promise<Me
     }
 
     // If there are no wikis in the current workspace
-    if (Teyora.TY.WorkspaceManager.getConfigValue("wikis", [], WorkspaceConfigScope.Workspace).length === 0) {
+    if (Sage.SG.WorkspaceManager.getConfigValue("wikis", [], WorkspaceConfigScope.Workspace).length === 0) {
         throw new Error(t("patrol:supasearch.noWikisInWorkspace"));
     }
 
     // Get the current workspace ID... it's a bit deeply nested
-    const workspaceID = Teyora.TY.WorkspaceManager.currentWorkspace.meta.teyoraWorkspaceID;
+    const workspaceID = Sage.SG.WorkspaceManager.currentWorkspace.meta.sageWorkspaceID;
     // Make a PUT request to the SupaSearch API endpoint
     const response = await fetch("/api/workspace/wiki/supasearch", {
         method: "PUT",

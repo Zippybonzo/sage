@@ -2,14 +2,14 @@
 import { Alert, Box, Button, Dialog, DialogContent, DialogTitle, Grid, IconButton, Paper, Stack, TextField, Tooltip, Typography } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { ProfileEntry } from "../../../../../backend/src/db/dbcollections/profile";
-import { UserEntry } from "../../../../../backend/src/db/dbcollections/user";
+import { ProfileEntry } from "../../../../../common/src/objects/APIEntries";
+import { UserEntry } from "../../../../../common/src/objects/APIEntries";
 import ProfilePicture, {ProfilePictures} from "./ProfilePicture";
 import UserChips from "./UserChips";
 import ClickToChangeText from "../ClickToChangeText";
 import Username from "./Username";
-import Teyora from "../../../App";
-import TeyoraUI from "../../TeyoraUI";
+import Sage from "../../../App";
+import SageUI from "../../SageUI";
 
 interface ProfilePictureSelectorProps {
     open: boolean;
@@ -115,9 +115,9 @@ export default function ProfileEditor(props: ProfileEditorProps): JSX.Element {
                             title={t("ui:ProfileEditor.nickname")}
                             text={profile.profile.nickname || props.user.username.split(":")[1]}
                             onChange={(newText: string) => {
-                                // If the user isn't approved, show a TeyoraUI alert
+                                // If the user isn't approved, show a SageUI alert
                                 if (!props.user.isApproved) {
-                                    TeyoraUI.showAlertBox(
+                                    SageUI.showAlertBox(
                                         t("ui:ProfileEditor.NotApproved"),
                                         t("ui:ProfileEditor.NotApprovedTitle"),
                                     );
@@ -137,7 +137,7 @@ export default function ProfileEditor(props: ProfileEditorProps): JSX.Element {
                         <UserChips user={props.user} />
                         
                         {/* Only approved users can change bio and nickname */}
-                        { (Teyora.TY.CurrentUser.isApproved) ? (
+                        { (Sage.SG.CurrentUser.isApproved) ? (
                             <TextField
                                 fullWidth={true}
                                 label={t("ui:ProfileEditor.bio")}
@@ -164,7 +164,7 @@ export default function ProfileEditor(props: ProfileEditorProps): JSX.Element {
                             spacing={2}
                         >
                             { // Bio remaining length (approved users only)
-                                (Teyora.TY.CurrentUser.isApproved) && (
+                                (Sage.SG.CurrentUser.isApproved) && (
                                     <Typography variant="body2" sx={{
                                         color: bio.length > 240 ? "red" : "textSecondary",
                                     }}>
@@ -180,7 +180,7 @@ export default function ProfileEditor(props: ProfileEditorProps): JSX.Element {
                                 onClick={() => {
                                     // Basic validation
                                     if (bio.length > 240) {
-                                        TeyoraUI.showAlertBox(
+                                        SageUI.showAlertBox(
                                             t("ui:ProfileEditor.bioTooLong"),
                                             t("ui:ProfileEditor.bioTooLongTitle"),
                                         );

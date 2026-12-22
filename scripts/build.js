@@ -12,7 +12,7 @@ const fs = require("fs");
         const root = path.resolve("/");
         let currentPath = path.resolve(__dirname);
 
-        while (!fs.existsSync(path.join(currentPath, ".Teyora-anchor"))) {
+        while (!fs.existsSync(path.join(currentPath, ".sage-anchor"))) {
             if (currentPath === root)
                 return null;
             else
@@ -75,17 +75,17 @@ const fs = require("fs");
 
     // Introduction
     console.log();
-    console.log(" ---------------------------- Teyora Build Script  ---------------------------- ");
+    console.log(" ---------------------------- Sage Build Script  ---------------------------- ");
     console.log();
-    console.log("(c) 2020 The Teyora contributors.");
-    console.log("Licensed under the Apache License 2.0 - read more at https://gitlab.com/Teyora");
+    console.log("(c) 2020 The Sage contributors.");
+    console.log("Licensed under the Apache License 2.0 - read more at https://github.com/zippybonzo/sage");
     console.log();
 
-    // Determine Teyora version
+    // Determine sage version
     const rwConstants = fs.readFileSync(path.resolve(commonsDir, "src", "Constants.ts")).toString("utf-8");
-    const rwbVersion = (/TY_BACKEND_VERSION\s?=\s?"(.*)";/g
+    const rwbVersion = (/SAGE_BACKEND_VERSION\s?=\s?"(.*)";/g
         .exec(rwConstants))[1];
-    const rwfVersion = (/TY_FRONTEND_VERSION\s?=\s?"(.*)";/g
+    const rwfVersion = (/SAGE_FRONTEND_VERSION\s?=\s?"(.*)";/g
         .exec(rwConstants))[1];
 
     // Determine git commit
@@ -101,8 +101,8 @@ const fs = require("fs");
     }-${gitHash.substr(0, 6)}`;
 
     console.log(`Building for commit: ${gitHash.trim()}...`);
-    console.log(`Teyora (Frontend) v${rwfIdentifier}`);
-    console.log(`Teyora (Backend) v${rwbIdentifier}`);
+    console.log(`Sage (Frontend) v${rwfIdentifier}`);
+    console.log(`Sage (Backend) v${rwbIdentifier}`);
     console.log();
 
     console.log("Updating constants...");
@@ -110,7 +110,7 @@ const fs = require("fs");
 
     fs.writeFileSync(
         path.resolve(commonsDir, "src", "DynamicConstants.ts"),
-        `export const TY_GIT_HASH = "${gitHash}";`
+        `export const SAGE_GIT_HASH = "${gitHash}";`
     );
 
     console.log("Executing frontend build script...");

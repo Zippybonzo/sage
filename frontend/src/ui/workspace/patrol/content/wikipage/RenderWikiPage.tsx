@@ -6,7 +6,7 @@ import { withTranslation } from "react-i18next";
 import { StateFragment } from "@hookstate/core"; // Persist state across tabs
 import { Box, CircularProgress, Stack } from "@mui/material";
 import WikiAPI from "../../utils/WikiAPI";
-import TeyoraUI from "../../../../TeyoraUI";
+import SageUI from "../../../../SageUI";
 import { RequiredTabProps, TPTab } from "../../baseclasses/Tab";
 import WikiPageFrame from "./WikiPageFrame";
 
@@ -65,7 +65,7 @@ class RenderWikiPage extends TPTab<RenderWikiPagePState, RenderWikiPageProps, un
             isLoading.set(false);
             console.error(error);
             // Send a toast
-            TeyoraUI.showSnackbar(errorMsg, {
+            SageUI.showSnackbar(errorMsg, {
                 variant: "error",
             });
         }

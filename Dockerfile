@@ -1,6 +1,6 @@
-FROM node:12
+FROM node:22
 # Please inform us if there's any issues with this Dockerfile, either in
-# the Teyora Discord server or on the Teyora talk page on Wikipedia.
+# the Sage Discord server or on the Sage talk page on Wikipedia.
 
 # Resolve dependencies
 RUN npm i -g typescript
@@ -21,7 +21,7 @@ RUN cd /app/backend && npm i
 COPY . /app
 RUN cd /app && node scripts/build.js
 
-# Expose Teyora port
+# Expose Sage port
 ENV PORT 45990
 EXPOSE 45990
 

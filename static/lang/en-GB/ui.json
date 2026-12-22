@@ -1,5 +1,5 @@
 {
-  "teyora": "Teyora",
+  "sage": "Sage",
   "commonButtons": {
     "ok": "OK",
     "cancel": "Cancel",
@@ -58,7 +58,7 @@
       "1": "Basic support - this feature works, but is lacking more advanced functionality.",
       "2": "Partial Support - There is some advanced support that is outdated or may be missing non-crucial templates or features",
       "3": "Full Third Party Support - This feature is receiving full and regular support from the community and supports all features and functionality.",
-      "4": "Full Support - This feature is fully supported by the $t(ui:teyora) Team."
+      "4": "Full Support - This feature is fully supported by the $t(ui:sage) Team."
     },
     "wikisPerPage": "Wikis per page:",
     "wikiListInfo": "{{from}}-{{to}} of {{count}} results",
@@ -69,7 +69,7 @@
   },
   "AppCrash": {
     "title": "Something went wrong",
-    "preErrorMessage": "Sorry, but $t(ui:teyora) has crashed. Your work may have been lost if no autosave was made. Here's what went wrong:",
+    "preErrorMessage": "Sorry, but $t(ui:sage) has crashed. Your work may have been lost if no autosave was made. Here's what went wrong:",
     "noErrorMessage": "No information was provided by the crash, please open your browser console for more detailed information.",
     "postErrorMessage": "If you have opted in to automatic bug reporting, this issue has been automatically reported for investigation. If you haven't, please consider opting in so that we can fix bugs as fast as possible.\n                            Most bugs are fixed by reloading the page - however, if this error persists, please file a bug report on Phabricator. If this crash is due to an extension, please report it to the extension developer first.",
     "reloadButton": "Reload"
@@ -89,21 +89,21 @@
   },
   "UserChips": {
     "suspended": "Suspended",
-    "suspendedDescription": "This user has been suspended from $t(ui:teyora) by administrators",
+    "suspendedDescription": "This user has been suspended from $t(ui:sage) by administrators",
     "verified": "Verified",
     "verifiedDescription": "This users identity has been verified by an administrator",
     "superOverlord": "SuperOverlord",
-    "superOverlordDescription": "This user is the chief maintainer of this $t(ui:teyora) instance.",
+    "superOverlordDescription": "This user is the chief maintainer of this $t(ui:sage) instance.",
     "overlord": "Overlord",
     "overlordDescription": "This user can assign administrators and perform other advanced tasks.",
     "admin": "Administrator",
-    "adminDescription": "This user is a $t(ui:teyora) administrator",
+    "adminDescription": "This user is a $t(ui:sage) administrator",
     "approved": "Approved",
-    "approvedDescription": "This user is approved to access all $t(ui:teyora) features without restrictions",
+    "approvedDescription": "This user is approved to access all $t(ui:sage) features without restrictions",
     "unlocked": "Registered",
-    "unlockedDescription": "This user is on $t(ui:teyora) - say hi!",
+    "unlockedDescription": "This user is on $t(ui:sage) - say hi!",
     "locked": "Locked",
-    "lockedDescription": "This user has joined $t(ui:teyora) but hasn't proved themselves eligible for the tool.",
+    "lockedDescription": "This user has joined $t(ui:sage) but hasn't proved themselves eligible for the tool.",
     "onlineDescription": "This user is online",
     "online": "Online"
   },
@@ -111,18 +111,18 @@
     "tooltip": "Click to edit"
   },
   "profile": {
-    "userSince": "$t(ui:teyora) user since {{date}}"
+    "userSince": "$t(ui:sage) user since {{date}}"
   },
   "userMenu": {
     "settings": "Settings"
   },
   "admin": {
-    "openAdminPanel": "$t(ui:teyora) Administration",
+    "openAdminPanel": "$t(ui:sage) Administration",
     "accessWarning": {
-      "text": "Unauthorised access to $t(ui:teyora) admin tools is both a violation of our terms of service and the law and all access is logged. Only continue if you have permission to.",
+      "text": "Unauthorised access to $t(ui:sage) admin tools is both a violation of our terms of service and the law and all access is logged. Only continue if you have permission to.",
       "title": "Admin Console Warning"
     },
-    "title": "$t(ui:teyora) Admin",
+    "title": "$t(ui:sage) Admin",
     "subtitle": "Select an administration option",
     "tools": "My Admin Tools"
   },
@@ -156,31 +156,31 @@
       "descriptionTooShort": "Your description must be at least 10 characters long",
       "create": "Create new workspace",
       "creating": "Creating workspace...",
-      "maxWorkspaces": "You're a member of 100 workspaces, which is the limit for all $t(ui:teyora) users. Please leave or delete some unused workspaces and try again.",
+      "maxWorkspaces": "You're a member of 100 workspaces, which is the limit for all $t(ui:sage) users. Please leave or delete some unused workspaces and try again.",
       "maxWorkspacesTitle": "Workspace Limit",
       "error": "There was an error creating the workspace. Please try again."
     },
     "quota": "Workspace Quota",
-    "quotaHelp": "To ensure that everyone can use $t(ui:teyora), we limit the maximum number of workspaces per user to 100. The quota is the same for everyone, so you cannot request for this quota to be raised.",
+    "quotaHelp": "To ensure that everyone can use $t(ui:sage), we limit the maximum number of workspaces per user to 100. The quota is the same for everyone, so you cannot request for this quota to be raised.",
     "quotaInfo": "You can join or create up to {{quota}} workspaces. You can increase this quota by leaving workspaces, or waiting for deleted workspaces to be cleared from your quota.",
     "quotaInfoFull": "You have reached or exceeded the maximum quote for your account and you cannot join or create any more workspaces until you leave or wait until deleted workspaces are cleared from your quota.",
     "noWorkspaces": "You don't have any workspaces yet! Join or create one to get started.",
     "lastOpenedByYou": "Last opened by you on {{date}}",
     "lastOpenedByUnknown": "Latest activity on: {{date}}",
-    "workspaceLocked": "Locked by $t(ui:teyora) administration",
+    "workspaceLocked": "Locked by $t(ui:sage) administration",
     "leave": {
       "confirm": "You will no longer be able to participate in this workspace. If the workspace is private, you will need to ask the owner for a new invite.",
       "confirmTitle": "Leave {{workspaceTitle}}?"
     },
     "delete": {
-      "confirm": "You are the owner of this workspace. Deleting a workspace removes all members and removes all configuration associated with it. To prevent disruption with popular workspaces, consider transfering ownership to a new maintainer. For popular workspaces, $t(ui:teyora) administration may override your decision or take over the workspace in favour of deletion.",
+      "confirm": "You are the owner of this workspace. Deleting a workspace removes all members and removes all configuration associated with it. To prevent disruption with popular workspaces, consider transfering ownership to a new maintainer. For popular workspaces, $t(ui:sage) administration may override your decision or take over the workspace in favour of deletion.",
       "confirmTitle": "DELETE workspace {{workspaceTitle}} and remove all members?",
       "confirm2": "You are about to delete this workspace, which will affect {{memberCount}} members! Are you sure you want to continue?"
     },
     "deleteWorkspace": "Delete Workspace"
   },
   "preferences": {
-    "title": "$t(ui:teyora) Settings",
+    "title": "$t(ui:sage) Settings",
     "general": {
       "name": "General",
       "description": "Language, wellbeing, about and other options",
@@ -194,7 +194,7 @@
       },
       "break_interval": {
         "name": "Remind me to take a break every...",
-        "description": "$t(ui:teyora) can remind you to take a break from editing at a set interval. By default, this is set to every 30 mins. You cannot override this option if you are not approved.",
+        "description": "$t(ui:sage) can remind you to take a break from editing at a set interval. By default, this is set to every 30 mins. You cannot override this option if you are not approved.",
         "never": "Don't remind me to take breaks",
         "options": {
           "15": "15 mins",
@@ -210,8 +210,9 @@
       "description": "Change your theme, enable or disable dark mode and other personalisation options",
       "theme": {
         "name": "Theme",
-        "description": "Change the way $t(ui:teyora) looks. The theme changes colours and fonts.",
-        "teyora": "Teyora Yellow (default)",
+        "description": "Change the way $t(ui:sage) looks. The theme changes colours and fonts.",
+        "sage": "Sage (default)",
+        "teyora": "Teyora Yellow",
         "monotone": "Monotone",
         "redwarning": "RedWarning"
       },
@@ -224,7 +225,7 @@
       },
       "useDarkCSSForPages": {
         "name": "Render Wiki pages in Dark Mode",
-        "description": "$t(ui:teyora) can render Wiki pages in dark mode or the original light mode depending on your preference. By default, this respects the pallete of your current $t(ui:teyora) theme. Compatibility varies depending on Wiki. Dark mode CSS courtesy of the Wikimedia Design Team.",
+        "description": "$t(ui:sage) can render Wiki pages in dark mode or the original light mode depending on your preference. By default, this respects the pallete of your current $t(ui:sage) theme. Compatibility varies depending on Wiki. Dark mode CSS courtesy of the Wikimedia Design Team.",
         "respectTheme": "Respect my theme choice",
         "alwaysLight": "Always render in light mode",
         "alwaysDark": "Always render in dark mode"
@@ -247,23 +248,23 @@
     },
     "profile": {
       "name": "Profile",
-      "description": "Change how you look to other people on $t(ui:teyora)",
+      "description": "Change how you look to other people on $t(ui:sage)",
       "profile": {
         "name": "Edit your profile",
         "description": "Change your nickname, profile picture and bio",
-        "updateInfo": "You may not see changes to your profile until you reload $t(ui:teyora).",
-        "updateSuccess": "To see the changes to your profile, you need to reload $t(ui:teyora).",
+        "updateInfo": "You may not see changes to your profile until you reload $t(ui:sage).",
+        "updateSuccess": "To see the changes to your profile, you need to reload $t(ui:sage).",
         "updateSuccessTitle": "Profile updated"
       }
     },
     "preferenceReset": "",
     "notApproved": "Some options may be disabled or ignored as your account has not yet been approved.",
-    "onchange": "$t(ui:teyora) must reload to update your preferences. Unsaved changes may be lost.",
+    "onchange": "$t(ui:sage) must reload to update your preferences. Unsaved changes may be lost.",
     "save": "Save settings and reload",
     "noChanges": "You haven't made any changes to your settings.",
     "performance": {
       "name": "Performance",
-      "description": "Modify settings to make $t(ui:teyora) run more efficiently",
+      "description": "Modify settings to make $t(ui:sage) run more efficiently",
       "feedThrottling": {
         "name": "Feed Throttling",
         "description": "This setting applies to your entire account across all workspaces and feeds. Enable or disable feed throttling. Feed throttling is a performance tool that is aimed at making high volume feeds much more readable and reduce the strain on your browser and computer. This is performed by limiting the number of edits you can see per second and releasing edits at a steady rate. However, this comes at the sacrifice of latency and some feeds may fall behind quickly.",
@@ -272,22 +273,22 @@
       },
       "feedThrottlingDelayMin": {
         "name": "Minimum Throttle Time (ms)",
-        "description": "Minimum amount of time $t(ui:teyora) should wait before releasing an edit from the queue",
+        "description": "Minimum amount of time $t(ui:sage) should wait before releasing an edit from the queue",
         "overmaxError": "Value must be less than or equal to the maximum time"
       },
       "feedThrottlingDelayMax": {
         "name": "Maximum Throttle Time (ms)",
-        "description": "Maximum amount of time $t(ui:teyora) should wait before releasing an edit from the queue",
+        "description": "Maximum amount of time $t(ui:sage) should wait before releasing an edit from the queue",
         "underminError": "Value must be more than or equal to the minimum value"
       }
     },
     "approvalNeededForPref": "Your change to this setting won't be saved as your account needs to be approved before you can use this option.",
     "debug": {
       "name": "Debug Settings",
-      "description": "$t(ui:teyora) settings for developers. Please don't change settings here unless you know what you're doing! They're hidden for a reason ;)",
+      "description": "$t(ui:sage) settings for developers. Please don't change settings here unless you know what you're doing! They're hidden for a reason ;)",
       "debugModeEnabled": {
         "name": "Enable Debug Mode for this user",
-        "description": "Debug mode is a $t(ui:teyora) mode for developers that allows them to test technical parts of the $t(ui:teyora) UI. Please don't enable it unless you know what you're doing!",
+        "description": "Debug mode is a $t(ui:sage) mode for developers that allows them to test technical parts of the $t(ui:sage) UI. Please don't enable it unless you know what you're doing!",
         "warningTitle": "Woah!!!",
         "warning": "Enabling or disabling debug mode can cause serious issues... make sure you want to make your changes!",
         "enabled": "Let's code!",

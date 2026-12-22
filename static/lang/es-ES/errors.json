@@ -3,7 +3,7 @@
   "extensionfailTitle": "Error de extensión",
   "im": {
     "checkFail": "Fallo de integridad. \nCompruebe todas las extensiones y vuelva a intentarlo.",
-    "otherUserLoggedIn": "Has cambiado de cuenta en una ventana diferente. \n$t(ui:teyora) solo admite una cuenta en un momento dado. \nTenga en cuenta que el uso de cuentas alternativas no reveladas es una violación de los términos de servicio de $t(ui:teyora).",
+    "otherUserLoggedIn": "Has cambiado de cuenta en una ventana diferente. \n$t(ui:sage) solo admite una cuenta en un momento dado. \nTenga en cuenta que el uso de cuentas alternativas no reveladas es una violación de los términos de servicio de $t(ui:sage).",
     "privilegesChanged": "¡Oye! \nSe han cambiado los permisos de su cuenta. \nDebe guardar su trabajo y volver a cargar esta página lo antes posible para evitar problemas.",
     "sessionInvalid": {
       "message": "Su sesión ha caducado. \nHaga clic en $t(ui:commonButtons.login) para volver a iniciar sesión.",

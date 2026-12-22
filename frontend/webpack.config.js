@@ -22,13 +22,20 @@ module.exports = {
     entry: ["./src/App.tsx"],
     output: {
         path: path.resolve(__dirname, "../static"),
-        filename: "Teyora.js"
+        filename: "sage.js",
+        assetModuleFilename: "assets/[hash][ext]",
     },
     resolve: {
         extensions: [".ts", ".tsx", ".js"]
     },
     module: {
         rules: [
+            {
+                // This package's ESM imports leave off file extensions
+                test: /\.js$/,
+                include: /material-color-utilities/,
+                resolve: { fullySpecified: false },
+            },
             {
                 test: /\.tsx?$/,
                 use: [

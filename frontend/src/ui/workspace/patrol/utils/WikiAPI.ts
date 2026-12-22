@@ -2,7 +2,7 @@
 // This EXCLUDES SupaSearch as it is handled separately
 // This also only works when in a workspace
 
-import Teyora from "../../../../App";
+import Sage from "../../../../App";
 
 export default class WikiAPI {
     static async getPageHTML(wikiID: string, pageTitle: string) : Promise<{
@@ -11,7 +11,7 @@ export default class WikiAPI {
         text: string;
     }> {
         const response = await fetch(`/api/workspace/wiki/getpagehtml?workspaceID=${
-            Teyora.TY.WorkspaceManager.currentWorkspace.meta.teyoraWorkspaceID
+            Sage.SG.WorkspaceManager.currentWorkspace.meta.sageWorkspaceID
         }&wikiID=${wikiID}&pageTitle=${encodeURIComponent(pageTitle)}`, {
             method: "GET",
             headers: {

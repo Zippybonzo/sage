@@ -1,11 +1,11 @@
 // Verifies JWTs
-import { TY_BACKEND_JWT_SECRET } from "../../../common/src/backend/BackendSecretConstants";
-import { UserEntry } from "../db/dbcollections/user";
+import { SAGE_BACKEND_JWT_SECRET } from "../../../common/src/backend/BackendSecretConstants";
+import { UserEntry } from "../db/schema";
 import UserAuth from "./UserAuth";
 import jwt from "jsonwebtoken";
 import { Request, Response } from "express";
-import TeyoraDB from "../db/TeyoraDB";
-import { TY_CURRENT_BASE_URL } from "../../../common/src/backend/BackendConstants";
+import SageDB from "../db/SageDB";
+import { SAGE_CURRENT_BASE_URL } from "../../../common/src/backend/BackendConstants";
 import { OAuthTokens } from "../api/WMFOAuthDriver";
 
 export interface CurrentRequestInfo {
@@ -15,7 +15,7 @@ export interface CurrentRequestInfo {
 export default class JWTVerify {
 
     public static pullJWT(req: Request, res: Response): string {
-        const jwtToken = req.cookies.DONOTSHARE_teyoraJWT;
+        const jwtToken = req.cookies.DONOTSHARE_sageJWT;
         if (!jwtToken) {
             res.status(401).json({
                 message: "Your request couldn't be authenticated, please log in again.",
@@ -25,7 +25,7 @@ export default class JWTVerify {
         return jwtToken;
     }
 
-    public static newJWT(db: TeyoraDB, user: UserEntry, WMFOAuthToken: OAuthTokens): Promise<string> {
+    public static newJWT(db: SageDB, user: UserEntry, WMFOAuthToken: OAuthTokens): Promise<string> {
         return new Promise((resolve) => {
             const jwtToken = jwt.sign({
                 tokenID: Math.random().toString(36).substring(2, 12), // for token blacklisting (not used yet)
@@ -33,16 +33,16 @@ export default class JWTVerify {
                 username: user.username,
                 WMFOAuthToken: WMFOAuthToken,
                 dateIssued: new Date().toISOString(),
-            }, TY_BACKEND_JWT_SECRET, {
+            }, SAGE_BACKEND_JWT_SECRET, {
                 expiresIn: "12h",
             });
             resolve(jwtToken);
         });
     }
 
-    public static verify(db: TeyoraDB, req: Request): Promise<CurrentRequestInfo> {
+    public static verify(db: SageDB, req: Request): Promise<CurrentRequestInfo> {
         return new Promise((resolve, reject) => {
-            const jwtToken = req.cookies.DONOTSHARE_teyoraJWT;
+            const jwtToken = req.cookies.DONOTSHARE_sageJWT;
 
             if (typeof jwtToken !== "string") {
                 // No JWT, no user
@@ -51,7 +51,7 @@ export default class JWTVerify {
             }
 
             // not sure on the types here, but we shouldn't have issues
-            jwt.verify(jwtToken, TY_BACKEND_JWT_SECRET, async (err: any, decoded: any) => {
+            jwt.verify(jwtToken, SAGE_BACKEND_JWT_SECRET, async (err: any, decoded: any) => {
                 if (err) {
                     // JWT is invalid, no user
                     reject(err);
@@ -63,7 +63,7 @@ export default class JWTVerify {
 
                 if (user == null) {
                     // User doesn't exist, no user, which is weird, so handle it
-                    reject(new Error(`Hmmm... something weird has happened. The logged in user doesn't exist, please log out at ${TY_CURRENT_BASE_URL}/api/logout and log in again.`));
+                    reject(new Error(`Hmmm... something weird has happened. The logged in user doesn't exist, please log out at ${SAGE_CURRENT_BASE_URL}/api/logout and log in again.`));
                     return;
                 }
 

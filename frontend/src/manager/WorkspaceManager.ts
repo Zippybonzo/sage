@@ -1,12 +1,12 @@
-import Teyora from "../App";
+import Sage from "../App";
 import i18n from "../i18n";
 import { LocalisedButtons } from "../ui/LocalisedButtons";
-import TeyoraUI from "../ui/TeyoraUI";
+import SageUI from "../ui/SageUI";
 import { iFeed } from "../ui/workspace/patrol/feeddrawer/Feed";
 import FeedExtension from "./tef/FeedExtension";
 
 export interface WorkspaceMeta {
-    teyoraWorkspaceID: string;
+    sageWorkspaceID: string;
     workspaceOwner: string;
     workspaceName: string;
     workspaceDescription: string;
@@ -69,7 +69,7 @@ export default class WorkspaceManager {
 
         // For each workspace, add the last accessed date
         for (const workspace of workspacesToSet) {
-            const lastOpenedPref = Teyora.TY.PreferencesManager.getPreference(`workspaceAccess/${workspace.teyoraWorkspaceID}`, null);
+            const lastOpenedPref = Sage.SG.PreferencesManager.getPreference(`workspaceAccess/${workspace.sageWorkspaceID}`, null);
             if (lastOpenedPref) {
                 workspace.lastOpenedByUser = new Date(lastOpenedPref);
             }
@@ -95,7 +95,7 @@ export default class WorkspaceManager {
     }
 
     public async newWorkspace(workspaceTitle: string, workspaceDescription: string): Promise<string> {
-        if (!Teyora.TY.CurrentUser.isApproved) throw new Error("Approval is required to create a workspace");
+        if (!Sage.SG.CurrentUser.isApproved) throw new Error("Approval is required to create a workspace");
 
         if (!this.hasLoaded) {
             await this.fetchWorkspaceMeta();
@@ -112,7 +112,7 @@ export default class WorkspaceManager {
 
         // Do not create if we are in more than 100 workspaces as we would go over the limit
         if (this.workspaces.length >= 100) {
-            TeyoraUI.showAlertBox(i18n.t("ui:workspaceSelector.create.maxWorkspaces"), i18n.t("ui:workspaceSelector.create.maxWorkspacesTitle"));
+            SageUI.showAlertBox(i18n.t("ui:workspaceSelector.create.maxWorkspaces"), i18n.t("ui:workspaceSelector.create.maxWorkspacesTitle"));
             throw new Error("You have reached the workspace limit");
         }
 
@@ -137,8 +137,8 @@ export default class WorkspaceManager {
             const newID = (await fR.json() as Record<string, string>).id;
 
             // Add last accessed date to prefs
-            Teyora.TY.PreferencesManager.setPreference(`workspaceAccess/${newID}`, new Date());
-            await Teyora.TY.PreferencesManager.commitPreferences();
+            Sage.SG.PreferencesManager.setPreference(`workspaceAccess/${newID}`, new Date());
+            await Sage.SG.PreferencesManager.commitPreferences();
 
             return newID;
 
@@ -147,7 +147,7 @@ export default class WorkspaceManager {
             // Inform the user that the preferences couldn't be fetched and ask them to refresh
             // or log out and back in again
             console.error(error);
-            await TeyoraUI.showAlertBox(t("ui:workspaceSelector.create.error"), t("ui:savePreferencesError.errorTitle"));
+            await SageUI.showAlertBox(t("ui:workspaceSelector.create.error"), t("ui:savePreferencesError.errorTitle"));
             throw new Error("Failed to create workspace"); // Stop the promise from resolving
         }
     }
@@ -155,21 +155,21 @@ export default class WorkspaceManager {
     public async leaveOrDeleteWorkspace(workspaceID: string): Promise<void> {
         const { t } = i18n;
         const lB = LocalisedButtons();
-        const meta = this.workspaces.find(w => w.teyoraWorkspaceID === workspaceID);
+        const meta = this.workspaces.find(w => w.sageWorkspaceID === workspaceID);
         if (!meta) {
             throw new Error("Failed to find workspace");
         }
 
         // If owner is not the current user, then we can just leave the workspace
-        if (meta.workspaceOwner !== Teyora.TY.CurrentUser.userID) {
+        if (meta.workspaceOwner !== Sage.SG.CurrentUser.userID) {
             // Confirm the user wants to leave
-            const confirmLeave = await TeyoraUI.showAlertBox(t("ui:workspaceSelector.leave.confirm"), t("ui:workspaceSelector.leave.confirmTitle", { workspaceTitle: meta.workspaceName }), [
+            const confirmLeave = await SageUI.showAlertBox(t("ui:workspaceSelector.leave.confirm"), t("ui:workspaceSelector.leave.confirmTitle", { workspaceTitle: meta.workspaceName }), [
                 lB.CANCEL,
                 lB.OK
             ]);
         } else {
             // Confirm the user wants to delete
-            const confirmDelete = await TeyoraUI.showAlertBox(t("ui:workspaceSelector.delete.confirm"), t("ui:workspaceSelector.delete.confirmTitle", { workspaceTitle: meta.workspaceName }), [
+            const confirmDelete = await SageUI.showAlertBox(t("ui:workspaceSelector.delete.confirm"), t("ui:workspaceSelector.delete.confirmTitle", { workspaceTitle: meta.workspaceName }), [
                 lB.CANCEL,
                 lB.DELETE
             ]);
@@ -177,7 +177,7 @@ export default class WorkspaceManager {
             if (confirmDelete == lB.CANCEL) return;
 
             // Confirm one more time
-            const confirmeDelete2 = await TeyoraUI.showAlertBox(t("ui:workspaceSelector.delete.confirm2", { memberCount: meta.workspaceParticipants.length }), t("ui:workspaceSelector.delete.confirmTitle", { workspaceTitle: meta.workspaceName }), [
+            const confirmeDelete2 = await SageUI.showAlertBox(t("ui:workspaceSelector.delete.confirm2", { memberCount: meta.workspaceParticipants.length }), t("ui:workspaceSelector.delete.confirmTitle", { workspaceTitle: meta.workspaceName }), [
                 lB.DELETE,
                 lB.CANCEL
             ]);
@@ -194,7 +194,7 @@ export default class WorkspaceManager {
         const { t } = i18n;
         try {
             // Get the workspace ID from the URL
-            const workspaceID = Teyora.TY.LinkHandler.params[0];
+            const workspaceID = Sage.SG.LinkHandler.params[0];
             
             // Fetch workspace contents
             const fR = await fetch(`/api/workspace/get/?workspaceID=${workspaceID}`);
@@ -209,8 +209,8 @@ export default class WorkspaceManager {
 
             // Update last accessed date since this was successful
             this.onLoadStatusChanged(t("patrol:load.updatingLastAccessed"));
-            Teyora.TY.PreferencesManager.setPreference(`workspaceAccess/${workspaceID}`, new Date());
-            await Teyora.TY.PreferencesManager.commitPreferences();
+            Sage.SG.PreferencesManager.setPreference(`workspaceAccess/${workspaceID}`, new Date());
+            await Sage.SG.PreferencesManager.commitPreferences();
 
             this.onLoadStatusChanged(t("patrol:load.loading"));
             const workspaceResponse = (await fR.json()).workspace;
@@ -218,7 +218,7 @@ export default class WorkspaceManager {
             // Get the workspace details
             const cWorkspace: Workspace = {
                 meta: {
-                    teyoraWorkspaceID: workspaceResponse.teyoraWorkspaceID,
+                    sageWorkspaceID: workspaceResponse.sageWorkspaceID,
                     workspaceName: workspaceResponse.workspaceName,
                     workspaceDescription: workspaceResponse.workspaceDescription,
                     workspaceOwner: workspaceResponse.workspaceOwner,
@@ -254,7 +254,7 @@ export default class WorkspaceManager {
             const nsInfoReq = await (fetch(`/api/workspace/wiki/nsinfo?workspaceID=${workspaceID}`) as Promise<Response>);
             const nsInfo: NSInfoAPIResponse = (await nsInfoReq.json()).namespaceResults;
             // Add info for namespace 0 (mainspace). What the "name" value is
-            // depends on our locale in Teyora so we do this here instead of on the backend
+            // depends on our locale in sage so we do this here instead of on the backend
             for (const wiki in nsInfo) {
                 nsInfo[wiki]["0"] = {
                     title: t("patrol:wiki.mainspaceTitle"),
@@ -286,21 +286,21 @@ export default class WorkspaceManager {
         // Same as above but as a switch statement
         switch (scope) {
             case WorkspaceConfigScope.Default:
-                return Teyora.TY.PreferencesManager.getPreference(
-                    `workspaceConfigOverride/${this.currentWorkspace.meta.teyoraWorkspaceID}/${key}`,
-                    Teyora.TY.PreferencesManager.getPreference(`workspaceConfigGlobal/${key}`, (
+                return Sage.SG.PreferencesManager.getPreference(
+                    `workspaceConfigOverride/${this.currentWorkspace.meta.sageWorkspaceID}/${key}`,
+                    Sage.SG.PreferencesManager.getPreference(`workspaceConfigGlobal/${key}`, (
                         this.currentWorkspace.workspaceConfig[key] || defaultValue
                     )));
             case WorkspaceConfigScope.Workspace:
                 return this.currentWorkspace.workspaceConfig[key] || defaultValue;
             case WorkspaceConfigScope.UserGlobal:
-                return Teyora.TY.PreferencesManager.getPreference(
-                    `workspaceConfigGlobal/${this.currentWorkspace.meta.teyoraWorkspaceID}/${key}`,
+                return Sage.SG.PreferencesManager.getPreference(
+                    `workspaceConfigGlobal/${this.currentWorkspace.meta.sageWorkspaceID}/${key}`,
                     defaultValue
                 );
             case WorkspaceConfigScope.UserWorkspace:
-                return Teyora.TY.PreferencesManager.getPreference(
-                    `workspaceConfigOverride/${this.currentWorkspace.meta.teyoraWorkspaceID}/${key}`,
+                return Sage.SG.PreferencesManager.getPreference(
+                    `workspaceConfigOverride/${this.currentWorkspace.meta.sageWorkspaceID}/${key}`,
                     defaultValue
                 );
             default:

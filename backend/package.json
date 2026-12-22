@@ -1,55 +1,58 @@
 {
-    "name": "Teyora-backend",
+    "name": "sage-backend",
     "version": "0.1.0",
-    "description": "The backend for Teyora (recent edits patrol and warning tool), a Wikipedia patrol and counter-vandalism tool, designed to be a user-friendly way to perform common moderation tasks.",
-    "main": "src/teyoraBackendServer.js",
+    "description": "The backend for Sage (recent edits patrol and warning tool), a Wikipedia patrol and counter-vandalism tool, designed to be a user-friendly way to perform common moderation tasks.",
+    "main": "src/SageBackendServer.js",
     "scripts": {
-        "dev-start": "node --require ts-node/register src/teyoraBackendServer.ts",
-        "start": "node build/backend/src/teyoraBackendServer.js",
+        "dev-start": "node --require ts-node/register src/SageBackendServer.ts",
+        "start": "node build/backend/src/SageBackendServer.js",
         "build": "node scripts/build.js",
-        "test": "jest"
+        "test": "jest --passWithNoTests",
+        "db:generate": "drizzle-kit generate"
     },
     "repository": {
         "type": "git",
-        "url": "git+https://gitlab.com/teyora/teyora.git"
+        "url": "git+https://github.com/zippybonzo/sage.git"
     },
-    "author": "The Teyora contributors",
+    "author": "The Sage contributors",
     "license": "Apache-2.0",
     "devDependencies": {
         "@types/cookie-parser": "^1.4.2",
         "@types/eventsource": "^1.1.7",
-        "@types/jest": "^27.0.3",
+        "@types/jest": "^29.5.14",
         "@types/jsonwebtoken": "^8.5.6",
+        "@types/node": "^22.20.8",
         "@types/simple-oauth2": "^4.1.1",
         "@typescript-eslint/eslint-plugin": "^5.5.0",
         "@typescript-eslint/parser": "^5.5.0",
+        "drizzle-kit": "^0.31.11",
         "eslint": "^8.3.0",
         "eslint-plugin-react": "^7.27.1",
         "eslint-plugin-react-hooks": "^4.3.0",
-        "jest": "^27.4.2",
-        "ts-jest": "^27.0.7",
-        "ts-node": "^10.4.0"
+        "jest": "^29.7.0",
+        "ts-jest": "^29.4.15",
+        "ts-node": "^10.4.0",
+        "typescript": "^5.9.3"
     },
     "dependencies": {
         "@sentry/node": "^6.16.1",
         "@types/bunyan": "^1.8.8",
         "@types/bunyan-format": "^0.2.4",
         "@types/express": "^4.17.13",
-        "@types/node": "^16.11.11",
         "@types/ws": "^8.2.1",
         "axios": "^0.24.0",
         "axios-oauth-1.0a": "^0.3.4",
         "bunyan": "^1.8.15",
         "bunyan-format": "^0.2.1",
         "cookie-parser": "^1.4.6",
+        "drizzle-orm": "^0.45.4",
         "eventsource": "^1.1.0",
         "express": "^4.17.1",
         "fs-jetpack": "^4.3.0",
         "jsonwebtoken": "^8.5.1",
         "moment": "^2.29.1",
-        "nano": "^9.0.5",
+        "mysql2": "^3.27.0",
         "qs": "^6.10.2",
-        "typescript": "^4.5.2",
         "ws": "^8.3.0"
     }
 }

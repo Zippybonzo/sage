@@ -20,11 +20,11 @@
 //
 //         return <Card
 //             id={`editorinfo-${editor.name}`}
-//             className={"TY-popup-editorinfo"}>
+//             className={"sage-popup-editorinfo"}>
 //             {
 //                 editor.populated ? <CardContent>
 //                     <Typography
-//                         className={"TY-popup-editorinfo-editcount"}
+//                         className={"sage-popup-editorinfo-editcount"}
 //                         variant={"caption"}
 //                         component={"p"}
 //                         gutterBottom>

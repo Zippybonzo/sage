@@ -4,9 +4,9 @@ import { AdminPanelSettings, Settings, Logout } from "@mui/icons-material";
 import { IconButton, Menu, MenuItem, Stack, Typography, ListItemIcon, ListItemText } from "@mui/material";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import Teyora from "../../App";
+import Sage from "../../App";
 import { LocalisedButtons } from "../LocalisedButtons";
-import TeyoraUI from "../TeyoraUI";
+import SageUI from "../SageUI";
 import ProfilePicture from "./profile/ProfilePicture";
 
 export default function AppbarUserMenu(): JSX.Element {
@@ -29,9 +29,9 @@ export default function AppbarUserMenu(): JSX.Element {
                 onClick={handleMenu}
             >
                 <ProfilePicture
-                    username={Teyora.TY.CurrentUser.username}
+                    username={Sage.SG.CurrentUser.username}
                     size={40}
-                    profilePicture={Teyora.TY.CurrentProfile.profile.profilePicture}
+                    profilePicture={Sage.SG.CurrentProfile.profile.profilePicture}
                 />
             </IconButton>
             <Menu
@@ -52,25 +52,25 @@ export default function AppbarUserMenu(): JSX.Element {
                 <MenuItem onClick={handleClose}>
                     <Stack direction={"row"} spacing={2} >
                         <ProfilePicture
-                            username={Teyora.TY.CurrentUser.username}
+                            username={Sage.SG.CurrentUser.username}
                             size={40}
-                            profilePicture={Teyora.TY.CurrentProfile.profile.profilePicture}
+                            profilePicture={Sage.SG.CurrentProfile.profile.profilePicture}
                         />
                         <Stack>
                             <Typography variant="h6">
-                                {TeyoraUI.getUserRef()}
+                                {SageUI.getUserRef()}
                             </Typography>
                             <Typography variant="body2">
-                                {/* Teyora user since... */}
-                                {t("ui:profile.userSince", {date: new Date(Teyora.TY.CurrentUser.creationDate).toLocaleDateString(undefined, {year: "numeric", month: "long"})})}
+                                {/* sage user since... */}
+                                {t("ui:profile.userSince", {date: new Date(Sage.SG.CurrentUser.creationDate).toLocaleDateString(undefined, {year: "numeric", month: "long"})})}
                             </Typography>
                         </Stack>
                     </Stack>
                 </MenuItem>
                 {/* Administration Link (only shown if CurrentUser is administrator) */}
-                {Teyora.TY.CurrentUser.isAdmin &&
+                {Sage.SG.CurrentUser.isAdmin &&
             <MenuItem onClick={()=>{
-                Teyora.TY.OpenAdminHome();
+                Sage.SG.OpenAdminHome();
             }}>
                 <ListItemIcon>
                     <AdminPanelSettings />
@@ -82,7 +82,7 @@ export default function AppbarUserMenu(): JSX.Element {
                 {/* Settings dialog link */}
                 <MenuItem onClick={()=>{
                     // Open settings dialog
-                    TeyoraUI.openPreferences();
+                    SageUI.openPreferences();
                     handleClose();
                 }}>
                     <ListItemIcon>
@@ -92,7 +92,7 @@ export default function AppbarUserMenu(): JSX.Element {
                 </MenuItem>
 
                 {/* Log out link */}
-                <MenuItem onClick={()=>TeyoraUI.confirmLogout()}>
+                <MenuItem onClick={()=>SageUI.confirmLogout()}>
                     <ListItemIcon>
                         <Logout fontSize="small" />
                     </ListItemIcon>

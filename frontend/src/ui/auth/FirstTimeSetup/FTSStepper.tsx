@@ -9,17 +9,17 @@ import Step from "@mui/material/Step";
 import StepLabel from "@mui/material/StepLabel";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import Teyora from "../../../App";
-import TeyoraUI from "../../TeyoraUI";
+import Sage from "../../../App";
+import SageUI from "../../SageUI";
 import { LocalisedButtons } from "../../LocalisedButtons";
 import { useTranslation } from "react-i18next";
 import { Alert, Avatar, List, ListItem, ListItemAvatar, ListItemText } from "@mui/material";
 import { AccountCircle, AddTask, Brush, FactCheck, Merge, MergeType, School } from "@mui/icons-material";
 import WikiSelector from "../../components/WikiSelector";
 import { defaultWikiSupportMap } from "../../../../../common/src/objects/WikiSupportMap";
-import { TY_FRONTEND_VERIFICATION_LOADER_DELAY } from "../../../../../common/src/Constants";
+import { SAGE_FRONTEND_VERIFICATION_LOADER_DELAY } from "../../../../../common/src/Constants";
 import ProfileEditor from "../../components/profile/ProfileEditor";
-import { ProfileEntry } from "../../../../../backend/src/db/dbcollections/profile";
+import { ProfileEntry } from "../../../../../common/src/objects/APIEntries";
 import Celebration from "../../components/Celebration";
 
 
@@ -48,8 +48,8 @@ export default function FTSStepper() {
         }
 
         // When first step, check superoverlord and show warning
-        if (activeStep === 0 && Teyora.TY.CurrentUser.userID === "SuperOverlord") {
-            await TeyoraUI.showAlertBox(
+        if (activeStep === 0 && Sage.SG.CurrentUser.userID === "SuperOverlord") {
+            await SageUI.showAlertBox(
                 t("login:firstTimeSetup.SuperOverlordWarning.text"),
                 t("login:firstTimeSetup.SuperOverlordWarning.title")
             );
@@ -99,8 +99,8 @@ export default function FTSStepper() {
                     
                     {/* Next button, disabled if on verification step and account locked */}
                     <Button onClick={handleNext} disabled={
-                        (activeStep == 1 && Teyora.TY.CurrentUser.isLocked) ||
-                        (activeStep == 2 && Object.keys(Teyora.TY.CurrentProfile).length === 0)
+                        (activeStep == 1 && Sage.SG.CurrentUser.isLocked) ||
+                        (activeStep == 2 && Object.keys(Sage.SG.CurrentProfile).length === 0)
                     }>
                         {[lB.NEXT, lB.SKIP, lB.SKIP, t("login:firstTimeSetup.complete")][activeStep]}
                     </Button>
@@ -117,7 +117,7 @@ function WelcomeStep(): JSX.Element {
     const { t } = useTranslation();
     return <Box sx={{ width: "100%", paddingTop: "3vh", paddingLeft: "1vh" }}>
         <Typography variant="h6" gutterBottom>
-            {t("login:firstTimeSetup.welcome", { user: Teyora.TY.CurrentUser.username.split(":")[1]})}
+            {t("login:firstTimeSetup.welcome", { user: Sage.SG.CurrentUser.username.split(":")[1]})}
         </Typography>
         <Typography variant="body1" gutterBottom>
             {t("login:firstTimeSetup.welcomeDesc")}
@@ -162,17 +162,17 @@ function EligibilityStep(): JSX.Element {
     const { t } = useTranslation();
     return <Box sx={{ width: "100%", paddingTop: "3vh", paddingLeft: "1vh" }}>
         <Typography variant="h6" gutterBottom>
-            {t("login:firstTimeSetup.eligibility.title", { user: Teyora.TY.CurrentUser.username.split(":")[1]})}
+            {t("login:firstTimeSetup.eligibility.title", { user: Sage.SG.CurrentUser.username.split(":")[1]})}
         </Typography>
         <Typography variant="body1" gutterBottom>
             {t("login:firstTimeSetup.eligibility.desc")}
         </Typography>
         { // If already unlocked/approved
-            !Teyora.TY.CurrentUser.isLocked && !Teyora.TY.CurrentUser.isApproved ?
+            !Sage.SG.CurrentUser.isLocked && !Sage.SG.CurrentUser.isApproved ?
                 (<Alert severity="info">
                     {t("login:firstTimeSetup.eligibility.alreadyUnlocked")}
                 </Alert>) :
-                Teyora.TY.CurrentUser.isApproved && (
+                Sage.SG.CurrentUser.isApproved && (
                     <Alert severity="success">
                         {t("login:firstTimeSetup.eligibility.alreadyApproved")}
                     </Alert>
@@ -181,14 +181,14 @@ function EligibilityStep(): JSX.Element {
 
         <br/>
         {/* Only show Wiki selector if it is actually useful, i.e. user isn't already approved */}
-        {!Teyora.TY.CurrentUser.isApproved && (<WikiSelector onSelect={
+        {!Sage.SG.CurrentUser.isApproved && (<WikiSelector onSelect={
             async (wikiKey: string) => {
-                const wiki = Teyora.TY.WikiSupport[wikiKey];
+                const wiki = Sage.SG.WikiSupport[wikiKey];
                 if (!wiki.supportMap) wiki.supportMap = defaultWikiSupportMap;
                 
                 if (wiki.supportMap.canBeUsedToAutoApprove == false) {
                     // Wiki is not eligible for approval, i.e. testwiki, spam, etc.
-                    TeyoraUI.showAlertBox(
+                    SageUI.showAlertBox(
                         t("login:firstTimeSetup.eligibility.wikiNotSupported.message"),
                         t("login:firstTimeSetup.eligibility.wikiNotSupported.title")
                     );
@@ -196,18 +196,18 @@ function EligibilityStep(): JSX.Element {
                 }
 
                 // Wiki can be used to auto-approve, so we can move on
-                Teyora.TY.SetFullPageLoaderOpen(true); // Big loading screen
+                Sage.SG.SetFullPageLoaderOpen(true); // Big loading screen
 
                 // Cosmetics, make it feel like some more work is going on whilst the load is open
-                await new Promise(resolve => setTimeout(resolve, TY_FRONTEND_VERIFICATION_LOADER_DELAY));
+                await new Promise(resolve => setTimeout(resolve, SAGE_FRONTEND_VERIFICATION_LOADER_DELAY));
 
                 try {
                     // Try to verify
-                    await Teyora.TY.authManager.unlockAccount(wikiKey);
+                    await Sage.SG.authManager.unlockAccount(wikiKey);
                 } catch (error) {
                     // We couldn't verify because of an error
-                    Teyora.TY.SetFullPageLoaderOpen(false);
-                    TeyoraUI.showAlertBox(
+                    Sage.SG.SetFullPageLoaderOpen(false);
+                    SageUI.showAlertBox(
                         t("login:firstTimeSetup.eligibility.error.message"),
                         t("login:firstTimeSetup.eligibility.error.title")
                     );
@@ -215,10 +215,10 @@ function EligibilityStep(): JSX.Element {
                 }
 
                 // Now we can check if the user is eligible
-                Teyora.TY.SetFullPageLoaderOpen(false);
-                if (Teyora.TY.CurrentUser.isLocked) {
+                Sage.SG.SetFullPageLoaderOpen(false);
+                if (Sage.SG.CurrentUser.isLocked) {
                     // User is not eligible
-                    TeyoraUI.showAlertBox(
+                    SageUI.showAlertBox(
                         t("login:firstTimeSetup.eligibility.notEligible.message"),
                         t("login:firstTimeSetup.eligibility.notEligible.title")
                     );
@@ -237,14 +237,14 @@ function EligibilityStep(): JSX.Element {
 function ProfileStep(): JSX.Element {
     const { t } = useTranslation();
     return (
-        (Teyora.TY.CurrentUser.isLocked) ? (
+        (Sage.SG.CurrentUser.isLocked) ? (
             // An error if the last step was not completed (only possible if tampered with)
             <Alert severity="error">
                 {t("login:firstTimeSetup.profile.bypassAttempted")}
             </Alert>
         ) : (
             <Box sx={{ width: "100%", paddingTop: "3vh", paddingLeft: "1vh" }}>
-                {(Teyora.TY.CurrentUser.isApproved) ? (
+                {(Sage.SG.CurrentUser.isApproved) ? (
                     <Alert severity="success">
                         {t("login:firstTimeSetup.profile.AccountApproved")}
                     </Alert>
@@ -262,19 +262,19 @@ function ProfileStep(): JSX.Element {
                 </Typography>
 
                 <ProfileEditor
-                    user={Teyora.TY.CurrentUser}
-                    profile={Teyora.TY.CurrentProfile}
+                    user={Sage.SG.CurrentUser}
+                    profile={Sage.SG.CurrentProfile}
                     onSave={async (profile: ProfileEntry) => {
-                        Teyora.TY.SetFullPageLoaderOpen(true);
+                        Sage.SG.SetFullPageLoaderOpen(true);
                         // Sleep for a bit to make it feel like the save is happening
-                        await new Promise(resolve => setTimeout(resolve, TY_FRONTEND_VERIFICATION_LOADER_DELAY));
+                        await new Promise(resolve => setTimeout(resolve, SAGE_FRONTEND_VERIFICATION_LOADER_DELAY));
                         try {
-                            await Teyora.TY.authManager.updateProfile(profile.profile);
-                            Teyora.TY.SetFullPageLoaderOpen(false);
+                            await Sage.SG.authManager.updateProfile(profile.profile);
+                            Sage.SG.SetFullPageLoaderOpen(false);
                             handleNext(); // Move to last step
                         } catch (error) {
-                            Teyora.TY.SetFullPageLoaderOpen(false);
-                            TeyoraUI.showAlertBox(
+                            Sage.SG.SetFullPageLoaderOpen(false);
+                            SageUI.showAlertBox(
                                 t("login:firstTimeSetup.profile.error.message"),
                                 t("login:firstTimeSetup.profile.error.title")
                             );
@@ -294,7 +294,7 @@ function FinishStep(): JSX.Element {
         <Box sx={{ width: "100%", paddingTop: "3vh", paddingLeft: "1vh" }}>
             <Celebration />
             <Typography variant="h4" gutterBottom sx={{paddingTop: "1vh"}}>
-                {t("login:firstTimeSetup.finish.title", { user: TeyoraUI.getUserRef() })}
+                {t("login:firstTimeSetup.finish.title", { user: SageUI.getUserRef() })}
             </Typography>
             <Typography variant="body1">
                 {t("login:firstTimeSetup.finish.desc")}

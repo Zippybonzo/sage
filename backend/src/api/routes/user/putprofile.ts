@@ -1,4 +1,4 @@
-import { ProfileEntry, UserProfile } from "../../../db/dbcollections/profile";
+import { UserProfile } from "../../../db/schema";
 import UserAuth from "../../../helpers/UserAuth";
 import AuthedRoute, { AuthedRouteExit } from "../../AuthedRoute";
 import { RouteParams } from "../RouteDefs";
@@ -34,11 +34,7 @@ export default async (props: RouteParams) => {
 
             // Update the user
             
-            const profile = await UserAuth.setUserProfileNPV(db, CRI.user, {
-                username: CRI.user.username, // We need to generate a profile entry
-                userID: CRI.user.userID,
-                profile: newProfile
-            } as ProfileEntry);
+            const profile = await UserAuth.setUserProfileNPV(db, CRI.user, newProfile);
 
             res.status(200).json(profile);
         },

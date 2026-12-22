@@ -2,11 +2,11 @@ import { People } from "@mui/icons-material";
 import { Avatar, Button, Container, Link, List, ListItem, ListItemAvatar, ListItemText, Stack, Typography } from "@mui/material";
 import * as React from "react";
 import { withTranslation } from "react-i18next";
-import { TY_FRONTEND_VERSION } from "../../../../../../common/src/Constants";
-import Teyora from "../../../../App";
-import TeyoraUI, { TeyoraUISoundRecord, TeyoraUISounds } from "../../../TeyoraUI";
+import { SAGE_FRONTEND_VERSION } from "../../../../../../common/src/Constants";
+import Sage from "../../../../App";
+import SageUI, { SageUISoundRecord, SageUISounds } from "../../../SageUI";
 import { StateFragment } from "@hookstate/core";
-import { TeyoraPatrol } from "../TeyoraPatrol";
+import { SagePatrol } from "../SagePatrol";
 import { RequiredTabProps, TPTab } from "../baseclasses/Tab";
 
 interface HomepagePState {
@@ -40,10 +40,10 @@ class Homepage extends TPTab<HomepagePState, RequiredTabProps, HomepageRState> {
             paddingTop: "1rem",
         }}>
             <Typography variant="h4">
-                {t("patrol:home.title", { version: TY_FRONTEND_VERSION, user: TeyoraUI.getUserRef() })}
+                {t("patrol:home.title", { version: SAGE_FRONTEND_VERSION, user: SageUI.getUserRef() })}
             </Typography>
             <Typography variant="h6">
-                {t("patrol:home.subtitle", { workspaceName: Teyora.TY.WorkspaceManager.currentWorkspace.meta.workspaceName })}
+                {t("patrol:home.subtitle", { workspaceName: Sage.SG.WorkspaceManager.currentWorkspace.meta.workspaceName })}
             </Typography>
             <br />
             <Typography variant="h6" sx={{
@@ -91,16 +91,16 @@ class Homepage extends TPTab<HomepagePState, RequiredTabProps, HomepageRState> {
             </Button>
 
             <Button onClick={() => {
-                TeyoraPatrol.TP.openWikiPage("enwiki", "Vincent van Gogh", true);
+                SagePatrol.TP.openWikiPage("enwiki", "Vincent van Gogh", true);
             }}>
                 Open test page
             </Button>
 
             {
                 // Sound tests
-                Object.keys(TeyoraUISoundRecord).map((soundName, i) => {
+                Object.keys(SageUISoundRecord).map((soundName, i) => {
                     return <Button key={i} onClick={() => {
-                        TeyoraUI.playSound(soundName as TeyoraUISounds);
+                        SageUI.playSound(soundName as SageUISounds);
                     }}>
                         Play {soundName}
                     </Button>;

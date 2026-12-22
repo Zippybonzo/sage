@@ -2,7 +2,7 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import HttpBackend from "i18next-http-backend";
-import { TY_DEBUG } from "../../common/src/Constants";
+import { SAGE_DEBUG } from "../../common/src/Constants";
 
 // Put all namespaces that need to be loaded here.
 const namespaces = ["ui", "login", "errors", "patrol"];
@@ -45,7 +45,7 @@ export async function initLangs() {
             backend: {
                 loadPath: "/lang/{{lng}}/{{ns}}.json",
             },
-            debug: TY_DEBUG === "development",
+            debug: SAGE_DEBUG === "development",
             fallbackLng: "en-GB",
             interpolation: {
                 escapeValue: false, // not needed for react as it escapes by default

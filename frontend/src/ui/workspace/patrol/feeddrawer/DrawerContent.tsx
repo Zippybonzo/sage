@@ -2,7 +2,7 @@ import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import Feed from "./Feed";
-import Teyora from "../../../../App";
+import Sage from "../../../../App";
 
 export default function FeedDrawerContent() {
     const { t } = useTranslation();
@@ -12,7 +12,7 @@ export default function FeedDrawerContent() {
     }}>
         
         {/* Feeds */}
-        {Teyora.TY.WorkspaceManager.currentWorkspace.feeds.length < 1 ? (
+        {Sage.SG.WorkspaceManager.currentWorkspace.feeds.length < 1 ? (
             // Workspace contains no feeds
             <Container sx={{
                 textAlign: "center",
@@ -36,7 +36,7 @@ export default function FeedDrawerContent() {
             ( // Todo, list feeds here and arange them properly
                 <Stack spacing={1}>
                     {
-                        Teyora.TY.WorkspaceManager.currentWorkspace.feeds.map(feed => (
+                        Sage.SG.WorkspaceManager.currentWorkspace.feeds.map(feed => (
                             <Feed key={feed.id} {...feed} />
                         ))
                     }

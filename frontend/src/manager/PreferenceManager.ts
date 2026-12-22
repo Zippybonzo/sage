@@ -1,7 +1,7 @@
-import TeyoraUI from "../ui/TeyoraUI";
+import SageUI from "../ui/SageUI";
 import i18n from "../i18n";
 import { LocalisedButtons } from "../ui/LocalisedButtons";
-import Teyora from "../App";
+import Sage from "../App";
 
 export default class PreferenceManager {
     // Gets and sets preferences for the current user
@@ -28,14 +28,14 @@ export default class PreferenceManager {
             // // Inform the user that the preferences couldn't be fetched and ask them to refresh
             // // or log out and back in again
             // console.error(error);
-            // const errorDialogResult = await TeyoraUI.showAlertBox(t("ui:loadPreferencesError.message"), t("ui:loadPreferencesError.title"), [
+            // const errorDialogResult = await SageUI.showAlertBox(t("ui:loadPreferencesError.message"), t("ui:loadPreferencesError.title"), [
             //     lB.LOGOUT,
             //     lB.RELOAD
             // ]);
 
             // if (errorDialogResult === lB.LOGOUT) {
             //     // Logout 
-            //     TeyoraUI.confirmLogout();
+            //     SageUI.confirmLogout();
             // } else {
             //     // Refresh the page
             //     window.location.reload();
@@ -50,10 +50,10 @@ export default class PreferenceManager {
         useValueIfUserNotApproved: any = "not used here"
     ): any {
         // If the user isn't approved, use the default value
-        if (useValueIfUserNotApproved != "not used here" && !Teyora.TY.CurrentUser.isApproved)
+        if (useValueIfUserNotApproved != "not used here" && !Sage.SG.CurrentUser.isApproved)
             return useValueIfUserNotApproved;
         
-        if (useDefaultIfUserNotApproved && !Teyora.TY.CurrentUser.isApproved)
+        if (useDefaultIfUserNotApproved && !Sage.SG.CurrentUser.isApproved)
             return defaultValue;
         
         return this.PreferenceValues[key] || defaultValue;
@@ -98,7 +98,7 @@ export default class PreferenceManager {
             // Inform the user that the preferences couldn't be fetched and ask them to refresh
             // or log out and back in again
             console.error(error);
-            await TeyoraUI.showAlertBox(t("ui:savePreferencesError.message"), t("ui:savePreferencesError.title"), [
+            await SageUI.showAlertBox(t("ui:savePreferencesError.message"), t("ui:savePreferencesError.title"), [
                 lB.OK
             ]);
             throw new Error("Failed to save preferences"); // Stop the promise from resolving

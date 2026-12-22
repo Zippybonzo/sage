@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 // The WMF OAuth2 driver
-import { TY_BACKEND_OAUTH1A_CLIENT_ID, TY_BACKEND_OAUTH1A_CLIENT_SECRET } from "../../../common/src/backend/BackendSecretConstants";
+import { SAGE_BACKEND_OAUTH1A_CLIENT_ID, SAGE_BACKEND_OAUTH1A_CLIENT_SECRET } from "../../../common/src/backend/BackendSecretConstants";
 import axios, { AxiosInstance } from "axios";
 import addOAuthInterceptor from "axios-oauth-1.0a";
 import qs from "qs";
@@ -33,8 +33,8 @@ export default class WMFOAuthDriver {
         this.WMOAuthAxios = axios.create();
         addOAuthInterceptor(this.WMOAuthAxios, {
             algorithm: "HMAC-SHA1",
-            key: TY_BACKEND_OAUTH1A_CLIENT_ID,
-            secret: TY_BACKEND_OAUTH1A_CLIENT_SECRET,
+            key: SAGE_BACKEND_OAUTH1A_CLIENT_ID,
+            secret: SAGE_BACKEND_OAUTH1A_CLIENT_SECRET,
         });
     }
 
@@ -57,7 +57,7 @@ export default class WMFOAuthDriver {
         return {
             "authURL": `https://meta.wikimedia.org/wiki/Special:OAuth/authorize?${qs.stringify({
                 oauth_token: tokens.oauth_token,
-                oauth_consumer_key: TY_BACKEND_OAUTH1A_CLIENT_ID,
+                oauth_consumer_key: SAGE_BACKEND_OAUTH1A_CLIENT_ID,
             })}`,
             "oauthToken": tokens.oauth_token,
             "oauthTokenSecret": tokens.oauth_token_secret,
@@ -70,8 +70,8 @@ export default class WMFOAuthDriver {
             const tokenAxios = axios.create();
             addOAuthInterceptor(tokenAxios, {
                 algorithm: "HMAC-SHA1",
-                key: TY_BACKEND_OAUTH1A_CLIENT_ID,
-                secret: TY_BACKEND_OAUTH1A_CLIENT_SECRET,
+                key: SAGE_BACKEND_OAUTH1A_CLIENT_ID,
+                secret: SAGE_BACKEND_OAUTH1A_CLIENT_SECRET,
                 token: oauth_token,
                 tokenSecret: oauthTokenSecret,
             });
@@ -97,8 +97,8 @@ export default class WMFOAuthDriver {
         const authedAxios = axios.create();
         addOAuthInterceptor(authedAxios, {
             algorithm: "HMAC-SHA1",
-            key: TY_BACKEND_OAUTH1A_CLIENT_ID,
-            secret: TY_BACKEND_OAUTH1A_CLIENT_SECRET,
+            key: SAGE_BACKEND_OAUTH1A_CLIENT_ID,
+            secret: SAGE_BACKEND_OAUTH1A_CLIENT_SECRET,
             token: token.token,
             tokenSecret: token.secret,
         });

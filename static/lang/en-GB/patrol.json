@@ -23,7 +23,7 @@
     "oresGoodFaithTooltip": "Good faith likeliness",
     "oresExplainer": {
       "title": "About ORES scores",
-      "description": "ORES is a machine learning service that automatically grades edits. Depending on the wiki, $t(ui:teyora) shows two percentage scores by default. The first informs you of how likely ORES thinks the edit was made in good faith, and the second showing how damaging the edit may be. You should remember that ORES is only a guide and may not be accurate in all cases."
+      "description": "ORES is a machine learning service that automatically grades edits. Depending on the wiki, $t(ui:sage) shows two percentage scores by default. The first informs you of how likely ORES thinks the edit was made in good faith, and the second showing how damaging the edit may be. You should remember that ORES is only a guide and may not be accurate in all cases."
     },
     "oresDamagingTooltip": "Damaging Likeliness",
     "edit": {
@@ -99,14 +99,14 @@
   "tion": {
     "patrol": {
       "home": {
-        "tabTitle": "$t(ui:teyora) Home"
+        "tabTitle": "$t(ui:sage) Home"
       }
     }
   },
   "home": {
-    "tabTitle": "$t(ui:teyora) Home",
+    "tabTitle": "$t(ui:sage) Home",
     "tabSubtitle": "Welcome",
-    "title": "Welcome to $t(ui:teyora) {{version}}, {{user}}!",
+    "title": "Welcome to $t(ui:sage) {{version}}, {{user}}!",
     "subtitle": "You're working in the {{workspaceName}} workspace.",
     "quickActions": {
       "addOrRemoveMembers": {

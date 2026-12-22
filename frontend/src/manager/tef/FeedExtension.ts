@@ -2,18 +2,18 @@
 // Feed extensions are modules
 // See also FeedExtension.mjs for the implementation
 
-import Teyora from "../../App";
-import TeyoraUI from "../../ui/TeyoraUI";
+import Sage from "../../App";
+import SageUI from "../../ui/SageUI";
 import FeedEdit from "../../ui/workspace/patrol/feeddrawer/FeedEdit";
-import { TeyoraPatrol } from "../../ui/workspace/patrol/TeyoraPatrol";
+import { SagePatrol } from "../../ui/workspace/patrol/SagePatrol";
 import i18n from "../../i18n";
 import * as MUI from "@mui/material"; // For UI components
 
 export interface iFeedExtension {
     // Passed through args
-    Teyora: Teyora;
-    TeyoraUI: TeyoraUI;
-    TeyoraPatrol: TeyoraPatrol;
+    Sage: Sage;
+    SageUI: SageUI;
+    SagePatrol: SagePatrol;
     MUI: typeof MUI;
     ExtensionFail: (message: string) => void;
 
@@ -25,17 +25,17 @@ export interface iFeedExtension {
 }
 
 export default class FeedExtension {
-    private feedThrottlingOn:boolean = Teyora.TY.PreferencesManager.getPreference(
+    private feedThrottlingOn:boolean = Sage.SG.PreferencesManager.getPreference(
         "performance/feedThrottling",
         "enabled",
         true
     ) == "enabled";
 
-    private feedThrottlingMin: number = Teyora.TY.PreferencesManager.getPreference(
+    private feedThrottlingMin: number = Sage.SG.PreferencesManager.getPreference(
         "performance/feedThrottlingDelayMin", 300, true
     );
 
-    private feedThrottlingMax: number = Teyora.TY.PreferencesManager.getPreference(
+    private feedThrottlingMax: number = Sage.SG.PreferencesManager.getPreference(
         "performance/feedThrottlingDelayMax", 1000
     );
 
@@ -67,17 +67,17 @@ export default class FeedExtension {
         // Import extension class
         const extensionModule = await import(/* webpackIgnore: true */ `/extensions/${this.extensionID}.mjs`);
         // Create a new extension instance
-        // Requires Teyora, TeyoraUI, TeyoraPatrol
+        // Requires sage, SageUI, SagePatrol
         this.extension = new extensionModule.default({
-            Teyora,
-            TeyoraUI,
-            TeyoraPatrol,
+            Sage,
+            SageUI,
+            SagePatrol,
             MUI,
             ActiveWikis: this.activeWikis,
         });
 
         this.extension.ExtensionFail = (message: string) => {
-            TeyoraUI.showSnackbar(t("errors:extensionfail", { extension: this.extensionName, message }), {
+            SageUI.showSnackbar(t("errors:extensionfail", { extension: this.extensionName, message }), {
                 variant: "error",
                 title: t("errors:extensionfailTitle"),
             });
