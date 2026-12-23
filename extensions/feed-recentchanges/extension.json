@@ -1,0 +1,8 @@
+{
+    "id": "feed-recentchanges",
+    "version": "1.0.0",
+    "perWorkspace": true,
+    "requires": [
+        "feeds"
+    ]
+}

@@ -7,10 +7,8 @@
         "wikimedia": "Login button"
     },
     "siteNotices": {
-        "newVisitor": "Link for tutorial page",
         "loginError": "Unsuccessful login message",
-        "suspendedAccount": "Shown when a user is suspended, indicate that reasoning has been posted on the user's talk page",
-        "prereleaseSoftwareWarning": "Indicate that this is a beta/pre-release version, and bugs are expected. Encourage users to file bug reports"
+        "suspendedAccount": "Shown when a user is suspended, indicate that reasoning has been posted on the user's talk page"
     },
     "newUserWarning": {
         "title": "Title for new user dialog",

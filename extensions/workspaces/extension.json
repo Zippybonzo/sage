@@ -1,0 +1,24 @@
+{
+    "id": "workspaces",
+    "version": "1.0.0",
+    "required": true,
+    "permissions": [
+        {
+            "id": "workspaces.use",
+            "groups": [
+                "user",
+                "approved",
+                "admin",
+                "overlord"
+            ]
+        },
+        {
+            "id": "workspaces.create",
+            "groups": [
+                "approved",
+                "admin",
+                "overlord"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+  "extension": {
+    "name": "AbuseFilter",
+    "description": "Live abuse filter feed"
+  },
+  "name": "AbuseFilter",
+  "disconnected": "Lost the connection to Wikimedia",
+  "note": "Filter {{filter}}: {{result}}",
+  "logged": "logged only",
+  "tab": "Abuse filter {{filter}}",
+  "private": "This entry is private, or was removed.",
+  "open": "Open onwiki",
+  "diff": "View the saved edit",
+  "hit": "Filter {{filter}}: {{name}}",
+  "did": "{{user}}, {{action}} on {{title}}",
+  "result": "Filter action: {{result}}",
+  "saved": "Only logged: edit may have been saved.",
+  "removed": "Removed",
+  "added": "Added"
+}

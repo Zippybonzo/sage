@@ -1,0 +1,7 @@
+{
+    "id": "wellbeing",
+    "version": "1.0.0",
+    "requires": [
+        "preferences"
+    ]
+}

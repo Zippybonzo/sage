@@ -105,7 +105,10 @@ export const m3Components: ThemeOptions["components"] = {
         styleOverrides: {
             paper: ({ theme, ownerState }) => ({
                 backgroundColor: m3(theme).surfaceContainerHigh,
-                ...(!ownerState.fullScreen && { borderRadius: 28 }),
+                ...(!ownerState.fullScreen && {
+                    borderRadius: 28,
+                    [theme.breakpoints.down("sm")]: { margin: 8, maxHeight: "calc(100% - 16px)", ...(ownerState.fullWidth && { width: "calc(100% - 16px)" }) },
+                }),
             }),
         },
     },

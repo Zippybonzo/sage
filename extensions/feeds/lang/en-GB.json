@@ -1,0 +1,188 @@
+{
+  "extension": {
+    "name": "Feeds",
+    "description": "Basic feeds logic",
+    "permissions": {
+      "feeds": {
+        "use": "Use live feeds"
+      }
+    }
+  },
+  "feeddrawer": {
+    "empty": {
+      "title": "No feeds",
+      "description": "Add one in workspace settings to see edits in real time.",
+      "openFeedPreferences": "Open feed settings",
+      "member": "The owner and managers can add feeds to this workspace."
+    },
+    "tooltip": {
+      "play": "Resume",
+      "pause": "Pause",
+      "expand": "Show details",
+      "compact": "Show titles only"
+    },
+    "feed": {
+      "error": "This feed stopped: {{error}}"
+    },
+    "edit": {
+      "newPage": "NEW",
+      "newPageTooltip": "This edit created a new page"
+    },
+    "revertRiskTooltip": "Likelihood that this edit will be reverted",
+    "handledBy": "Handled by {{user}}",
+    "waiting_one": "{{count}} new",
+    "waiting_other": "{{count}} new",
+    "noScore": "No revert risk score",
+    "switch": "{{feed}}, switch feed",
+    "manage": "Manage feeds",
+    "paused": "Paused",
+    "watching": "Watching {{wikis}}",
+    "noMatches_one": "{{count}} checked, but it doesn't match your filters",
+    "noMatches_other": "{{count}} checked, none match your filters",
+    "changeFilters": "Change filters",
+    "unscored_one": "{{count}} edit without a score hidden",
+    "unscored_other": "{{count}} edits without a score hidden",
+    "unscoredHelp": "This feed filters by revert risk. New pages can't be scored."
+  },
+  "minorEdit": {
+    "short": "m",
+    "shortHelper": "This edit was marked as minor"
+  },
+  "botEdit": {
+    "short": "b",
+    "shortHelper": "This edit was made by a bot"
+  },
+  "preferences": {
+    "name": "Performance",
+    "seconds": "{{count}} s",
+    "feedThrottling": {
+      "name": "Feed throttling",
+      "description": "Releases edits at an even pace, so busy feeds are easier to read and lighter on your computer. Very busy feeds may fall behind."
+    },
+    "feedThrottlingDelayMin": {
+      "name": "Shortest wait",
+      "description": "The time between edits when many are waiting.",
+      "overmaxError": "This can't be longer than the longest wait."
+    },
+    "feedThrottlingDelayMax": {
+      "name": "Longest wait",
+      "description": "The time between edits when few are waiting.",
+      "underminError": "This can't be shorter than the shortest wait."
+    }
+  },
+  "settings": {
+    "title": "Feeds",
+    "noSources": "No extension providing feeds is enabled.",
+    "needWiki": "Add a wiki first.",
+    "name": "Feed name",
+    "source": "Source",
+    "wikis": "Wikis",
+    "add": "Add feed",
+    "edit": "Feed",
+    "remove": "Remove {{feed}}",
+    "help": "One feed runs at a time. Everyone can switch between these."
+  },
+  "nextEdit": "Next edit",
+  "filters": {
+    "open": "Filters",
+    "usingOwn": "Filters (using your own)",
+    "mine": "My filters for {{feed}}",
+    "mineHelp": "These only change what you see.",
+    "useWorkspace": "Use the workspace's filters",
+    "who": "Who made it",
+    "what": "What changed",
+    "any": "Any",
+    "all": "All",
+    "users": {
+      "label": "Users",
+      "all": "Everyone",
+      "registered": "Registered",
+      "unregistered": "Unregistered"
+    },
+    "maxEditCount": "Edits at most",
+    "maxAccountDays": "Account age at most (days)",
+    "ignoreTrusted": "Hide administrators, patrollers and other trusted users",
+    "ignoreUsers": "Hide these users",
+    "namespaces": "Namespaces",
+    "pages": {
+      "label": "Pages",
+      "all": "All pages",
+      "new": "New pages only",
+      "existing": "Existing pages only"
+    },
+    "minSize": "Bytes changed at least",
+    "keywords": "Title or summary contains",
+    "minRisk": "Revert risk of at least {{risk}}",
+    "anyRisk": "Any revert risk",
+    "riskHelp": "Edits without a score are hidden, including new pages. Scores are only available for some wikis.",
+    "minor": "Show minor edits",
+    "bots": "Show bots",
+    "hideHandled": "Hide edits a teammate handled",
+    "riskOff": "Revert risk scores aren't available, so this is ignored."
+  },
+  "presets": {
+    "suspicious": {
+      "title": "Likely vandalism",
+      "description": "High revert risk, not made by trusted users"
+    },
+    "newcomers": {
+      "title": "New editors",
+      "description": "Accounts with up to 50 edits"
+    },
+    "unregistered": {
+      "title": "Unregistered editors",
+      "description": "IP addresses and temporary accounts"
+    },
+    "newPages": {
+      "title": "New pages",
+      "description": "Articles that were just created"
+    },
+    "abuseFilter": {
+      "title": "Abuse filter hits",
+      "description": "Caught by AbuseFilter"
+    },
+    "everything": {
+      "title": "Recent changes",
+      "description": "Every edit, except by bots"
+    }
+  },
+  "check": {
+    "title": "Add feeds",
+    "description": "Feeds stream edits in real time. Start from one of these and adjust it.",
+    "broken": "A feed isn't working",
+    "brokenDescription": "Its source is switched off, or its wikis were removed."
+  },
+  "nextFeed": "Next feed",
+  "summary": {
+    "risk": "Risk {{risk}}+",
+    "edits": "Up to {{edits}} edits",
+    "days_one": "Up to {{count}} day old",
+    "days_other": "Up to {{count}} days old",
+    "new": "New pages",
+    "existing": "Existing pages",
+    "size": "{{bytes}}+ bytes",
+    "trusted": "No trusted users",
+    "users_one": "{{count}} user hidden",
+    "users_other": "{{count}} users hidden",
+    "minor": "No minor edits",
+    "bots": "Bots shown",
+    "handled": "Handled hidden"
+  },
+  "caughtUp": "You're caught up. New edits will appear in the feed.",
+  "previousEdit": "Previous edit",
+  "noPrevious": "No earlier edit to go back to",
+  "sort": {
+    "current": "Sort: {{sort}}",
+    "newest": "Newest first",
+    "oldest": "Oldest first",
+    "risk": "Highest revert risk",
+    "size": "Largest change",
+    "removed": "Most removed"
+  },
+  "editorsJob_one": "User information for {{count}} editor",
+  "editorsJob_other": "User information for {{count}} editors",
+  "errors": {
+    "invalidFeed": "Invalid feed",
+    "workspace10Feeds": "A workspace can have up to 10 feeds"
+  }
+}

@@ -1,31 +1,12 @@
-/* eslint-disable no-unused-vars */
-// Settings for preferences dialog, these are purely visual
-import { HelpOutline } from "@mui/icons-material";
-import { FormControl, FormControlLabel, IconButton, InputLabel, MenuItem, Popover, Radio, RadioGroup, Select, SelectChangeEvent, Stack, Typography } from "@mui/material";
-import { Box } from "@mui/system";
+import { Box, Chip, MenuItem, Switch, TextField, Typography } from "@mui/material";
 import * as React from "react";
-import { useTranslation } from "react-i18next";
 import Sage from "../../../App";
-import InputTitleWithHelp from "../../components/InputTitleWithHelp";
-import { LocalisedButtons } from "../../LocalisedButtons";
-import SageUI from "../../SageUI";
 
 export enum PreferenceType {
     RADIO = "radio",
-    CHECKBOX = "checkbox",
     DROPDOWN = "select",
+    SWITCH = "switch",
     CUSTOM = "custom",
-}
-
-export interface RadioOrCheckboxOption {
-    label: string;
-    id: string;
-    disabled?: boolean;
-}
-
-export interface DropdownOption {
-    label: string;
-    id: string;
 }
 
 export interface CustomPreferenceProps {
@@ -35,138 +16,64 @@ export interface CustomPreferenceProps {
 }
 
 export interface Preference {
-    // The ID of the preference
     id: string;
-    // The name of the preference
     name: string;
-    // The description of the preference
-    description: string;
-    // The type of the preference
+    description?: string;
     type: PreferenceType;
-    // The default value of the preference
-    default: any;
-
-    // The options for the preference (if it is a dropdown, radio, or checkbox)
-    options?: RadioOrCheckboxOption[] | DropdownOption[];
-
+    default?: any;
+    options?: { id: string, label: string }[];
+    bare?: boolean;
     // eslint-disable-next-line no-unused-vars
     validate?: (value: any) => string | false; // Return an error message if the value is invalid
-
-    // For custom preferences, this is the component to render
-    render?: (props: CustomPreferenceProps) => JSX.Element;
-
-    // Called when the preference is changed
-    onSave?: (value: any) => Promise<void>;
-
+    // eslint-disable-next-line no-unused-vars
+    onChange?: (value: any) => void; // After it is set
+    // eslint-disable-next-line no-unused-vars
+    render?: (props: CustomPreferenceProps) => JSX.Element; // For custom preferences
 }
 
 export interface PreferenceGroup {
     // The ID of the preference group (such as general, appearance, etc)
     groupId: string;
-
-    // The name of the preference group 
     name: string;
-
-    // The description of the preference group
-    description: string;
-
-    // The preferences in this group
+    icon?: React.ReactNode;
     preferences: Preference[];
 }
 
-export function RenderPreference(props: {pref: Preference, prefGroupId: string}) {
-    const key = `${props.prefGroupId}/${props.pref.id}`;
-    const [value, setValue] = React.useState(Sage.SG.PreferencesManager.PreferenceChangesQueue[key] || Sage.SG.PreferencesManager.getPreference(key, props.pref.default));
+export function RenderPreference({ pref, prefGroupId }: { pref: Preference, prefGroupId: string }): JSX.Element {
+    const manager = Sage.SG.PreferencesManager;
+    const key = `${prefGroupId}/${pref.id}`;
+    manager.changes.useValue();
     const [error, setError] = React.useState("");
+    const value = manager.getPreference(key, pref.default);
+    const options = pref.options ?? [];
 
-    // Generate a random ID for the preference element
-    const id = `pref-${Math.random()}`;
+    const setValue = (next: any) => {
+        const problem = pref.validate?.(next);
+        setError(problem || "");
+        if (problem) return;
+        manager.setPreference(key, next);
+        manager.saveSoon();
+        pref.onChange?.(next);
+    };
 
-    // Create a render function for each preference type
-    if (props.pref.type === PreferenceType.RADIO) {
-        props.pref.render = (crProps: CustomPreferenceProps) => {
-            return <FormControl>
-                <RadioGroup
-                    defaultValue={crProps.getValue()}
-                    name={id}
-                >
-                    {(props.pref.options as RadioOrCheckboxOption[])?.map((option) =>{
-                        return (
-                            <FormControlLabel
-                                key={option.id}
-                                value={option.id}
-                                control={<Radio disabled={option.disabled} onChange={
-                                    (e: SelectChangeEvent) => {
-                                        crProps.setValue(e.target.value);
-                                    }
-                                } />}
-                                label={option.label}
-                                disabled={option.disabled}
-                            />
-                        );
-                    })}
-                   
-                </RadioGroup>
-            </FormControl>;
-        };
-    } else if (props.pref.type === PreferenceType.CHECKBOX) {
-        props.pref.render = (crProps: CustomPreferenceProps) => {
-            return <h1>Checkbox option not supported yet</h1>;
-        };
-    } else if (props.pref.type === PreferenceType.DROPDOWN) {
-        props.pref.render = (crProps: CustomPreferenceProps) => {
-            return <Box sx={{paddingTop: "1vh", paddingBottom: "1vh"}}>
-                <FormControl fullWidth>
-                    <InputLabel id={id}>{props.pref.name}</InputLabel>
-                    <Select
-                        labelId={id}
-                        id={`${id}-select`}
-                        value={crProps.getValue()}
-                        label={props.pref.name}
-                        onChange={(event: SelectChangeEvent) => {
-                            crProps.setValue(event.target.value);
-                        }}
-                    >
-                        {props.pref.options?.map((option) => {
-                            return <MenuItem key={option.id} value={option.id}>{option.label}</MenuItem>;
-                        })}
-                    </Select>
-                </FormControl>
-            </Box>;
-        };
-    }
+    const custom = pref.type === PreferenceType.CUSTOM && pref.render({ setValue, getValue: () => value });
+    if (pref.bare) return <>{custom}</>;
 
-
-    return (
-        <Stack>
-            <InputTitleWithHelp title={props.pref.name} help={props.pref.description} />
-
-            <Typography variant="body2">Debug Value:{value}</Typography>
-            
-
-            {/* This is a placeholder */}
-            {props.pref.render({
-                setValue: (value: any) => {
-                    // validate the value
-                    if (props.pref.validate) {
-                        const error = props.pref.validate(value);
-                        if (error) {
-                            setError(error);
-                            return;
-                        }
-                    }
-                    setError("");
-                    setValue(value);
-                    Sage.SG.PreferencesManager.setPreference(`${props.prefGroupId}/${props.pref.id}`, value);
-                    
-                    
-                },
-                getValue: () => {
-                    return value;
-                },
-            })}
-
-            <Typography variant="caption" color="error">{error}</Typography>
-        </Stack>
-    );
+    const [on, off] = options.length === 2 ? [options[0].id, options[1].id] : [true, false];
+    return <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: 3, rowGap: 1.5, py: 2, "&:first-of-type": { pt: 0 }, "&:last-of-type": { pb: 0 } }}>
+        <Box sx={{ flex: "1 1 18rem" }}>
+            <Typography sx={{ fontWeight: 600 }} id={`pref-${key}`}>{pref.name}</Typography>
+            {pref.description && <Typography variant="body2" color="text.secondary">{pref.description}</Typography>}
+        </Box>
+        {pref.type === PreferenceType.SWITCH && <Switch checked={value === on} inputProps={{ "aria-labelledby": `pref-${key}` }} onChange={(_, checked) => setValue(checked ? on : off)} />}
+        {pref.type === PreferenceType.DROPDOWN && <TextField select size="small" sx={{ minWidth: "13rem" }} value={options.some(o => o.id === value) ? value : ""}
+            SelectProps={{ SelectDisplayProps: { "aria-labelledby": `pref-${key}` } }} onChange={e => setValue(e.target.value)}>
+            {options.map(o => <MenuItem key={o.id} value={o.id}>{o.label}</MenuItem>)}
+        </TextField>}
+        {pref.type === PreferenceType.RADIO && <Box role="group" aria-labelledby={`pref-${key}`} sx={{ flexBasis: "100%", display: "flex", flexWrap: "wrap", gap: 1 }}>
+            {options.map(o => <Chip key={o.id} label={o.label} aria-pressed={value === o.id} color={value === o.id ? "primary" : "default"} onClick={() => setValue(o.id)} />)}
+        </Box>}
+        {custom && <Box sx={{ flexBasis: "100%" }}>{custom}</Box>}
+        {error && <Typography variant="body2" color="error" role="alert" sx={{ flexBasis: "100%" }}>{error}</Typography>}
+    </Box>;
 }

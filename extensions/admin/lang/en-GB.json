@@ -1,0 +1,363 @@
+{
+  "extension": {
+    "name": "Administration",
+    "description": "Core administration functions",
+    "permissions": {
+      "approval": {
+        "request": "Ask to be approved"
+      },
+      "admin": {
+        "access": "Open the admin dashboard"
+      },
+      "users": {
+        "view": "See the user list",
+        "manage": "Approve, suspend and group users"
+      },
+      "workspaces": {
+        "manage": "See, lock, delete and restore every workspace"
+      },
+      "log": {
+        "view": "Read the admin log"
+      },
+      "groups": {
+        "manage": "Create groups and change their permissions"
+      },
+      "extensions": {
+        "manage": "Enable and disable extensions"
+      }
+    }
+  },
+  "openAdminPanel": "$t(ui:sage) Administration",
+  "accessWarning": {
+    "text": "Unauthorised access to $t(ui:sage) admin tools is both a violation of our Terms of Service and the law. All access is logged. Only continue if you have permission to.",
+    "title": "Admin Console Warning"
+  },
+  "title": "$t(ui:sage) Admin",
+  "noAccess": "You do not have permission to access this page.",
+  "pages": {
+    "overview": "Overview",
+    "requests": "Approval requests",
+    "users": "Users",
+    "workspaces": "Workspaces",
+    "groups": "Permission groups",
+    "extensions": "Extensions",
+    "log": "Log"
+  },
+  "groups": {
+    "info": "SuperOverlord always holds every permission. You can only grant permissions you hold yourself.",
+    "name": "New group",
+    "create": "Add",
+    "delete": "Delete {{name}}",
+    "count_one": "{{count}} permission",
+    "count_other": "{{count}} permissions",
+    "search": "Search permissions",
+    "has": "Granted",
+    "deleteShort": "Delete group",
+    "deleteConfirm": "Its members lose the permissions it gave them."
+  },
+  "extensions": {
+    "info": "Extensions are installed by adding them to the extensions folder and rebuilding. Changes here apply when people reload.",
+    "core": "Core",
+    "blocked": "Off because it needs: {{requires}}",
+    "search": "Search extensions",
+    "neededBy": "Needed by {{names}}",
+    "version": "Version {{version}}",
+    "on": "On",
+    "off": "Off"
+  },
+  "leave": "Leave admin",
+  "loading": "Loading",
+  "nothing": "Nothing here",
+  "reason": "Reason",
+  "reasonHelp": "Kept in the admin log",
+  "because": "Reason: {{reason}}",
+  "overview": {
+    "users": "Users",
+    "online_one": "{{count}} online in the last day",
+    "online_other": "{{count}} online in the last day",
+    "waiting": "Approval requests",
+    "suspended_one": "{{count}} suspended",
+    "suspended_other": "{{count}} suspended",
+    "workspaces": "Workspaces",
+    "active_one": "{{count}} active this week",
+    "active_other": "{{count}} active this week",
+    "extensions": "Extensions on",
+    "installed_one": "{{count}} installed",
+    "installed_other": "{{count}} installed",
+    "week": "Wiki actions this week",
+    "actionCount_one": "{{count}} action",
+    "actionCount_other": "{{count}} actions",
+    "kinds": "Most used",
+    "quiet": "No actions this week",
+    "recent": "Latest admin changes",
+    "uptime": "The server has been running for {{hours}} h {{minutes}} min."
+  },
+  "flags": {
+    "isApproved": {
+      "name": "Approved",
+      "help": "Full access"
+    },
+    "isVerified": {
+      "name": "Verified",
+      "help": "Limited access"
+    },
+    "isAdmin": {
+      "name": "Admin",
+      "help": "Can manage users and workspaces"
+    },
+    "isOverlord": {
+      "name": "Overlord",
+      "help": "Can manage admins, groups and extensions",
+      "ask": "Make {{user}} an overlord?",
+      "confirm": "They will be able to manage admins, groups and extensions. Only you can undo this."
+    },
+    "isSuspended": {
+      "name": "Suspended",
+      "help": "They can log in, but cannot perform actions.",
+      "ask": "Suspend {{user}}?",
+      "do": "Suspend"
+    },
+    "isLocked": {
+      "name": "Locked",
+      "help": "They can't log into $t(ui:sage) until unlocked.",
+      "ask": "Lock {{user}}?",
+      "do": "Lock"
+    }
+  },
+  "users": {
+    "search": "Search users",
+    "lastOnline": "Last online {{date}}",
+    "filter": {
+      "all": "Everyone",
+      "waiting": "Not approved",
+      "staff": "Admins and overlords",
+      "suspended": "Suspended",
+      "locked": "Locked"
+    }
+  },
+  "user": {
+    "back": "All users",
+    "dates": "Joined {{joined}} · Last online {{online}}",
+    "clear": "Clear profile",
+    "clearConfirm": "This removes their nickname, bio and picture. It can't be undone.",
+    "access": "Access",
+    "readOnly": "You don't have permission to change this user.",
+    "superOverlord": "The SuperOverlord always holds all permissions. This can't be changed.",
+    "groups": "Custom groups",
+    "workspaces": "Workspaces",
+    "noWorkspaces": "Not in any workspace",
+    "owner": "{{name}} (owner)",
+    "activity": "Last 30 days",
+    "noActivity": "No wiki actions",
+    "log": "History"
+  },
+  "workspaces": {
+    "search": "Search by name or owner",
+    "filter": {
+      "active": "All",
+      "public": "Listed in Discover",
+      "locked": "Locked",
+      "deleted": "Deleted"
+    },
+    "public": "Listed",
+    "locked": "Locked",
+    "owner": "Owned by {{user}}",
+    "members_one": "{{count}} member",
+    "members_other": "{{count}} members",
+    "lastActive": "Active {{date}}",
+    "restore": "Restore",
+    "unlist": "Unlist",
+    "unlock": "Unlock",
+    "isLocked": {
+      "ask": "Lock {{name}}?",
+      "help": "Nobody can open it until it's unlocked. Nothing in it is lost.",
+      "do": "Lock"
+    },
+    "isDeleted": {
+      "ask": "Delete {{name}}?",
+      "help": "It disappears for its members. You can restore it from the Deleted list.",
+      "do": "Delete"
+    }
+  },
+  "log": {
+    "search": "Search by user or target",
+    "action": "Kind of change",
+    "everything": "Everything"
+  },
+  "actions": {
+    "CreateUser": "User joined",
+    "UnlockUser": "User unlocked",
+    "ApproveUser": "User approved",
+    "ModifyUser": "User changed",
+    "ClearProfile": "Profile cleared",
+    "ModifyWorkspace": "Workspace changed",
+    "CreateGroup": "Group created",
+    "DeleteGroup": "Group deleted",
+    "GrantPermission": "Permission granted",
+    "RevokePermission": "Permission removed",
+    "EnableExtension": "Extension enabled",
+    "DisableExtension": "Extension disabled",
+    "ServerStarted": "Server started",
+    "AskApproval": "Approval requested",
+    "AcceptApproval": "Request approved",
+    "DeclineApproval": "Request declined"
+  },
+  "did": {
+    "CreateUser": "{{target}} joined",
+    "UnlockUser": "{{target}} was unlocked",
+    "ApproveUser": "{{target}} was approved",
+    "ModifyUser": "{{by}} changed {{target}}",
+    "ClearProfile": "{{by}} cleared {{target}}'s profile",
+    "ModifyWorkspace": "{{by}} changed the workspace {{target}}",
+    "CreateGroup": "{{by}} created the group {{target}}",
+    "DeleteGroup": "{{by}} deleted the group {{target}}",
+    "GrantPermission": "{{by}} gave a permission to the group {{target}}",
+    "RevokePermission": "{{by}} took a permission from the group {{target}}",
+    "EnableExtension": "{{by}} switched on {{target}}",
+    "DisableExtension": "{{by}} switched off {{target}}",
+    "ServerStarted": "The server started",
+    "AskApproval": "{{target}} asked for approval",
+    "AcceptApproval": "{{by}} approved {{target}}'s request",
+    "DeclineApproval": "{{by}} declined {{target}}'s request"
+  },
+  "changed": {
+    "isApproved": {
+      "on": "approved",
+      "off": "no longer approved"
+    },
+    "isVerified": {
+      "on": "verified",
+      "off": "no longer verified"
+    },
+    "isAdmin": {
+      "on": "made admin",
+      "off": "no longer admin"
+    },
+    "isOverlord": {
+      "on": "made overlord",
+      "off": "no longer overlord"
+    },
+    "isSuspended": {
+      "on": "suspended",
+      "off": "no longer suspended"
+    },
+    "isLocked": {
+      "on": "locked",
+      "off": "unlocked"
+    },
+    "isDeleted": {
+      "on": "deleted",
+      "off": "restored"
+    },
+    "isPublic": {
+      "on": "listed",
+      "off": "unlisted"
+    },
+    "groups": "groups set to {{groups}}",
+    "noGroups": "no custom groups"
+  },
+  "wikiActions": {
+    "rollback": "Rollbacks",
+    "undo": "Undos",
+    "warn": "Warnings",
+    "report": "Reports to AIV",
+    "reportUsername": "Reports to UAA",
+    "requestProtection": "Protection requests",
+    "requestUnprotection": "Unprotection requests",
+    "thank": "Thanks",
+    "patrol": "Patrols",
+    "protect": "Protections",
+    "block": "Blocks",
+    "delete": "Deletions"
+  },
+  "errors": {
+    "badPageNumber": "Bad page number",
+    "badRequest": "Bad request",
+    "cannotChangeUser": "You cannot change this user",
+    "cannotSuspendLockYourself": "You cannot suspend or lock yourself",
+    "giveReason": "Give a reason",
+    "onlyWorkspacesOwnManagers": "Only a workspace's own managers can list it",
+    "unknownFilter": "Unknown filter",
+    "userNotFound": "User not found",
+    "workspaceNotFound": "Workspace not found",
+    "wikiCheck": "Couldn't check your account on that wiki. Try again later.",
+    "wikiNotAccepted": "That wiki can't be used for this. Pick another one.",
+    "alreadyApproved": "Your account already has full access",
+    "tooSoon": "You can't ask for approval yet",
+    "alreadyAsked": "You already have a request waiting",
+    "alreadyDecided": "Someone already decided on this request",
+    "requestNotFound": "Request not found"
+  },
+  "builtin": {
+    "user": {
+      "name": "Users",
+      "description": "Everyone with access to Sage"
+    },
+    "approved": {
+      "name": "Approved",
+      "description": "Approved editors"
+    },
+    "verified": {
+      "name": "Verified",
+      "description": "Identity verified"
+    },
+    "admin": {
+      "name": "Administrators",
+      "description": "Sage administrators"
+    },
+    "overlord": {
+      "name": "Overlords",
+      "description": "Manage administrators and the instance"
+    }
+  },
+  "approval": {
+    "title": "Full access",
+    "description": "If your rights on a wiki don't approve you automatically, an administrator can. Select the wiki where you have the most rights and add any details below.",
+    "ask": "Request approval",
+    "from": "You can ask from {{date}}.",
+    "change": "Change wiki",
+    "shared": "$t(ui:sage) administrators will see your user groups, edit count, registration date and any block on this wiki.",
+    "note": "Anything to add? (optional)",
+    "send": "Send request",
+    "pending": "You asked on {{date}}, using {{wiki}}. An administrator will review it.",
+    "declined": "Your last request was declined. Reason: {{reason}}",
+    "withdraw": "Withdraw request",
+    "news": "Your approval request was declined. Your account settings say why."
+  },
+  "requests": {
+    "waiting_one": "{{count}} person is waiting for approval",
+    "waiting_other": "{{count}} people are waiting for approval",
+    "filter": {
+      "pending": "Waiting",
+      "approved": "Approved",
+      "declined": "Declined"
+    },
+    "none": "Nobody is waiting for approval",
+    "dates": "Asked {{asked}} · Joined $t(ui:sage) {{joined}}",
+    "open": "View user",
+    "edits_one": "{{edits}} edit",
+    "edits_other": "{{edits}} edits",
+    "registered": "Registered {{date}}",
+    "noGroups": "No special user groups",
+    "block": {
+      "full": "Was blocked on this wiki at request time",
+      "partial": "Was partially blocked on this wiki at request time"
+    },
+    "links": {
+      "contributions": "Contributions",
+      "talk": "Talk page",
+      "global": "Global account"
+    },
+    "note": "Their note",
+    "noNote": "They didn't add one.",
+    "approve": "Approve",
+    "decline": "Decline",
+    "declineTitle": "Decline {{user}}?",
+    "declineText": "They can ask again after 14 days.",
+    "declineHelp": "They will see this. It's also kept in the admin log.",
+    "decided": {
+      "approved": "Approved by {{by}}, {{date}}.",
+      "declined": "Declined by {{by}}, {{date}}."
+    }
+  }
+}

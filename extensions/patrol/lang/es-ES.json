@@ -1,0 +1,12 @@
+{
+  "loading": {
+    "error": {
+      "title": "Error al cargar el espacio de trabajo"
+    },
+    "title": "Preparando espacio de trabajo..."
+  },
+  "settings": {
+    "tabSubtitle": "Modificar el comportamiento de este espacio de trabajo",
+    "tabTitle": "Configuración del espacio de trabajo"
+  }
+}

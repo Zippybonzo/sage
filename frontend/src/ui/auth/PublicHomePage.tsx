@@ -1,23 +1,19 @@
 import * as React from "react";
-import {SageWordmark, SageWordmarkAuto, SageWordmarkPrimaryContrasted} from "../components/SageLogo";
+import {SageWordmark, SageWordmarkPrimaryContrasted} from "../components/SageLogo";
 import {ISageWindowProps} from "../../App";
 import Button from "@mui/material/Button";
 import "../style/PublicHomePage.css";
 import { withTranslation } from "react-i18next";
-import { Box, AppBar, Toolbar, Typography, Container, Grid, Card, CardActions, CardContent, IconButton } from "@mui/material";
+import { Box, AppBar, Toolbar, Typography, Container, Card, CardContent, Link } from "@mui/material";
 import Alert from "@mui/material/Alert";
 import SelectLangButtonAndDialog from "../dialogs/SelectLangButtonAndDialog";
-import SageUI from "../SageUI";
-import { LocalisedButtons } from "../LocalisedButtons";
-import { KeyboardArrowDown } from "@mui/icons-material";
+import { PolicyLinks } from "../policy/PolicyPage";
 import NewUserWarningDialog from "./NewUserWarningDialog";
-import { Parallax, ParallaxProvider } from "react-scroll-parallax";
 
 
 /**
  * The PublicHomePage is Sage's landing page, featuring a login button that leads to an OAuth verification page,
  * which is used to request access from a Wikipedia user to use their account for Sage's tools.
- * It also has lots of cool information about Sage :)
  **/
 
 export interface PublicHomePageProps extends ISageWindowProps {
@@ -37,7 +33,6 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
      **/
     render() : JSX.Element {
         const { t } = this.props; // These are filled in by the withTranslation() decorator.
-        const lB = LocalisedButtons();
 
         // This is where WMF logins happen, including showing the disclaimer is not already shown
         const WMFlogin =  async () : Promise<void> => {
@@ -54,96 +49,47 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
         // Actual rendering
 
         return (
-            <ParallaxProvider>
-                <Box
-                    className={"sage-login"}
-                    sx={{
-                        margin: 0,
-                        padding: 0,
-                        scrollSnapType: "y proximity",
-                    }}
-                >
-                    <AppBar position="sticky" className={"sage-login-header"} color="primary" enableColorOnDark={true}>
-                        <Toolbar
-                            disableGutters={true}
-                            className={"sage-login-header-toolbar"}
-                            color="primary">
-                            <div className={"sage-login-header-left"}>
-                                <SageWordmarkPrimaryContrasted />
-                            </div>
-                            <div className={"sage-login-header-right"}>
-                                <SelectLangButtonAndDialog buttonColor="inherit" />
-                            </div>
-                        </Toolbar>
-                    </AppBar>
+            <Box className={"sage-login"} sx={{ minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, display: "flex", flexDirection: "column" }}>
+                <AppBar position="sticky" className={"sage-login-header"} color="primary" enableColorOnDark={true}>
+                    <Toolbar
+                        disableGutters={true}
+                        className={"sage-login-header-toolbar"}
+                        color="primary">
+                        <div className={"sage-login-header-left"}>
+                            <SageWordmarkPrimaryContrasted />
+                        </div>
+                        <div className={"sage-login-header-right"}>
+                            <SelectLangButtonAndDialog buttonColor="inherit" />
+                        </div>
+                    </Toolbar>
+                </AppBar>
 
-                    {/* The top login pane */}
-                    <Container className={"sage-login-container"} maxWidth={false} style={{ width: "100%", backgroundImage: "url(/images/backdrops/ColdTower.jpg)", backgroundSize: "cover", backgroundPosition: "center" }}>
-                        <Container className={"sage-login-container"} maxWidth="lg" sx={{
-                            backgroundImage: "url(/images/backdrops/ColdTower.jpg)",
-                            width: "100%",
-                        }}>
-                            {/* Split container in half */}
-                            <Grid container spacing={3} sx={{
-                                height: "90vh",
-                            }}>
-                                {/* Left - logo etc. */}
-                                <Grid item xs={12} md={6}>
-                                    
-                                    {/* Add a box that's centered horizontally and vertically */}
-                                    <Box
-                                        className={"sage-login-box"}
-                                        sx={{
-                                            display: "flex",
-                                            flexDirection: "column",
-                                            justifyContent: "center",
-                                            alignItems: "center",
-                                            height: "100%",
-                                            width: "100%",
-                                            padding: "2rem"
-                                        }}
+                <Box component="main" sx={{ flex: 1, display: "flex", backgroundImage: "url(/images/backdrops/ColdTower.jpg)", backgroundSize: "cover", backgroundPosition: "center" }}>
+                    <Container maxWidth="lg" sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "1fr 1fr" }, alignItems: "center", alignContent: "center", gap: 4, py: 4 }}>
+                        <Box sx={{ textAlign: "center", "& .sage-logo": { width: { xs: "50%", md: "75%" } } }}><SageWordmark /></Box>
+                        <Box>
+                            <Card>
+                                <CardContent>
+                                    {/* Main content */}
+
+                                    <Typography variant="h6" color="textPrimary">
+                                        {t("login:welcome")}
+                                    </Typography>
+                                    <br/>
+                                    <Typography variant="body1" color="textPrimary">
+                                        {t("login:welcome2")}
+                                    </Typography>
+                                    <br/>
+                                    {/* Log in button redirects to WMF thing, this will generate and store us a JWT */}
+                                    <Button 
+                                        variant={"contained"}
+                                        color={"primary"}
+                                        onClick={WMFlogin}
+                                        disabled={this.props.hideLoginButton}
                                     >
-                                        {/* Add a logo */}
-                                        <Parallax speed={-10}>
-                                            <SageWordmark />
-                                        </Parallax>
-                                    </Box> 
-                                </Grid>
-
-                                {/* Right - login button etc. */}
-                                <Grid item xs={12} md={6} sx={{
-                                    display: "flex",
-                                    flexDirection: "column",
-                                    justifyContent: "center",
-                                    alignItems: "center",
-                                    height: "100%",
-                                    width: "100%",
-                                    padding: "2rem"
-                                }}>
-                                    {/* Add a card that's centered horizontally and vertically */}
-                                    <Parallax speed={-1}>
-                                        <Card>
-                                            <CardContent>
-                                                {/* Main content */}
-
-                                                <Typography variant="h6" color="textPrimary">
-                                                    {t("login:welcome")}
-                                                </Typography>
-                                                <br/>
-                                                <Typography variant="body1" color="textPrimary">
-                                                    {t("login:welcome2")}
-                                                </Typography>
-                                                <br/>
-                                                {/* Log in button redirects to WMF thing, this will generate and store us a JWT */}
-                                                <Button 
-                                                    variant={"contained"}
-                                                    color={"primary"}
-                                                    onClick={WMFlogin}
-                                                    disabled={this.props.hideLoginButton}
-                                                >
-                                                    {t("login:serviceProviders.wikimedia")}
-                                                </Button>
-                                                { this.props.loginError &&
+                                        {t("login:serviceProviders.wikimedia")}
+                                    </Button>
+                                    { this.props.loginError &&
                                         (
                                             <span>
                                                 <br/><br/>
@@ -155,73 +101,34 @@ class PublicHomePage extends React.Component<PublicHomePageProps> {
                                                 </Alert>
                                             </span>    
                                         )
-                                                }
-                                                <br/><br/>
-                                                <Typography variant="body2" color="textSecondary">
-                                                    {t("login:disclaimer")}
-                                                </Typography>
-                                            </CardContent>
-                                        </Card>
-                                    </Parallax>
-
-                                    {/* New user warning dialog */}
-                                    <NewUserWarningDialog
-                                        open={this.state.newUserWarningDialogOpen}
-                                        onClose={() => this.setState({newUserWarningDialogOpen: false})}
-                                        onLoginButtonClick={() => {
-                                            localStorage.setItem("sageWMFLogindisclaimerShown", "true");
-                                            WMFlogin();
-                                        }}
-                                    />
+                                    }
+                                    <br/><br/>
+                                    <Typography variant="body2" color="textSecondary">
+                                        {t("login:disclaimer")}
+                                    </Typography>
+                                </CardContent>
+                            </Card>
+                            {/* New user warning dialog */}
+                            <NewUserWarningDialog
+                                open={this.state.newUserWarningDialogOpen}
+                                onClose={() => this.setState({newUserWarningDialogOpen: false})}
+                                onLoginButtonClick={() => {
+                                    localStorage.setItem("sageWMFLogindisclaimerShown", "true");
+                                    WMFlogin();
+                                }}
+                            />
 
                             
-                                </Grid>
-                            </Grid>
-                            
-                        </Container>
-
-
-                        {/* Spacer with down arrow */}
-                        <Container maxWidth="lg"
-                            style={{
-                                height: "10vh",
-                            }}
-                        >
-                            <Grid container justifyContent = "center">
-                                <IconButton aria-label="more" size="large" onClick={()=>SageUI.showAlertBox("Welp, somebody forgot to make this work.")}>
-                                    <KeyboardArrowDown />
-                                </IconButton>
-                            </Grid>
-                    
-                        </Container>
+                        </Box>
                     </Container>
-
-                    {/* Next... more information about Sage */}
-                    <Container className={"sage-login-container"} maxWidth={false} sx={{ 
-                        width: "100%",
-                        backgroundImage: "url(/images/backdrops/Chaos.jpg)",
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                        scrollSnapAlign: "top",
-                    }}>
-                        <Container className={"sage-login-container"} maxWidth="lg">
-                            {/* A cool picture */}
-                            <Grid
-                                container
-                                spacing={2}
-                                direction="column"
-                                justifyContent="center"
-                                style={{ minHeight: "100vh" }}
-                            >
-
-                                <h1>Helloooo hii wooo... if this worked.. this is swaggy</h1>
-    
-                            </Grid> 
-                        </Container>
-                    </Container>
-                
                 </Box>
-            </ParallaxProvider>
+
+                <Box component="footer" sx={{ bgcolor: "background.default", color: "text.secondary", px: 3, py: 2, display: "flex", flexWrap: "wrap", justifyContent: "center", columnGap: 3, rowGap: 0.5 }}>
+                    <Typography variant="body2">{t("login:footer.hosting")}</Typography>
+                    <PolicyLinks />
+                    <Link variant="body2" href="https://github.com/zippybonzo/sage" target="_blank" rel="noopener noreferrer">{t("login:footer.source")}</Link>
+                </Box>
+            </Box>
         );
     }
 }

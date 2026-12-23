@@ -1,0 +1,67 @@
+{
+  "extension": {
+    "name": "Guides",
+    "description": "Onboarding guides"
+  },
+  "customise": {
+    "title": "Make it yours",
+    "description": "Themes, layout and hotkeys",
+    "action": "Open settings",
+    "steps": {
+      "1": {
+        "title": "Pick a theme",
+        "text": "Each theme can follow your device's light or dark mode."
+      },
+      "2": {
+        "title": "Fill in your profile",
+        "text": "Your nickname, picture and bio appear in spaces across Sage, to allow other editors to identify you."
+      },
+      "3": {
+        "title": "Set up tabs and hotkeys",
+        "text": "These apply in all your workspaces and only affect you. To do something different in one workspace, open its settings."
+      }
+    }
+  },
+  "learn": {
+    "title": "Learn through practice",
+    "description": "Real edits, simulated actions",
+    "action": "Open practice workspace",
+    "steps": {
+      "1": {
+        "title": "Watch a feed",
+        "text": "Feeds on the left show edits from RecentChanges. Select one to see what changed, or press Space for the next one."
+      },
+      "2": {
+        "title": "Check before you act",
+        "text": "The panel on the right shows who made the edit, their previous warnings, and the page's recent history."
+      },
+      "3": {
+        "title": "Act on it",
+        "text": "Buttons along the top depend on your rights on that wiki. Press Q to revert and warn, or R to revert. Press Shift to choose the warning type, or to give a reason."
+      },
+      "4": {
+        "title": "Try it safely",
+        "text": "A practice workspace shows real edits, but does not carry out actions when you perform them."
+      }
+    }
+  },
+  "migrate": {
+    "title": "Coming from another tool?",
+    "description": "Huggle, AntiVandal, Twinkle, RedWarn, Ultraviolet or SWViewer",
+    "action": "",
+    "steps": {
+      "1": {
+        "title": "From Huggle, AntiVandal or SWViewer",
+        "text": "The queue is a feed. Its filters cover namespaces, edit counts, account age, revert risk and trusted users. Q reverts and warns, R reverts, and the right arrow or Space move to the next edit. You can change any hotkey here."
+      },
+      "2": {
+        "title": "From Twinkle, RedWarn or Ultraviolet",
+        "text": "Reverting, warning, reporting, protecting, blocking and deleting are buttons above the edit. Warnings, reports, block notices and deletion tags are supported for English Wikipedia."
+      },
+      "3": {
+        "title": "What's shared",
+        "text": "Edits you handle are removed from others' feeds, preventing conflicting actions. Each workspace also has a chat for coordination."
+      }
+    }
+  }
+}

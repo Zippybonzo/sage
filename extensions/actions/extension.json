@@ -1,0 +1,28 @@
+{
+    "id": "actions",
+    "version": "1.0.0",
+    "requires": [
+        "patrol",
+        "wiki",
+        "jobs"
+    ],
+    "permissions": [
+        {
+            "id": "actions.use",
+            "groups": [
+                "user",
+                "approved",
+                "admin",
+                "overlord"
+            ]
+        },
+        {
+            "id": "actions.edit",
+            "groups": [
+                "approved",
+                "admin",
+                "overlord"
+            ]
+        }
+    ]
+}

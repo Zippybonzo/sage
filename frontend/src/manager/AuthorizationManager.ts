@@ -24,7 +24,6 @@ export default class AuthorizationManager {
                         (window as any).loadError(`
                         unexpected 403 during getUser whilst loading. The service may be offline?
                         Click <a href="/api/logout">here</a> to log out and try again.`, "LOAD403");
-                        SageUI.showAlertBox("error load403 occured");
                     }
                     throw new Error("Probably fatal error, 403 during getUser");
                 }
@@ -103,7 +102,9 @@ export default class AuthorizationManager {
                     // Return empty, if the user is suspended they can take a crash
                     reject({});
                 }
-                if (response.status !== 200) reject({}); else response.json().then(data => {
+                if (response.status !== 200) reject({}); else response.json().then((data: UserProfile) => {
+                    Sage.SG.CurrentProfile = { ...Sage.SG.CurrentProfile, profile: data };
+                    Sage.SG.profileChanges.set(Sage.SG.profileChanges.get() + 1);
                     resolve(data);
                 });
             }).catch(err => {

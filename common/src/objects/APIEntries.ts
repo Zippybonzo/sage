@@ -28,4 +28,5 @@ export interface UserEntry {
     isOverlord: boolean,
     creationDate: string,
     creationSource: string,
+    permissions: string[],
 }

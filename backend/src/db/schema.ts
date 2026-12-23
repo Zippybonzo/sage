@@ -14,6 +14,7 @@ import {
     uniqueIndex,
     varchar,
 } from "drizzle-orm/mysql-core";
+import type { RequestStatus, WikiStanding } from "../../../common/src/approval";
 
 const exactString = (name: string, length: number) => customType<{ data: string }>({
     dataType: () => `varchar(${length}) character set utf8mb4 collate utf8mb4_bin`,
@@ -22,7 +23,7 @@ const exactString = (name: string, length: number) => customType<{ data: string 
 const json = <T>(name: string) => customType<{ data: T, driverData: unknown }>({
     dataType: () => "json",
     toDriver: (value) => JSON.stringify(value),
-    fromDriver: (value) => (typeof value === "string" ? JSON.parse(value) : value) as T,
+    fromDriver: (value) => JSON.parse(String(value)) as T, // See jsonStrings in SageDB
 })(name);
 
 const timestamp = (name: string) => datetime(name, { fsp: 3 });
@@ -50,6 +51,7 @@ export const users = mysqlTable("users", {
     isVerified: boolean("isVerified").notNull().default(false), // Verified as a real person
     isApproved: boolean("isApproved").notNull().default(false), // Full access following approval
     isLocked: boolean("isLocked").notNull().default(true), // Not yet verified as eligible for sage
+    accessSetByAdmin: boolean("accessSetByAdmin").notNull().default(false), // Locked or unapproved by hand, so rights on a wiki do not undo it
     isOverlord: boolean("isOverlord").notNull().default(false), // Super access to all users, can add/remove admins
     creationDate: timestamp("creationDate").notNull(),
     creationSource: varchar("creationSource", { length: 255 }).notNull(),
@@ -95,11 +97,62 @@ export const workspaces = mysqlTable("workspaces", {
 export const workspaceParticipants = mysqlTable("workspace_participants", {
     sageWorkspaceID: exactString("sageWorkspaceID", 24).notNull(),
     userID: userID().notNull(),
+    role: varchar("role", { length: 16 }).notNull().default("member"),
 }, (t) => [
     primaryKey({ columns: [t.sageWorkspaceID, t.userID] }),
     index("workspace_participants_user").on(t.userID),
     cascade("participants_workspace_fk", t.sageWorkspaceID, workspaces.sageWorkspaceID),
     cascade("participants_user_fk", t.userID, users.userID),
+]);
+
+export const workspaceInvites = mysqlTable("workspace_invites", {
+    inviteID: exactString("inviteID", 32).primaryKey(),
+    sageWorkspaceID: exactString("sageWorkspaceID", 24).notNull(),
+    username: exactString("username", 255),
+    invitedBy: userID("invitedBy").notNull(),
+    expiryDate: timestamp("expiryDate").notNull(),
+}, (t) => [
+    index("workspace_invites_username").on(t.username),
+    cascade("invites_workspace_fk", t.sageWorkspaceID, workspaces.sageWorkspaceID),
+    cascade("invites_user_fk", t.invitedBy, users.userID),
+]);
+
+export const workspaceUserSettings = mysqlTable("workspace_user_settings", {
+    sageWorkspaceID: exactString("sageWorkspaceID", 24).notNull(),
+    userID: userID().notNull(),
+    settings: json<Record<string, unknown>>("settings").notNull(),
+}, (t) => [
+    primaryKey({ columns: [t.sageWorkspaceID, t.userID] }),
+    cascade("user_settings_workspace_fk", t.sageWorkspaceID, workspaces.sageWorkspaceID),
+    cascade("user_settings_user_fk", t.userID, users.userID),
+]);
+
+export const workspaceActivity = mysqlTable("workspace_activity", {
+    activityID: int("activityID").autoincrement().primaryKey(),
+    sageWorkspaceID: exactString("sageWorkspaceID", 24).notNull(),
+    userID: userID().notNull(),
+    action: varchar("action", { length: 32 }).notNull(),
+    wikiID: varchar("wikiID", { length: 64 }).notNull(),
+    target: varchar("target", { length: 300 }).notNull(),
+    revisionID: int("revisionID", { unsigned: true }),
+    date: timestamp("date").notNull(),
+}, (t) => [
+    index("workspace_activity_workspace").on(t.sageWorkspaceID, t.date),
+    index("workspace_activity_user").on(t.userID, t.date),
+    cascade("activity_workspace_fk", t.sageWorkspaceID, workspaces.sageWorkspaceID),
+    cascade("activity_user_fk", t.userID, users.userID),
+]);
+
+export const messages = mysqlTable("messages", {
+    messageID: int("messageID").autoincrement().primaryKey(),
+    channel: exactString("channel", 32).notNull(),
+    userID: userID().notNull(),
+    text: varchar("text", { length: 500 }).notNull(),
+    isImportant: boolean("isImportant").notNull().default(false),
+    date: timestamp("date").notNull(),
+}, (t) => [
+    index("messages_channel").on(t.channel, t.messageID),
+    cascade("messages_user_fk", t.userID, users.userID),
 ]);
 
 export const adminLog = mysqlTable("admin_log", {
@@ -163,6 +216,51 @@ export const sharedWatchlists = mysqlTable("shared_watchlists", {
 }, (t) => [
     cascade("watchlists_owner_fk", t.sharedWatchlistOwner, users.userID),
 ]);
+
+export const groups = mysqlTable("permission_groups", {
+    groupID: exactString("groupID", 32).primaryKey(),
+    name: varchar("name", { length: 64 }).notNull(),
+    description: varchar("description", { length: 255 }).notNull(),
+});
+
+export const groupPermissionOverrides = mysqlTable("group_permissions", {
+    groupID: exactString("groupID", 32).notNull(),
+    permission: exactString("permission", 96).notNull(),
+    granted: boolean("granted").notNull(),
+}, (t) => [
+    primaryKey({ columns: [t.groupID, t.permission] }),
+]);
+
+export const userGroups = mysqlTable("user_groups", {
+    userID: userID().notNull(),
+    groupID: exactString("groupID", 32).notNull(),
+}, (t) => [
+    primaryKey({ columns: [t.userID, t.groupID] }),
+    cascade("user_groups_user_fk", t.userID, users.userID),
+    cascade("user_groups_group_fk", t.groupID, groups.groupID),
+]);
+
+export const approvalRequests = mysqlTable("approval_requests", {
+    requestID: int("requestID").autoincrement().primaryKey(),
+    userID: userID().notNull(),
+    wikiID: varchar("wikiID", { length: 64 }).notNull(),
+    wikiInfo: json<WikiStanding>("wikiInfo").notNull(),
+    note: varchar("note", { length: 1000 }).notNull(),
+    status: varchar("status", { length: 16 }).$type<RequestStatus>().notNull().default("pending"),
+    requestDate: timestamp("requestDate").notNull(),
+    reviewedBy: exactString("reviewedBy", 255),
+    reviewDate: timestamp("reviewDate"),
+    reviewNote: varchar("reviewNote", { length: 300 }),
+}, (t) => [
+    index("approval_requests_status").on(t.status, t.requestID),
+    index("approval_requests_user").on(t.userID),
+    cascade("approval_requests_user_fk", t.userID, users.userID),
+]);
+
+export const extensionStates = mysqlTable("extension_states", {
+    extensionID: exactString("extensionID", 64).primaryKey(),
+    enabled: boolean("enabled").notNull(),
+});
 
 export type UserEntry = typeof users.$inferSelect;
 export type ProfileEntry = typeof profiles.$inferSelect;

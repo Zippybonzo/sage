@@ -1,8 +1,7 @@
 import * as React from "react";
 import {SageWordmarkPrimaryContrasted} from "../../components/SageLogo";
 import "../../style/FirstTimeSetup.css";
-import { withTranslation } from "react-i18next";
-import { Box, AppBar, Toolbar, Container, Grid, Paper, IconButton, Tooltip } from "@mui/material";
+import { Box, AppBar, Toolbar, Container, IconButton, Tooltip } from "@mui/material";
 import SelectLangButtonAndDialog from "../../dialogs/SelectLangButtonAndDialog";
 import SageUI from "../../SageUI";
 import { LocalisedButtons } from "../../LocalisedButtons";
@@ -27,8 +26,7 @@ export default class FirstTimeSetup extends React.Component {
             <Box
                 className={"sage-FirstTimeSetup"}
                 sx={{
-                    margin: 0,
-                    padding: 0,
+                    minHeight: "100vh",
                     bgcolor: "background.default",
                     color: "text.primary",
                 }}
@@ -42,7 +40,7 @@ export default class FirstTimeSetup extends React.Component {
                             <SageWordmarkPrimaryContrasted />
                         </div>
                         <div className={"sage-FirstTimeSetup-header-right"}>
-                            <SelectLangButtonAndDialog />
+                            <SelectLangButtonAndDialog buttonColor="inherit" />
                             {/* Logout button */}
                             <Tooltip title={lB.LOGOUT}>
                                 <IconButton
@@ -56,36 +54,8 @@ export default class FirstTimeSetup extends React.Component {
                     </Toolbar>
                 </AppBar>
 
-                <Container className={"sage-FirstTimeSetup-container"} maxWidth="lg">
-
-
-                    {/* Main content */}
-                    <Grid
-                        container
-                        spacing={0}
-                        direction="column"
-                        justifyContent="center"
-                        style={{ minHeight:"90vh" }}
-                        sx={{
-                            bgcolor: "background.default",
-                            color: "text.primary",
-                        }}
-                    >
-
-                        {/* Main content */}
-                        <Grid item xs={10}>
-                            <Paper elevation={3}>
-                                <Box paddingTop={2} paddingBottom={2} sx={{
-                                    overflowY: "auto"
-                                }}>
-                                    <Container maxWidth="lg">
-                                        <FTSStepper />
-                                    </Container>
-                                </Box>
-                            </Paper>
-                        </Grid>
-   
-                    </Grid> 
+                <Container component="main" maxWidth="md" sx={{ py: 5 }}>
+                    <FTSStepper />
                 </Container>
             </Box>
         );

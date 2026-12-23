@@ -1,0 +1,14 @@
+{
+  "wikiPage": {
+    "cantLoadPage": "Lo siento, pero no puedes abrir ese enlace aquí."
+  },
+  "MWPageLoadError": "Lo sentimos, ocurrió un error al cargar esta página ({{error}}). \nHaga clic en Actualizar para intentar cargar esta página nuevamente.",
+  "preferences": {
+    "useDarkCSSForPages": {
+      "alwaysDark": "Renderizar siempre en modo oscuro",
+      "alwaysLight": "Renderizar siempre en modo claro",
+      "name": "Use el modo oscuro al renderizar páginas Wiki",
+      "respectTheme": "Respeta mi elección de tema"
+    }
+  }
+}

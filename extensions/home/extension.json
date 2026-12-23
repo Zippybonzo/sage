@@ -1,0 +1,7 @@
+{
+    "id": "home",
+    "version": "1.0.0",
+    "requires": [
+        "patrol"
+    ]
+}

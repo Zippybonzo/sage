@@ -14,8 +14,11 @@ export default async (props: RouteParams) => {
             LockedUsersCanRun: true,
         },
         okayRoute: async (r: AuthedRouteExit) => {
-            r.res.status(200).json(r.CRI.user);
+            r.res.status(200).json({
+                ...r.CRI.user,
+                permissions: await props.extensions.permissions.of(r.CRI.user),
+            });
         },
     });
-    route.run(props.req, props.res);
+    await route.run(props.req, props.res);
 };

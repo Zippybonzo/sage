@@ -4,45 +4,10 @@ Contains the list of available profile pictures and a generator for one
 import { Avatar } from "@mui/material";
 import { amber, blue, blueGrey, deepOrange, deepPurple, green, grey, indigo, lightGreen, lime, orange, pink, red } from "@mui/material/colors";
 import * as React from "react";
+import { ProfilePictures } from "../../../../../common/src/profilePictures";
+import { SHAPES } from "../Shape";
 
-// IDs of the available profile pictures
-export const ProfilePictures: string[] = [
-    "ACoolTower",
-    "BackseatDriver",
-    "BrightonKite",
-    "Caves",
-    "ChooChoo",
-    "Church",
-    "Countryside",
-    "DefoShouldBeHere",
-    "DontLeafMe",
-    "DownhillFromHere",
-    "DumpRamp",
-    "Flower1",
-    "Flower2",
-    "FromTheBridge",
-    "GravesDownSouth",
-    "HeyLookAnotherSunset",
-    "Midnight",
-    "NotRunDown",
-    "OrangeTriangles",
-    "Photographer",
-    "Plant",
-    "Pride",
-    "Ramp",
-    "RedTunnel",
-    "RingRing",
-    "Road",
-    "Roots",
-    "StreetCat",
-    "Sunset",
-    "SwanCanal",
-    "TimeToGo",
-    "Tube",
-    "Tubes",
-    "WhereAmI",
-    "YellowCar"
-];
+export { ProfilePictures };
 
 // For no profile picture, a list of first letters and their corresponding colours
 const ProfileColours: Record<string, string> =({
@@ -84,18 +49,21 @@ interface ProfilePictureProps {
 }
 
 export default function ProfilePicture(props: ProfilePictureProps): JSX.Element {
-    const { username, profilePicture, size } = props;
-    const profileColour = ProfileColours[username.charAt(0).toUpperCase()] || ProfileColours.other;
+    const { username, size } = props;
+    const profilePicture = ProfilePictures.includes(props.profilePicture) && props.profilePicture;
+    const initial = username.replace(/^[^:]+:/, "").charAt(0).toUpperCase(); // Without "WMF:"
+    const profileColour = ProfileColours[initial] || ProfileColours.other;
 
     return <Avatar
         alt={username}
         sx={{
             bgcolor: profileColour,
             height: size,
-            width: size
+            width: size,
+            ...(size >= 64 && { borderRadius: 0, clipPath: SHAPES.cookie9, fontSize: size * 0.45, transition: "clip-path 450ms cubic-bezier(0.42, 1.67, 0.21, 0.9)", "&:hover": { clipPath: SHAPES.cookie12 } })
         }}
         src={profilePicture ? `/images/profilePictures/${profilePicture}.jpg` : undefined}
     >
-        {!profilePicture && username.charAt(0).toUpperCase()}
+        {!profilePicture && initial}
     </Avatar>;
 }

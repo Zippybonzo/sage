@@ -1,0 +1,25 @@
+{
+  "appearance": {
+    "name": "apariencia",
+    "theme": {
+      "name": "Tema",
+      "sage": "Sage (predeterminado)"
+    },
+    "themeVariant": {
+      "dark": "Modo oscuro",
+      "light": "Modo de luz",
+      "name": "Modo oscuro",
+      "system": "Usar tema del sistema (predeterminado)"
+    }
+  },
+  "general": {
+    "locale": {
+      "name": "Idioma"
+    },
+    "name": "General"
+  },
+  "profile": {
+    "name": "Perfil"
+  },
+  "title": "Configuración de $t(ui:sage)"
+}

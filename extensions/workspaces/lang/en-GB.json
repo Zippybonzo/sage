@@ -1,0 +1,195 @@
+{
+  "extension": {
+    "name": "Workspaces",
+    "description": "Core workspaces module",
+    "permissions": {
+      "workspaces": {
+        "use": "Open workspaces",
+        "create": "Create workspaces"
+      }
+    }
+  },
+  "title": "Welcome back, {{user}}!",
+  "description": "Choose a workspace to start",
+  "notApproved": "Your account isn't approved yet, so some features are limited.",
+  "workspaceLocked": "Locked by $t(ui:sage) administration",
+  "leave": {
+    "confirm": "You will lose access to this workspace. If people need an invite to join, you'll need a new one to come back.",
+    "confirmTitle": "Leave {{workspaceTitle}}?",
+    "title": "Leave or delete",
+    "button": "Leave workspace"
+  },
+  "deleteWorkspace": "Delete workspace",
+  "tools": {
+    "create": "New workspace",
+    "discover": "Discover",
+    "settings": "Settings"
+  },
+  "go": "Go",
+  "fix": "Fix",
+  "goNamed": "Open {{name}}",
+  "fixNamed": "Fix {{name}}",
+  "lastOpened": "Last opened {{when}}",
+  "neverOpened": "Not opened yet",
+  "saved": "Saved",
+  "memberCount_one": "{{count}} member",
+  "memberCount_other": "{{count}} members",
+  "moreWikis": "{{count}} more",
+  "empty": {
+    "title": "No workspaces yet",
+    "description": "Join a community workspace, or try $t(ui:sage) in a practice workspace where nothing is saved to a wiki."
+  },
+  "practice": {
+    "label": "Just for practice",
+    "open": "Open practice workspace",
+    "explain": "This workspace is only for you. Actions here are simulated, so nothing is saved to a wiki."
+  },
+  "create": {
+    "title": "New workspace",
+    "nameHelp": "At least 3 characters",
+    "blurbHelp": "One line on what it's for. Shown on its card and in Discover."
+  },
+  "icon": {
+    "choose": "Choose icon",
+    "projects": "Wikimedia projects",
+    "symbols": "Symbols",
+    "colour": "Colour"
+  },
+  "general": {
+    "title": "General",
+    "name": "Name",
+    "blurb": "Blurb",
+    "blurbHelp": "Shown on its card and in Discover. {{left}} characters left.",
+    "description": "Description",
+    "access": "Who can join?",
+    "accessOptions": {
+      "private": "Invited people only",
+      "listed": "Listed in Discover, invite only",
+      "open": "Listed in Discover, anyone can join"
+    },
+    "accessHelp": {
+      "private": "Nobody else can see that this workspace exists.",
+      "listed": "Anyone can see its name, blurb, description, wikis and number of members.",
+      "open": "Anyone using $t(ui:sage) can join and see its chat and activity."
+    }
+  },
+  "roles": {
+    "owner": "Owner",
+    "manager": "Manager",
+    "member": "Member"
+  },
+  "members": {
+    "title": "Members",
+    "username": "Wikimedia username",
+    "invite": "Invite",
+    "createLink": "Create invite link",
+    "inviteHelp": "Invites last 7 days. Anyone with an invite link can join until it expires or you withdraw it.",
+    "open": "Open invites",
+    "link": "Invite link",
+    "copy": "Copy link",
+    "copied": "Invite link copied",
+    "withdraw": "Withdraw",
+    "expires": "Expires {{when}}",
+    "remove": "Remove",
+    "removeConfirm": "Remove {{user}} from this workspace?",
+    "roleOf": "Role of {{user}}",
+    "online": "Online"
+  },
+  "extensions": {
+    "title": "Extensions",
+    "needs": "Needs {{names}}",
+    "none": "No extensions can be switched off here"
+  },
+  "discover": {
+    "title": "Discover workspaces",
+    "search": "Search by name or description",
+    "none": "No workspaces found",
+    "join": "Join",
+    "inviteOnly": "Invite only"
+  },
+  "invite": {
+    "received": "{{user}} invited you to {{workspace}}.",
+    "accept": "Join",
+    "decline": "Decline",
+    "pageTitle": "You've been invited to a workspace",
+    "pageText": "Members can see each other's profile, chat and activity in the workspace."
+  },
+  "removed": {
+    "title": "You're no longer in this workspace",
+    "message": "You left this workspace or were removed from it."
+  },
+  "delete": {
+    "confirm": "Deleting this workspace removes it for every member.",
+    "confirmTitle": "Delete {{workspaceTitle}}?"
+  },
+  "checks": {
+    "icon": {
+      "title": "Name and icon",
+      "description": "Help people recognise your workspace."
+    },
+    "invite": {
+      "title": "Invite people",
+      "description": "Work together, share a chat and see what others have already handled."
+    }
+  },
+  "profile": {
+    "since": "joined $t(ui:sage) {{date}}",
+    "noBio": "No bio yet",
+    "shared": "Workspaces you share",
+    "mine": "Your workspaces",
+    "activity": "Last 30 days",
+    "noActivity": "No actions recorded",
+    "edit": "Edit profile",
+    "talk": "Talk page"
+  },
+  "did": {
+    "rollback": "Rollbacks",
+    "undo": "Undos",
+    "warn": "Warnings",
+    "report": "Reports",
+    "thank": "Thanks",
+    "patrol": "Patrolled",
+    "protect": "Protections",
+    "block": "Blocks",
+    "delete": "Deletions",
+    "reportUsername": "Username reports",
+    "requestProtection": "Protection requests",
+    "requestUnprotection": "Requests to lower protection"
+  },
+  "loading": "Loading workspaces",
+  "openAccount": "Open account settings",
+  "errors": {
+    "alreadyBeenInvited": "They have already been invited",
+    "alreadyMember": "They are already a member",
+    "blurbs160Characters": "Blurbs can be up to 160 characters",
+    "cannotRemove": "You cannot remove them",
+    "descriptions1500CharactersLong": "Descriptions can be up to 1500 characters long",
+    "enterWikimediaUsername": "Enter a Wikimedia username",
+    "extensionFixed": "That extension cannot be changed in a workspace",
+    "extensionOff": "That is switched off in this workspace",
+    "inviteExpiredWasWithdrawn": "That invite has expired or was withdrawn",
+    "inviteSomeoneElse": "That invite is for someone else",
+    "needInviteJoinWorkspace": "You need an invite to join that workspace",
+    "noWorkspaceIdProvided": "No workspace ID provided",
+    "notWorkspace": "They are not in this workspace",
+    "onlyOwnerChangeRoles": "Only the owner can change roles",
+    "onlyOwnerDeleteWorkspace": "Only the owner can delete a workspace",
+    "onlyWorkspacesOwnerAnd": "Only the workspace's owner and managers can do that",
+    "ownerCannotLeaveDelete": "The owner cannot leave. Delete the workspace instead.",
+    "ownersRoleCannotChanged": "The owner's role cannot be changed",
+    "practiceWorkspaceCannotPublic": "A practice workspace cannot be public",
+    "practiceWorkspaceJust": "A practice workspace is just for you",
+    "reachedMaximumNumberWorkspaces": "You have reached the maximum number of workspaces",
+    "settingsWorkspaceTooLarge": "Your settings for this workspace are too large",
+    "unknownIcon": "Unknown icon",
+    "unknownRole": "Unknown role",
+    "unknownSetting": "Unknown setting",
+    "userNotFound": "User not found",
+    "workspaceFull": "That workspace is full",
+    "workspaceLocked": "Workspace is locked",
+    "workspaceNamesMust3": "Workspace names must be 3 to 50 characters long",
+    "workspaceNotFound": "Workspace not found",
+    "workspaceTooManyOpen": "This workspace has too many open invites",
+    "tooManyTabs": "Sage is open in too many tabs. Close some and reload."
+  }
+}

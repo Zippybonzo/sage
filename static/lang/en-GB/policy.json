@@ -1,0 +1,168 @@
+{
+  "updated": "Last updated 23 December 2026",
+  "back": "Back to Sage",
+  "links": {
+    "grants": "Manage the apps connected to your Wikimedia account",
+    "cloudTerms": "Wikimedia Cloud Services terms",
+    "wikimediaPrivacy": "Wikimedia Foundation Privacy Policy",
+    "wikimediaTerms": "Wikimedia Foundation Terms of Use",
+    "source": "Sage's source code",
+    "issues": "Contact Sage's maintainers on GitHub"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "intro": "Sage is a volunteer-made tool for patrolling Wikimedia projects. This page says what Sage keeps about you, who can see it and how your Wikimedia login is protected.",
+    "sections": {
+      "login": {
+        "title": "Your Wikimedia login",
+        "text": [
+          "Sage uses OAuth, a protocol to grant only specific permissions to Sage through a secret token just for Sage, without giving it access to your password.",
+          "Sage does not store this secret token on any server. It is encrypted and kept in a cookie in your own browser, and your browser sends it back with each request.",
+          "Sage's server decrypts the token in memory to handle requests. Scripts on the page cannot read that cookie.",
+          "Sage stops accepting the login after 12 hours. Logging out removes the cookie from your browser.",
+          "Logging out does not revoke authorized permissions. You can do that at any time from Meta."
+        ],
+        "links": [
+          "grants"
+        ]
+      },
+      "stored": {
+        "title": "What Sage stores",
+        "text": [
+          "Your account: your Wikimedia username, when you joined Sage and were last online, and access rights to Sage.",
+          "Information you provide: your nickname, bio, profile picture choice, preferences, and settings for each workspace.",
+          "Your workspaces: the ones you own or have joined, your role, messages sent within workspaces, and invites. Invites may reference users who have not yet accessed Sage",
+          "Actions within Sage: timestamped logs of actions taken and the targets of those actions.",
+          "Approval requests: the wiki you choose, any note you write, the decision and its reason. Sage also keeps your username, user groups, edit count, registration date and any block from that wiki, as they were when you asked.",
+          "Internal audit log: account changes and administrator actions within Sage.",
+          "Sage does not access or store your email address or real name."
+        ]
+      },
+      "notStored": {
+        "title": "What Sage does not store",
+        "text": [
+          "Sage does not save your IP address. Login attempts may be kept in memory for short periods of time for the purpose of abuse prevention.",
+          "Sage has no advertising, analytics or automatic error reporting.",
+          "Your wiki notifications are fetched when you use Sage and are not saved."
+        ]
+      },
+      "browser": {
+        "title": "Browser storage",
+        "text": [
+          "Sage uses cookies only to log you in and keep you logged in.",
+          "Your browser also remembers your language, that you have seen the first login message, and the active time used for break reminders."
+        ]
+      },
+      "seen": {
+        "title": "Who can access your data",
+        "text": [
+          "People in the same workspace can see your profile, whether you are online, your messages and your activity there. Other Sage users can view your profile.",
+          "Sage administrators can see accounts, profiles, activity, approval requests and the administrator log.",
+          "Sage is hosted on Wikimedia Cloud Services. Wikimedia staff and volunteers, and the Sage maintainers, may be able to access data on the server."
+        ],
+        "links": [
+          "cloudTerms"
+        ]
+      },
+      "others": {
+        "title": "Other services",
+        "text": [
+          "Your browser loads feeds, pages and logos directly from Wikimedia sites. The processing of those requests is governed under the Wikimedia Privacy Policy."
+        ],
+        "links": [
+          "wikimediaPrivacy"
+        ]
+      },
+      "kept": {
+        "title": "Data retention and removal",
+        "text": [
+          "Sage keeps your account, activity, messages and approval requests indefinitely until a deletion request is made.",
+          "You can change your profile and preferences yourself and delete your own chat messages. Deleting a workspace hides it, but data may be retained until Sage maintainers remove old workspaces.",
+          "You can ask the maintainers for a copy of your data or to delete your account. Deletion removes your profile, settings, messages, activity, approval requests and workspaces you own. Entries in the administrator log are kept to prevent abuse.",
+          "Sage cannot remove anything from the wikis themselves."
+        ]
+      },
+      "contact": {
+        "title": "Questions and changes",
+        "text": [
+          "GitHub issues are public, so do not put private information in one. Special:EmailUser to a Sage maintainer is the preferred contact method for private issues.",
+          "This policy is subject to change. Sage will notify you about important changes when you next log in after a change."
+        ],
+        "links": [
+          "issues"
+        ]
+      }
+    }
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "intro": "By logging in to Sage you agree to these terms. If you do not agree, please do not use Sage.",
+    "sections": {
+      "about": {
+        "title": "What is Sage?",
+        "text": [
+          "Sage is an independent tool made by volunteers. It is not an official Wikimedia project, and the Wikimedia Foundation does not endorse it.",
+          "Wikimedia project names and logos are trademarks of the Wikimedia Foundation.",
+          "Sage is in beta. It may have bugs, change, lose data or stop working at any time."
+        ]
+      },
+      "edits": {
+        "title": "Responsibility",
+        "text": [
+          "All actions taken with Sage are made under your account. You hold responsibility for actions made with Sage.",
+          "Check information clearly before acting with Sage, Lift Wing scores can be incorrect and should not be used as a substitute for proper judgement",
+          "Follow the local policies of each wiki you use Sage on, including those on reverting, warning, blocking and deleting, and the Wikimedia Terms of Use."
+        ],
+        "links": [
+          "wikimediaTerms"
+        ]
+      },
+      "use": {
+        "title": "Use Terms",
+        "text": [
+          "Use only your own Wikimedia account to access Sage, and keep your device and login secure.",
+          "Do not use Sage to harass people, vandalise a wiki, or get around a block, ban or rate limit.",
+          "Sage access is restricted to trusted volunteers on Wikimedia projects. Do not attempt to work around or bypass these restrictions.",
+          "Do not try to break into Sage, disrupt it, or reach data that is not yours. Please report security problems privately to the maintainers.",
+          "Do not post private information, or anything unlawful or abusive, in profiles, workspaces or chat."
+        ]
+      },
+      "access": {
+        "title": "Access",
+        "text": [
+          "Sage checks your rights on a wiki to decide what you can use. Sage administrators can restrict or suspend an account that breaks these terms.",
+          "You can stop using Sage at any time, and request for your account to be deleted."
+        ]
+      },
+      "hosting": {
+        "title": "Hosting",
+        "text": [
+          "Sage runs on Wikimedia Cloud Services, WMCS Terms of Service apply when you use Sage.."
+        ],
+        "links": [
+          "cloudTerms"
+        ]
+      },
+      "warranty": {
+        "title": "Warranty",
+        "text": [
+          "Sage is provided as it is, without any warranty or guarantee. Sage maintainers are not responsible for any damage caused by or arising from the use of this software.",
+          "Sage is open source. Its licence is in the source code."
+        ],
+        "links": [
+          "source"
+        ]
+      },
+      "changes": {
+        "title": "Changes to these Terms",
+        "text": [
+          "These terms are subject to change. Sage will notify you about important changes when you next log in after a change.",
+          "The continued use of Sage after changes to these terms implies acceptance of such new terms."
+        ],
+        "links": [
+          "issues"
+        ]
+      }
+    }
+  }
+}

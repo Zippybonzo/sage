@@ -1,0 +1,8 @@
+{
+  "accessWarning": {
+    "text": "El acceso no autorizado a las herramientas de administración de $t(ui:sage) es una violación de nuestros términos de servicio y la ley, y todo acceso se registra. \nContinúe solo si tiene permiso para hacerlo.",
+    "title": "Advertencia de la consola de administración"
+  },
+  "openAdminPanel": "$t(ui:sage) Administración",
+  "title": "$t(ui:sage) Administrador"
+}

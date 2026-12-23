@@ -15,9 +15,7 @@ module.exports = {
         static: {
             directory: path.join(__dirname, '../static'),
         },
-        proxy: {
-            '/api': 'http://localhost:45990',
-        },
+        proxy: [{ context: ['/api'], target: 'http://localhost:45990' }],
     },
     entry: ["./src/App.tsx"],
     output: {
@@ -26,7 +24,11 @@ module.exports = {
         assetModuleFilename: "assets/[hash][ext]",
     },
     resolve: {
-        extensions: [".ts", ".tsx", ".js"]
+        extensions: [".ts", ".tsx", ".js"],
+        modules: [path.resolve(__dirname, "node_modules"), "node_modules"],
+        alias: {
+            "@sage/frontend": path.resolve(__dirname, "src/sdk"),
+        },
     },
     module: {
         rules: [

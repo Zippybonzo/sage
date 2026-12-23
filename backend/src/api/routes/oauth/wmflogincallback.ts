@@ -2,20 +2,29 @@ import JWTVerify from "../../../helpers/JWTVerify";
 import UserAuth from "../../../helpers/UserAuth";
 import APIRouter from "../../APIRouter";
 import { OAuthTokens } from "../../WMFOAuthDriver";
+import { SAGE_DEBUG } from "../../../../../common/src/Constants";
 import { RouteParams } from "../RouteDefs";
 
 export default async (props: RouteParams) => {
+    try {
+        await logIn(props);
+    } catch (error) {
+        console.error(error);
+        if (!props.res.headersSent) props.res.redirect("/?error=login:siteNotices.loginError");
+    }
+};
+
+async function logIn(props: RouteParams): Promise<void> {
     const { res, req, db } = props;
     
-    if (!req.query.oauth_verifier || !req.query.oauth_token || !req.cookies.TEMPOAuthSecret) {
-        res.status(400).json({
-            message: "No oauth_verifier or oauth_token provided, or cookie missing",
-        });
+    const { oauth_verifier: verifier } = req.query;
+    if (typeof verifier !== "string" || !req.query.oauth_token || !req.cookies.TEMPOAuthSecret) {
+        res.redirect("/?error=login:siteNotices.loginError");
         return;
     }
 
     const token: OAuthTokens = await APIRouter.wmfOAuth.getToken(
-        req.query.oauth_verifier.toString(),
+        verifier,
         req.cookies.TEMPOAuthToken,
         req.cookies.TEMPOAuthSecret
     );
@@ -25,9 +34,7 @@ export default async (props: RouteParams) => {
     res.clearCookie("TEMPOAuthToken");
 
     if (token.error) {
-        res.status(500).json({
-            message: "Something went wrong with your login request. Please try again.",
-        });
+        res.redirect("/?error=login:siteNotices.loginError");
         return;
     }
 
@@ -38,14 +45,14 @@ export default async (props: RouteParams) => {
         profileRequest = (await authxios.get("https://meta.wikimedia.org/w/api.php?action=query&meta=userinfo&format=json")).data;
     } catch (error) {
         console.log(error);
-        res.status(500).json({
-            message: "Failed to get user info from WMF OAuth",
-        });
+        res.redirect("/?error=login:siteNotices.loginError");
         return;
     } 
     
 
-    const wmfUsername = profileRequest.query.userinfo.name;
+    const profile = profileRequest.query?.userinfo;
+    if (!profile?.name || "anon" in profile) throw new Error("Meta-Wiki did not say who logged in");
+    const wmfUsername: string = profile.name;
 
     // Get the user info
     let userInfo = await UserAuth.getUserNPVByUsername(db,`WMF:${wmfUsername}`);
@@ -60,7 +67,9 @@ export default async (props: RouteParams) => {
         // Make a request to the WMF API to get rename logs
         let renameLogs;
         try {
-            renameLogs = (await authxios.get(`https://meta.wikimedia.org/w/api.php?action=query&list=logevents&letype=renameuser&lelimit=1&letitle=User:${wmfUsername}&format=json`)).data.query;
+            renameLogs = (await authxios.get(`https://meta.wikimedia.org/w/api.php?${new URLSearchParams({
+                action: "query", list: "logevents", letype: "renameuser", lelimit: "1", letitle: `User:${wmfUsername}`, format: "json",
+            })}`)).data.query;
         
             if (renameLogs.logevents.length > 0 && renameLogs.logevents[0].params.olduser == wmfUsername) {
                 // Compare the action timestamp to the creation timestamp of the user
@@ -75,19 +84,19 @@ export default async (props: RouteParams) => {
             }
         } catch (error) {
             console.log(error);
-            res.status(500).json({
-                message: "Failed to get rename logs from WMF OAuth",
-            });
+            res.redirect("/?error=login:siteNotices.loginError");
             return;
         }
     }
         
     // Make the JWT
-    const jwtToken = await JWTVerify.newJWT(db, userInfo, token);
+    const jwtToken = await JWTVerify.newJWT(userInfo, token);
 
     // Set a new HttpOnly cookie
     res.cookie("DONOTSHARE_sageJWT", jwtToken, {
-        httpOnly: true, // We don't set a domain as by default it's the current domain
+        httpOnly: true,
+        secure: !SAGE_DEBUG, // Only over HTTPS once deployed
+        sameSite: "lax", // We don't set a domain as by default it's the current domain
     });
 
     // If the user has a "after" cookie, delete it.
@@ -97,11 +106,8 @@ export default async (props: RouteParams) => {
         const after = req.cookies.TEMPOAuthAfter;
         res.clearCookie("TEMPOAuthAfter");
         if (after === "closetab") {
-            res.send(`
-                <!-- After: ${after} -->
-                You're logged in to Sage.
-                You can now return to your previous session, or <a href='/'>click here</a> to start a new one.
-                <script>window.close();</script>`); // Script will only work if opened properly
+            // Only works if Sage opened this window. Otherwise, carry on to Sage.
+            res.send("<script>window.close(); location.replace('/');</script>");
             return;
         }
     }
@@ -110,4 +116,4 @@ export default async (props: RouteParams) => {
     res.redirect("/");
         
     return;
-};
+}

@@ -1,0 +1,79 @@
+{
+  "extension": {
+    "name": "Patrol",
+    "description": "Core patrol UI and logic"
+  },
+  "loading": {
+    "title": "Preparing workspace...",
+    "error": {
+      "title": "Error loading workspace"
+    }
+  },
+  "header": {
+    "togglePanel": "Toggle side panel",
+    "tabs": "Open tabs",
+    "closeTab": "Close {{title}}",
+    "practice": "Practice",
+    "practiceHelp": "Actions are simulated, no edits will be made.",
+    "rightsError": "Couldn't check your rights on this wiki, actions are hidden. Select to try again. ({{error}})",
+    "rightsRetry": "Check rights again"
+  },
+  "settings": {
+    "tabTitle": "Workspace settings",
+    "tabSubtitle": "",
+    "member": "You can change your personal settings here."
+  },
+  "layout": {
+    "title": "Layout",
+    "horizontal": "Tabs along the top",
+    "vertical": "Tabs down the side",
+    "everyone": "Everyone in this workspace",
+    "mine": "Just for me",
+    "follow": "Workspace default ({{layout}})",
+    "usual": "Personal preference ({{layout}})"
+  },
+  "hotkeys": {
+    "title": "Hotkeys",
+    "description": "These are your hotkeys, for this workspace. To change a key in all workspaces, open your settings.",
+    "press": "Press keys…",
+    "none": "None",
+    "clear": "Remove hotkey",
+    "change": "Change hotkey for {{action}}",
+    "reset": "Reset all",
+    "clash": "{{keys}} is already used for {{action}}",
+    "frameNote": "Hotkeys don't work while the focus is inside a page. Select something outside it."
+  },
+  "guide": {
+    "title": "Set up {{name}}",
+    "description": "A few steps and it's ready. You can change everything later in workspace settings.",
+    "waiting": "The workspace owner hasn't finished setting up yet, try again later.",
+    "optional": "Optional",
+    "required": "This step is needed before you can start.",
+    "finish": "Start patrolling",
+    "leave": "Back to workspaces"
+  },
+  "actions": {
+    "close": "Close tab",
+    "next": "Next tab",
+    "previous": "Previous tab"
+  },
+  "panes": {
+    "label": "Parts of the screen",
+    "panel": "Feed",
+    "main": "Edit",
+    "details": "Details",
+    "actions": "Actions",
+    "more": "More actions"
+  },
+  "errors": {
+    "unknownLayout": "Unknown layout"
+  },
+  "preferences": {
+    "name": "Patrolling",
+    "tabLayout": {
+      "name": "Tabs",
+      "workspace": "Up to each workspace"
+    },
+    "hotkeys": "Select a key to change it. You can set different ones for a workspace in its settings."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "feeddrawer": {
+    "edit": {
+      "newPage": "NUEVO",
+      "newPageTooltip": "Esta edición creó una nueva página."
+    },
+    "empty": {
+      "description": "No tienes ninguna fuente configurada en este espacio de trabajo. \nPuede crear uno nuevo en la configuración de su espacio de trabajo.",
+      "openFeedPreferences": "Abrir la configuración del feed",
+      "title": "Sin feeds"
+    },
+    "tooltip": {
+      "compact": "Vista compacta",
+      "expand": "Vista ampliada",
+      "pause": "Desactivar actualizaciones en vivo",
+      "play": "Activar actualizaciones en vivo"
+    }
+  },
+  "minorEdit": {
+    "short": "metro",
+    "shortHelper": "Esta edición se marcó como menor."
+  },
+  "botEdit": {
+    "short": "b",
+    "shortHelper": "Esta edición fue hecha por un bot"
+  },
+  "preferences": {
+    "feedThrottling": {
+      "description": "Esta configuración se aplica a toda su cuenta en todos los espacios de trabajo y fuentes. \nHabilite o deshabilite la limitación de alimentación. \nLa limitación de feeds es una herramienta de rendimiento que tiene como objetivo hacer que los feeds de gran volumen sean mucho más legibles y reducir la tensión en su navegador y computadora. \nEsto se realiza limitando la cantidad de ediciones que puede ver por segundo y publicando ediciones a un ritmo constante. \nSin embargo, esto conlleva el sacrificio de la latencia y algunos feeds pueden quedarse atrás rápidamente.",
+      "name": "Estrangulamiento de alimentación"
+    },
+    "feedThrottlingDelayMax": {
+      "description": "Cantidad máxima de tiempo que $t(ui:sage) debe esperar antes de liberar una edición de la cola",
+      "name": "Tiempo máximo de aceleración (ms)",
+      "underminError": "El valor debe ser mayor o igual que el valor mínimo"
+    },
+    "feedThrottlingDelayMin": {
+      "description": "Cantidad mínima de tiempo que $t(ui:sage) debe esperar antes de liberar una edición de la cola",
+      "name": "Tiempo mínimo de aceleración (ms)",
+      "overmaxError": "El valor debe ser menor o igual al tiempo máximo"
+    },
+    "name": "Actuación"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "extension": {
+    "name": "Wikis",
+    "description": "Core logic for connecting workspaces to wikis"
+  },
+  "mainspaceTitle": "Main",
+  "settings": {
+    "title": "Wikis",
+    "empty": "Add at least one wiki to search, read pages and run feeds."
+  },
+  "unknown": "Unknown wiki: {{wikiID}}",
+  "httpError": "Wiki answered with error {{status}}",
+  "blocked": "You are blocked on this wiki",
+  "check": {
+    "title": "Choose wikis",
+    "problem": "No wikis have been chosen",
+    "description": "Pick the wikis you'll work on, up to 15."
+  },
+  "jobs": {
+    "rights": "Your rights on {{wiki}}",
+    "page": "What you can do on {{page}}"
+  },
+  "errors": {
+    "badPage": "Bad page",
+    "page": "Could not check this page. {{reason}}",
+    "rights": "Could not check your rights on this wiki. {{reason}}",
+    "tooManyWikis": "Choose up to {{count}} supported wikis",
+    "wikiNotWorkspace": "That wiki is not in this workspace"
+  }
+}

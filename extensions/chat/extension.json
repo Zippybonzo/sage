@@ -1,0 +1,33 @@
+{
+    "id": "chat",
+    "version": "1.0.0",
+    "perWorkspace": true,
+    "requires": [
+        "patrol"
+    ],
+    "permissions": [
+        {
+            "id": "chat.use",
+            "groups": [
+                "user",
+                "approved",
+                "admin",
+                "overlord"
+            ]
+        },
+        {
+            "id": "notices.post",
+            "groups": [
+                "admin",
+                "overlord"
+            ]
+        },
+        {
+            "id": "notices.manage",
+            "groups": [
+                "admin",
+                "overlord"
+            ]
+        }
+    ]
+}

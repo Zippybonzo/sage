@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 // The WMF OAuth2 driver
-import { SAGE_BACKEND_OAUTH1A_CLIENT_ID, SAGE_BACKEND_OAUTH1A_CLIENT_SECRET } from "../../../common/src/backend/BackendSecretConstants";
+import { OAUTH_CLIENT_ID, OAUTH_CLIENT_SECRET } from "../settings";
 import axios, { AxiosInstance } from "axios";
 import addOAuthInterceptor from "axios-oauth-1.0a";
 import qs from "qs";
@@ -24,17 +24,28 @@ export interface OAuthTokens {
     secret?: string;
 }
 
+export function withoutLoginInErrors(client: AxiosInstance): AxiosInstance {
+    client.interceptors.response.use(undefined, (error: any) => {
+        const { response } = error ?? {};
+        const safe: any = new Error(error?.message ?? "Request failed");
+        safe.code = error?.code;
+        if (response) safe.response = { status: response.status, data: response.data, headers: { "retry-after": response.headers?.["retry-after"] } };
+        return Promise.reject(safe);
+    });
+    return client;
+}
+
 export default class WMFOAuthDriver {
 
     private WMOAuthAxios: AxiosInstance;
 
 
     constructor() {
-        this.WMOAuthAxios = axios.create();
+        this.WMOAuthAxios = withoutLoginInErrors(axios.create());
         addOAuthInterceptor(this.WMOAuthAxios, {
             algorithm: "HMAC-SHA1",
-            key: SAGE_BACKEND_OAUTH1A_CLIENT_ID,
-            secret: SAGE_BACKEND_OAUTH1A_CLIENT_SECRET,
+            key: OAUTH_CLIENT_ID,
+            secret: OAUTH_CLIENT_SECRET,
         });
     }
 
@@ -57,7 +68,7 @@ export default class WMFOAuthDriver {
         return {
             "authURL": `https://meta.wikimedia.org/wiki/Special:OAuth/authorize?${qs.stringify({
                 oauth_token: tokens.oauth_token,
-                oauth_consumer_key: SAGE_BACKEND_OAUTH1A_CLIENT_ID,
+                oauth_consumer_key: OAUTH_CLIENT_ID,
             })}`,
             "oauthToken": tokens.oauth_token,
             "oauthTokenSecret": tokens.oauth_token_secret,
@@ -67,11 +78,11 @@ export default class WMFOAuthDriver {
     public async getToken(oauth_verifier: string, oauth_token: string, oauthTokenSecret: string): Promise<OAuthTokens> {
         try {
             // This request needs some extra info
-            const tokenAxios = axios.create();
+            const tokenAxios = withoutLoginInErrors(axios.create());
             addOAuthInterceptor(tokenAxios, {
                 algorithm: "HMAC-SHA1",
-                key: SAGE_BACKEND_OAUTH1A_CLIENT_ID,
-                secret: SAGE_BACKEND_OAUTH1A_CLIENT_SECRET,
+                key: OAUTH_CLIENT_ID,
+                secret: OAUTH_CLIENT_SECRET,
                 token: oauth_token,
                 tokenSecret: oauthTokenSecret,
             });
@@ -94,11 +105,11 @@ export default class WMFOAuthDriver {
     }
 
     public getAuthedAxios(token: OAuthTokens): AxiosInstance {
-        const authedAxios = axios.create();
+        const authedAxios = withoutLoginInErrors(axios.create());
         addOAuthInterceptor(authedAxios, {
             algorithm: "HMAC-SHA1",
-            key: SAGE_BACKEND_OAUTH1A_CLIENT_ID,
-            secret: SAGE_BACKEND_OAUTH1A_CLIENT_SECRET,
+            key: OAUTH_CLIENT_ID,
+            secret: OAUTH_CLIENT_SECRET,
             token: token.token,
             tokenSecret: token.secret,
         });

@@ -7,8 +7,5 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "sage",
-  "license": "GPL-3.0-or-later",
-  "dependencies": {
-    "prompt-sync": "^4.1.6"
-  }
+  "license": "GPL-3.0-or-later"
 }

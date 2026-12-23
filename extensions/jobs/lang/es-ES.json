@@ -1,0 +1,12 @@
+{
+  "jobs": {
+    "lessInfo": "Menos información",
+    "moreInfo": "Más información",
+    "status": "Estado del trabajo"
+  },
+  "currentTimeUTC": "Hora actual (UTC)",
+  "workspaceSettings": "Configuración del espacio de trabajo",
+  "exitWorkspace": "Salir del espacio de trabajo",
+  "exitWorkspaceConfirm": "¿Seguro que quieres salir? \nCualquier cambio no guardado puede perderse.",
+  "exitWorkspaceConfirmTitle": "¿Salir de este espacio de trabajo?"
+}

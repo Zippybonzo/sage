@@ -5,18 +5,18 @@ import cookieParser from "cookie-parser";
 import Logger from "bunyan";
 import bformat from "bunyan-format";
 import moment from "moment";
-import * as Sentry from "@sentry/node";
 import * as http from "http";
 import { AddressInfo } from "net";
 import {
     SAGE_BACKEND_IDENTIFIER,
     SAGE_DEBUG
 } from "../../common/src/Constants";
-import {SAGE_BACKEND_SENTRY_DSN, SAGE_ROOT_PATH} from "../../common/src/backend/BackendConstants";
+import {SAGE_ROOT_PATH} from "../../common/src/backend/BackendConstants";
 import APIRouter from "./api/APIRouter";
 import SageDB from "./db/SageDB";
 import { UserEntry } from "./db/schema";
 import UserAuth from "./helpers/UserAuth";
+import ExtensionHost from "./extensions/ExtensionHost";
 
 /**
  * The Sage Backend server. This is where the magic happens.
@@ -34,14 +34,7 @@ export default class SageBackendServer {
     /** The current SageDB **/
     public db : SageDB;
 
-    /**
-     *  A collection of observers mapped by name.
-     *
-     *  An observer is a class which either listens to events or regularly checks an
-     *  endpoint, and updates whatever components need updating when the observer
-     *  detects a change.
-     **/
-    private observers: Record<string, any> = {}; // No parent class for observers yet.
+    private extensions : ExtensionHost;
 
     /**
      *  The HTTP listener.
@@ -94,7 +87,8 @@ export default class SageBackendServer {
      */
     async initializeExpressRouters() : Promise<express.Router[]> {
         // API router
-        this.routers["api"] = new APIRouter(this.db).getRouter();
+        this.routers["api"] = new APIRouter(this.db, this.extensions).getRouter();
+        this.routers["extensions"] = await this.extensions.load();
         return Object.values(this.routers);
     }
 
@@ -104,9 +98,21 @@ export default class SageBackendServer {
     async initializeExpressServer() : Promise<void> {
         // This starts the express server
         this.app = express();
+        this.app.disable("x-powered-by");
+        if (!SAGE_DEBUG) this.app.set("trust proxy", 1); // Deployed behind one proxy, which knows the visitor's address
 
-        // Sentry Error handling pt1
-        this.app.use(Sentry.Handlers.requestHandler());
+        // health check endpoint for toolforge
+        this.app.get("/healthz", (req, res) => { res.type("text").send("ok"); });
+
+        this.app.use((req, res, next) => {
+            res.set({
+                "Content-Security-Policy": "frame-ancestors 'self'",
+                "X-Content-Type-Options": "nosniff",
+                "Referrer-Policy": "strict-origin-when-cross-origin",
+                ...(!SAGE_DEBUG && { "Strict-Transport-Security": "max-age=15552000" }),
+            });
+            next();
+        });
 
         this.app.use(cookieParser());
 
@@ -117,10 +123,9 @@ export default class SageBackendServer {
         for (const router of (await this.initializeExpressRouters()))
             this.app.use(router);
 
-        this.app.use("/", express.static(path.resolve(SAGE_ROOT_PATH, "static")));
-
-        // Sentry Error handling pt2
-        this.app.use(Sentry.Handlers.errorHandler());
+        this.app.use("/", express.static(path.resolve(SAGE_ROOT_PATH, "static"), {
+            setHeaders: (res, file) => { if (/[\\/]static[\\/](images|sound|assets)[\\/]/.test(file)) res.set("Cache-Control", "public, max-age=86400"); },
+        }));
 
 
         // THESE ROUTES MUST BE AT THE END TO WORK CORRECTLY
@@ -131,19 +136,17 @@ export default class SageBackendServer {
                 res.redirect("/");
             } else {
                 // For API/JS requests
-                res.status(404).json({ error: "Endpoint or page not found" });
+                res.status(404).json({ error: "errors:server.notFound" });
             }
         });
 
         // Error handling message, typing not needed
         this.app.use((err: any, req:any, res:any, next:any) => {
             try {
-                res.status(500).json({
-                    error: "There was an error processing your request, which has been reported for investigation."
-                });
+                const status = err.status >= 400 && err.status < 500 ? err.status : 500;
+                res.status(status).json({ error: status === 500 ? "errors:server.internal" : "errors:server.badRequest" });
             } catch (error) {
                 // Don't worry about this as a response has likely already been sent
-                // and sentry will handle it.
             }
         });
     }
@@ -161,18 +164,6 @@ export default class SageBackendServer {
             this.log.fatal(`Cannot continue startup. Reason: ${environmentOK}`);
         }
 
-        // Initialise Sentry
-        Sentry.init({
-            dsn: SAGE_BACKEND_SENTRY_DSN,
-            beforeSend(event) {
-                if (!event.request || !event.request.headers) return event;
-                // Don't leak account tokens
-                delete event.request.headers.cookie;
-                delete event.request.cookies;
-                return event;
-            },
-        });
-
         // Log into the database
         this.log.info("Connecting to database...");
         this.db = new SageDB();
@@ -183,8 +174,9 @@ export default class SageBackendServer {
             this.log.error(error);
             this.log.fatal("Could not connect to database. Exiting.");
             process.exit(1);
-            return; // Just in case
         }
+
+        this.extensions = new ExtensionHost(this.db, this.log);
 
         // Find superoverlord
         const SuperOverlord: UserEntry = await UserAuth.getUserNPV(this.db, "SuperOverlord");
@@ -237,3 +229,8 @@ export default class SageBackendServer {
 // main code
 const rwBackendServer = new SageBackendServer();
 rwBackendServer.startup();
+
+for (const signal of ["SIGTERM", "SIGINT"] as const) process.once(signal, () => {
+    setTimeout(() => process.exit(1), 5000).unref(); // Do not hang on a lost database
+    rwBackendServer.shutdown().then(() => process.exit(0), () => process.exit(1));
+});

@@ -123,7 +123,6 @@ export default function WikiSelector(props: WikiSelectorProps): JSX.Element {
                 <Grid item xs={6} md={8}>
                     {/* Select Wiki */}
                     <Typography variant="h6">{t("ui:WikiSelector.title")}</Typography>
-                    <Typography variant="body2">{t("ui:WikiSelector.description")}</Typography>
                 </Grid>
                 <Grid item xs={6} md={4}>
                     {/* Search box */}
@@ -185,7 +184,7 @@ export default function WikiSelector(props: WikiSelectorProps): JSX.Element {
                                             rowsPerPage={rowsPerPage}
                                             page={Math.round(rowOffset / rowsPerPage)}
                                             labelRowsPerPage={t("ui:WikiSelector.wikisPerPage")}
-                                            labelDisplayedRows={(trans) => t("ui:WikiSelector.wikiListInfo", trans)}
+                                            labelDisplayedRows={(trans) => t("ui:WikiSelector.wikiListInfo", { ...trans })}
                                 
                                             onPageChange={(event, page) => {
                                                 if ((page * rowsPerPage) > rowOffset) {

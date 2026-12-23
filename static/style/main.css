@@ -26,7 +26,8 @@
 }
 
 #loading img {
-    height: 30vh;
+    height: min(30vh, 40vw);
+    max-width: 80vw;
     width: auto;
 }
 

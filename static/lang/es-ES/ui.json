@@ -6,15 +6,9 @@
     "reloadButton": "Recargar",
     "title": "$t(ui:sage) se ha bloqueado"
   },
-  "ClickToChangeText": {
-    "tooltip": "Haz click para editar"
-  },
   "ProfileEditor": {
     "NotApproved": "Para evitar el abuso, su cuenta debe ser aprobada antes de que pueda establecer un apodo y una biografía personalizados. \nTodavía puedes cambiar tu foto de perfil.",
-    "NotApprovedTitle": "No puedes hacer eso todavía",
     "bio": "biografía",
-    "bioTooLong": "Tu biografía supera el límite de caracteres. \n¡Por favor, acórtala!",
-    "bioTooLongTitle": "Biografía demasiado larga",
     "nickname": "Apodo",
     "profilePictureSelector": {
       "title": "Selecciona una foto de perfil"
@@ -46,7 +40,6 @@
     "DefaultLocaleSearchValue": "inglés",
     "NoWikisFound": "No se han encontrado resultados. \nIntente buscar por nombre de proyecto como \"Wikipedia en inglés\", por nombre de base de datos como \"enwiki\" o por dominio como \"en.wikipedia.org\"",
     "WikiNameRow": "Nombre de wiki",
-    "description": "Utilice la siguiente tabla para seleccionar un wiki y ver qué funciones admite.",
     "supportLevel": {
       "0": "No hay soporte en este Wiki",
       "1": "Soporte básico: esta característica funciona, pero carece de una funcionalidad más avanzada.",
@@ -59,25 +52,10 @@
     "supportsORES": "minerales",
     "supportsReporting": "Informes",
     "supportsRevert": "Revertir",
-    "supportsTalkPageMessages": "Mensajes de la página de discusión",
     "supportsWarning": "Advertencia",
     "title": "Seleccione un wiki",
     "wikiListInfo": "{{from}}-{{to}} de {{count}} resultados",
     "wikisPerPage": "Wikis por página:"
-  },
-  "admin": {
-    "accessWarning": {
-      "text": "El acceso no autorizado a las herramientas de administración de $t(ui:sage) es una violación de nuestros términos de servicio y la ley, y todo acceso se registra. \nContinúe solo si tiene permiso para hacerlo.",
-      "title": "Advertencia de la consola de administración"
-    },
-    "openAdminPanel": "$t(ui:sage) Administración",
-    "subtitle": "Seleccione una opción de administración",
-    "title": "$t(ui:sage) Administrador",
-    "tools": "Mis herramientas de administración"
-  },
-  "attribution": {
-    "linkText": "Información de la licencia",
-    "wikimediaLogos": "Los logotipos de los proyectos son marcas comerciales de la Fundación Wikimedia."
   },
   "commonButtons": {
     "add": "Agregar",
@@ -119,187 +97,11 @@
     "login": "Iniciar sesión",
     "retry": "Intentar otra vez"
   },
-  "loadPreferencesError": {
-    "message": "Un error impidió que se cargara su configuración de usuario. \nVuelva a cargar la página o intente cerrar la sesión o volver a iniciarla. \nSi el error persiste, puede haber un problema con su cuenta.",
-    "title": "No se pudo cargar la configuración"
-  },
-  "optInToSentry": {
-    "text": "Esta es una ventana temporal: haga clic en Sí para participar en el informe de errores.",
-    "title": "Suscribirse a Sentry"
-  },
-  "preferences": {
-    "appearance": {
-      "description": "Cambia tu tema, habilita o deshabilita el modo oscuro y otras opciones de personalización",
-      "name": "apariencia",
-      "theme": {
-        "description": "Cambia la apariencia de $t(ui:sage). \nEl tema cambia de colores y fuentes.",
-        "monotone": "Monótono",
-        "name": "Tema",
-        "redwarning": "Advertencia roja",
-        "sage": "Sage (predeterminado)",
-        "teyora": "Amarillo Teyora"
-      },
-      "themeVariant": {
-        "dark": "Modo oscuro",
-        "description": "Elija si desea usar el modo oscuro o claro de su tema elegido, o selecciónelo automáticamente según la configuración de su navegador o sistema operativo.",
-        "light": "Modo de luz",
-        "name": "Modo oscuro",
-        "system": "Usar tema del sistema (predeterminado)"
-      },
-      "authenticateCSSRequests": {
-        "description": "Autentica las solicitudes de CSS a Wikis. \nHacer esto significa que cada vez que vea una vista previa de la página, su CSS de usuario se cargará junto con el CSS predeterminado. \nTenga en cuenta que si ha cambiado su piel, esto puede causar problemas visuales.",
-        "name": "Usar CSS de usuario en las vistas previas de Wiki"
-      },
-      "useDarkCSSForPages": {
-        "alwaysDark": "Renderizar siempre en modo oscuro",
-        "alwaysLight": "Renderizar siempre en modo claro",
-        "description": "$t(ui:sage) puede representar páginas Wiki en modo oscuro o en modo claro, según sus preferencias. \nPor defecto, esto respeta la paleta de su tema $t(ui:sage) actual.",
-        "name": "Use el modo oscuro al renderizar páginas Wiki",
-        "respectTheme": "Respeta mi elección de tema"
-      }
-    },
-    "general": {
-      "description": "Idioma, sobre y otras opciones",
-      "locale": {
-        "alert": {
-          "message": "Has cambiado el idioma de este navegador. \nPara actualizar el idioma de su cuenta, no olvide guardar esta nueva configuración en su cuenta. \nEs posible que el idioma de algunos elementos no se actualice hasta que vuelva a cargar.",
-          "title": "Idioma cambiado para este navegador"
-        },
-        "description": "Cambiar su idioma o configuración regional",
-        "name": "Idioma"
-      },
-      "name": "General",
-      "break_interval": {
-        "description": "$t(ui:sage) puede recordarle que se tome un descanso de la edición en un intervalo determinado. \nDe forma predeterminada, esto se establece en cada 30 minutos. \nNo puede anular esta opción si no está aprobado.",
-        "name": "Recuérdame tomar un descanso cada...",
-        "never": "No me recuerdes tomar descansos",
-        "options": {
-          "15": "15 minutos",
-          "30": "30 minutos",
-          "45": "45 minutos",
-          "60": "60 minutos",
-          "90": "90 minutos"
-        }
-      }
-    },
-    "noChanges": "No ha realizado ningún cambio en su configuración.",
-    "notApproved": "Algunas opciones pueden estar deshabilitadas o ignoradas ya que su cuenta aún no ha sido aprobada.",
-    "onchange": "$t(ui:sage) debe volver a cargar para actualizar sus preferencias. \nLos cambios no guardados pueden perderse.",
-    "preferenceReset": "",
-    "profile": {
-      "description": "Cambia tu apariencia para otras personas en $t(ui:sage)",
-      "name": "Perfil",
-      "profile": {
-        "description": "Cambia tu apodo, foto de perfil y biografía",
-        "name": "Edite su perfil",
-        "updateInfo": "Es posible que no vea cambios en su perfil hasta que vuelva a cargar $t(ui:sage).",
-        "updateSuccess": "Para ver los cambios en tu perfil, necesitas recargar $t(ui:sage).",
-        "updateSuccessTitle": "Perfil actualizado"
-      }
-    },
-    "save": "Guardar configuración y recargar",
-    "title": "Configuración de $t(ui:sage)",
-    "approvalNeededForPref": "Su cambio a esta configuración no se guardará ya que su cuenta debe ser aprobada antes de poder usar esta opción.",
-    "debug": {
-      "debugModeEnabled": {
-        "description": "El modo de depuración es un modo $t(ui:sage) para desarrolladores que les permite probar partes técnicas de la interfaz de usuario $t(ui:sage). \n¡Por favor, no lo habilites a menos que sepas lo que estás haciendo!",
-        "disabled": "en realidad salgo afuera",
-        "enabled": "¡Vamos a codificar!",
-        "name": "Habilitar el modo de depuración para este usuario",
-        "warning": "Habilitar o deshabilitar el modo de depuración puede causar serios problemas... ¡asegúrese de querer hacer sus cambios!",
-        "warningTitle": "¡Guau!"
-      },
-      "debugModeText": {
-        "description": "Información que puede ser útil",
-        "name": "Información del depurador"
-      },
-      "description": "Configuración de $t(ui:sage) para desarrolladores. \n¡No cambie la configuración aquí a menos que sepa lo que está haciendo! \nEstán ocultos por una razón;)",
-      "name": "Configuración de depuración"
-    },
-    "performance": {
-      "description": "Modifique la configuración para que $t(ui:sage) se ejecute de manera más eficiente",
-      "feedThrottling": {
-        "description": "Esta configuración se aplica a toda su cuenta en todos los espacios de trabajo y fuentes. \nHabilite o deshabilite la limitación de alimentación. \nLa limitación de feeds es una herramienta de rendimiento que tiene como objetivo hacer que los feeds de gran volumen sean mucho más legibles y reducir la tensión en su navegador y computadora. \nEsto se realiza limitando la cantidad de ediciones que puede ver por segundo y publicando ediciones a un ritmo constante. \nSin embargo, esto conlleva el sacrificio de la latencia y algunos feeds pueden quedarse atrás rápidamente.",
-        "disabled": "Deshabilitar la limitación de alimentación (no recomendado)",
-        "enabled": "Habilitar limitación de alimentación",
-        "name": "Estrangulamiento de alimentación"
-      },
-      "feedThrottlingDelayMax": {
-        "description": "Cantidad máxima de tiempo que $t(ui:sage) debe esperar antes de liberar una edición de la cola",
-        "name": "Tiempo máximo de aceleración (ms)",
-        "underminError": "El valor debe ser mayor o igual que el valor mínimo"
-      },
-      "feedThrottlingDelayMin": {
-        "description": "Cantidad mínima de tiempo que $t(ui:sage) debe esperar antes de liberar una edición de la cola",
-        "name": "Tiempo mínimo de aceleración (ms)",
-        "overmaxError": "El valor debe ser menor o igual al tiempo máximo"
-      },
-      "name": "Actuación"
-    }
-  },
   "profile": {
     "userSince": "$t(ui:sage) usuario desde {{fecha}}"
-  },
-  "savePreferencesError": {
-    "errorTitle": "No se pudo crear el espacio de trabajo",
-    "message": "Se ha producido un error al guardar la configuración. \nInténtalo de nuevo.",
-    "title": "Guardar error"
   },
   "sage": "Sage",
   "userMenu": {
     "settings": "Ajustes"
-  },
-  "workspaceSelector": {
-    "create": {
-      "create": "Crear nuevo espacio de trabajo",
-      "creating": "Creando espacio de trabajo...",
-      "description": "Descripción del espacio de trabajo",
-      "descriptionHelp": "Explica para qué sirve tu espacio de trabajo y cuáles son sus objetivos. \nIncluya información sobre qué wikis son compatibles y cualquier otra información que crea que puede ser útil.",
-      "descriptionTooLong": "Su descripción debe tener menos de 1500 caracteres. \nPor favor, acortalo.",
-      "descriptionTooShort": "Tu descripción debe tener al menos 10 caracteres",
-      "details": "Información del espacio de trabajo",
-      "detailsHelp": "Complete un título y una descripción para explicar su función a usted y a otros usuarios.",
-      "error": "Hubo un error al crear el espacio de trabajo. \nInténtalo de nuevo.",
-      "maxWorkspaces": "Eres miembro de 100 espacios de trabajo, que es el límite para todos los usuarios de $t(ui:sage). \nDeje o elimine algunos espacios de trabajo no utilizados y vuelva a intentarlo.",
-      "maxWorkspacesTitle": "Límite de espacio de trabajo",
-      "name": "Título del espacio de trabajo",
-      "nameHelp": "Introduzca un nombre para su nuevo espacio de trabajo. \nSi hace público este espacio de trabajo, otros usuarios podrán verlo.",
-      "nameTooLong": "El nombre es demasiado largo.",
-      "nameTooShort": "El nombre debe tener al menos 10 caracteres.",
-      "title": "Crear un espacio de trabajo vacío"
-    },
-    "createNewWorkspace": "Crear un nuevo espacio de trabajo",
-    "createNotApproved": {
-      "message": "Debe obtener la aprobación antes de poder crear espacios de trabajo. \n¿Por qué no echa un vistazo a algunos espacios de trabajo comunitarios aprobados a los que puede unirse?",
-      "title": "Todavía no puedes crear un nuevo espacio de trabajo"
-    },
-    "delete": {
-      "confirm": "Eres el propietario de este espacio de trabajo. \nAl eliminar un espacio de trabajo, se eliminan todos los miembros y se elimina toda la configuración asociada con él. \nPara evitar la interrupción de los espacios de trabajo populares, considere transferir la propiedad a un nuevo mantenedor. \nPara los espacios de trabajo populares, la administración de $t(ui:sage) puede anular su decisión o hacerse cargo del espacio de trabajo a favor de la eliminación.",
-      "confirm2": "Está a punto de eliminar este espacio de trabajo, lo que afectará a {{memberCount}} miembros. \nEstás seguro de que quieres continuar?",
-      "confirmTitle": "¿ELIMINAR espacio de trabajo {{workspaceTitle}} y eliminar a todos los miembros?"
-    },
-    "deleteWorkspace": "Eliminar espacio de trabajo",
-    "description": "Seleccione un espacio de trabajo para comenzar",
-    "editWorkspaces": "Editar espacios de trabajo",
-    "getWorkspaces": "Únete a un nuevo espacio de trabajo",
-    "joinPrivate": "Únete a un espacio de trabajo privado",
-    "lastOpenedByUnknown": "Última actividad el: {{fecha}}",
-    "lastOpenedByYou": "Abierto por última vez por usted el {{fecha}}",
-    "leave": {
-      "confirm": "Ya no podrá participar en este espacio de trabajo. \nSi el espacio de trabajo es privado, deberá solicitar al propietario una nueva invitación.",
-      "confirmTitle": "¿Dejar {{workspaceTitle}}?"
-    },
-    "leaveWorkspace": "Salir",
-    "myWorkspaces": "Mis espacios de trabajo",
-    "noWorkspaces": "¡Aún no tienes ningún espacio de trabajo! \nÚnete o crea uno para empezar.",
-    "notApproved": "Algunas funciones pueden estar limitadas porque su cuenta no ha sido aprobada. \nDirígete a la sección de cuenta en la configuración para obtener más información.",
-    "openWorkspace": "Iniciar espacio de trabajo",
-    "quota": "Cuota de espacio de trabajo",
-    "quotaHelp": "Para garantizar que todos puedan usar $t(ui:sage), limitamos la cantidad máxima de espacios de trabajo por usuario a 100. La cuota es la misma para todos, por lo que no puede solicitar que se aumente esta cuota.",
-    "quotaInfo": "Puedes unirte o crear hasta {{quota}} espacios de trabajo. \nPuede aumentar esta cuota si abandona los espacios de trabajo o espera a que los espacios de trabajo eliminados se eliminen de su cuota.",
-    "quotaInfoFull": "Ha alcanzado o excedido la cotización máxima para su cuenta y no puede unirse ni crear más espacios de trabajo hasta que salga o espere hasta que los espacios de trabajo eliminados se eliminen de su cuota.",
-    "searchStoreWorkspaces": "Encuentre un espacio de trabajo comunitario",
-    "title": "¡Bienvenido de nuevo, {{usuario}}!",
-    "workspaceLocked": "Bloqueado por la administración de $t(ui:sage)"
   }
 }

@@ -1,0 +1,9 @@
+{
+    "id": "feed-abusefilter",
+    "version": "1.0.0",
+    "perWorkspace": true,
+    "requires": [
+        "feeds",
+        "page-viewer"
+    ]
+}

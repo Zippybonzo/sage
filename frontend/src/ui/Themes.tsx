@@ -5,16 +5,16 @@ import {
     hexFromArgb,
     MaterialDynamicColors,
     SchemeContent,
-    SchemeMonochrome,
 } from "@material/material-color-utilities";
 import { createTheme, Theme as MUITheme, ThemeOptions } from "@mui/material/styles";
 import Sage from "../App";
 import { m3Components, m3Typography } from "./Material3";
+import { contributionsTo } from "../kernel/registry";
 
 const roles = [
     "primary", "onPrimary", "primaryContainer", "onPrimaryContainer",
     "secondary", "onSecondary", "secondaryContainer", "onSecondaryContainer",
-    "tertiary", "onTertiary", "error", "onError",
+    "tertiary", "onTertiary", "tertiaryContainer", "onTertiaryContainer", "error", "onError",
     "surface", "onSurface", "onSurfaceVariant",
     "surfaceContainerLow", "surfaceContainer", "surfaceContainerHigh", "surfaceContainerHighest",
     "inverseSurface", "inverseOnSurface", "outline", "outlineVariant",
@@ -70,31 +70,11 @@ function m3Theme({ seed, Scheme = SchemeContent, fill, fontFamily }: ThemeSpec, 
 }
 
 // Index 0 = Light, index 1 = Dark
-const bothModes = (light: ThemeSpec, dark: ThemeSpec = light): ThemeOptions[] =>
+export const bothModes = (light: ThemeSpec, dark: ThemeSpec = light): ThemeOptions[] =>
     [m3Theme(light, "light"), m3Theme(dark, "dark")];
 
 // Default theme
 export const SageTheme = bothModes({ seed: "#94b346" });
-
-export const TeyoraYellowTheme = bothModes(
-    { seed: "#ffca28", fill: { main: "#ffca28", contrastText: "#000000" } },
-    { seed: "#ffc107", fill: { main: "#ffc107", contrastText: "#000000" } },
-);
-
-export const MonotoneTheme = bothModes(
-    { seed: "#000000", Scheme: SchemeMonochrome, fontFamily: "Times New Roman" },
-);
-
-export const RedWarningTheme = bothModes(
-    { seed: "#d32f2f", fill: { main: "#d32f2f", contrastText: "#ffffff" } },
-);
-
-const themes: Record<string, ThemeOptions[]> = {
-    "sage": SageTheme,
-    "teyora": TeyoraYellowTheme,
-    "monotone": MonotoneTheme,
-    "redwarning": RedWarningTheme,
-};
 
 // Sets the theme to light or dark based on what the browser prefers
 // We also provide preview options here to allow users to preview themes before applying them
@@ -110,7 +90,8 @@ export const UserTheme = (previewOptions?: {
 
     const systemPrefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-    const UserThemePref: ThemeOptions[] = themes[userThemePrefKey] || SageTheme;
+    const UserThemePref: ThemeOptions[] =
+        contributionsTo("theme").find(theme => theme.id === userThemePrefKey)?.variants || SageTheme;
 
     if (userDarkModePref === "system") {
         return systemPrefersDark ? UserThemePref[1] : UserThemePref[0];

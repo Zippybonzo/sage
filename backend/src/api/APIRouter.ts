@@ -1,9 +1,9 @@
-import * as Sentry from "@sentry/node";
-import { Router } from "express";
+import { Request, Response, Router } from "express";
 import WMFOAuthDriver from "./WMFOAuthDriver";
 import SageDB from "../db/SageDB";
 import { SAGE_BACKEND_IDENTIFIER } from "../../../common/src/Constants";
 import RouteDefs from "./routes/RouteDefs";
+import ExtensionHost from "../extensions/ExtensionHost";
 
 // This is the main API router, it handles all API points and what they do.
 export default class APIRouter {
@@ -11,7 +11,7 @@ export default class APIRouter {
     static wmfOAuth: WMFOAuthDriver;
     private db: SageDB;
     
-    constructor(db: SageDB) {
+    constructor(db: SageDB, private extensions: ExtensionHost) {
         this.router = Router();
         APIRouter.wmfOAuth = new WMFOAuthDriver();
         this.db = db;
@@ -31,8 +31,19 @@ export default class APIRouter {
             });
         });
 
+        // Which extensions should the frontend activate
+        this.router.get("/api/info/extensions", (req, res) => {
+            res.json(this.extensions.enabledIDs());
+        });
+
         // Logout API
         this.router.get("/api/logout", (req, res) => {
+            // Only by going there. A picture or script with this address must not log anyone out.
+            const wantedAs = req.get("Sec-Fetch-Dest");
+            if (wantedAs && wantedAs !== "document") {
+                res.status(400).json({ error: "errors:server.internal" });
+                return;
+            }
             res.clearCookie("DONOTSHARE_sageJWT");
             res.redirect("/"); // Redirect to the homepage
         });
@@ -45,45 +56,22 @@ export default class APIRouter {
                 const method = routeSplit[0];
                 const routeName = routeSplit[1];
 
+                const handler = async (req: Request, res: Response) => {
+                    try {
+                        await (await routeDef).default({ db: this.db, extensions: this.extensions, req, res });
+                    } catch (error) {
+                        console.error(error);
+                        if (!res.headersSent) res.status(500).json({ error: "errors:server.internal" });
+                    }
+                };
+
                 switch (method) {
-                    case "GET":
-                        this.router.get(`/api/${baseKey}/${routeName}`, async (req, res)=>{
-                            (await routeDef).default({
-                                db: this.db,
-                                req: req,
-                                res: res,
-                            });
-                        });
-                        break;
-                    case "PUT":
-                        this.router.put(`/api/${baseKey}/${routeName}`, async (req, res)=>{
-                            (await routeDef).default({
-                                db: this.db,
-                                req: req,
-                                res: res,
-                            });
-                        });
-                        break;
-                    case "POST":
-                        this.router.post(`/api/${baseKey}/${routeName}`, async (req, res)=>{
-                            (await routeDef).default({
-                                db: this.db,
-                                req: req,
-                                res: res,
-                            });
-                        });
-                        break;
-                    case "DELETE":
-                        this.router.delete(`/api/${baseKey}/${routeName}`, async (req, res)=>{
-                            (await routeDef).default({
-                                db: this.db,
-                                req: req,
-                                res: res,
-                            });
-                        });
-                        break;
+                    case "GET": this.router.get(`/api/${baseKey}/${routeName}`, handler); break;
+                    case "PUT": this.router.put(`/api/${baseKey}/${routeName}`, handler); break;
+                    case "POST": this.router.post(`/api/${baseKey}/${routeName}`, handler); break;
+                    case "DELETE": this.router.delete(`/api/${baseKey}/${routeName}`, handler); break;
                     default:
-                        Sentry.captureMessage(`Unknown method ${method} for route ${route}`);
+                        console.error(`Unknown method ${method} for route ${route}`);
                         break;
                 }
             });

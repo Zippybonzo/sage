@@ -11,9 +11,9 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import { useTranslation } from "react-i18next";
-import { Alert, AlertTitle } from "@mui/material";
+import { Alert, AlertTitle, Box } from "@mui/material";
 import { LocalisedButtons } from "../LocalisedButtons";
-import SageUI from "../SageUI";
+import { PolicyLinks } from "../policy/PolicyPage";
 
 interface NewUserWarningDialogProps {
     open: boolean;
@@ -45,13 +45,9 @@ export default function NewUserWarningDialog(props: NewUserWarningDialogProps): 
                 <Alert
                     severity="info"
                     variant="outlined"
-                    action={
-                        <Button color="inherit" size="small" onClick={()=>SageUI.showAlertBox("Please tell the devs to add a link to the final TOS here.")}>
-                            {lB.OPEN}
-                        </Button>
-                    }
                 >
                     {t("login:newUserWarning.disclaimer")}
+                    <Box sx={{ mt: 1, display: "flex", flexWrap: "wrap", columnGap: 2, rowGap: 0.5 }}><PolicyLinks /></Box>
                 </Alert>
                 <br />
                 <Alert severity="warning" variant="outlined">

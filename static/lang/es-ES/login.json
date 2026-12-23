@@ -10,7 +10,6 @@
       "title": "Advertencia de seguridad importante: usted es el SuperOverlord"
     },
     "complete": "¡Vamos!",
-    "doneButton": "¡Vamos!",
     "eligibility": {
       "alreadyApproved": "Su cuenta tiene acceso completo a $t(ui:sage) - no necesita hacer nada.",
       "alreadyUnlocked": "¡Tu cuenta ya es elegible para $t(ui:sage)! \nSin embargo, no ha sido aprobado para el acceso completo. \nSi tiene una reversión en un wiki, puede obtener acceso completo seleccionándolo a continuación. \nDe lo contrario, puede solicitar la aprobación después de haber usado $t(ui:sage) por un tiempo.",
@@ -29,29 +28,12 @@
         "title": "Esta wiki no se puede usar"
       }
     },
-    "eligibilityDescription": "Verifique su elegibilidad para usar $t(ui:sage) y apruebe el acceso a herramientas avanzadas",
     "finish": {
-      "customise": {
-        "desc": "Haz que $t(ui:sage) sea tuyo con esquemas de color personalizados y teclas de acceso rápido",
-        "title": "personalizar"
-      },
-      "desc": "¡Ha completado el proceso de configuración y está listo para comenzar a editar! \n¿Por qué no echa un vistazo a estos pasos y tutoriales recomendados adicionales?",
-      "learn": {
-        "desc": "Aprenda la interfaz $t(ui:sage) sin realizar ediciones con un espacio de trabajo de sandbox",
-        "title": "Aprender"
-      },
-      "learnHowButton": "Aprender cómo",
-      "migrate": {
-        "desc": "Aprenda qué hace que $t(ui:sage) sea diferente y cómo optimizar su flujo de trabajo con $t(ui:sage)",
-        "title": "¿Vienes de Twinkle, Huggle o RedWarn?"
-      },
-      "title": "{{usuario}}, ¡bienvenido a $t(ui:sage)!"
+      "desc": "¡Ha completado el proceso de configuración y está listo para comenzar a editar! \n¿Por qué no echa un vistazo a estos pasos y tutoriales recomendados adicionales?"
     },
-    "finishDescription": "Complete pasos opcionales como asegurar el acceso a $t(ui:sage) con autenticación de dos factores, abrir un espacio de trabajo de sandbox para conocer la interfaz de usuario de $t(ui:sage) y más.",
     "profile": {
       "AccountApproved": "¡Felicidades! \nUsted es elegible para $t(ui:sage) y ha sido aprobado automáticamente para acceder al conjunto completo de funciones.",
       "AccountNotApproved": "¡Su cuenta es elegible para $t(ui:sage)! \nSin embargo, no ha sido aprobado para el acceso completo. \nSi tiene una reversión en un wiki, puede obtener acceso completo automáticamente volviendo al paso anterior y seleccionando un wiki diferente. \nDe lo contrario, puede solicitar la aprobación después de haber usado $t(ui:sage) por un tiempo.",
-      "bypassAttempted": "No puede omitir el paso de elegibilidad. \nLa elegibilidad es requerida por el servidor. \nSi necesita ayuda con la elegibilidad, pregunte en la página de discusión en lugar de intentar eludir las protecciones.",
       "desc": "¡Ya casi terminaste! \nHaz clic en cada elemento para configurar tu perfil con una foto, un apodo y una breve biografía para que otros usuarios de $t(ui:sage) sepan quién eres y qué estás haciendo.",
       "error": {
         "message": "Se produjo un error al intentar guardar su perfil. \nAsegúrese de que toda la información sea válida y vuelva a intentarlo.",
@@ -59,8 +41,6 @@
       },
       "title": "Configura tu perfil"
     },
-    "profileDescription": "Configura tu perfil de $t(ui:sage) con un apodo, etiquetas y una foto de perfil para identificarte con otros editores de $t(ui:sage)",
-    "stepSummaries": "Bienvenido/Verificar su elegibilidad/Crear su perfil/Empezar",
     "welcome": "¡Bienvenido a $t(ui:sage), {{usuario}}!",
     "welcomeDesc": "Estás casi listo para irte. \nLos siguientes pasos serán:"
   },
@@ -76,8 +56,6 @@
   },
   "siteNotices": {
     "loginError": "error de inicio de sesion",
-    "newVisitor": "$t(ui:sage) es una herramienta para patrullar proyectos de Wikimedia, como Wikipedia. \n¿Quieres comenzar con la moderación de contenido? \nHaga clic aquí.",
-    "prereleaseSoftwareWarning": "Este es un servicio de prelanzamiento que está disponible solo por invitación. \nEncontrará errores y otros problemas; le recomendamos encarecidamente que active el informe de errores cuando se le solicite e informe cualquier error que encuentre.",
     "renamedAccountIssue": "No puede iniciar sesión con esta cuenta porque su cuenta ha sido renombrada o usurpada de una manera que entra en conflicto con un usuario existente. \nPor razones de seguridad, no puede iniciar sesión hasta que la cuenta $t(ui:sage) en conflicto haya sido eliminada o renombrada. \nDebe comunicarse con un administrador de $t(ui:sage) con respecto a este problema para que puedan eliminar o cambiar el nombre de la cuenta original para que pueda iniciar sesión.",
     "suspendedAccount": "Su cuenta está suspendida de $t(ui:sage). \nConsulte su página de discusión para obtener más información sobre cómo apelar."
   },

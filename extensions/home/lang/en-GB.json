@@ -1,0 +1,19 @@
+{
+  "extension": {
+    "name": "Home",
+    "description": "The home tab of a workspace"
+  },
+  "tabTitle": "Home",
+  "tabSubtitle": "",
+  "quickActions": {
+    "settings": {
+      "title": "Workspace settings",
+      "description": "Make this workspace work for you"
+    }
+  },
+  "quickOptionsTitle": "Quick options",
+  "greeting": "Hello, {{user}}",
+  "guides": "Guides",
+  "setup": "Finish setting up",
+  "online": "Online now"
+}

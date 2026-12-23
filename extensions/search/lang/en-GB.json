@@ -1,0 +1,26 @@
+{
+  "extension": {
+    "name": "Search",
+    "description": "Search across wikis in a workspace",
+    "permissions": {
+      "search": {
+        "use": "Search"
+      }
+    }
+  },
+  "title": "Search",
+  "placeholder": "Find anything...",
+  "allWikis": "All wikis",
+  "results": "Search results",
+  "recent": "Recent",
+  "settings": "Workspace settings",
+  "user_one": "User · {{edits}} edit",
+  "user_other": "User · {{edits}} edits",
+  "failed": "This wiki couldn't be searched: {{error}}",
+  "nothing": "No results found for “{{text}}”",
+  "keys": "↑ ↓ to move · Enter to open · Esc to close",
+  "homeAction": {
+    "title": "Find a page",
+    "description": "Search within this workspace"
+  }
+}

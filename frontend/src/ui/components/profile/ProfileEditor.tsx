@@ -1,206 +1,52 @@
-// The profile editor element
-import { Alert, Box, Button, Dialog, DialogContent, DialogTitle, Grid, IconButton, Paper, Stack, TextField, Tooltip, Typography } from "@mui/material";
+import { Alert, Box, Button, Dialog, DialogContent, DialogTitle, IconButton, Stack, TextField } from "@mui/material";
+import { Edit } from "@mui/icons-material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { ProfileEntry } from "../../../../../common/src/objects/APIEntries";
-import { UserEntry } from "../../../../../common/src/objects/APIEntries";
-import ProfilePicture, {ProfilePictures} from "./ProfilePicture";
-import UserChips from "./UserChips";
-import ClickToChangeText from "../ClickToChangeText";
-import Username from "./Username";
+import { hasPermission } from "../../../../../common/src/permissions";
+import { ProfileEntry, UserEntry } from "../../../../../common/src/objects/APIEntries";
+import ProfilePicture, { ProfilePictures } from "./ProfilePicture";
 import Sage from "../../../App";
-import SageUI from "../../SageUI";
 
-interface ProfilePictureSelectorProps {
-    open: boolean;
-    onClose: () => void;
-    onSelect: (SelectedPicture: string) => void;
-}
+const MAX_BIO = 240;
 
-export function ProfilePictureSelector(props: ProfilePictureSelectorProps): JSX.Element {
+function PictureDialog(props: { username: string, current: string, onClose: () => void, onSelect: (picture: string) => void }): JSX.Element {
     const { t } = useTranslation();
-    const { open, onClose, onSelect } = props;
-    return (
-        <Dialog open={open} onClose={onClose}>
-            <DialogTitle>{t("ui:ProfileEditor.profilePictureSelector.title")}</DialogTitle>
-            <DialogContent>
-                <Grid container>
-                    {ProfilePictures.map((picture, index) => (
-                        <Grid item xs={2} key={index}>
-                            <IconButton onClick={()=>{
-                                onSelect(picture);
-                            }}>
-                                <ProfilePicture
-                                    profilePicture={ picture }
-                                    username={ "Selector" } // this isn't seen, but it's required
-                                    size={64}
-                                />
-                            </IconButton>
-                        </Grid>
-                    ))}
-                </Grid>
-            </DialogContent>
-        </Dialog>
-    );
+    return <Dialog open onClose={props.onClose} fullWidth maxWidth="sm">
+        <DialogTitle>{t("ui:ProfileEditor.profilePictureSelector.title")}</DialogTitle>
+        <DialogContent sx={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(5.5rem, 1fr))", gap: 1, justifyItems: "center" }}>
+            {["", ...ProfilePictures].map(picture => {
+                const chosen = picture === props.current;
+                return <IconButton key={picture} autoFocus={chosen} aria-label={picture.replace(/([a-z])([A-Z0-9])/g, "$1 $2") || t("ui:ProfileEditor.noPicture")} aria-pressed={chosen}
+                    onClick={() => props.onSelect(picture)} sx={{ borderRadius: 4, ...(chosen && { bgcolor: "action.selected" }) }}>
+                    <ProfilePicture profilePicture={picture} username={props.username} size={72} />
+                </IconButton>;
+            })}
+        </DialogContent>
+    </Dialog>;
 }
 
-interface ProfileEditorProps {
-    user: UserEntry,
-    profile: ProfileEntry,
-    onSave: (profile: ProfileEntry) => void
-}
-
-export default function ProfileEditor(props: ProfileEditorProps): JSX.Element {
-    // If no profile is provided, create a new one (needs typing)
-    if (props.profile.profile == null) props.profile.profile = {};
-
+export default function ProfileEditor(props: { user: UserEntry, profile: ProfileEntry, onSave: (profile: ProfileEntry) => void }): JSX.Element {
     const { t } = useTranslation();
-    const [profile, setProfile] = React.useState(props.profile);
-    const [PfpSelectOpen, setPfpSelectOpen] = React.useState(false);
-    const [bio, setBio] = React.useState(props.profile.profile.bio || "");
+    const username = props.user.username.replace(/^[^:]+:/, "");
+    const [profile, setProfile] = React.useState({ nickname: "", bio: "", profilePicture: "", ...props.profile.profile });
+    const [choosing, setChoosing] = React.useState(false);
+    const customise = hasPermission(Sage.SG.CurrentUser.permissions, "profile.customise");
+    const set = (changes: Partial<typeof profile>) => setProfile({ ...profile, ...changes });
 
-
-    // Finally, return the selector
-    return (
-        // Wrapper
-        <Paper>
-            {/* Profile picture selector */}
-            <ProfilePictureSelector
-                open={PfpSelectOpen}
-                onSelect={(SelectedPicture: string) => {
-                    profile.profile.profilePicture = SelectedPicture;
-                    setPfpSelectOpen(false);
-                    setProfile(profile);
-                }}
-                onClose={() => {
-                    setPfpSelectOpen(false);
-                }}
-            />
-
-            {/* Top box (profile picture, name, tags, pronouns) */}
-            <Box sx={ {
-                padding: "1rem",
-                width: "100%"
-            }}>
-                <Grid container spacing={1}>
-                    {/* Profile picture container */}
-                    <Grid item
-                        xs={1}
-                        sx={
-                            {
-                                justifyContent: "center",
-                                alignItems: "center",
-                                display: "flex"
-                            }       
-                        }
-                    >   
-                        {/* Actual Profile picture */}
-                        <Tooltip title={t("ui:ProfileEditor.setProfilePicture")}>
-                            <IconButton onClick={()=>{
-                                setPfpSelectOpen(true);
-                            }}>
-                                <ProfilePicture
-                                    profilePicture={ profile.profile ? profile.profile.profilePicture : undefined }
-                                    username={props.user.username.split(":")[1]}
-                                    size={64}
-                                />
-                            </IconButton>
-                        </Tooltip>
-                    </Grid>
-
-                    {/* Name, tags and pronouns */}
-                    <Grid item xs={11}>
-                        {/* Nick name */}
-                        <ClickToChangeText
-                            title={t("ui:ProfileEditor.nickname")}
-                            text={profile.profile.nickname || props.user.username.split(":")[1]}
-                            onChange={(newText: string) => {
-                                // If the user isn't approved, show a SageUI alert
-                                if (!props.user.isApproved) {
-                                    SageUI.showAlertBox(
-                                        t("ui:ProfileEditor.NotApproved"),
-                                        t("ui:ProfileEditor.NotApprovedTitle"),
-                                    );
-                                    return;
-                                }
-
-                                // eslint-disable-next-line prefer-const
-                                let newP = profile;
-                                newP.profile.nickname = newText;
-                                setProfile(newP);
-                            }}
-                            characterLimit={40} // Based on Wiki usernames, data validated server side
-                        >
-                            <Username username={props.user.username.split(":")[1]} profile={profile} />
-                        </ClickToChangeText>
-
-                        <UserChips user={props.user} />
-                        
-                        {/* Only approved users can change bio and nickname */}
-                        { (Sage.SG.CurrentUser.isApproved) ? (
-                            <TextField
-                                fullWidth={true}
-                                label={t("ui:ProfileEditor.bio")}
-                                margin="dense"
-                                multiline
-                                rows={4}
-                                maxRows={4}
-                                value={bio}
-                                onChange={(e) => {
-                                    if (e.target.value.length > 10000) throw new Error("Bio is way too long"); // this basically acts as a hard limit
-                                    setBio(e.target.value);
-                                }}
-                            />
-                        ) : (
-                            <Alert severity="info" sx={{paddingTop:"1vh", paddingBottom: "1vh"}}>
-                                {t("ui:ProfileEditor.NotApproved")}
-                            </Alert>
-                        )}
-
-                        <Stack
-                            direction="column"
-                            justifyContent="center"
-                            alignItems="flex-end"
-                            spacing={2}
-                        >
-                            { // Bio remaining length (approved users only)
-                                (Sage.SG.CurrentUser.isApproved) && (
-                                    <Typography variant="body2" sx={{
-                                        color: bio.length > 240 ? "red" : "textSecondary",
-                                    }}>
-                                        {240 - bio.length}
-                                    </Typography>
-                                )
-                            }
-                            
-                            {/* Save button */}
-                            <Button
-                                variant="contained"
-                                color="primary"
-                                onClick={() => {
-                                    // Basic validation
-                                    if (bio.length > 240) {
-                                        SageUI.showAlertBox(
-                                            t("ui:ProfileEditor.bioTooLong"),
-                                            t("ui:ProfileEditor.bioTooLongTitle"),
-                                        );
-                                        return;
-                                    }
-                                    
-                                    // Set the bio
-                                    profile.profile.bio = bio;
-
-                                    // Save the profile
-                                    props.onSave(profile);
-                                }}
-                            >
-                                {t("ui:ProfileEditor.save")}
-                            </Button>
-                        </Stack>
-
-                    </Grid>
-                </Grid>
-            </Box>
-        </Paper>
-    );
+    return <Box sx={{ display: "flex", flexWrap: "wrap", gap: 3, alignItems: "flex-start" }}>
+        <Stack spacing={1} alignItems="center">
+            <ProfilePicture profilePicture={profile.profilePicture} username={username} size={112} />
+            <Button size="small" startIcon={<Edit />} onClick={() => setChoosing(true)}>{t("ui:ProfileEditor.setProfilePicture")}</Button>
+        </Stack>
+        <Stack spacing={2} sx={{ flex: "1 1 18rem" }}>
+            {customise ? <>
+                <TextField label={t("ui:ProfileEditor.nickname")} placeholder={username} InputLabelProps={{ shrink: true }} value={profile.nickname}
+                    inputProps={{ maxLength: 40 }} onChange={e => set({ nickname: e.target.value })} />
+                <TextField label={t("ui:ProfileEditor.bio")} multiline minRows={3} value={profile.bio} inputProps={{ maxLength: MAX_BIO }}
+                    helperText={t("ui:ProfileEditor.left", { count: MAX_BIO - profile.bio.length })} onChange={e => set({ bio: e.target.value })} />
+            </> : <Alert severity="info">{t("ui:ProfileEditor.NotApproved")}</Alert>}
+            <Box><Button variant="contained" onClick={() => props.onSave({ ...props.profile, profile })}>{t("ui:ProfileEditor.save")}</Button></Box>
+        </Stack>
+        {choosing && <PictureDialog username={username} current={profile.profilePicture} onClose={() => setChoosing(false)} onSelect={profilePicture => { set({ profilePicture }); setChoosing(false); }} />}
+    </Box>;
 }

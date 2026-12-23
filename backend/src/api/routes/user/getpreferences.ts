@@ -19,5 +19,5 @@ export default async (props: RouteParams) => {
             r.res.status(200).json(preferences);
         },
     });
-    route.run(props.req, props.res);
+    await route.run(props.req, props.res);
 };

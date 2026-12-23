@@ -1,0 +1,19 @@
+{
+  "create": {
+    "nameHelp": "Introduzca un nombre para su nuevo espacio de trabajo. \nSi hace público este espacio de trabajo, otros usuarios podrán verlo.",
+    "title": "Crear un espacio de trabajo vacío"
+  },
+  "delete": {
+    "confirm": "Eres el propietario de este espacio de trabajo. \nAl eliminar un espacio de trabajo, se eliminan todos los miembros y se elimina toda la configuración asociada con él. \nPara evitar la interrupción de los espacios de trabajo populares, considere transferir la propiedad a un nuevo mantenedor. \nPara los espacios de trabajo populares, la administración de $t(ui:sage) puede anular su decisión o hacerse cargo del espacio de trabajo a favor de la eliminación.",
+    "confirmTitle": "¿ELIMINAR espacio de trabajo {{workspaceTitle}} y eliminar a todos los miembros?"
+  },
+  "deleteWorkspace": "Eliminar espacio de trabajo",
+  "description": "Seleccione un espacio de trabajo para comenzar",
+  "leave": {
+    "confirm": "Ya no podrá participar en este espacio de trabajo. \nSi el espacio de trabajo es privado, deberá solicitar al propietario una nueva invitación.",
+    "confirmTitle": "¿Dejar {{workspaceTitle}}?"
+  },
+  "notApproved": "Algunas funciones pueden estar limitadas porque su cuenta no ha sido aprobada. \nDirígete a la sección de cuenta en la configuración para obtener más información.",
+  "title": "¡Bienvenido de nuevo, {{usuario}}!",
+  "workspaceLocked": "Bloqueado por la administración de $t(ui:sage)"
+}

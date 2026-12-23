@@ -8,6 +8,9 @@
  * 
  * REMEMBER: Rename this file to BackendSecretConstants.ts and add your secret keys, or
  * the build will fail.
+ *
+ * Or leave this alone and set SAGE_JWT_SECRET, SAGE_OAUTH_CLIENT_ID, SAGE_OAUTH_CLIENT_SECRET and
+ * SAGE_DATABASE_URL in the environment, which take priority over this file.
  */
 
 export const SAGE_BACKEND_JWT_SECRET = "YOUR_JWT_SECRET";

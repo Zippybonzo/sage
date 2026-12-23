@@ -40,21 +40,16 @@
     "login": "Log in",
     "retry": "Try again"
   },
-  "optInToSentry": {
-    "title": "Opt-in to Sentry",
-    "text": "This is a temporary window - Click yes to opt in to Error Reporting."
-  },
   "WikiSelector": {
-    "WikiNameRow": "Wiki Name",
+    "WikiNameRow": "Wiki name",
     "supportsORES": "ORES",
     "supportsWarning": "Warning",
     "supportsReporting": "Reporting",
     "supportsBlocking": "Blocking",
     "supportsRevert": "Revert",
     "supportsDiscussions": "Discussions",
-    "supportsTalkPageMessages": "Talk Page Messages",
     "supportLevel": {
-      "0": "No support on this Wiki",
+      "0": "No support on this wiki",
       "1": "Basic support - this feature works, but is lacking more advanced functionality.",
       "2": "Partial Support - There is some advanced support that is outdated or may be missing non-crucial templates or features",
       "3": "Full Third Party Support - This feature is receiving full and regular support from the community and supports all features and functionality.",
@@ -62,30 +57,29 @@
     },
     "wikisPerPage": "Wikis per page:",
     "wikiListInfo": "{{from}}-{{to}} of {{count}} results",
-    "title": "Select a Wiki",
+    "title": "Select a wiki",
     "DefaultLocaleSearchValue": "English",
-    "description": "Use the table below to select a Wiki and see which features it supports.",
     "NoWikisFound": "No results found. Try searching by project name like \"English Wikipedia\", by database name like \"enwiki\", or by domain like \"en.wikipedia.org\""
   },
   "AppCrash": {
     "title": "Something went wrong",
     "preErrorMessage": "Sorry, but $t(ui:sage) has crashed. Your work may have been lost if no autosave was made. Here's what went wrong:",
     "noErrorMessage": "No information was provided by the crash, please open your browser console for more detailed information.",
-    "postErrorMessage": "If you have opted in to automatic bug reporting, this issue has been automatically reported for investigation. If you haven't, please consider opting in so that we can fix bugs as fast as possible.\n                            Most bugs are fixed by reloading the page - however, if this error persists, please file a bug report on Phabricator. If this crash is due to an extension, please report it to the extension developer first.",
+    "postErrorMessage": "Reloading the page fixes most problems. If it keeps happening, please report it on GitHub, or to the extension's developer if an extension caused it.",
     "reloadButton": "Reload"
   },
   "ProfileEditor": {
-    "setProfilePicture": "Change Profile Picture",
+    "setProfilePicture": "Change picture",
     "profilePictureSelector": {
       "title": "Select a profile picture"
     },
     "nickname": "Nickname",
     "bio": "Bio",
     "NotApproved": "To prevent abuse, your account must be approved before you can set a custom nickname and bio. You can still change your profile picture.",
-    "NotApprovedTitle": "You can't do that just yet",
-    "save": "Update Profile",
-    "bioTooLongTitle": "Bio too long",
-    "bioTooLong": "Your bio is over the character limit. Please shorten it!"
+    "save": "Save profile",
+    "noPicture": "No picture",
+    "left_one": "{{count}} character left",
+    "left_other": "{{count}} characters left"
   },
   "UserChips": {
     "suspended": "Suspended",
@@ -107,210 +101,28 @@
     "onlineDescription": "This user is online",
     "online": "Online"
   },
-  "ClickToChangeText": {
-    "tooltip": "Click to edit"
-  },
   "profile": {
     "userSince": "$t(ui:sage) user since {{date}}"
   },
   "userMenu": {
     "settings": "Settings"
   },
-  "admin": {
-    "openAdminPanel": "$t(ui:sage) Administration",
-    "accessWarning": {
-      "text": "Unauthorised access to $t(ui:sage) admin tools is both a violation of our terms of service and the law and all access is logged. Only continue if you have permission to.",
-      "title": "Admin Console Warning"
-    },
-    "title": "$t(ui:sage) Admin",
-    "subtitle": "Select an administration option",
-    "tools": "My Admin Tools"
-  },
-  "workspaceSelector": {
-    "title": "Welcome back, {{user}}!",
-    "description": "Select a workspace to get started",
-    "notApproved": "Some functionality may be limited because your account has not been approved. Head to the account section in settings to learn more.",
-    "createNewWorkspace": "Create a new workspace",
-    "editWorkspaces": "Edit Workspaces",
-    "searchStoreWorkspaces": "Find a community workspace",
-    "myWorkspaces": "My Workspaces",
-    "getWorkspaces": "Join a new workspace",
-    "joinPrivate": "Join a private workspace",
-    "openWorkspace": "Launch workspace",
-    "leaveWorkspace": "Leave",
-    "createNotApproved": {
-      "message": "You need to be approved before you can create workspaces. Why not check out some approved community workspaces that you can join?",
-      "title": "You can't create a new workspace yet"
-    },
-    "create": {
-      "title": "Create an empty workspace",
-      "name": "Workspace title",
-      "nameHelp": "Enter a name for your new workspace. If you make this workspace public, other users will be able to see it. ",
-      "description": "Workspace description",
-      "descriptionHelp": "Explain what your workspace is for and what its goals are. Include information about what Wikis are supported and any other information you think may be useful.",
-      "nameTooLong": "Name is too long.",
-      "nameTooShort": "The name must be at least 10 characters",
-      "details": "Workspace Info",
-      "detailsHelp": "Complete a title and description to explain its function to you and other users.",
-      "descriptionTooLong": "Your description must be shorter than 1500 characters. Please shorten it.",
-      "descriptionTooShort": "Your description must be at least 10 characters long",
-      "create": "Create new workspace",
-      "creating": "Creating workspace...",
-      "maxWorkspaces": "You're a member of 100 workspaces, which is the limit for all $t(ui:sage) users. Please leave or delete some unused workspaces and try again.",
-      "maxWorkspacesTitle": "Workspace Limit",
-      "error": "There was an error creating the workspace. Please try again."
-    },
-    "quota": "Workspace Quota",
-    "quotaHelp": "To ensure that everyone can use $t(ui:sage), we limit the maximum number of workspaces per user to 100. The quota is the same for everyone, so you cannot request for this quota to be raised.",
-    "quotaInfo": "You can join or create up to {{quota}} workspaces. You can increase this quota by leaving workspaces, or waiting for deleted workspaces to be cleared from your quota.",
-    "quotaInfoFull": "You have reached or exceeded the maximum quote for your account and you cannot join or create any more workspaces until you leave or wait until deleted workspaces are cleared from your quota.",
-    "noWorkspaces": "You don't have any workspaces yet! Join or create one to get started.",
-    "lastOpenedByYou": "Last opened by you on {{date}}",
-    "lastOpenedByUnknown": "Latest activity on: {{date}}",
-    "workspaceLocked": "Locked by $t(ui:sage) administration",
-    "leave": {
-      "confirm": "You will no longer be able to participate in this workspace. If the workspace is private, you will need to ask the owner for a new invite.",
-      "confirmTitle": "Leave {{workspaceTitle}}?"
-    },
-    "delete": {
-      "confirm": "You are the owner of this workspace. Deleting a workspace removes all members and removes all configuration associated with it. To prevent disruption with popular workspaces, consider transfering ownership to a new maintainer. For popular workspaces, $t(ui:sage) administration may override your decision or take over the workspace in favour of deletion.",
-      "confirmTitle": "DELETE workspace {{workspaceTitle}} and remove all members?",
-      "confirm2": "You are about to delete this workspace, which will affect {{memberCount}} members! Are you sure you want to continue?"
-    },
-    "deleteWorkspace": "Delete Workspace"
-  },
-  "preferences": {
-    "title": "$t(ui:sage) Settings",
-    "general": {
-      "name": "General",
-      "description": "Language, wellbeing, about and other options",
-      "locale": {
-        "name": "Language",
-        "description": "Change your language or locale",
-        "alert": {
-          "title": "Language changed for this browser",
-          "message": "You've changed your language for this browser. To update the language for your account, don't forget to save this new setting to your account. The language of some elements may not update until you reload."
-        }
-      },
-      "break_interval": {
-        "name": "Remind me to take a break every...",
-        "description": "$t(ui:sage) can remind you to take a break from editing at a set interval. By default, this is set to every 30 mins. You cannot override this option if you are not approved.",
-        "never": "Don't remind me to take breaks",
-        "options": {
-          "15": "15 mins",
-          "30": "30 mins",
-          "45": "45 mins",
-          "60": "60 mins",
-          "90": "90 mins"
-        }
-      }
-    },
-    "appearance": {
-      "name": "Appearance",
-      "description": "Change your theme, enable or disable dark mode and other personalisation options",
-      "theme": {
-        "name": "Theme",
-        "description": "Change the way $t(ui:sage) looks. The theme changes colours and fonts.",
-        "sage": "Sage (default)",
-        "teyora": "Teyora Yellow",
-        "monotone": "Monotone",
-        "redwarning": "RedWarning"
-      },
-      "themeVariant": {
-        "name": "Dark Mode",
-        "description": "Choose whether you want to use the dark or light mode of your chosen theme, or select it automatically based on your browser or operating system settings.",
-        "system": "Use System theme (default)",
-        "light": "Light Mode",
-        "dark": "Dark Mode"
-      },
-      "useDarkCSSForPages": {
-        "name": "Render Wiki pages in Dark Mode",
-        "description": "$t(ui:sage) can render Wiki pages in dark mode or the original light mode depending on your preference. By default, this respects the pallete of your current $t(ui:sage) theme. Compatibility varies depending on Wiki. Dark mode CSS courtesy of the Wikimedia Design Team.",
-        "respectTheme": "Respect my theme choice",
-        "alwaysLight": "Always render in light mode",
-        "alwaysDark": "Always render in dark mode"
-      },
-      "authenticateCSSRequests": {
-        "name": "Use user CSS in Wiki previews",
-        "description": "Authenticates CSS requests to Wikis. Doing this means whenever you see a page preview, your user CSS will be loaded alongside the default CSS. Please note that if you have changed your skin this may cause visual issues."
-      },
-      "wikiPagePadding": {
-        "name": "Wiki Page Padding",
-        "description": "Change the amount of padding around the contents when viewing a Wiki page.",
-        "options": {
-          "0": "None",
-          "05rem": "Tight",
-          "1rem": "Comfortable",
-          "2rem": "Spacious",
-          "3rem": "Huge"
-        }
-      }
-    },
-    "profile": {
-      "name": "Profile",
-      "description": "Change how you look to other people on $t(ui:sage)",
-      "profile": {
-        "name": "Edit your profile",
-        "description": "Change your nickname, profile picture and bio",
-        "updateInfo": "You may not see changes to your profile until you reload $t(ui:sage).",
-        "updateSuccess": "To see the changes to your profile, you need to reload $t(ui:sage).",
-        "updateSuccessTitle": "Profile updated"
-      }
-    },
-    "preferenceReset": "",
-    "notApproved": "Some options may be disabled or ignored as your account has not yet been approved.",
-    "onchange": "$t(ui:sage) must reload to update your preferences. Unsaved changes may be lost.",
-    "save": "Save settings and reload",
-    "noChanges": "You haven't made any changes to your settings.",
-    "performance": {
-      "name": "Performance",
-      "description": "Modify settings to make $t(ui:sage) run more efficiently",
-      "feedThrottling": {
-        "name": "Feed Throttling",
-        "description": "This setting applies to your entire account across all workspaces and feeds. Enable or disable feed throttling. Feed throttling is a performance tool that is aimed at making high volume feeds much more readable and reduce the strain on your browser and computer. This is performed by limiting the number of edits you can see per second and releasing edits at a steady rate. However, this comes at the sacrifice of latency and some feeds may fall behind quickly.",
-        "enabled": "Enable Feed Throttling",
-        "disabled": "Disable Feed Throttling (not recommended)"
-      },
-      "feedThrottlingDelayMin": {
-        "name": "Minimum Throttle Time (ms)",
-        "description": "Minimum amount of time $t(ui:sage) should wait before releasing an edit from the queue",
-        "overmaxError": "Value must be less than or equal to the maximum time"
-      },
-      "feedThrottlingDelayMax": {
-        "name": "Maximum Throttle Time (ms)",
-        "description": "Maximum amount of time $t(ui:sage) should wait before releasing an edit from the queue",
-        "underminError": "Value must be more than or equal to the minimum value"
-      }
-    },
-    "approvalNeededForPref": "Your change to this setting won't be saved as your account needs to be approved before you can use this option.",
-    "debug": {
-      "name": "Debug Settings",
-      "description": "$t(ui:sage) settings for developers. Please don't change settings here unless you know what you're doing! They're hidden for a reason ;)",
-      "debugModeEnabled": {
-        "name": "Enable Debug Mode for this user",
-        "description": "Debug mode is a $t(ui:sage) mode for developers that allows them to test technical parts of the $t(ui:sage) UI. Please don't enable it unless you know what you're doing!",
-        "warningTitle": "Woah!!!",
-        "warning": "Enabling or disabling debug mode can cause serious issues... make sure you want to make your changes!",
-        "enabled": "Let's code!",
-        "disabled": "I actually go outside"
-      },
-      "debugModeText": {
-        "name": "Debugger information",
-        "description": "Info that may be useful"
-      }
-    }
-  },
-  "loadPreferencesError": {
-    "message": "An error prevented your user settings from being loaded. Please reload the page, or try logging out or back in again. If the error persists, there may be an issue with your account.",
-    "title": "Couldn't load your settings"
-  },
-  "savePreferencesError": {
-    "message": "There was an error saving your settings. Please try again.",
-    "title": "Save error",
-    "errorTitle": "Failed to create workspace"
-  },
-  "attribution": {
-    "linkText": "Licence information",
-    "wikimediaLogos": "Project Logos are trademarks of the Wikimedia Foundation."
+  "extensionCrashed": "This part of $t(ui:sage) crashed: {{error}}",
+  "noWindow": "There's no window here. A core extension may have failed to load.",
+  "projects": {
+    "wikipedia": "Wikipedia",
+    "commons": "Commons",
+    "wikidata": "Wikidata",
+    "wiktionary": "Wiktionary",
+    "wikibooks": "Wikibooks",
+    "wikinews": "Wikinews",
+    "wikiquote": "Wikiquote",
+    "wikisource": "Wikisource",
+    "wikiversity": "Wikiversity",
+    "wikivoyage": "Wikivoyage",
+    "wikispecies": "Wikispecies",
+    "mediawiki": "MediaWiki",
+    "meta": "Meta-Wiki",
+    "incubator": "Incubator"
   }
 }

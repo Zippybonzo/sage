@@ -87,7 +87,8 @@ export default class IntegrityManager {
                 thisUser.isVerified !== Sage.SG.CurrentUser.isVerified ||
                 thisUser.isApproved !== Sage.SG.CurrentUser.isApproved ||
                 thisUser.isLocked !== Sage.SG.CurrentUser.isLocked ||
-                thisUser.isOverlord !== Sage.SG.CurrentUser.isOverlord) {
+                thisUser.isOverlord !== Sage.SG.CurrentUser.isOverlord ||
+                String([...thisUser.permissions].sort()) !== String([...Sage.SG.CurrentUser.permissions].sort())) {
                 await SageUI.showAlertBox(t("errors:im.privilegesChanged"));
                 return;
             }

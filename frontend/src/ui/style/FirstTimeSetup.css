@@ -3,13 +3,6 @@
     height: auto;
 }
 
-.sage-FirstTimeSetup .sage-FirstTimeSetup-content {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-}
-
 .sage-FirstTimeSetup .sage-FirstTimeSetup-header svg.sage-logo-increasedSize {
     height: 40px;
     width: auto;
@@ -29,10 +22,4 @@
     align-items: center;
 
     margin: 0 8px;
-}
-
-.sage-FirstTimeSetup .sage-FirstTimeSetup-header .sage-FirstTimeSetup-header-center {
-    position: absolute;
-    left: 50%;
-    transform: translate(-50%, 0);
 }

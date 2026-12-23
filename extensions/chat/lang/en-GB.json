@@ -1,0 +1,32 @@
+{
+  "extension": {
+    "name": "Chat",
+    "description": "Chat within workspaces",
+    "permissions": {
+      "chat": {
+        "use": "Chat in workspaces and read notices"
+      },
+      "notices": {
+        "post": "Send notices to everyone",
+        "manage": "Mark notices as important, and remove other notices"
+      }
+    }
+  },
+  "title": "Chat and notices",
+  "chat": "Chat",
+  "notices": "Notices",
+  "message": "Message",
+  "notice": "Send a notice to everyone using $t(ui:sage)",
+  "empty": "No messages yet",
+  "important": "Mark as important",
+  "remove": "Remove",
+  "noticesHelp": "Everyone using $t(ui:sage) can read notices.",
+  "chatHelp": "Members of this workspace can read this.",
+  "newNotice": "Notice from {{user}}: {{text}}",
+  "errors": {
+    "messageNotFound": "Message not found",
+    "messages500Characters": "Messages can be up to 500 characters",
+    "onlyRemoveOwnMessages": "You can only remove your own messages",
+    "youreSendingMessagesToo": "You're sending messages too quickly. Wait a moment."
+  }
+}

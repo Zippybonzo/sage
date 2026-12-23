@@ -1,0 +1,19 @@
+{
+    "id": "notifications",
+    "version": "1.0.0",
+    "requires": [
+        "preferences",
+        "patrol"
+    ],
+    "permissions": [
+        {
+            "id": "notifications.use",
+            "groups": [
+                "user",
+                "approved",
+                "admin",
+                "overlord"
+            ]
+        }
+    ]
+}

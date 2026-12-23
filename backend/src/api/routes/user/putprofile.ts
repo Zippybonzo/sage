@@ -1,3 +1,5 @@
+import { hasPermission } from "../../../../../common/src/permissions";
+import { ProfilePictures } from "../../../../../common/src/profilePictures";
 import { UserProfile } from "../../../db/schema";
 import UserAuth from "../../../helpers/UserAuth";
 import AuthedRoute, { AuthedRouteExit } from "../../AuthedRoute";
@@ -17,20 +19,14 @@ export default async (props: RouteParams) => {
         },
         okayRoute: async (r: AuthedRouteExit) => {
             const { req, res, db, CRI } = r;
-            // Get new profile
-            const newProfile:UserProfile = req.body;
+            const customise = hasPermission(await props.extensions.permissions.of(CRI.user), "profile.customise");
 
-            // Verify the new profile
-            // Bio checks: Length must be less than 241 characters, user must be approved
-            newProfile.bio = (newProfile.bio && (newProfile.bio.length < 241 && CRI.user.isApproved) ? newProfile.bio : "").trim();
-
-            // Nick name checks: Length must be less than 41 characters, user must be approved, else
-            // nickname will be set to the username (this is done in ui)
-            newProfile.nickname = (newProfile.nickname && (newProfile.nickname.length < 41 && CRI.user.isApproved)
-                ? newProfile.nickname : "").trim();
-
-            // Avatar checks: Length must be less than 35 characters, else empty
-            newProfile.profilePicture = (newProfile.profilePicture && newProfile.profilePicture.length < 35 ? newProfile.profilePicture : "").trim();
+            const text = (value: unknown, longest: number) => typeof value === "string" && value.trim().length <= longest ? value.trim() : "";
+            const newProfile: UserProfile = {
+                bio: customise ? text(req.body.bio, 240) : "",
+                nickname: customise ? text(req.body.nickname, 40) : "",
+                profilePicture: ProfilePictures.includes(req.body.profilePicture) ? req.body.profilePicture : "",
+            };
 
             // Update the user
             
@@ -39,5 +35,5 @@ export default async (props: RouteParams) => {
             res.status(200).json(profile);
         },
     });
-    route.run(props.req, props.res);
+    await route.run(props.req, props.res);
 };

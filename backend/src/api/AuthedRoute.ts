@@ -3,8 +3,7 @@
 import SageDB from "../db/SageDB";
 import UserAuth, { UserSecurityRequirements } from "../helpers/UserAuth";
 import { Request, Response } from "express";
-import * as Sentry from "@sentry/node";
-import { CurrentRequestInfo } from "../helpers/JWTVerify";
+import { CurrentRequestInfo, InvalidLogin } from "../helpers/JWTVerify";
 
 // Used to create a route that requires authentication
 export interface AuthedRouteEntry {
@@ -44,19 +43,19 @@ export default class AuthedRoute {
                 });
             } catch (error) {
                 // An issue occured
-                Sentry.captureException(error);
-                res.status(500).json({
-                    message: "An internal error occured and logged",
-                    error: error.message
-                });
+                console.error(error);
+                if (!res.headersSent) res.status(500).json({ error: "errors:server.internal" });
             }
             
         } catch (error) {
-            if (res.destroyed) return; // Response already sent
+            if (res.headersSent) return;
+            if (error instanceof InvalidLogin) {
+                res.clearCookie("DONOTSHARE_sageJWT");
+                res.status(401).json({ error: "errors:server.pleaseLogAgain" });
+                return;
+            }
             res.status(403).json({
-                error: "Forbidden",
-                message: "You don't have sufficent permissions for this endpoint. You may need to log in again.",
-                details: error.message,
+                error: "errors:server.doNotPermissionDo",
             });
         }
     }

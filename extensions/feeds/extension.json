@@ -1,0 +1,20 @@
+{
+    "id": "feeds",
+    "version": "1.0.0",
+    "perWorkspace": true,
+    "requires": [
+        "patrol",
+        "wiki"
+    ],
+    "permissions": [
+        {
+            "id": "feeds.use",
+            "groups": [
+                "user",
+                "approved",
+                "admin",
+                "overlord"
+            ]
+        }
+    ]
+}

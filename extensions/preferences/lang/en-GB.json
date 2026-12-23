@@ -1,0 +1,51 @@
+{
+  "extension": {
+    "name": "Preferences",
+    "description": "Settings and profile",
+    "permissions": {
+      "profile": {
+        "customise": "Customise profile"
+      },
+      "preferences": {
+        "advanced": "Change settings that affect performance and wellbeing limits"
+      }
+    }
+  },
+  "title": "Settings",
+  "status": {
+    "idle": "Changes save automatically",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "failed": "Couldn't save.",
+    "retry": "Try again"
+  },
+  "general": {
+    "name": "Language",
+    "locale": {
+      "name": "Language"
+    }
+  },
+  "appearance": {
+    "name": "Appearance",
+    "theme": {
+      "name": "Theme",
+      "sage": "Sage"
+    },
+    "themeVariant": {
+      "name": "Light or dark",
+      "system": "Match my device",
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
+  "profile": {
+    "name": "Account",
+    "edit": "Profile",
+    "account": "Account",
+    "saved": "Profile updated",
+    "approval": "Your account isn't approved yet, so you can't modify wikis with $t(ui:sage). If you have rollback or are an administrator on a project, you can be approved automatically now. Otherwise, you can request approval below.",
+    "check": "Check my rights",
+    "notEligible": "You don't have rollback on that wiki, your account wasn't approved.",
+    "checkFailed": "Couldn't check your rights on that wiki. Try again later."
+  }
+}

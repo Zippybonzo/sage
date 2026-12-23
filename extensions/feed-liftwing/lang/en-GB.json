@@ -1,0 +1,18 @@
+{
+  "extension": {
+    "name": "Lift Wing",
+    "description": "Enriches feed edits with Lift Wing data",
+    "permissions": {
+      "feeds": {
+        "scores": "See Lift Wing scores"
+      }
+    }
+  },
+  "job_one": "Lift Wing score for {{count}} edit",
+  "job_other": "Lift Wing scores for {{count}} edits",
+  "errors": {
+    "badWikiRevision": "Bad wiki or revision",
+    "couldNotGetScore": "Could not get a score for this edit",
+    "tooManyEditsScore": "Too many edits to score"
+  }
+}

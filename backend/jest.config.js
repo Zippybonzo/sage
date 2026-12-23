@@ -1,4 +1,5 @@
 module.exports = {
+    moduleNameMapper: { "^@sage/backend$": "<rootDir>/src/sdk/index.ts" },
 
     transform: {
         "^.+\\.tsx?$": "ts-jest",

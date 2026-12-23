@@ -1103,6 +1103,10 @@ export const WikiSupport: Record<string, WikiSupportInfo> = {
         "url": "https://en.wikipedia.org",
         "supportMap" : {
             "supportsORES": FeatureSupportStatus.FirstPartySupport,
+            "supportsWarning": FeatureSupportStatus.IncompleteSupport,
+            "supportsReporting": FeatureSupportStatus.IncompleteSupport,
+            "supportsBlocking": FeatureSupportStatus.PartialSupport,
+            "supportsRevert": FeatureSupportStatus.FirstPartySupport,
         }
     },
     "enwiktionary": {

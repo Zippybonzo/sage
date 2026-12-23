@@ -1,0 +1,60 @@
+{
+  "extension": {
+    "name": "Wellbeing",
+    "description": "Stay healthy while patrolling"
+  },
+  "name": "Wellbeing",
+  "minutes_one": "{{count}} min",
+  "minutes_other": "{{count}} min",
+  "hours": "{{hours}} h {{minutes}} min",
+  "today": {
+    "total": "Active today",
+    "stretch": "Since your last break",
+    "next": "Until the next reminder",
+    "off": "Off",
+    "start": "Take a break now"
+  },
+  "interval": {
+    "name": "Remind me to take a break",
+    "description": "Counts only active time.",
+    "limited": "Counts only active time. When your account is approved, you can choose longer times or turn reminders off.",
+    "never": "Never"
+  },
+  "length": {
+    "name": "Break length"
+  },
+  "style": {
+    "name": "How to remind me",
+    "description": "Reminders wait until you've finished typing or closed any open dialog.",
+    "dialog": "Ask me",
+    "message": "Show a short message"
+  },
+  "sound": {
+    "name": "Play a sound with reminders"
+  },
+  "dailyLimit": {
+    "name": "Daily limit",
+    "description": "Notifies you when you reach it. You can still continue.",
+    "none": "No limit",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours"
+  },
+  "break": {
+    "title": "Time for a break?",
+    "text": "You've been active for {{time}} without a break.",
+    "skip": "Skip",
+    "later": "In 5 minutes",
+    "start": "Take {{time}}"
+  },
+  "limit": {
+    "title": "That's your limit for today",
+    "text": "You've been active in $t(ui:sage) for {{time}} today.",
+    "continue": "Carry on",
+    "finish": "Finish for today"
+  },
+  "timer": {
+    "title": "Enjoy the break!",
+    "end": "End break",
+    "done": "Break over. Welcome back!"
+  }
+}

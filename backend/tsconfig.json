@@ -2,16 +2,22 @@
     "compilerOptions": {
         "noImplicitAny": true,
         "module": "CommonJS",
-        "target": "es6",
+        "target": "es2020",
         "outDir": "./build",
         "rootDir": "../",
         "esModuleInterop": true,
         "resolveJsonModule": true,
         "skipLibCheck": true,
+        "baseUrl": ".",
+        "paths": {
+            "@sage/backend": ["src/sdk"],
+            "*": ["node_modules/@types/*", "node_modules/*"]
+        }
     },
     "include": [
         "./src/**/*",
-        "../common/**/*"
+        "../common/**/*",
+        "../extensions/*/backend/**/*"
     ],
     "exclude": [
         "./node_modules"

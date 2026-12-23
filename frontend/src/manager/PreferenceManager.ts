@@ -1,108 +1,73 @@
-import SageUI from "../ui/SageUI";
-import i18n from "../i18n";
-import { LocalisedButtons } from "../ui/LocalisedButtons";
 import Sage from "../App";
+import { hasPermission } from "../../../common/src/permissions";
+import { createStore } from "../kernel/store";
+
+type Values = Record<string, any>;
+
+const SAVE_DELAY = 500;
 
 export default class PreferenceManager {
-    // Gets and sets preferences for the current user
     // Private to stop people from setting the values directly which may cause bugs
-    private PreferenceValues: { [key: string]: any } = {}; 
+    private values: Values = {};
+    private unsaved: Values = {};
+    private saving: Promise<void> = Promise.resolve();
+    private saveTimeout: ReturnType<typeof setTimeout>;
 
-    public PreferenceChangesQueue: { [key: string]: any } = {};
+    public changes = createStore(0); // Goes up with every change
+    public status = createStore<"idle" | "saving" | "saved" | "failed">("idle");
+
+    private async fetchValues(): Promise<Values> {
+        const response = await fetch("/api/user/preferences");
+        if (response.status !== 200) throw new Error("Failed to fetch preferences");
+        return await response.json();
+    }
 
     public async refreshPreferences(): Promise<void> {
-        // Fetch /api/user/preferences
-        // Set the values
-        try {
-            await fetch("/api/user/preferences").then(async response => {
-                if (response.status !== 200) {
-                    throw new Error("Failed to fetch preferences (server error?)");
-                }
-                this.PreferenceValues = await response.json();
-            });
-        } catch (error) {
-            console.log(error);
-            // Commented out as this may cause bugs on load
-            // const { t } = i18n;
-            // const lB = LocalisedButtons();
-            // // Inform the user that the preferences couldn't be fetched and ask them to refresh
-            // // or log out and back in again
-            // console.error(error);
-            // const errorDialogResult = await SageUI.showAlertBox(t("ui:loadPreferencesError.message"), t("ui:loadPreferencesError.title"), [
-            //     lB.LOGOUT,
-            //     lB.RELOAD
-            // ]);
-
-            // if (errorDialogResult === lB.LOGOUT) {
-            //     // Logout 
-            //     SageUI.confirmLogout();
-            // } else {
-            //     // Refresh the page
-            //     window.location.reload();
-            // }
-        }
-    }
-
-    public getPreference(
-        key: string,
-        defaultValue: any,
-        useDefaultIfUserNotApproved = false,
-        useValueIfUserNotApproved: any = "not used here"
-    ): any {
-        // If the user isn't approved, use the default value
-        if (useValueIfUserNotApproved != "not used here" && !Sage.SG.CurrentUser.isApproved)
-            return useValueIfUserNotApproved;
-        
-        if (useDefaultIfUserNotApproved && !Sage.SG.CurrentUser.isApproved)
-            return defaultValue;
-        
-        return this.PreferenceValues[key] || defaultValue;
-    }
-
-    // This QUEUES a preference change, but doesn't set it until commitPreferences is called
-    public setPreference(key: string, value: any) {
-        this.PreferenceChangesQueue[key] = value;
-    }
-
-    public clearSetQueue() {
-        this.PreferenceChangesQueue = {};
-    }
-
-    public async commitPreferences(): Promise<void> {
-        // It'd send the changes to the server from the queue
-        // Merge the changes into the current values
-        const newPref = { ...this.PreferenceValues, ...this.PreferenceChangesQueue };
-        
-
-        // Send the changes to the server
-        try {
-            const fR = await fetch("/api/user/preferences", {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(newPref)
-            });
-
-            if (fR.status !== 200) {
-                throw new Error("Failed to save preferences (server error?)");
-            }
-
-            // Update the values
-            this.PreferenceValues = newPref;
-            this.PreferenceChangesQueue = {};
-
-        } catch (error) {
-            const { t } = i18n;
-            const lB = LocalisedButtons();
-            // Inform the user that the preferences couldn't be fetched and ask them to refresh
-            // or log out and back in again
+        this.values = await this.fetchValues().catch(error => {
             console.error(error);
-            await SageUI.showAlertBox(t("ui:savePreferencesError.message"), t("ui:savePreferencesError.title"), [
-                lB.OK
-            ]);
-            throw new Error("Failed to save preferences"); // Stop the promise from resolving
-        }
+            return {};
+        });
     }
 
+    public getPreference(key: string, defaultValue: any, useDefaultIfUserNotApproved = false): any {
+        if (useDefaultIfUserNotApproved && !hasPermission(Sage.SG.CurrentUser.permissions, "preferences.advanced"))
+            return defaultValue;
+        return this.unsaved[key] ?? this.values[key] ?? defaultValue;
+    }
+
+    // Applies at once. Call commitPreferences or saveSoon to keep it.
+    public setPreference(key: string, value: any): void {
+        this.unsaved = { ...this.unsaved, [key]: value };
+        this.changes.set(this.changes.get() + 1);
+    }
+
+    public saveSoon(): void {
+        this.status.set("saving");
+        clearTimeout(this.saveTimeout);
+        this.saveTimeout = setTimeout(() => this.commitPreferences().then(
+            () => this.status.set(Object.keys(this.unsaved).length > 0 ? "saving" : "saved"),
+            error => {
+                console.error(error);
+                this.status.set("failed");
+            },
+        ), SAVE_DELAY);
+    }
+
+    public commitPreferences(): Promise<void> {
+        const save = async () => {
+            const sent = this.unsaved;
+            if (Object.keys(sent).length === 0) return;
+            const next = { ...await this.fetchValues(), ...sent };
+            const response = await fetch("/api/user/preferences", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(next),
+            });
+            if (response.status !== 200) throw new Error("Failed to save preferences");
+            this.values = next;
+            this.unsaved = Object.fromEntries(Object.entries(this.unsaved).filter(([key, value]) => sent[key] !== value));
+        };
+        this.saving = this.saving.catch(() => { /* Reported already */ }).then(save);
+        return this.saving;
+    }
 }

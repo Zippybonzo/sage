@@ -1,0 +1,19 @@
+{
+    "id": "feed-liftwing",
+    "version": "1.0.0",
+    "perWorkspace": true,
+    "requires": [
+        "feeds"
+    ],
+    "permissions": [
+        {
+            "id": "feeds.scores",
+            "groups": [
+                "user",
+                "approved",
+                "admin",
+                "overlord"
+            ]
+        }
+    ]
+}

@@ -1,6 +1,4 @@
 {
-  "extensionfail": "{{extension}} ha encontrado un error: {{message}}",
-  "extensionfailTitle": "Error de extensión",
   "im": {
     "checkFail": "Fallo de integridad. \nCompruebe todas las extensiones y vuelva a intentarlo.",
     "otherUserLoggedIn": "Has cambiado de cuenta en una ventana diferente. \n$t(ui:sage) solo admite una cuenta en un momento dado. \nTenga en cuenta que el uso de cuentas alternativas no reveladas es una violación de los términos de servicio de $t(ui:sage).",

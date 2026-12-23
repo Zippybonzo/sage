@@ -3,13 +3,15 @@
 // Put your protocol at the start of the url, for example GET wmf/redirect
 import { Response, Request } from "express";
 import SageDB from "../../db/SageDB";
+import ExtensionHost from "../../extensions/ExtensionHost";
 
 // Routes
 
 export interface RouteParams {
     res: Response,
     req: Request,
-    db: SageDB
+    db: SageDB,
+    extensions: ExtensionHost
 }
 
 const RouteDefs:Record <string, Record <string, Promise<any>>> = { // todo: fix the "any" here
@@ -40,22 +42,6 @@ const RouteDefs:Record <string, Record <string, Promise<any>>> = { // todo: fix 
         "GET unlock": (import("./user/unlock")),
     },
 
-    "workspace": {
-        // Create a new workspace
-        "PUT create": (import("./workspace/create")),
-        // Get an array of all workspaces the authed user has access to
-        "GET joined": (import("./workspace/joined")),
-        // Get the content of a workspace
-        "GET get": (import("./workspace/get")),
-        // Search Wikis in a workspace
-        "PUT wiki/supasearch": (import("./workspace/wiki/supasearch")),
-        // Get namespace infos for all wikis in a workspace
-        "GET wiki/nsinfo": (import("./workspace/wiki/nsinfo")),
-        // Get Wiki page HTML content
-        "GET wiki/getpagehtml": (import("./workspace/wiki/getpagehtml")),
-        // Get Wiki CSS
-        "GET wiki/getcss": (import("./workspace/wiki/getcss")),
-    },
 };
 
 export default RouteDefs;

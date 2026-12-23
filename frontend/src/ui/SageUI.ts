@@ -74,8 +74,8 @@ export default class SageUI {
             .showSnackbar(text, options);
     }
 
-    static openPreferences(): void {
-        Sage.SG.SetPreferencesOpen(true);
+    static openPreferences(page = ""): void {
+        Sage.SG.preferencesOpen.set({ page });
     }
 
     // Get how the current user is referred to in the UI

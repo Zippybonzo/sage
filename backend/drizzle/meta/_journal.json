@@ -8,6 +8,34 @@
       "when": 1797975680384,
       "tag": "0000_secret_warlock",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1797980228976,
+      "tag": "0001_careless_shockwave",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1797981766969,
+      "tag": "0002_past_dragon_lord",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1798033906207,
+      "tag": "0003_kind_morg",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1798037432125,
+      "tag": "0004_closed_young_avengers",
+      "breakpoints": true
     }
   ]
 }

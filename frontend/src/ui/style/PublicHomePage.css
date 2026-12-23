@@ -7,13 +7,6 @@ body {
     height: auto;
 }
 
-.sage-login .sage-login-content {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-}
-
 .sage-login .sage-login-header svg.sage-logo-increasedSize {
     height: 40px;
     width: auto;
@@ -33,10 +26,4 @@ body {
     align-items: center;
 
     margin: 0 8px;
-}
-
-.sage-login .sage-login-header .sage-login-header-center {
-    position: absolute;
-    left: 50%;
-    transform: translate(-50%, 0);
 }

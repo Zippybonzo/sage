@@ -5,27 +5,18 @@ import HttpBackend from "i18next-http-backend";
 import { SAGE_DEBUG } from "../../common/src/Constants";
 
 // Put all namespaces that need to be loaded here.
-const namespaces = ["ui", "login", "errors", "patrol"];
+const namespaces = ["ui", "login", "errors", "policy"];
 
 interface Language {
     code: string;
     name: string;
 }
 
-// List of locales/languages available, in order.
-// Don't forget to make sure this matches with translation.json
+// List of languages available (in order)
 export const languageList: Language[] = [
     {
         code: "en-GB",
         name: "English (United Kingdom)",
-    },
-    {
-        code: "en-US",
-        name: "English (United States)",
-    },
-    {
-        code: "es-ES",
-        name: "Español (España)",
     },
 ];
 
@@ -45,8 +36,9 @@ export async function initLangs() {
             backend: {
                 loadPath: "/lang/{{lng}}/{{ns}}.json",
             },
-            debug: SAGE_DEBUG === "development",
+            debug: SAGE_DEBUG,
             fallbackLng: "en-GB",
+            supportedLngs: languageList.map(l => l.code), // Asks only for files that exist
             interpolation: {
                 escapeValue: false, // not needed for react as it escapes by default
             },

@@ -1,0 +1,9 @@
+{
+  "extension": {
+    "name": "Themes",
+    "description": "Adds additional themes beyond Sage"
+  },
+  "teyora": "Teyora Yellow",
+  "monotone": "Monotone",
+  "redwarning": "RedWarning"
+}

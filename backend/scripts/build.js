@@ -91,7 +91,7 @@ module.exports = (async () => {
     // Determine git commit
     const gitHash = (await runProcess("git rev-parse HEAD", {}, {
         silent: true
-    })).stdout.toString("utf-8").trim();
+    })).stdout.toString("utf-8").trim() || "unknown";
 
     const rwIdentifier = `${rwVersion}${
         process.env.NODE_ENV === "production" ? "p" : "d"
@@ -111,6 +111,10 @@ module.exports = (async () => {
         );
     }
 
+    const secretsDir = path.resolve(commonsDir, "src", "backend");
+    if (!fs.existsSync(path.join(secretsDir, "BackendSecretConstants.ts")))
+        fs.copyFileSync(path.join(secretsDir, "DEMOBackendSecretConstants.ts"), path.join(secretsDir, "BackendSecretConstants.ts"));
+
     // Change package.json version
     const packageJsonPath = path.resolve(srcDir, "package.json");
     fs.writeFileSync(packageJsonPath,
@@ -128,7 +132,7 @@ module.exports = (async () => {
         console.error(`npm finished with code: \`${npmDepCheck}\`.`);
         console.error("Something bad must have happened. Please fix the issue before rebuilding.");
 
-        process.exit();
+        process.exit(1);
     } else {
         console.log("Dependencies all OK.");
     }
@@ -143,7 +147,7 @@ module.exports = (async () => {
         console.error(`tsc finished with code: \`${tsc}\`.`);
         console.error("Something bad must have happened. Please fix the issue before rebuilding.");
 
-        process.exit();
+        process.exit(1);
     } else {
         console.log("TypeScript compiled.");
     }

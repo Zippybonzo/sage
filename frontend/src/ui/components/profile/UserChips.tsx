@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import { AccountCircle, AdminPanelSettings, Domain, Lock, LockOpen, ManageAccounts, NoAccounts, Verified } from "@mui/icons-material";
 
 interface UserChipsProps {
-    user: UserEntry
+    user: Omit<UserEntry, "permissions" | "lastOnline" | "userSource" | "preferredLocale" | "creationSource"> & { lastOnline?: string }
 }
 
 export default function UserChips(props: UserChipsProps): JSX.Element {
@@ -43,7 +43,7 @@ export default function UserChips(props: UserChipsProps): JSX.Element {
 
         // Overlord chip
         {
-            check: user.isOverlord,
+            test: user.isOverlord && user.userID !== "SuperOverlord",
             label: t("ui:UserChips.overlord"),
             icon: (<ManageAccounts />),
             description: t("ui:UserChips.overlordDescription")

@@ -1,0 +1,65 @@
+{
+  "extension": {
+    "name": "Jobs",
+    "description": "Job status bar at the bottom of workspaces"
+  },
+  "jobs": {
+    "status": "Job Status",
+    "moreInfo": "More Info",
+    "lessInfo": "Less Info",
+    "none": "No jobs yet"
+  },
+  "currentTimeUTC": "Current Time (UTC)",
+  "workspaceSettings": "Workspace Settings",
+  "exitWorkspace": "Exit Workspace",
+  "exitWorkspaceConfirm": "Some jobs haven't finished. Leaving now stops queued jobs.",
+  "exitWorkspaceConfirmTitle": "Exit this workspace?",
+  "status": {
+    "all": "Actions",
+    "pending": "Pending",
+    "running": "In progress",
+    "done": "Done",
+    "failed": "Failed",
+    "cancelled": "Cancelled"
+  },
+  "empty": "No jobs",
+  "clear": "Clear finished",
+  "retry": "Try again",
+  "cancel": "Cancel",
+  "failedMessage": "{{title}} failed: {{error}}",
+  "online_one": "{{count}} member online",
+  "online_other": "{{count}} members online",
+  "team": {
+    "title": "Others' activity",
+    "empty": "Nobody has done anything here yet.",
+    "did": {
+      "rollback": "rolled back {{target}}",
+      "undo": "undid edits to {{target}}",
+      "warn": "warned {{target}}",
+      "report": "reported {{target}}",
+      "thank": "sent thanks for {{target}}",
+      "patrol": "patrolled {{target}}",
+      "protect": "protected {{target}}",
+      "block": "blocked {{target}}",
+      "delete": "deleted {{target}}",
+      "reportUsername": "reported the username of {{target}}",
+      "requestProtection": "requested protection of {{target}}",
+      "requestUnprotection": "requested lower protection of {{target}}",
+      "reportSockpuppets": "reported {{target}} for sockpuppetry",
+      "reportEditWar": "reported {{target}} for edit warring",
+      "editWarNotice": "notified {{target}} about a report",
+      "pendingChanges": "changed pending changes on {{target}}",
+      "protectionTag": "updated the protection template on {{target}}",
+      "blockNotice": "left {{target}} a block notice",
+      "tagSpeedy": "tagged {{target}} for speedy deletion",
+      "tagProposed": "proposed {{target}} for deletion",
+      "deletionNotice": "notified {{target}} about a deletion tag"
+    }
+  },
+  "background": {
+    "title": "Background",
+    "running_one": "Background: {{count}} in progress",
+    "running_other": "Background: {{count}} in progress",
+    "empty": "Nothing fetched yet"
+  }
+}

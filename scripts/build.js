@@ -91,7 +91,7 @@ const fs = require("fs");
     // Determine git commit
     const gitHash = (await runProcess("git rev-parse HEAD", {}, {
         silent: true
-    })).stdout.toString("utf-8").trim();
+    })).stdout.toString("utf-8").trim() || "unknown";
 
     const rwbIdentifier = `${rwbVersion}${
         process.env.NODE_ENV === "production" ? "p" : "d"
@@ -115,7 +115,7 @@ const fs = require("fs");
 
     console.log("Executing frontend build script...");
     console.log("=".repeat(60));
-    await require("./../frontend/scripts/build.js");
+    if ((await runProcess("npm run build", { cwd: path.join(rootDir, "frontend") })).code !== 0) process.exit(1);
     console.log("=".repeat(60));
 
     console.log("Executing backend build script...");

@@ -12,7 +12,7 @@
         <meta charset="utf-8">
         <title>sage</title>
 
-		<!-- No viewport tag as mobile devices are not supported -->
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 
 		<!-- Meta -->
 		<meta name="twitter:card" content="summary"/>
@@ -38,7 +38,6 @@
 
         <!-- Required stylesheets -->
         <link rel="stylesheet" type="text/css" href="style/global.css">
-        <link id="css_theme_style" rel="stylesheet" type="text/css" href="style/themes/white.css">
 
         <!-- Page-specific stylesheets -->
         <link rel="stylesheet" type="text/css" href="style/main.css">
@@ -69,7 +68,7 @@
 
         <!-- The Sage Bundle Script and Style Container. -->
         <style id="sage-style">/* Autopopulated. */</style>
-        <script id="sage-script" src="Sage.js" defer onerror="window.location.host = 'localhost:45991';"></script>
+        <script id="sage-script" src="sage.js" defer onerror="window.location.host = 'localhost:45991';"></script>
     </head>
     <body onload="browserCheck();">
         <!-- JavaScript requirement -->

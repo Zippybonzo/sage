@@ -29,4 +29,6 @@ EXPOSE 45990
 WORKDIR /app/backend
 
 ENV TZ utc
+# Turns on secure cookies and the public address
+ENV NODE_ENV production
 CMD [ "npm", "start" ]

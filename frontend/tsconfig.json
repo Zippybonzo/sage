@@ -7,11 +7,19 @@
         "outDir": "./build",
         "rootDir": "../",
         "esModuleInterop": true,
-        "moduleResolution": "node"
+        "moduleResolution": "node",
+        "resolveJsonModule": true,
+        "skipLibCheck": true,
+        "baseUrl": ".",
+        "paths": {
+            "@sage/frontend": ["src/sdk"],
+            "*": ["node_modules/@types/*", "node_modules/*"]
+        }
     },
     "include": [
         "./src/**/*",
-        "../common/**/*"
+        "../common/**/*",
+        "../extensions/*/frontend/**/*"
     ],
     "exclude": [
         "./node_modules",

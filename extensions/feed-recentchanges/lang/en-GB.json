@@ -1,0 +1,8 @@
+{
+  "extension": {
+    "name": "RecentChanges feed",
+    "description": "Feeds from RecentChanges"
+  },
+  "name": "RecentChanges",
+  "disconnected": "Lost the connection to Wikimedia"
+}

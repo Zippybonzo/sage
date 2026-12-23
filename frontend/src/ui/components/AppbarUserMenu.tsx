@@ -1,17 +1,20 @@
 // An icon used in appbars that lets users access a menu
 
-import { AdminPanelSettings, Settings, Logout } from "@mui/icons-material";
+import { Settings, Logout } from "@mui/icons-material";
 import { IconButton, Menu, MenuItem, Stack, Typography, ListItemIcon, ListItemText } from "@mui/material";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import Sage from "../../App";
 import { LocalisedButtons } from "../LocalisedButtons";
 import SageUI from "../SageUI";
+import { contributionsTo, findService } from "../../kernel/registry";
+import { hasPermission } from "../../../../common/src/permissions";
 import ProfilePicture from "./profile/ProfilePicture";
 
 export default function AppbarUserMenu(): JSX.Element {
     const { t } = useTranslation();
     const lB = LocalisedButtons();
+    Sage.SG.profileChanges.useValue();
     const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   
     const handleMenu = (event: React.MouseEvent<HTMLElement>) => {
@@ -48,8 +51,11 @@ export default function AppbarUserMenu(): JSX.Element {
                     horizontal: "left",
                 }}
             >
-                {/* Profile information - TODO: on click open pref profile section */}
-                <MenuItem onClick={handleClose}>
+                {/* Profile information */}
+                <MenuItem onClick={() => {
+                    handleClose();
+                    findService("profiles")?.open(Sage.SG.CurrentUser.userID);
+                }}>
                     <Stack direction={"row"} spacing={2} >
                         <ProfilePicture
                             username={Sage.SG.CurrentUser.username}
@@ -67,17 +73,15 @@ export default function AppbarUserMenu(): JSX.Element {
                         </Stack>
                     </Stack>
                 </MenuItem>
-                {/* Administration Link (only shown if CurrentUser is administrator) */}
-                {Sage.SG.CurrentUser.isAdmin &&
-            <MenuItem onClick={()=>{
-                Sage.SG.OpenAdminHome();
-            }}>
-                <ListItemIcon>
-                    <AdminPanelSettings />
-                </ListItemIcon>
-                <ListItemText primary={t("ui:admin.openAdminPanel")} />
-            </MenuItem>
-                }
+                {contributionsTo("user.menu")
+                    .filter(entry => hasPermission(Sage.SG.CurrentUser.permissions, entry.permission) && (entry.visible?.() ?? true))
+                    .map((entry, i) => <MenuItem key={i} onClick={()=>{
+                        handleClose();
+                        entry.run();
+                    }}>
+                        <ListItemIcon>{entry.icon}</ListItemIcon>
+                        <ListItemText primary={entry.label()} />
+                    </MenuItem>)}
 
                 {/* Settings dialog link */}
                 <MenuItem onClick={()=>{

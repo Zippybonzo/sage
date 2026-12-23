@@ -1,7 +1,5 @@
 {
   "fatalErrorDialog": {},
-  "extensionfail": "{{extension}} has encountered an error: {{message}}",
-  "extensionfailTitle": "Extension Error",
   "im": {
     "checkFail": "Integrity failure. Please check all extensions and try again.",
     "sessionInvalid": {
@@ -11,5 +9,29 @@
     "otherUserLoggedIn": "You've changed accounts in a different window. $t(ui:sage) only supports one account at any given time. Please be aware the use of undisclosed alternative accounts is a violation of the $t(ui:sage) terms of service.",
     "suspended": "Please wait...",
     "privilegesChanged": "Hey! Your account permissions have been changed. You should save your work and reload this page ASAP to prevent issues."
-  }
+  },
+  "extensionActivation": "Some extensions failed to load: {{extensions}}",
+  "server": {
+    "builtGroupsCannotDeleted": "Built-in groups cannot be deleted",
+    "cannotGrant": "You cannot grant or remove \"{{permission}}\" because you do not hold it",
+    "coreExtensionsCannotDisabled": "Core extensions cannot be disabled",
+    "doNotPermissionDo": "You do not have permission to do that",
+    "featureNotEnabled": "This feature is not enabled",
+    "giveGroupShortName": "Give the group a short name and description",
+    "groupAlreadyExists": "That group already exists",
+    "internal": "Something went wrong on the server. It has been logged.",
+    "noSuchExtension": "No such extension",
+    "onlySuperoverlordOverlords": "Only the SuperOverlord can add, remove or change overlords",
+    "pleaseLogAgain": "Please log in again",
+    "sendJson": "Send JSON",
+    "superoverlordFixed": "The SuperOverlord's access can't be changed",
+    "unknownGroup": "Unknown group",
+    "unknownPermission": "Unknown permission",
+    "userNotFound": "User not found",
+    "badRequest": "Sage couldn't read that request, or it was too large",
+    "notFound": "That address doesn't exist",
+    "onlyOverlordsAdministrators": "Only overlords can add, remove or change administrators",
+    "tooManyRequests": "Too many tries. Wait a minute."
+  },
+  "extensionList": "Sage couldn't load. Please reload the page in a moment."
 }

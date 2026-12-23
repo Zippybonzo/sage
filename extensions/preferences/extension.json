@@ -1,0 +1,23 @@
+{
+    "id": "preferences",
+    "version": "1.0.0",
+    "required": true,
+    "permissions": [
+        {
+            "id": "profile.customise",
+            "groups": [
+                "approved",
+                "admin",
+                "overlord"
+            ]
+        },
+        {
+            "id": "preferences.advanced",
+            "groups": [
+                "approved",
+                "admin",
+                "overlord"
+            ]
+        }
+    ]
+}

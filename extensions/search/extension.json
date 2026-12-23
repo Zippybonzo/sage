@@ -1,0 +1,21 @@
+{
+    "id": "search",
+    "version": "1.0.0",
+    "requires": [
+        "page-viewer",
+        "patrol",
+        "wiki",
+        "workspaces"
+    ],
+    "permissions": [
+        {
+            "id": "search.use",
+            "groups": [
+                "user",
+                "approved",
+                "admin",
+                "overlord"
+            ]
+        }
+    ]
+}

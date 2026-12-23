@@ -6,7 +6,7 @@ import { drizzle, MySql2Database } from "drizzle-orm/mysql2";
 import { migrate } from "drizzle-orm/mysql2/migrator";
 import mysql from "mysql2/promise";
 import { SAGE_ROOT_PATH } from "../../../common/src/backend/BackendConstants";
-import { SAGE_BACKEND_DATABASE_URL } from "../../../common/src/backend/BackendSecretConstants";
+import { databaseSettings } from "../settings";
 import * as schema from "./schema";
 
 export default class SageDB {
@@ -15,13 +15,23 @@ export default class SageDB {
 
     // Connection function
     public async connect(): Promise<void> {
+        const settings = databaseSettings();
+        if ("database" in settings) {
+            const { database, ...login } = settings;
+            const connection = await mysql.createConnection(login);
+            await connection.query(`CREATE DATABASE IF NOT EXISTS ${mysql.escapeId(database)} CHARACTER SET utf8mb4`);
+            await connection.end();
+        }
         this.pool = mysql.createPool({
-            uri: process.env.SAGE_DATABASE_URL || SAGE_BACKEND_DATABASE_URL,
+            ...settings,
+            connectionLimit: 8,
+            maxIdle: 2,
+            idleTimeout: 60000,
             charset: "utf8mb4",
+            jsonStrings: true,
         });
         this.client = drizzle(this.pool);
 
-        // Create or update the tables. The database itself must already exist.
         await migrate(this.client, { migrationsFolder: path.resolve(SAGE_ROOT_PATH, "backend", "drizzle") });
 
         // Generate an action ID which is a random string for this start
@@ -30,7 +40,7 @@ export default class SageDB {
             sageActionID: actionID,
             username: "SageDB",
             userID: "SuperOverlord",
-            action: "Server started - SageDB connected successfully",
+            action: "ServerStarted",
             actionSource: "SageDB",
             actionDate: new Date(),
             actionTarget: "",

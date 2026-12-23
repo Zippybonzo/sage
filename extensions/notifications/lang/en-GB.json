@@ -1,0 +1,53 @@
+{
+  "extension": {
+    "name": "Notifications",
+    "description": "In-app notifications from Wikimedia wikis",
+    "permissions": {
+      "notifications": {
+        "use": "Read their own notifications"
+      }
+    }
+  },
+  "title": "Notifications",
+  "titleUnread_one": "Notifications, {{count}} unread",
+  "titleUnread_other": "Notifications, {{count}} unread",
+  "new_one": "{{count}} new Notification",
+  "new_other": "{{count}} new Notifications",
+  "open": "Open",
+  "show": "Show",
+  "all": "All",
+  "unread": "Unread ({{count}})",
+  "markAll": "Mark all as read",
+  "markRead": "Mark as read",
+  "markUnread": "Mark as unread",
+  "refresh": "Refresh",
+  "settings": "Notification settings",
+  "empty": "No notifications",
+  "nothingUnread": "You're all caught up",
+  "failed": "Couldn't load your notifications: {{error}}",
+  "someFailed": "Couldn't reach {{wikis}}",
+  "notSaved": "Couldn't change that: {{error}}",
+  "notAllowed": "Sage isn't allowed to read your notifications yet. Whoever runs this server needs to add that permission to its Wikimedia login. Then log out and in again.",
+  "onWiki": "Read them on Meta",
+  "preferences": {
+    "check": {
+      "name": "Show notifications",
+      "description": "Checks for new ones every minute."
+    },
+    "alert": {
+      "name": "Alert me for new ones",
+      "description": "Shows a short message in Sage."
+    },
+    "desktop": {
+      "name": "Notify on my desktop too",
+      "description": "Shows a desktop notification while Sage is open. Your browser will ask for permission.",
+      "blocked": "Your browser is blocking notifications from Sage. Allow them in site settings."
+    }
+  },
+  "errors": {
+    "chooseWhichNotifications": "Choose which notifications",
+    "notSent": "Your notifications were not read: {{reason}}",
+    "refused": "A request to read your notifications was refused: {{reason}}",
+    "unknownWiki": "Unknown wiki"
+  }
+}

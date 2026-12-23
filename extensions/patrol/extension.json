@@ -1,0 +1,8 @@
+{
+    "id": "patrol",
+    "version": "1.0.0",
+    "required": true,
+    "requires": [
+        "workspaces"
+    ]
+}

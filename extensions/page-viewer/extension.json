@@ -1,0 +1,19 @@
+{
+    "id": "page-viewer",
+    "version": "1.0.0",
+    "requires": [
+        "patrol",
+        "wiki"
+    ],
+    "permissions": [
+        {
+            "id": "pages.view",
+            "groups": [
+                "user",
+                "approved",
+                "admin",
+                "overlord"
+            ]
+        }
+    ]
+}

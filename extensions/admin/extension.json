@@ -1,0 +1,60 @@
+{
+    "id": "admin",
+    "version": "1.0.0",
+    "required": true,
+    "permissions": [
+        {
+            "id": "approval.request",
+            "groups": [
+                "user"
+            ]
+        },
+        {
+            "id": "admin.access",
+            "groups": [
+                "admin",
+                "overlord"
+            ]
+        },
+        {
+            "id": "users.view",
+            "groups": [
+                "admin",
+                "overlord"
+            ]
+        },
+        {
+            "id": "users.manage",
+            "groups": [
+                "admin",
+                "overlord"
+            ]
+        },
+        {
+            "id": "workspaces.manage",
+            "groups": [
+                "admin",
+                "overlord"
+            ]
+        },
+        {
+            "id": "log.view",
+            "groups": [
+                "admin",
+                "overlord"
+            ]
+        },
+        {
+            "id": "groups.manage",
+            "groups": [
+                "overlord"
+            ]
+        },
+        {
+            "id": "extensions.manage",
+            "groups": [
+                "overlord"
+            ]
+        }
+    ]
+}

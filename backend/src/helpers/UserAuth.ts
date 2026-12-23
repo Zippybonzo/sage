@@ -1,7 +1,7 @@
 // Handles creating and modifying users
 // Also handles checking if the user has permission to do things
 
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { Request, Response } from "express";
 import SageDB from "../db/SageDB";
 import { configs, ProfileEntry, profiles, UserEntry, UserProfile, users } from "../db/schema";
@@ -81,15 +81,6 @@ export default class UserAuth {
         return user ?? null;
     }
 
-    // Modify a user in the database (No permission verification) - changing user ID should be impossible
-    // WARNING: This CAN result in privilege escalation. Do not call it directly unless necessary, or let the user set it.
-    public static async modifyUserNPV(db: SageDB, user: UserEntry): Promise<UserEntry> {
-        const { userID, ...changes } = user;
-        const [result] = await db.client.update(users).set(changes).where(eq(users.userID, userID));
-        if (result.affectedRows === 0) throw new Error("User not found");
-        return user;
-    }
-
     // Verifies if the user can run the request and returns a user (KEEP SECURITY IN MIND HERE)
     // This also updates if the user is online
     public static async getAndVerifyRequestInfo(
@@ -112,7 +103,7 @@ export default class UserAuth {
             if (user.lastOnline.getTime() < (new Date()).getTime() - 120000) {
                 // Update the user's last online time
                 user.lastOnline = new Date();
-                await UserAuth.modifyUserNPV(db, user);
+                await db.client.update(users).set({ lastOnline: user.lastOnline }).where(eq(users.userID, user.userID));
             }
 
             // Verify if the user can run the request
@@ -153,10 +144,12 @@ export default class UserAuth {
     public static async unlockUser(db: SageDB, WMFOAuth: WMFOAuthDriver, CRI: CurrentRequestInfo,  WikiDB: string): Promise<UserEntry> {
         const user = CRI.user;
         if (!user.isLocked && user.isApproved) return user; // There's nothing to do
+        if (user.accessSetByAdmin) return user;
+        const changes: { isLocked?: false, isApproved?: true } = {};
 
         // Get wiki info
         const WikiInfo = WikiSupport[WikiDB];
-        if (WikiInfo == null) throw new Error("Invalid wiki");
+        if (WikiInfo == null || WikiDB.startsWith("test")) throw new Error("Invalid wiki");
 
         // Get user rights from the wiki
         const authxios = WMFOAuth.getAuthedAxios(CRI.WMFOAuthToken);
@@ -176,7 +169,7 @@ export default class UserAuth {
         // Users can be unlocked if they are auto approved
         if (user.isLocked && editorRights.includes("autoconfirmed")) {
             // Unlock the user
-            user.isLocked = false;
+            changes.isLocked = false;
 
             // Log the unlock
             await AdminLog.createLogEvent(db, user, user, true, "sage", "UnlockUser", "User unlocked with " + WikiDB);
@@ -185,16 +178,15 @@ export default class UserAuth {
         // Auto approval, if user isn't approved and rights include "rollback"
         if (!user.isApproved && editorRights.includes("rollback")) {
             // Approve the user
-            user.isApproved = true;
+            changes.isApproved = true;
 
             // Log the approval
             await AdminLog.createLogEvent(db, user, user, true, "sage", "ApproveUser", "User approved with " + WikiDB);
         }
 
-        // Update the user with new details
-        const newUser = await UserAuth.modifyUserNPV(db, user);
-
-        return newUser;
+        if (Object.keys(changes).length > 0)
+            await db.client.update(users).set(changes).where(and(eq(users.userID, user.userID), eq(users.accessSetByAdmin, false)));
+        return await UserAuth.getUserNPV(db, user.userID);
     }
 
     // Get the user's profile (No permission verification)

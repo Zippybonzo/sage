@@ -1,0 +1,13 @@
+{
+    "name": "sage",
+    "private": true,
+    "description": "Builds and starts Sage on Toolforge. For development, see CONTRIBUTING.md.",
+    "license": "GPL-3.0-or-later",
+    "engines": {
+        "node": "22.x"
+    },
+    "scripts": {
+        "build": "node scripts/toolforge.js",
+        "start": "NODE_ENV=production node backend/build/backend/src/SageBackendServer.js"
+    }
+}

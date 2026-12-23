@@ -1,0 +1,95 @@
+{
+  "extension": {
+    "name": "Page viewer",
+    "description": "Page renderer",
+    "permissions": {
+      "pages": {
+        "view": "Read wiki pages"
+      }
+    }
+  },
+  "wikiPage": {
+    "cantLoadPage": "Sorry, but you can't open that link here"
+  },
+  "MWPageLoadError": "Sorry, an error occurred whilst loading this page ({{error}}). Click refresh to try and load this page again.",
+  "preferences": {
+    "useDarkCSSForPages": {
+      "name": "Wiki pages",
+      "respectTheme": "Match my theme",
+      "alwaysLight": "Always light",
+      "alwaysDark": "Always dark"
+    },
+    "wikiPagePadding": {
+      "name": "Space around wiki pages",
+      "options": {
+        "0": "None",
+        "05rem": "Tight",
+        "1rem": "Comfortable",
+        "2rem": "Spacious",
+        "3rem": "Huge"
+      }
+    }
+  },
+  "views": {
+    "label": "View",
+    "diff": "Changes",
+    "page": "Page",
+    "history": "History"
+  },
+  "diff": {
+    "error": "Couldn't load the changes: {{error}}",
+    "newPage": "This edit created the page.",
+    "same": "This edit didn't change the text.",
+    "gone": "This edit has been deleted or hidden."
+  },
+  "hidden": "(hidden)",
+  "noSummary": "(no edit summary)",
+  "noEdits": "No edits found",
+  "more": "Show more",
+  "contributions": "Contributions",
+  "contributionsOf": "Contributions of {{user}}",
+  "actions": {
+    "history": "Page history",
+    "user": "User contributions",
+    "wiki": "Open on the wiki"
+  },
+  "cards": {
+    "edit": "Edit",
+    "when": "Made",
+    "change": "Change",
+    "risk": "Revert risk",
+    "user": "User",
+    "unregistered": "Unregistered user",
+    "blocked": "Blocked by {{by}}: {{reason}}",
+    "warning": "{{level}}: {{type}}",
+    "noWarning": "No recent warnings",
+    "warningNote": "Only finds standard warnings still on the talk page",
+    "edits": "Edits",
+    "registered": "Account created",
+    "groups": "Groups",
+    "contributions": "Contributions",
+    "talk": "Talk page",
+    "missing": "This page doesn't exist.",
+    "lastEdit": "Last edit",
+    "lastEditBy": "{{when}} by {{user}}",
+    "size": "Size",
+    "bytes": "{{bytes}} bytes",
+    "protection": "Protection",
+    "unprotected": "None",
+    "watchers": "Watchers",
+    "newer": "There are newer edits.",
+    "latest": "Latest",
+    "warnings": "Recent warnings",
+    "moreWarnings_one": "{{count}} earlier warning",
+    "moreWarnings_other": "{{count}} earlier warnings"
+  },
+  "jobs": {
+    "edit": "Edit {{of}}",
+    "page": "Page information: {{of}}",
+    "user": "User information: {{of}}",
+    "warnings": "Warnings: {{of}}",
+    "render": "Page: {{of}}",
+    "diff": "Changes in edit {{of}}",
+    "list": "Edits: {{of}}"
+  }
+}

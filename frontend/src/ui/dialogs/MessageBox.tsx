@@ -58,18 +58,6 @@ export default class MessageBox extends React.Component<MessageBoxQueueProps> {
         });
     }
 
-    public setOpen() : void {
-        this.setState({
-            open: true,
-        });
-    }
-
-    public setClosed() : void {
-        this.setState({
-            open: false,
-        });
-    }
-
     /**
      * Renders the window.
      **/
