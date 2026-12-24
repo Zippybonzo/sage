@@ -14,11 +14,12 @@ export interface FeedFilters {
     minSize: number;
     keywords: string[];
     hideHandled: boolean;
+    hideViewed: boolean;
 }
 
 export const DEFAULT_FILTERS: FeedFilters = {
     namespaces: [], users: "all", maxEditCount: null, maxAccountDays: null, ignoreTrusted: false, ignoreUsers: [],
-    bots: false, minor: true, pages: "all", minRisk: null, minSize: 0, keywords: [], hideHandled: false,
+    bots: false, minor: true, pages: "all", minRisk: null, minSize: 0, keywords: [], hideHandled: false, hideViewed: false,
 };
 
 const TRUSTED = [
@@ -104,5 +105,6 @@ export function cleanFilters(value: any): FeedFilters {
         minSize: number(v.minSize, 10000000) ?? 0,
         keywords: strings(v.keywords, 50, 100),
         hideHandled: flag(v.hideHandled, false),
+        hideViewed: flag(v.hideViewed, false),
     };
 }

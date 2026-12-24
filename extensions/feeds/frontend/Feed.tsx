@@ -193,8 +193,8 @@ export default function Feed({ config }: { config: FeedConfig }) {
         order.current = { sort, ids: result.map(e => e.id) };
         return result;
     }, [edits, sort, isPaused, hovering]);
-    const shown = filters.hideHandled ? sorted.filter(e => !handledBy(e)) : sorted;
-    React.useEffect(() => { upcoming.set(shown.filter(e => !handledBy(e))); }, [sorted, handled, filters]);
+    const shown = sorted.filter(e => !(filters.hideHandled && handledBy(e)) && !(filters.hideViewed && seen.has(e.id)));
+    React.useEffect(() => { upcoming.set(shown.filter(e => !handledBy(e))); }, [sorted, handled, seen, filters]);
     React.useEffect(() => () => upcoming.set([]), []);
 
     const saveFilters = async (next: FeedFilters | null) => {

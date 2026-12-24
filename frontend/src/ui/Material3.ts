@@ -30,19 +30,46 @@ export function m3Typography(fontFamily = "'Roboto Flex Variable', Roboto, sans-
 
 const m3 = (theme: Theme) => theme.palette.m3;
 
+const onInverse = ({ palette }: Theme, color: "warning" | "info" | "success") => palette.mode === "light" ? palette[color].light : palette[color].dark;
+
+const snackbars = (theme: Theme) => ({
+    "body .SnackbarItem-contentRoot.SnackbarItem-contentRoot": {
+        ...theme.typography.body2,
+        minHeight: 48,
+        maxWidth: 672,
+        padding: "6px 8px 6px 16px",
+        borderRadius: 12,
+        flexWrap: "nowrap" as const,
+        backgroundColor: m3(theme).inverseSurface,
+        color: m3(theme).inverseOnSurface,
+        boxShadow: theme.shadows[3],
+        [theme.breakpoints.up("sm")]: { minWidth: 344 },
+    },
+    "body .SnackbarItem-message.SnackbarItem-message": { padding: "8px 8px 8px 0", gap: 12, minWidth: 0, "& > svg": { flexShrink: 0, margin: 0 } },
+    "body .SnackbarItem-action.SnackbarItem-action": {
+        marginRight: 0, paddingLeft: 8, flexShrink: 0,
+        "& .MuiButtonBase-root": { color: m3(theme).inversePrimary },
+    },
+    ".SnackbarItem-variantSuccess .SnackbarItem-message > svg": { color: onInverse(theme, "success") },
+    ".SnackbarItem-variantInfo .SnackbarItem-message > svg": { color: onInverse(theme, "info") },
+    ".SnackbarItem-variantWarning .SnackbarItem-message > svg": { color: onInverse(theme, "warning") },
+    ".SnackbarItem-variantError .SnackbarItem-message > svg": { color: m3(theme).errorContainer },
+});
+
 const readablePrimary = (state: string) => ({
     styleOverrides: { root: ({ theme }: { theme: Theme }) => ({ [state]: { color: m3(theme).primaryText } }) },
 });
 
 export const m3Components: ThemeOptions["components"] = {
     MuiCssBaseline: {
-        styleOverrides: {
+        styleOverrides: (theme: Theme) => ({
             "@media (prefers-reduced-motion: reduce)": {
                 "*, *::before, *::after": {
                     transitionDuration: "1ms !important",
                 },
             },
-        },
+            ...snackbars(theme),
+        }),
     },
 
     MuiButtonBase: {

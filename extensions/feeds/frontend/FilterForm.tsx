@@ -21,7 +21,7 @@ export default function FilterForm({ wikis, edits, value, onChange }: FilterForm
         for (const [id, ns] of Object.entries(namespaces[wiki] ?? {})) if (Number(id) >= 0) names[Number(id)] ??= ns.title;
     const nameOf = (id: number) => names[id] ?? String(id);
 
-    const toggle = (key: "bots" | "minor" | "ignoreTrusted" | "hideHandled") => <FormControlLabel label={t(`feeds:filters.${key}`)}
+    const toggle = (key: "bots" | "minor" | "ignoreTrusted" | "hideHandled" | "hideViewed") => <FormControlLabel label={t(`feeds:filters.${key}`)}
         control={<Switch checked={value[key]} onChange={e => set({ [key]: e.target.checked })} />} />;
     const number = (key: "maxEditCount" | "maxAccountDays" | "minSize") => <TextField type="number" label={t(`feeds:filters.${key}`)}
         value={value[key] || ""} placeholder={t("feeds:filters.any")} InputLabelProps={{ shrink: true }} inputProps={{ min: 0 }}
@@ -63,6 +63,6 @@ export default function FilterForm({ wikis, edits, value, onChange }: FilterForm
             <Slider aria-labelledby="min-risk" value={value.minRisk ?? 0} step={5} min={0} max={95} onChange={(_, v) => set({ minRisk: (v as number) || null })} />
             <Typography variant="caption" color="text.secondary">{t(hasRisk ? "feeds:filters.riskHelp" : "feeds:filters.riskOff")}</Typography>
         </Box>}
-        <Box sx={{ display: "flex", flexWrap: "wrap" }}>{edits && toggle("minor")}{toggle("bots")}{edits && toggle("hideHandled")}</Box>
+        <Box sx={{ display: "flex", flexWrap: "wrap" }}>{edits && toggle("minor")}{toggle("bots")}{edits && toggle("hideHandled")}{toggle("hideViewed")}</Box>
     </Stack>;
 }

@@ -17,5 +17,6 @@ export default function filterSummary(f: FeedFilters, namespaceName: (id: number
         !f.minor && t("minor"),
         f.bots && t("bots"),
         f.hideHandled && t("handled"),
+        f.hideViewed && t("viewed"),
     ].filter(Boolean) as string[];
 }

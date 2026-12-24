@@ -175,6 +175,7 @@ export interface ContributionPoints {
     "workspace.check": WorkspaceCheck;
     "guide": Guide;
     "home.action": { title: () => string, description: () => string, icon: React.ReactNode, visible?: () => boolean, run: () => void };
+    "action.done": (action: string, subject: Subject, options: Record<string, unknown>) => void;
     "patrol.startTab": () => TabSpec;
     "patrol.panel": React.ComponentType;
     "patrol.statusbar": React.ComponentType;

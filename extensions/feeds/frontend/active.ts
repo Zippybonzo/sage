@@ -48,6 +48,8 @@ export function forget(ids: string[]): void {
     }
 }
 
+export const latest = (): FeedEdit | undefined => opened[position];
+
 export function step(by: 1 | -1): FeedEdit | undefined {
     const edit = opened[position + by];
     if (!edit || !service("workspaces").current.get()?.workspaceConfig.wikis?.includes(edit.wikiId)) return undefined;

@@ -14,7 +14,7 @@ import { contributionsTo } from "../kernel/registry";
 const roles = [
     "primary", "onPrimary", "primaryContainer", "onPrimaryContainer",
     "secondary", "onSecondary", "secondaryContainer", "onSecondaryContainer",
-    "tertiary", "onTertiary", "tertiaryContainer", "onTertiaryContainer", "error", "onError",
+    "tertiary", "onTertiary", "tertiaryContainer", "onTertiaryContainer", "error", "onError", "errorContainer", "inversePrimary",
     "surface", "onSurface", "onSurfaceVariant",
     "surfaceContainerLow", "surfaceContainer", "surfaceContainerHigh", "surfaceContainerHighest",
     "inverseSurface", "inverseOnSurface", "outline", "outlineVariant",

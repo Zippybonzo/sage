@@ -1,17 +1,33 @@
 import * as React from "react";
 import { can, contributionsTo, ExtensionContext, i18n, SageUI, service, Workspace } from "@sage/frontend";
-import { DynamicFeed, SkipNext, SkipPrevious, SwapVert } from "@mui/icons-material";
+import { DoneAll, DynamicFeed, SkipNext, SkipPrevious, SwapVert } from "@mui/icons-material";
 import { openEdit, showEdit } from "./Feed";
-import { nextFeed, step, upcoming } from "./active";
+import { latest, nextFeed, step, upcoming } from "./active";
+import CaughtUp from "./CaughtUp";
 import FeedPanel from "./FeedPanel";
 import FeedSettings from "./FeedSettings";
-import { seenStore } from "./handled";
+import { openStore, seenStore } from "./handled";
 import { performanceGroup } from "./preferences";
 import { userInfo } from "./userInfo";
 
 const hasFeeds = () => can("feeds.use") && (service("workspaces").current.get()?.workspaceConfig.feeds?.length ?? 0) > 0;
 
 const nextEdit = () => upcoming.get().find(e => !seenStore.get().has(e.id));
+
+const CAUGHT_UP = "caughtUp";
+
+function showNext(): void {
+    const again = step(1);
+    const edit = again ?? nextEdit();
+    if (again) return showEdit(again);
+    if (edit) return openEdit(edit);
+    openStore.set(CAUGHT_UP);
+    service("patrol").openTab({
+        title: i18n.t("feeds:caughtUp.tab"),
+        icon: <DoneAll fontSize="small" />,
+        render: () => <CaughtUp onNext={showNext} />,
+    }, { slot: "feed" });
+}
 
 const broken = (w: Workspace) => (w.workspaceConfig.feeds ?? []).filter(feed =>
     !contributionsTo("feed.source").some(s => s.id === feed.source) || !feed.wikis.some(id => w.workspaceConfig.wikis?.includes(id)));
@@ -38,7 +54,7 @@ export function activate(ctx: ExtensionContext): void {
         id: "feed.previous", label: () => i18n.t("feeds:previousEdit"), icon: <SkipPrevious />, hotkey: "arrowleft", group: "feed",
         possible: () => can("feeds.use"), visible: hasFeeds,
         run: () => {
-            const edit = step(-1);
+            const edit = openStore.get() === CAUGHT_UP ? latest() : step(-1);
             if (edit) showEdit(edit);
             else SageUI.showSnackbar(i18n.t("feeds:noPrevious"), { variant: "info" });
         },
@@ -47,13 +63,7 @@ export function activate(ctx: ExtensionContext): void {
         id: "feed.next", label: () => i18n.t("feeds:nextEdit"), icon: <SkipNext />, hotkey: "arrowright space n", group: "feed",
         possible: () => can("feeds.use"),
         visible: hasFeeds,
-        run: () => {
-            const again = step(1);
-            const edit = again ?? nextEdit();
-            if (again) showEdit(again);
-            else if (edit) openEdit(edit);
-            else SageUI.showSnackbar(i18n.t("feeds:caughtUp"), { variant: "info" });
-        },
+        run: showNext,
     }, 5);
     ctx.contribute("patrol.action", {
         id: "feed.switch", label: () => i18n.t("feeds:nextFeed"), icon: <SwapVert />, hotkey: "f", hidden: true,

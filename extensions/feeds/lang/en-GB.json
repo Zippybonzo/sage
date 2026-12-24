@@ -118,6 +118,7 @@
     "minor": "Show minor edits",
     "bots": "Show bots",
     "hideHandled": "Hide edits a teammate handled",
+    "hideViewed": "Hide viewed edits",
     "riskOff": "Revert risk scores aren't available, so this is ignored."
   },
   "presets": {
@@ -166,9 +167,16 @@
     "users_other": "{{count}} users hidden",
     "minor": "No minor edits",
     "bots": "Bots shown",
-    "handled": "Handled hidden"
+    "handled": "Handled hidden",
+    "viewed": "Viewed hidden"
   },
-  "caughtUp": "You're caught up. New edits will appear in the feed.",
+  "caughtUp": {
+    "tab": "Caught up",
+    "title": "All caught up",
+    "text": "More edits will appear soon.",
+    "waiting_one": "{{count}} new edit",
+    "waiting_other": "{{count}} new edits"
+  },
   "previousEdit": "Previous edit",
   "noPrevious": "No earlier edit to go back to",
   "sort": {

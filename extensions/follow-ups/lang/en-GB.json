@@ -1,0 +1,19 @@
+{
+  "extension": {
+    "name": "Action follow-ups",
+    "description": "Notifies when users you have interacted with are blocked/reported or pages are protected"
+  },
+  "blocked": "{{name}} has been blocked",
+  "reported": "{{name}} has been reported",
+  "protected": "{{name}} has been protected",
+  "blockedFor": "{{name}} has been blocked for {{duration}}",
+  "blockedIndefinitely": "{{name}} has been blocked indefinitely",
+  "by": {
+    "blocked": "{{name}} has been blocked by {{by}}",
+    "blockedFor": "{{name}} has been blocked by {{by}} for {{duration}}",
+    "blockedIndefinitely": "{{name}} has been blocked indefinitely by {{by}}",
+    "reported": "{{name}} has been reported by {{by}}",
+    "protected": "{{name}} has been protected by {{by}}"
+  },
+  "view": "View"
+}

@@ -1,11 +1,21 @@
 import * as React from "react";
 import { Button } from "@mui/material";
-import { api, i18n, SageUI, service, Subject } from "@sage/frontend";
+import { api, contributionsTo, i18n, SageUI, service, Subject } from "@sage/frontend";
 import { currentWarning, isAfter, nextLevel, parseWarnings, UserWarning } from "../../../common/src/wiki/warnings";
 import { WarningLevel } from "../enwiki/warnings";
 import { ActionID, targetsUser } from "../shared";
 
 const here = (): string => service("workspaces").current.get().sageWorkspaceID;
+
+function announce(action: ActionID, subject: Subject, options: Record<string, unknown>): void {
+    for (const listener of contributionsTo("action.done")) {
+        try {
+            listener(action, subject, options);
+        } catch (e) {
+            console.error("An action listener failed", e);
+        }
+    }
+}
 
 export function run(action: ActionID, subject: Subject, options: Record<string, unknown> = {}, workspaceID = here()): Promise<boolean> {
     const { wikiID, pageTitle, revisionID, user } = subject;
@@ -15,6 +25,7 @@ export function run(action: ActionID, subject: Subject, options: Record<string, 
             const { simulated, note } = await api("actions").put<{ simulated: boolean, note?: string }>("run", {
                 workspaceID, action, wikiID, pageTitle, revisionID, user, options,
             });
+            if (!simulated) announce(action, subject, options);
             return simulated ? i18n.t("actions:simulated") as string : note && i18n.t(note) as string;
         },
     });
