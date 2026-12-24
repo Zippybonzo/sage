@@ -38,6 +38,15 @@ export const targetsUser = (action: ActionID): boolean => [
 
 export const breaksTemplate = (text: string): boolean => /[{}|\r\n]/.test(text.replace(/\[\[[^[\]{}|\r\n]+\|[^[\]{}|\r\n]+\]\]/g, ""));
 
+export const breaksEvidence = (text: string): boolean => {
+    let rest = text, before: string;
+    do {
+        before = rest;
+        rest = rest.replace(/<!--[\s\S]*?-->|\{\{[^{}]*\}\}|\[\[[^[\]{}]*\]\]/g, "");
+    } while (rest !== before);
+    return /[{}|]|<!--|\[\[|\]\]/.test(rest);
+};
+
 export const EXPIRIES = [
     "2 hours", "24 hours", "31 hours", "36 hours", "48 hours", "60 hours", "3 days", "1 week", "2 weeks", "1 month", "3 months", "6 months", "1 year", "2 years", "3 years", "infinite",
 ];

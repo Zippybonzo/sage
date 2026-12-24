@@ -4,7 +4,7 @@ import { Alert, Autocomplete, Box, CircularProgress, FormGroup, Link, TextField,
 import { DateTime } from "luxon";
 import { currentUser, service } from "@sage/frontend";
 import { USERNAME_PROBLEMS, VANDALISM_REASONS } from "../enwiki/reports";
-import { breaksTemplate } from "../shared";
+import { breaksEvidence, breaksTemplate } from "../shared";
 import { DialogProps, Frame, LINE, PickOne, Tick, toggle, useLastWarning } from "./dialog";
 import { run } from "./run";
 import UserHeader from "./UserHeader";
@@ -54,7 +54,7 @@ export function SockpuppetForm({ subject }: DialogProps): JSX.Element {
     const [evidence, setEvidence] = React.useState("");
     const [checkuser, setCheckuser] = React.useState(false);
     const all = [...accounts, typing.trim()].filter(Boolean); // Whatever was typed last counts without pressing Enter
-    const bad = breaksTemplate(evidence.replace(/\n/g, " "));
+    const bad = breaksEvidence(evidence);
     return <Frame title={t("actions:dialog.reportSockpuppets", { target: subject.user })} confirm={t("actions:confirm.report")}
         ready={(master.trim() !== "" || all.length > 0) && evidence.trim() !== "" && !bad}
         onSubmit={() => { run("reportSockpuppets", subject, { master: master.trim() || undefined, accounts: all, reason: evidence, checkuser }); }}>
@@ -65,7 +65,7 @@ export function SockpuppetForm({ subject }: DialogProps): JSX.Element {
             onChange={(_, value) => setAccounts(value as string[])}
             renderInput={params => <TextField {...params} label={t("actions:fields.accounts")} />} />
         <TextField multiline minRows={4} required label={t("actions:fields.evidence")} value={evidence} onChange={e => setEvidence(e.target.value)} inputProps={{ maxLength: 3000 }}
-            error={bad} helperText={bad && t("actions:badDetails")} />
+            error={bad} helperText={bad && t("actions:errors.badEvidence")} />
         <Tick label={t("actions:requestCheckUser")} checked={checkuser} onChange={setCheckuser} />
     </Frame>;
 }

@@ -42,6 +42,18 @@ describe("English Wikipedia actions", () => {
         expect(await report()).not.toContain("checkuser");
     });
 
+    it("says a good faith revert was one", async () => {
+        const [rollback] = await run("rollback", { user: "New", pageTitle: "Page", options: { goodFaith: true } });
+        expect(rollback.summary).toContain("Reverted [[WP:AGF|good faith]] edits by [[Special:Contributions/New|New]]");
+    });
+
+    it("keeps templates and lines in sockpuppet evidence, but nothing that breaks out of the report", async () => {
+        const report = (reason: string) => run("reportSockpuppets", { user: "Main", options: { accounts: ["Other"], reason } });
+        const evidence = "* {{diff|Page|2|1|[[A|b]]}}\n* Same words ~~~~";
+        expect((await report(evidence))[0].appendtext).toContain("|evidence=* {{diff|Page|2|1|[[A|b]]}}\n* Same words.\n}}");
+        for (const bad of ["x}}", "{{x", "a|checkuser=yes", "<!-- x", "[[x"]) await expect(report(bad)).rejects.toThrow("badEvidence");
+    });
+
     it("never blocks an IP address indefinitely", async () => {
         const block = (user: string) => run("block", { user, options: { reason: "x", expiry: "infinite" } });
         await expect(block("192.0.2.1")).rejects.toThrow("addressIndefinite");

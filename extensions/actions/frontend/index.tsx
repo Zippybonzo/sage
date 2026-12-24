@@ -1,6 +1,6 @@
 import * as React from "react";
 import { can, currentUser, ExtensionContext, i18n, PatrolAction, service, Subject } from "@sage/frontend";
-import { Block, Delete, FactCheck, Favorite, Flag, Lock, NotificationImportant, Replay, SvgIconComponent, Undo } from "@mui/icons-material";
+import { Block, Delete, FactCheck, Favorite, Flag, Lock, NotificationImportant, Replay, SvgIconComponent, ThumbUp, Undo } from "@mui/icons-material";
 import { isUnregistered } from "../../../common/src/wiki/users";
 import { NAMESPACES } from "../enwiki/blocks";
 import { ActionID, ACTIONS, WikiActionInfo } from "../shared";
@@ -54,7 +54,8 @@ const revertKind = (subject: Subject | undefined, rights: Rights): RevertKind =>
 const GROUPS: Record<string, string> = { warn: "user", report: "user", block: "user", protect: "page", delete: "page" };
 
 const BEHIND: Record<string, ActionID[]> = {
-    revert: ["rollback", "undo"], revertReason: ["rollback", "undo"], revertWarn: ["warn"], revertWarnChoose: ["warn"],
+    revert: ["rollback", "undo"], revertReason: ["rollback", "undo"],
+    revertGoodFaith: ["rollback", "undo"], revertGoodFaithReason: ["rollback", "undo"], revertWarn: ["warn"], revertWarnChoose: ["warn"],
     protect: ["protect", "requestProtection"], delete: ["delete", "tagSpeedy"],
 };
 
@@ -74,11 +75,18 @@ export function activate(ctx: ExtensionContext): void {
     const canRevertWarn = (s: Subject | undefined, r: Rights) => canRevert(s, r) && allowed("warn", s, r);
     const revert = (s: Subject, r: Rights) => { run(revertKind(s, r), s); };
     const revertReason = (s: Subject, r: Rights) => dialogStore.set({ action: "revert", subject: s, revert: revertKind(s, r) });
+    const canGoodFaith = (s: Subject | undefined, r: Rights) => canRevert(s, r) && s.wikiID === "enwiki";
+    const goodFaith = (s: Subject, r: Rights) => { run(revertKind(s, r), s, { goodFaith: true }); };
+    const goodFaithReason = (s: Subject, r: Rights) => dialogStore.set({ action: "revert", subject: s, revert: revertKind(s, r), goodFaith: true });
     const revertWarn = (s: Subject, r: Rights) => { revertAndWarn(revertKind(s, r), s, undefined, report(s, r)); };
     const chooseWarning = (s: Subject, r: Rights) => warnStore.set({ subject: s, revert: revertKind(s, r) });
 
     add("revert", Undo, "r", 10, canRevert, revert, { menu: (s, r) => [item("labels.revert", () => revert(s, r)), item("labels.revertReason", () => revertReason(s, r))] });
     add("revertReason", Undo, "shift+r", 11, canRevert, revertReason, { hidden: true });
+    add("revertGoodFaith", ThumbUp, "g", 12, canGoodFaith, goodFaith, {
+        menu: (s, r) => [item("labels.revertGoodFaith", () => goodFaith(s, r)), item("labels.revertReason", () => goodFaithReason(s, r))],
+    });
+    add("revertGoodFaithReason", ThumbUp, "shift+g", 13, canGoodFaith, goodFaithReason, { hidden: true });
     add("revertWarn", Replay, "q", 20, canRevertWarn, revertWarn, {
         menu: (s, r) => [item("menu.revertWarn", () => revertWarn(s, r)), item("menu.revertWarnChoose", () => chooseWarning(s, r))],
     });

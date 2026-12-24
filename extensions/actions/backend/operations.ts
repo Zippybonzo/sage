@@ -1,6 +1,6 @@
 // Action operation definitions
 import { HttpError } from "@sage/backend";
-import { ActionID, breaksTemplate, EXPIRIES, PROTECTION_LEVELS } from "../shared";
+import { ActionID, breaksEvidence, breaksTemplate, EXPIRIES, PROTECTION_LEVELS } from "../shared";
 import { isUnregistered } from "../../../common/src/wiki/users";
 import { BLOCK_REASONS, BlockNotice, blockNotice, NAMESPACES, userKind } from "../enwiki/blocks";
 import { CRITERIA, criterionFits, FieldValues, isComplete, PageFacts, proposalFits, proposalNotice, proposalTag, speedyNotice, speedyTag } from "../enwiki/deletion";
@@ -52,6 +52,12 @@ function templateText(value: unknown, max = 400): string {
     return text;
 }
 
+function evidenceText(value: unknown, max = 3000): string {
+    const text = String(value ?? "").replace(/\r\n?/g, "\n").replace(/\s*~{3,5}\s*$/, "").trim().slice(0, max);
+    if (breaksEvidence(text)) throw new HttpError(400, "actions:errors.badEvidence");
+    return text;
+}
+
 function names(value: unknown, max: number): string[] {
     if (value === undefined) return [];
     if (!Array.isArray(value) || value.length > max || !value.every(v => typeof v === "string" && v.trim() && v.length <= 255)) throw new HttpError(400, "actions:errors.listCannotUsedHere");
@@ -85,6 +91,22 @@ const contribs = (user: string) => `[[Special:Contributions/${user}|${user}]]`;
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const isEnglish = (i: ActionInput) => i.wikiID === "enwiki";
+
+function isGoodFaith(i: ActionInput): boolean {
+    if (i.options.goodFaith !== true) return false;
+    if (!isEnglish(i)) throw new HttpError(400, "actions:errors.chooseFromOptions");
+    return true;
+}
+
+const GOOD_FAITH = "[[WP:AGF|good faith]]";
+
+async function caseTitle(api: WikiAPI, title: string): Promise<string> {
+    const { query } = await api.get({ action: "query", prop: "info", titles: title, redirects: "1" });
+    if (!query?.redirects?.length) return title;
+    const target: string = query.pages?.[0]?.title ?? "";
+    if (!target.startsWith("Wikipedia:Sockpuppet investigations/")) throw new HttpError(409, "actions:errors.caseRedirects");
+    return target;
+}
 
 // Other wikis have their own wording, in their own language. Empty if it cannot be read, which leaves the wiki to write it.
 async function localSummary(api: WikiAPI, message: "revertpage" | "undo-summary", args: string[], i: ActionInput): Promise<string> {
@@ -200,7 +222,8 @@ export const OPERATIONS: Record<ActionID, Operation> = {
             if (since.some(r => r.user !== i.user)) throw new HttpError(409, "actions:errors.editedSince");
         }
         let about: string;
-        if (isEnglish(i)) about = summary(i.options.hideName === true ? "Reverted edits by (username removed)" : `Reverted edits by ${contribs(i.user)}`, i);
+        const faith = isGoodFaith(i) ? `${GOOD_FAITH} ` : "";
+        if (isEnglish(i)) about = summary(`Reverted ${faith}edits by ${i.options.hideName === true ? "(username removed)" : contribs(i.user)}`, i);
         else {
             const { query } = await api.get({ action: "query", prop: "revisions", rvprop: "ids|user|timestamp", rvlimit: "1", rvexcludeuser: i.user, titles: i.pageTitle });
             const kept = query?.pages?.[0]?.revisions?.[0];
@@ -216,7 +239,9 @@ export const OPERATIONS: Record<ActionID, Operation> = {
         const several = before > 1 && revisions.slice(0, before).some(r => r.revid === i.revisionID);
         const kept = revisions[before];
         const who = i.options.hideName === true ? "(username removed)" : contribs(i.user);
-        const about = isEnglish(i) ? summary(several ? `Undid ${before} edits by ${who}` : `Undid revision ${i.revisionID} by ${who}`, i)
+        const english = isGoodFaith(i) ? `Reverted ${GOOD_FAITH} ${several ? `${before} edits` : "edit"} by ${who}`
+            : several ? `Undid ${before} edits by ${who}` : `Undid revision ${i.revisionID} by ${who}`;
+        const about = isEnglish(i) ? summary(english, i)
             : several && kept.user ? await localSummary(api, "revertpage", [kept.user, i.user, String(kept.revid), kept.timestamp ?? "", "", "", String(before)], i)
                 : await localSummary(api, "undo-summary", [String(i.revisionID), i.user], i);
         return api.post({
@@ -267,12 +292,12 @@ export const OPERATIONS: Record<ActionID, Operation> = {
         const others = names(i.options.accounts, 20).map(asName);
         const master = i.options.master ? asName(names([i.options.master], 1)[0]) : "";
         if (!master && !others.length) throw new HttpError(400, "actions:errors.nameOtherAccounts");
-        const evidence = templateText(i.options.reason, 3000);
+        const evidence = evidenceText(i.options.reason);
         if (!evidence) throw new HttpError(400, "actions:errors.giveSomeEvidence");
 
         const puppets = [...new Set(master ? [user, ...others] : others)].filter(name => name !== (master || user));
         const main = master || user;
-        return addOnce(api, `Wikipedia:Sockpuppet investigations/${main}`, main, `Adding new report for ${contribs(main)}`,
+        return addOnce(api, await caseTitle(api, `Wikipedia:Sockpuppet investigations/${main}`), main, `Adding new report for ${contribs(main)}`,
             { appendtext: `\n${sockpuppetReport(puppets, evidence, i.options.checkuser === true)}` });
     },
 

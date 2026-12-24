@@ -9,13 +9,13 @@ import { ProtectForm, RequestProtectionForm, RequestUnprotectionForm } from "./P
 import { EditWarForm, SockpuppetForm, UsernameForm, VandalismForm } from "./ReportForms";
 import { run } from "./run";
 
-function RevertForm({ subject, revert }: DialogProps): JSX.Element {
+function RevertForm({ subject, revert, goodFaith }: DialogProps): JSX.Element {
     const { t } = useTranslation();
     const [reason, setReason] = React.useState("");
     const [hideName, setHideName] = React.useState(false);
     const english = subject.wikiID === "enwiki";
-    return <Frame title={t("actions:dialog.revert", { target: subject.pageTitle })} confirm={t("actions:labels.revert")} ready={reason.trim() !== ""}
-        onSubmit={() => { run(revert, subject, { reason, ...(hideName && { hideName }) }); }}>
+    return <Frame title={t(goodFaith ? "actions:dialog.revertGoodFaith" : "actions:dialog.revert", { target: subject.pageTitle })} confirm={t("actions:labels.revert")} ready={reason.trim() !== ""}
+        onSubmit={() => { run(revert, subject, { reason, ...(hideName && { hideName }), ...(goodFaith && { goodFaith }) }); }}>
         <Autocomplete freeSolo openOnFocus options={english ? REVERT_REASONS : []} inputValue={reason} onInputChange={(_, value) => setReason(value.slice(0, LINE))}
             renderInput={params => <TextField {...params} autoFocus required label={t("actions:fields.reason")} />} />
         {english && <Tick label={t("actions:hideName")} checked={hideName} onChange={setHideName} />}

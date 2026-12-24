@@ -20,7 +20,9 @@
     "block": "Block user",
     "delete": "Delete page",
     "revertReason": "Revert with a reason",
-    "revertWarnChoose": "Revert and choose a warning"
+    "revertWarnChoose": "Revert and choose a warning",
+    "revertGoodFaith": "Revert good faith edit",
+    "revertGoodFaithReason": "Revert good faith edit with a reason"
   },
   "jobs": {
     "rollback": "Rollback {{user}} on {{page}}",
@@ -60,6 +62,7 @@
     "reportUsername": "Report {{target}}'s username",
     "requestProtection": "Request protection of {{target}}",
     "requestUnprotection": "Request lower protection of {{target}}",
+    "revertGoodFaith": "Revert good faith edits on {{target}}",
     "revert": "Revert on {{target}}",
     "reportSockpuppets": "Report {{target}} for sockpuppetry",
     "reportEditWar": "Report {{target}} for edit warring"
@@ -672,6 +675,8 @@
     "thoseEditsNotAll": "Those edits are not all by this user on this page",
     "unknownAction": "Unknown action",
     "wikiNotWorkspace": "That wiki is not in this workspace",
+    "badEvidence": "Close every template and link.",
+    "caseRedirects": "The case page redirects outside SPI, abandoned operation",
     "talkRedirects": "Their talk page redirects to a page that isn't a talk page, nothing was sent",
     "editedSince": "Someone else has edited the page since this revision. Look at the latest edits first.",
     "mayBeSaved": "Request timed out. This may have saved, check before retrying.",

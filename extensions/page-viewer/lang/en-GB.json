@@ -40,7 +40,8 @@
     "error": "Couldn't load the changes: {{error}}",
     "newPage": "This edit created the page.",
     "same": "This edit didn't change the text.",
-    "gone": "This edit has been deleted or hidden."
+    "gone": "This edit has been deleted or hidden.",
+    "expand": "Show all"
   },
   "hidden": "(hidden)",
   "noSummary": "(no edit summary)",

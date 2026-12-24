@@ -14,6 +14,7 @@ export interface DialogProps {
     action: DialogAction;
     subject: Subject;
     revert?: RevertKind;
+    goodFaith?: boolean;
     methods?: DeletionMethod[];
 }
 

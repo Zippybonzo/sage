@@ -8,10 +8,91 @@ import { Revision } from "./wikiData";
 
 const TAGS = ["table", "tbody", "tr", "td", "div", "ins", "del", "span"];
 
-function rebuild(node: Node, key: number): React.ReactNode {
+const AROUND = 120;
+const LEAD = 80;
+const MIN_GAP = 40;
+
+function gap(): Element {
+    const span = document.createElement("span");
+    span.className = "diff-gap";
+    return span;
+}
+
+const isChange = (node: Node) => node.nodeName === "INS" || node.nodeName === "DEL";
+
+const unchangedLength = (line: Element) => [...line.childNodes].reduce((sum, child) => sum + (isChange(child) ? 0 : child.textContent!.length), 0);
+
+function cut(line: Element, windows: number[][]) {
+    const length = unchangedLength(line);
+    let at = 0;
+    for (const child of [...line.childNodes]) {
+        if (isChange(child)) continue;
+        const text = child.textContent!;
+        const start = at;
+        at += text.length;
+        if (child.nodeType !== Node.TEXT_NODE) continue;
+        const pieces: (string | Element)[] = [];
+        let done = 0;
+        let hidden = 0;
+        for (const [from, to] of [...windows, [length, length]]) {
+            const low = Math.max(from - start, done);
+            const high = Math.min(to - start, text.length);
+            if (high < low) continue;
+            if (low > done) pieces.push(gap());
+            pieces.push(text.slice(low, high));
+            hidden += low - done;
+            done = high;
+        }
+        if (done < text.length) {
+            pieces.push(gap());
+            hidden += text.length - done;
+        }
+        if (hidden) child.replaceWith(...pieces);
+    }
+}
+
+function shorten(row: Element): Element | null | undefined {
+    const short = row.cloneNode(true) as Element;
+    const context = [...short.querySelectorAll("td.diff-context")];
+    if (context.length) {
+        if (context.every(cell => !cell.textContent!.trim())) return null;
+        context.forEach(cell => {
+            const line = cell.firstElementChild;
+            if (line && unchangedLength(line) > LEAD + MIN_GAP) cut(line, [[0, LEAD]]);
+        });
+    } else {
+        const lines = [...short.querySelectorAll("td.diff-deletedline > div, td.diff-addedline > div")];
+        const changes: number[] = [];
+        for (const line of lines) {
+            let at = 0;
+            for (const child of line.childNodes) {
+                if (isChange(child)) changes.push(at);
+                else at += child.textContent!.length;
+            }
+        }
+        if (!changes.length) return undefined;
+
+        const windows: number[][] = [];
+        for (const change of changes.sort((a, b) => a - b)) {
+            const last = windows[windows.length - 1];
+            const from = change - AROUND < MIN_GAP ? 0 : change - AROUND;
+            if (last && from - last[1] < MIN_GAP) last[1] = change + AROUND;
+            else windows.push([from, change + AROUND]);
+        }
+        const [from, to] = windows[windows.length - 1];
+        for (const line of lines) {
+            const length = unchangedLength(line);
+            cut(line, length - to < MIN_GAP ? [...windows.slice(0, -1), [from, length]] : windows);
+        }
+    }
+    return short.querySelector(".diff-gap") ? short : undefined;
+}
+
+function rebuild(node: Node, key: number, expand: () => void, label: string): React.ReactNode {
     if (node.nodeType === Node.TEXT_NODE) return node.textContent;
     if (!(node instanceof Element)) return null;
-    const children = [...node.childNodes].map(rebuild);
+    if (node.classList.contains("diff-gap")) return <button key={key} type="button" className="diff-gap" aria-label={label} onClick={expand}>…</button>;
+    const children = [...node.childNodes].map((child, index) => rebuild(child, index, expand, label));
     const tag = node.tagName.toLowerCase();
     if (!TAGS.includes(tag)) return <React.Fragment key={key}>{children}</React.Fragment>;
     const content = ["table", "tbody", "tr"].includes(tag) ? children.filter(c => typeof c !== "string") : children;
@@ -21,6 +102,14 @@ function rebuild(node: Node, key: number): React.ReactNode {
         colSpan: Number(node.getAttribute("colspan")) || undefined,
         "data-marker": node.getAttribute("data-marker") ?? undefined,
     }, ...content);
+}
+
+function Row(props: { row: Element }): JSX.Element | null {
+    const { t } = useTranslation();
+    const [open, setOpen] = React.useState(false);
+    const short = React.useMemo(() => shorten(props.row), [props.row]);
+    if (!open && short === null) return null;
+    return <>{rebuild(!open && short ? short : props.row, 0, () => setOpen(true), t("page-viewer:diff.expand"))}</>;
 }
 
 export default function DiffView(props: { wikiID: string, revision: Revision }): JSX.Element {
@@ -38,9 +127,9 @@ export default function DiffView(props: { wikiID: string, revision: Revision }):
         return found.compare.body as string;
     });
 
-    const table = React.useMemo(() => {
-        if (!data || isNew) return null;
-        return rebuild(new DOMParser().parseFromString(`<table><tbody>${data}</tbody></table>`, "text/html").querySelector("tbody"), 0);
+    const rows = React.useMemo(() => {
+        if (!data || isNew) return [];
+        return [...new DOMParser().parseFromString(`<table><tbody>${data}</tbody></table>`, "text/html").querySelectorAll("tbody > tr")];
     }, [data]);
 
     if (error) return <Alert severity="error">{t("page-viewer:diff.error", { error })}</Alert>;
@@ -65,6 +154,7 @@ export default function DiffView(props: { wikiID: string, revision: Revision }):
         "& ins, & del": { textDecoration: "none", fontWeight: "bold", borderRadius: 0.5 },
         "& del": { bgcolor: theme => alpha(theme.palette.error.main, 0.35) },
         "& ins": { bgcolor: theme => alpha(theme.palette.success.main, 0.35) },
+        "& .diff-gap": { font: "inherit", color: "text.secondary", bgcolor: "action.hover", border: 0, borderRadius: 0.5, mx: 0.5, px: 0.75, cursor: "pointer" },
         // One column on phones: what was removed, then what was added. Unchanged lines are shown once.
         "@media (max-width: 600px)": {
             "& table, & tbody": { display: "block" },
@@ -77,7 +167,7 @@ export default function DiffView(props: { wikiID: string, revision: Revision }):
     }}>
         <table>
             <colgroup><col style={{ width: "1.25rem" }} /><col /><col style={{ width: "1.25rem" }} /><col /></colgroup>
-            {table}
+            <tbody>{rows.map((row, index) => <Row key={`${wikiID}:${revision.revid}:${index}`} row={row} />)}</tbody>
         </table>
     </Box>;
 }
