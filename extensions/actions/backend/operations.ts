@@ -90,6 +90,9 @@ function choices<T extends string>(list: Record<T, unknown>, keys: unknown): T[]
 const contribs = (user: string) => `[[Special:Contributions/${user}|${user}]]`;
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+const watching = ({ options }: ActionInput): Record<string, string> =>
+    options.watchlist === "watch" || options.watchlist === "nochange" ? { watchlist: options.watchlist } : {};
+
 const isEnglish = (i: ActionInput) => i.wikiID === "enwiki";
 
 function isGoodFaith(i: ActionInput): boolean {
@@ -143,7 +146,7 @@ async function addOnce(api: WikiAPI, title: string, name: string, about: string,
 
 const asName = (name: string) => { const clean = name.replace(/[_ ]+/g, " ").trim(); return clean.charAt(0).toUpperCase() + clean.slice(1); };
 
-async function leaveMessage(api: WikiAPI, user: string, text: string, about: string, heading?: string | null) {
+async function leaveMessage(api: WikiAPI, user: string, text: string, about: string, heading?: string | null, extra: Record<string, string> = {}) {
     let talk = `User talk:${requirePlain(user)}`;
     const { query } = await api.get({ action: "query", prop: "info", titles: talk, redirects: "1" });
     if (query?.redirects?.length) {
@@ -159,7 +162,7 @@ async function leaveMessage(api: WikiAPI, user: string, text: string, about: str
         const section = (data.parse?.sections ?? []).filter((s: any) => s.line === month && String(s.level) === "2" && /^\d+$/.test(s.index)).pop();
         if (section) place = { section: section.index, appendtext: `\n\n${text}` };
     }
-    return api.post({ action: "edit", title: talk, ...place, summary: `${about} ${SIGNATURE}` });
+    return api.post({ action: "edit", title: talk, ...place, ...extra, summary: `${about} ${SIGNATURE}` });
 }
 
 interface Page extends PageFacts { content: string, model: string, revid: number, timestamp: string }
@@ -229,7 +232,7 @@ export const OPERATIONS: Record<ActionID, Operation> = {
             const kept = query?.pages?.[0]?.revisions?.[0];
             about = kept?.user ? await localSummary(api, "revertpage", [kept.user, i.user, String(kept.revid), kept.timestamp, "", "", "1"], i) : "";
         }
-        return api.post({ action: "rollback", title: i.pageTitle, user: i.user, ...(about && { summary: about }) }, "rollback");
+        return api.post({ action: "rollback", title: i.pageTitle, user: i.user, ...watching(i), ...(about && { summary: about }) }, "rollback");
     },
 
     async undo(api, i) {
@@ -245,7 +248,7 @@ export const OPERATIONS: Record<ActionID, Operation> = {
             : several && kept.user ? await localSummary(api, "revertpage", [kept.user, i.user, String(kept.revid), kept.timestamp ?? "", "", "", String(before)], i)
                 : await localSummary(api, "undo-summary", [String(i.revisionID), i.user], i);
         return api.post({
-            action: "edit", title: i.pageTitle, nocreate: "1", ...(about && { summary: about }),
+            action: "edit", title: i.pageTitle, nocreate: "1", ...watching(i), ...(about && { summary: about }),
             ...(several ? { undo: String(revisions[0].revid), undoafter: String(revisions[before].revid) } : { undo: String(i.revisionID) }),
         });
     },
@@ -260,7 +263,7 @@ export const OPERATIONS: Record<ActionID, Operation> = {
 
         const kind = level === "" ? "Notice" : level === "4im" ? "Only warning" : `Level ${level} warning`;
         return leaveMessage(api, i.user, `${warningWikitext(warning, level, subject, details)} ~~~~`,
-            `${kind}${!warning.about && subject ? ` about [[:${subject}]]` : ""}`, warning.heading);
+            `${kind}${!warning.about && subject ? ` about [[:${subject}]]` : ""}`, warning.heading, watching(i));
     },
 
     async report(api, i) {

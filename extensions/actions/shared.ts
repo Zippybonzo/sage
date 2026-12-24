@@ -51,4 +51,6 @@ export const EXPIRIES = [
     "2 hours", "24 hours", "31 hours", "36 hours", "48 hours", "60 hours", "3 days", "1 week", "2 weeks", "1 month", "3 months", "6 months", "1 year", "2 years", "3 years", "infinite",
 ];
 
+export const WATCH_CHOICES = ["preferences", "watch", "nochange"];
+
 export const PROTECTION_LEVELS = ["", "autoconfirmed", "extendedconfirmed", "templateeditor", "sysop"];

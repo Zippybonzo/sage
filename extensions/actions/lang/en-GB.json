@@ -688,5 +688,15 @@
   },
   "requestCheckUser": "Request CheckUser",
   "hideName": "Leave the username out of the summary",
+  "watchlist": {
+    "title": "Watchlist",
+    "watchWarned": "Watch talk pages of users you warn",
+    "watchReverted": "Watch pages you revert",
+    "choices": {
+      "preferences": "Use my wiki preferences",
+      "watch": "Always",
+      "nochange": "Never"
+    }
+  },
   "onlyWarning": "Only warning (4im)"
 }

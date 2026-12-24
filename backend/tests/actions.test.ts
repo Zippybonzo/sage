@@ -42,6 +42,17 @@ describe("English Wikipedia actions", () => {
         expect(await report()).not.toContain("checkuser");
     });
 
+    it("watches what you revert or warn only as you chose", async () => {
+        const sent = async (action: ActionID, watchlist?: string) =>
+            (await run(action, { user: "New", pageTitle: "Page", options: { type: "vandalism", level: "1", watchlist } }))[0].watchlist;
+        for (const action of ["rollback", "warn"] as const) {
+            expect(await sent(action, "watch")).toBe("watch");
+            expect(await sent(action, "nochange")).toBe("nochange");
+            expect(await sent(action, "preferences")).toBeUndefined();
+            expect(await sent(action, "unwatch")).toBeUndefined();
+        }
+    });
+
     it("says a good faith revert was one", async () => {
         const [rollback] = await run("rollback", { user: "New", pageTitle: "Page", options: { goodFaith: true } });
         expect(rollback.summary).toContain("Reverted [[WP:AGF|good faith]] edits by [[Special:Contributions/New|New]]");

@@ -4,6 +4,7 @@ import { api, contributionsTo, i18n, SageUI, service, Subject } from "@sage/fron
 import { currentWarning, isAfter, nextLevel, parseWarnings, UserWarning } from "../../../common/src/wiki/warnings";
 import { WarningLevel } from "../enwiki/warnings";
 import { ActionID, targetsUser } from "../shared";
+import { watchlistFor } from "./preferences";
 
 const here = (): string => service("workspaces").current.get().sageWorkspaceID;
 
@@ -23,7 +24,7 @@ export function run(action: ActionID, subject: Subject, options: Record<string, 
         title: i18n.t(action === "warn" && options.level === "" ? "actions:jobs.notice" : `actions:jobs.${action}`, { page: pageTitle, user, target: targetsUser(action) ? user : pageTitle, level: options.level }),
         run: async () => {
             const { simulated, note } = await api("actions").put<{ simulated: boolean, note?: string }>("run", {
-                workspaceID, action, wikiID, pageTitle, revisionID, user, options,
+                workspaceID, action, wikiID, pageTitle, revisionID, user, options: { ...options, watchlist: watchlistFor(action) },
             });
             if (!simulated) announce(action, subject, options);
             return simulated ? i18n.t("actions:simulated") as string : note && i18n.t(note) as string;
