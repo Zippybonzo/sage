@@ -62,16 +62,14 @@ export default function Shape({ shape, hover, size, tone = "primary", children, 
 }
 
 const LOADING: ShapeName[] = ["cookie9", "sunny", "cookie4", "clover", "diamond", "flower"];
-const EASING = "cubic-bezier(0.4, 0, 0.2, 1)";
 const looped = [...LOADING, LOADING[0]];
 const at = (i: number) => `${(i / LOADING.length * 100).toFixed(2)}%`;
 const morph = keyframes(Object.fromEntries(looped.map((name, i) => [at(i), { clipPath: SHAPES[name] }])));
-const turn = keyframes(Object.fromEntries(looped.map((_, i) => [at(i), { transform: `rotate(${i * 60}deg)` }])));
+const turn = keyframes({ to: { transform: "rotate(360deg)" } });
 
 export function ShapeLoader({ size = 56, label, slow }: { size?: number, label: string, slow?: boolean }): JSX.Element {
-    const timing = `${slow ? 30 : 4}s ${EASING} infinite`;
     const calm = { "@media (prefers-reduced-motion: reduce)": { animationDuration: "60s" } };
-    return <Box role="progressbar" aria-label={label} sx={{ width: size, height: size, mx: "auto", animation: `${turn} ${timing}`, ...calm }}>
-        <Box sx={{ width: "100%", height: "100%", bgcolor: "primary.main", clipPath: SHAPES.cookie9, animation: `${morph} ${timing}`, ...calm }} />
+    return <Box role="progressbar" aria-label={label} sx={{ width: size, height: size, mx: "auto", willChange: "transform", animation: `${turn} ${slow ? 30 : 5}s linear infinite`, ...calm }}>
+        <Box sx={{ width: "100%", height: "100%", bgcolor: "primary.main", clipPath: SHAPES.cookie9, animation: `${morph} ${slow ? 30 : 5.4}s ease-in-out infinite`, ...calm }} />
     </Box>;
 }
