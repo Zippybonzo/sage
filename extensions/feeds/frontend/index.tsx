@@ -1,7 +1,8 @@
 import * as React from "react";
-import { can, contributionsTo, ExtensionContext, i18n, SageUI, service, wikiSupport, Workspace } from "@sage/frontend";
+import { can, contributionsTo, ExtensionContext, i18n, SageUI, service, Subject, wikiSupport, Workspace } from "@sage/frontend";
 import { DoneAll, DynamicFeed, SkipNext, SkipPrevious, SwapVert } from "@mui/icons-material";
 import { expand, feedWikis } from "../../../common/src/wiki/scope";
+import { pickNext } from "../pace";
 import { openEdit, showEdit } from "./Feed";
 import { latest, nextFeed, step, upcoming } from "./active";
 import CaughtUp from "./CaughtUp";
@@ -9,11 +10,12 @@ import FeedPanel from "./FeedPanel";
 import FeedSettings from "./FeedSettings";
 import { openStore, seenStore } from "./handled";
 import { performanceGroup } from "./preferences";
+import { isReady } from "./prefetch";
 import { userInfo } from "./userInfo";
 
 const hasFeeds = () => can("feeds.use") && (service("workspaces").current.get()?.workspaceConfig.feeds?.length ?? 0) > 0;
 
-const nextEdit = () => upcoming.get().find(e => !seenStore.get().has(e.id));
+const nextEdit = () => pickNext(upcoming.get().filter(e => !seenStore.get().has(e.id)), isReady);
 
 const CAUGHT_UP = "caughtUp";
 
@@ -30,10 +32,18 @@ function showNext(): void {
     }, { slot: "feed" });
 }
 
+function next({ wikiID, revisionID }: Subject): boolean {
+    const now = latest();
+    if (!revisionID || !hasFeeds() || now?.wikiId !== wikiID || now.revisionID !== revisionID || openStore.get() !== now.id) return false;
+    showNext();
+    return true;
+}
+
 const broken = (w: Workspace) => (w.workspaceConfig.feeds ?? []).filter(feed =>
     !contributionsTo("feed.source").some(s => s.id === feed.source) || feedWikis(feed.wikis, expand(w.workspaceConfig.wikis, Object.keys(wikiSupport()))).length === 0);
 
 export function activate(ctx: ExtensionContext): void {
+    ctx.provide("feeds", { next });
     ctx.contribute("patrol.panel", () => can("feeds.use") ? <FeedPanel /> : null);
     ctx.contribute("workspace.settings", { id: "feeds", title: () => i18n.t("feeds:settings.title"), icon: <DynamicFeed />, Component: FeedSettings }, 30);
     ctx.contribute("preferences", performanceGroup, 40);

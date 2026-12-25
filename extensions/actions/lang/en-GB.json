@@ -702,7 +702,6 @@
     "badEvidence": "Close every template and link.",
     "caseRedirects": "The case page redirects outside SPI, abandoned operation",
     "talkRedirects": "Their talk page redirects to a page that isn't a talk page, nothing was sent",
-    "editedSince": "Someone else has edited the page since this revision. Look at the latest edits first.",
     "mayBeSaved": "Request timed out. This may have saved, check before retrying.",
     "pageNotRead": "Page text couldn't be read, nothing changed",
     "addressIndefinite": "IP addresses cannot be blocked indefinitely"
@@ -712,6 +711,7 @@
   },
   "requestCheckUser": "Request CheckUser",
   "hideName": "Leave the username out of the summary",
+  "openNext": "Open the next edit when reverting",
   "delay": {
     "title": "Actions",
     "on": "Delay actions",

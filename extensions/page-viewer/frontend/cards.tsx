@@ -6,7 +6,7 @@ import { can, service, Shape, ShapeName, Subject, WarningIcon } from "@sage/fron
 import { DateTime } from "luxon";
 import { isUnregistered } from "../../../common/src/wiki/users";
 import useLoad from "./useLoad";
-import { getDiff, getPage, getRevision, getUser, getWarnings, peekDiff, peekRevision } from "./wikiData";
+import { getDiff, getPage, getPerson, getRevision, peekDiff, peekRevision } from "./wikiData";
 
 function InfoCard(props: { icon: JSX.Element, shape: ShapeName, heading: string, title?: string, loading: boolean, error: string, children: React.ReactNode }): JSX.Element {
     return <Box component="section" sx={{ p: 2 }}>
@@ -71,11 +71,7 @@ export function UserCard({ subject }: { subject: Subject }): JSX.Element {
     const { t, i18n } = useTranslation();
     const ago = useAgo();
     const { wikiID, user } = subject;
-    const { data, error } = useLoad(`${wikiID}:${user}`, async () => {
-        if (!user) return null;
-        const [info, warnings] = await Promise.all([getUser(wikiID, user), getWarnings(wikiID, user)]);
-        return { info, warnings };
-    });
+    const { data, error } = useLoad(`${wikiID}:${user}`, async () => user ? getPerson(wikiID, user) : null);
     if (!user) return null;
     const groups = data?.info.groups.filter(g => !HIDDEN_GROUPS.includes(g)) ?? [];
 
@@ -114,7 +110,7 @@ export function PageCard({ subject }: { subject: Subject }): JSX.Element {
     const { t, i18n } = useTranslation();
     const ago = useAgo();
     const { wikiID, pageTitle, revisionID } = subject;
-    const { data, error } = useLoad(`${wikiID}:${pageTitle}`, async () => pageTitle ? getPage(wikiID, pageTitle) : null);
+    const { data, error } = useLoad(`${wikiID}:${pageTitle}:${revisionID}`, async () => pageTitle ? getPage(wikiID, pageTitle, revisionID) : null);
     if (!pageTitle) return null;
     const last = data?.revisions?.[0];
 

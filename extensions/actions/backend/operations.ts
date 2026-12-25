@@ -215,12 +215,6 @@ function fieldValues(value: unknown, ids: string[]): FieldValues {
     return Object.fromEntries(ids.filter(id => has(given, id)).map(id => [id, templateText(given[id], 500)]));
 }
 
-async function nobodyElseSince(api: WikiAPI, i: ActionInput): Promise<void> {
-    const { query } = await api.get({ action: "query", prop: "revisions", rvprop: "ids|user", rvlimit: "50", rvendid: String(i.revisionID), titles: i.pageTitle });
-    const since: { user?: string }[] = query?.pages?.[0]?.revisions ?? [];
-    if (since.some(r => r.user !== i.user)) throw new HttpError(409, "actions:errors.editedSince");
-}
-
 interface PastEdit { revid: number, user?: string, timestamp?: string }
 
 const FIRST_LOOK = 50;
@@ -245,7 +239,7 @@ export const OPERATIONS: Record<ActionID, Operation> = {
             const kept = query?.pages?.[0]?.revisions?.[0];
             return kept?.user ? localSummary(api, "revertpage", [kept.user, i.user, String(kept.revid), kept.timestamp, "", "", "1"], i) : "";
         };
-        const [text] = await Promise.all([about(), i.revisionID && nobodyElseSince(api, i)]);
+        const text = await about();
         return api.post({ action: "rollback", title: i.pageTitle, user: i.user, ...watching(i), ...(text && { summary: text }) }, "rollback");
     },
 

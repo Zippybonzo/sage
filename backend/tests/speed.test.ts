@@ -29,7 +29,7 @@ describe("reverting quickly", () => {
         await OPERATIONS.rollback(access(client, tokens), rollback);
         await OPERATIONS.rollback(access(client, tokens), rollback);
         expect(asked.filter(a => a.params.get("meta") === "tokens")).toHaveLength(1);
-        expect(asked.filter(a => a.method === "post").map(a => a.params.get("token"))).toEqual(["t2", "t2"]);
+        expect(asked.filter(a => a.method === "post").map(a => a.params.get("token"))).toEqual(["t1", "t1"]);
     });
 
     it("gets a new token when the wiki turns one down, but only tries again once", async () => {
@@ -52,10 +52,12 @@ describe("reverting quickly", () => {
         expect(posts).toBe(1);
     });
 
-    it("still refuses to roll back when someone else has edited since", async () => {
-        const { asked, client } = fakeWiki(() => ({ query: { pages: [{ revisions: [...edits(1, "Good"), ...edits(1, "Bad", 999)] }] } }));
-        await expect(OPERATIONS.rollback(access(client, new TokenCache()), rollback)).rejects.toThrow("editedSince");
-        expect(asked.some(a => a.method === "post")).toBe(false);
+    it("sends a rollback without looking anything up first", async () => {
+        const { asked, client } = fakeWiki(() => ({}));
+        const tokens = new TokenCache();
+        tokens.set("1", "enwiki", "rollback", Promise.resolve("kept"));
+        await OPERATIONS.rollback(access(client, tokens), rollback);
+        expect(asked.map(a => a.method)).toEqual(["post"]);
     });
 
     it("reads the whole history only when the newest edits are all by one person", async () => {
@@ -75,7 +77,7 @@ describe("reverting quickly", () => {
     it("says when it is checking and when it is saving", async () => {
         const steps: string[] = [];
         const { client } = fakeWiki(() => ({}));
-        await OPERATIONS.rollback(access(client, new TokenCache(), "enwiki", step => steps.push(step)), rollback);
+        await OPERATIONS.undo(access(client, new TokenCache(), "enwiki", step => steps.push(step)), rollback);
         expect(steps).toEqual(["checking", "saving"]);
     });
 });

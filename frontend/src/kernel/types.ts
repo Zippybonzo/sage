@@ -238,13 +238,16 @@ export interface Services {
         main(): string | undefined;
         describe(wikis: string[]): string;
         prepare(wikiID: string): void;
+        isBusy(): boolean;
     };
     search: { open(): void };
+    feeds: { next(from: Subject): boolean };
     pageViewer: {
         open(wikiID: string, pageTitle: string, options?: { slot?: string }): void;
         openRevision(subject: Subject, options?: { slot?: string, view?: "diff" | "page" | "history" }): void;
         openUser(wikiID: string, user: string): void;
-        prefetch(subject: Subject): Promise<void>;
+        prefetch(subjects: Subject[]): Promise<void>;
+        isReady(subject: Subject): boolean;
         forget(wikiID: string, revisionIDs: number[]): void;
     };
 }

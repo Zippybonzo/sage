@@ -1,10 +1,10 @@
 import * as React from "react";
 import { Button } from "@mui/material";
-import { api, contributionsTo, i18n, SageUI, service, Subject } from "@sage/frontend";
+import { api, contributionsTo, findService, i18n, SageUI, service, Subject } from "@sage/frontend";
 import { currentWarning, isAfter, nextLevel, parseWarnings, UserWarning } from "../../../common/src/wiki/warnings";
 import { WarningLevel } from "../enwiki/warnings";
 import { ActionID, targetsUser } from "../shared";
-import { delayTime, watchlistFor } from "./preferences";
+import { delayTime, opensNext, watchlistFor } from "./preferences";
 
 const here = (): string => service("workspaces").current.get().sageWorkspaceID;
 
@@ -24,9 +24,18 @@ const newID = (): string => crypto.getRandomValues(new Uint32Array(3)).join("-")
 
 const delayFor = (followUp?: boolean): number => followUp ? 0 : delayTime();
 
+const TOO_SOON = 500;
+let movedAt = -Infinity;
+
+export const justMoved = (): boolean => Date.now() - movedAt < TOO_SOON;
+
+function moveOn(subject: Subject): void {
+    if (opensNext() && findService("feeds")?.next(subject)) movedAt = Date.now();
+}
+
 export function run(action: ActionID, subject: Subject, options: Record<string, unknown> = {}, { workspaceID = here(), followUp, slot, quiet, part }: Extra = {}): Promise<boolean> {
     const { wikiID, pageTitle, revisionID, user } = subject;
-    return service("jobs").add({
+    const done = service("jobs").add({
         title: i18n.t(action === "warn" && options.level === "" ? "actions:jobs.notice" : `actions:jobs.${action}`, { page: pageTitle, user, target: targetsUser(action) ? user : pageTitle, level: options.level }),
         delay: delayFor(followUp),
         stage: i18n.t(`actions:stages.${action}`), slot, quiet, part,
@@ -44,6 +53,8 @@ export function run(action: ActionID, subject: Subject, options: Record<string, 
             }
         },
     });
+    if (action === "rollback" || action === "undo") moveOn(subject);
+    return done;
 }
 
 type Args = Parameters<typeof run>;

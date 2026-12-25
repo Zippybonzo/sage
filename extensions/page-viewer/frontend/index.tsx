@@ -7,7 +7,7 @@ import EditList from "./EditList";
 import RenderWikiPage from "./RenderWikiPage";
 import RevisionView, { View } from "./RevisionView";
 import { pagePreferences } from "./preferences";
-import { forget, prefetch } from "./wikiData";
+import { forget, peekDiff, peekRevision, prefetch } from "./wikiData";
 
 const views = new WeakMap<Subject, Store<View>>();
 
@@ -48,6 +48,7 @@ const pageViewer: Services["pageViewer"] = {
         });
     },
     prefetch,
+    isReady: ({ wikiID, revisionID }) => Boolean(peekDiff(wikiID, revisionID) && peekRevision(wikiID, revisionID)),
     forget,
 };
 

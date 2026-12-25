@@ -8,7 +8,7 @@ import ActionDialog from "./ActionDialog";
 import { DeletionMethod, DialogAction, dialogStore } from "./dialog";
 import WarnDialog, { warnStore } from "./WarnDialog";
 import { actionsGroup, watchlistGroup } from "./preferences";
-import { revertAndWarn, RevertKind, run, warnAtNextLevel } from "./run";
+import { justMoved, revertAndWarn, RevertKind, run, warnAtNextLevel } from "./run";
 
 type Rights = ReadonlySet<string> | null;
 
@@ -65,7 +65,7 @@ export function activate(ctx: ExtensionContext): void {
     const add = (id: string, Icon: SvgIconComponent, hotkey: string, order: number,
         visible: (subject: Subject | undefined, rights: Rights) => boolean, act: (subject: Subject, rights: Rights) => void, extra: Extra = {}) =>
         ctx.contribute("patrol.action", { id: `wiki.${id}`, label: () => i18n.t(`actions:labels.${id}`), icon: <Icon />, hotkey, group: GROUPS[id] ?? "edit", visible,
-            possible: rights => (BEHIND[id] ?? [id as ActionID]).some(a => canEver(a, rights)), run: act, ...extra }, order);
+            possible: rights => (BEHIND[id] ?? [id as ActionID]).some(a => canEver(a, rights)), run: (s, r) => { if (!id.startsWith("revert") || !justMoved()) act(s, r); }, ...extra }, order);
     const open = (action: DialogAction, subject: Subject) => dialogStore.set({ action, subject });
     const item = (key: string, run: () => void) => ({ label: i18n.t(`actions:${key}`) as string, run });
     const dialogItems = (actions: Exclude<DialogAction, "revert">[], subject: Subject, rights: Rights) =>

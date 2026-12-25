@@ -26,12 +26,18 @@ const DELAY = 3;
 export const delayTime = (): number => preferences().getPreference("actions/delay", "disabled") === "enabled"
     ? preferences().getPreference("actions/delaySeconds", DELAY) * 1000 : 0;
 
+export const opensNext = (): boolean => preferences().getPreference("actions/openNext", "enabled") === "enabled";
+
 export function actionsGroup(): PreferenceGroup | null {
     if (!can("actions.use")) return null;
     const { t } = i18n;
     const seconds = (count: number) => t("actions:delay.length", { count });
     return {
         groupId: "actions", name: t("actions:delay.title"), icon: <Timer />, preferences: [
+            {
+                id: "openNext", name: t("actions:openNext"), type: PreferenceType.SWITCH, default: "enabled",
+                options: [{ id: "enabled", label: "" }, { id: "disabled", label: "" }],
+            },
             {
                 id: "delay", name: t("actions:delay.on"), description: t("actions:delay.about"), type: PreferenceType.SWITCH, default: "disabled",
                 options: [{ id: "enabled", label: "" }, { id: "disabled", label: "" }],

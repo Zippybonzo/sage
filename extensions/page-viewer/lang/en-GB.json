@@ -85,10 +85,11 @@
     "moreWarnings_other": "{{count}} earlier warnings"
   },
   "jobs": {
-    "edit": "Edit {{of}}",
+    "edits_one": "Edit {{of}}",
+    "edits_other": "{{count}} edits",
     "page": "Page information: {{of}}",
-    "user": "User information: {{of}}",
-    "warnings": "Warnings: {{of}}",
+    "users_one": "User information: {{of}}",
+    "users_other": "User information: {{count}} users",
     "render": "Page: {{of}}",
     "diff": "Changes in edit {{of}}",
     "list": "Edits: {{of}}"

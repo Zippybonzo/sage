@@ -58,11 +58,20 @@ const everyWiki = () => Object.keys(wikiSupport());
 
 const TOO_MANY = 429;
 const TRIES = 3;
+const MINUTE = 60 * 1000;
+const SPARE_ABOVE = 120;
+let limitedUntil = 0;
+let sent: number[] = [];
+
+const sentLately = (): number[] => sent = sent.filter(time => Date.now() - time < MINUTE);
 
 async function ask(url: string, tried = 1): Promise<Response> {
+    sentLately().push(Date.now());
     const response = await fetch(url);
-    if (response.status !== TOO_MANY || tried >= TRIES) return response;
+    if (response.status !== TOO_MANY) return response;
     const seconds = Math.min(Number(response.headers.get("retry-after")) || tried, 10);
+    limitedUntil = Date.now() + seconds * 1000;
+    if (tried >= TRIES) return response;
     await new Promise(resolve => setTimeout(resolve, seconds * 1000 + Math.random() * 500));
     return ask(url, tried + 1);
 }
@@ -82,6 +91,7 @@ const wikis: Services["wikis"] = {
     prepare(wikiID) {
         if (!isPractice() && !access.get()[wikiID]) checkRights(wikiID);
     },
+    isBusy: () => Date.now() < limitedUntil || sentLately().length >= SPARE_ABOVE,
     label(wikiID) {
         const wiki = wikiSupport()[wikiID];
         if (!wiki) return wikiID;

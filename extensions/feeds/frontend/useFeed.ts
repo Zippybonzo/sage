@@ -1,6 +1,7 @@
 import * as React from "react";
 import { can, contributionsTo, FeedConfig, FeedEdit, FeedFilters, findService, preferences, VisibilityChange } from "@sage/frontend";
 import { forget } from "./active";
+import { lookAgainIn, releaseIn } from "../pace";
 import { matchesBasics, matchesRisk, matchesUser, needsRisk, needsUser } from "../filters";
 
 const MAX_EDITS = 50;
@@ -8,6 +9,7 @@ const MAX_WAITING = 200;
 const MAX_REMEMBERED = 600;
 
 const COMMIT_DELAY = 50;
+const REDRAW = 300;
 const MANY_WIKIS = 50;
 
 const EMPTY = { edits: [] as FeedEdit[], waiting: 0, checked: 0, unscored: 0 };
@@ -29,11 +31,10 @@ export default function useFeed(config: FeedConfig, filters: FeedFilters, held: 
         }
         const enrichers = contributionsTo("feed.enricher").filter(e => can(e.permission));
         const throttled = () => preferences().getPreference("performance/feedThrottling", "enabled", true) === "enabled";
-        const delay = () => {
-            const slowest: number = preferences().getPreference("performance/feedThrottlingDelayMax", 1000);
-            const fastest: number = preferences().getPreference("performance/feedThrottlingDelayMin", 300, true);
-            return Math.max(fastest, slowest - (slowest - fastest) * (queue.length / 50));
-        };
+        const pace = () => ({
+            slowest: preferences().getPreference("performance/feedThrottlingDelayMax", 1000),
+            fastest: preferences().getPreference("performance/feedThrottlingDelayMin", 300, true),
+        });
 
         const many = config.wikis.length > MANY_WIKIS;
         const remembered = new Map<string, FeedEdit>();
@@ -49,6 +50,8 @@ export default function useFeed(config: FeedConfig, filters: FeedFilters, held: 
         let timeout: ReturnType<typeof setTimeout>;
         let commitTimeout: ReturnType<typeof setTimeout> | null = null;
         let drawn = "";
+        let drawnAt = 0;
+        let shownAt = 0;
 
         const commit = () => {
             commitTimeout ??= setTimeout(() => {
@@ -141,16 +144,25 @@ export default function useFeed(config: FeedConfig, filters: FeedFilters, held: 
         };
 
         const tick = () => {
+            const now = Date.now();
+            let wait = 0;
             if (!isHeld.current && queue.length > 0) {
-                if (throttled()) show(queue.shift());
-                else release();
+                wait = throttled() ? releaseIn(queue.length, now - shownAt, pace()) : 0;
+                if (wait === 0) {
+                    if (throttled()) show(queue.shift());
+                    else release();
+                    shownAt = now;
+                }
             }
 
-            const now = `${queue.length}:${list.length > 0 ? 0 : total}:${skipped.size}`;
-            if (now !== drawn) commit();
-            drawn = now;
+            const next = `${queue.length}:${list.length > 0 ? 0 : total}:${skipped.size}`;
+            if (next !== drawn && now - drawnAt >= REDRAW) {
+                commit();
+                drawn = next;
+                drawnAt = now;
+            }
 
-            timeout = setTimeout(tick, throttled() ? delay() : 100);
+            timeout = setTimeout(tick, lookAgainIn(wait));
         };
 
         const setHidden = ({ wikiID, revisionID, pageTitle, hidden: hide }: VisibilityChange) => {
