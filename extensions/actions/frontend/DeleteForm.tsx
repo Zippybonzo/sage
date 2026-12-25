@@ -5,7 +5,7 @@ import { currentUser, service } from "@sage/frontend";
 import { CRITERIA, Criterion, CriterionField, criterionFits, FieldValues, isComplete, PageFacts, ProposalKind, proposalFits } from "../enwiki/deletion";
 import { breaksTemplate } from "../shared";
 import { Choice, DeletionMethod, DialogProps, Frame, LINE, Tick } from "./dialog";
-import { run } from "./run";
+import { run, runBoth } from "./run";
 
 interface Facts extends PageFacts { creator: string }
 
@@ -61,8 +61,7 @@ export default function DeleteForm({ subject, methods }: DialogProps): JSX.Eleme
         }
         const notified = notify && canNotify;
         const about = method === "speedy" ? { criterion: chosen.id, fields: values } : { kind, reason };
-        const done = await run(method === "speedy" ? "tagSpeedy" : "tagProposed", subject, { ...about, notified });
-        if (done && notified) run("deletionNotice", { wikiID, pageTitle, user: facts.creator }, about);
+        await runBoth([method === "speedy" ? "tagSpeedy" : "tagProposed", subject, { ...about, notified }], notified && ["deletionNotice", { wikiID, pageTitle, user: facts.creator }, about]);
     };
 
     return <Frame title={t("actions:dialog.delete", { target: pageTitle })} confirm={t(`actions:confirm.deletion.${method}`)} danger={method === "now"} ready={ready} onSubmit={submit}>

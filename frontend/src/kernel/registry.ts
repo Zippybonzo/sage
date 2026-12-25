@@ -3,7 +3,7 @@ import { ContributionPoints, Services, Workspace } from "./types";
 
 const WORKSPACE_POINTS: ReadonlySet<keyof ContributionPoints> = new Set([
     "overlay", "workspace.settings", "workspace.check", "home.action",
-    "patrol.startTab", "patrol.panel", "patrol.statusbar", "patrol.action", "patrol.sidebar", "feed.source", "feed.enricher",
+    "patrol.startTab", "patrol.panel", "patrol.statusbar", "patrol.action", "patrol.sidebar", "patrol.overlay", "feed.source", "feed.enricher",
 ] as const);
 
 interface Contribution {

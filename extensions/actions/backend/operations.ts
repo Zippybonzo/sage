@@ -215,29 +215,42 @@ function fieldValues(value: unknown, ids: string[]): FieldValues {
     return Object.fromEntries(ids.filter(id => has(given, id)).map(id => [id, templateText(given[id], 500)]));
 }
 
+async function nobodyElseSince(api: WikiAPI, i: ActionInput): Promise<void> {
+    const { query } = await api.get({ action: "query", prop: "revisions", rvprop: "ids|user", rvlimit: "50", rvendid: String(i.revisionID), titles: i.pageTitle });
+    const since: { user?: string }[] = query?.pages?.[0]?.revisions ?? [];
+    if (since.some(r => r.user !== i.user)) throw new HttpError(409, "actions:errors.editedSince");
+}
+
+interface PastEdit { revid: number, user?: string, timestamp?: string }
+
+const FIRST_LOOK = 50;
+
+async function newestRevisions(api: WikiAPI, i: ActionInput): Promise<PastEdit[]> {
+    const read = async (rvlimit: string): Promise<PastEdit[]> => {
+        const { query } = await api.get({ action: "query", prop: "revisions", rvprop: "ids|user|timestamp", rvlimit, titles: i.pageTitle });
+        return query?.pages?.[0]?.revisions ?? [];
+    };
+    const newest = await read(String(FIRST_LOOK));
+    return newest.length < FIRST_LOOK || newest.some(r => r.user !== i.user) ? newest : read("max");
+}
+
 type Operation = (api: WikiAPI, input: ActionInput) => Promise<unknown>;
 
 export const OPERATIONS: Record<ActionID, Operation> = {
     async rollback(api, i) {
-        if (i.revisionID) {
-            const { query } = await api.get({ action: "query", prop: "revisions", rvprop: "ids|user", rvlimit: "50", rvendid: String(i.revisionID), titles: i.pageTitle });
-            const since: { user?: string }[] = query?.pages?.[0]?.revisions ?? [];
-            if (since.some(r => r.user !== i.user)) throw new HttpError(409, "actions:errors.editedSince");
-        }
-        let about: string;
-        const faith = isGoodFaith(i) ? `${GOOD_FAITH} ` : "";
-        if (isEnglish(i)) about = summary(`Reverted ${faith}edits by ${i.options.hideName === true ? "(username removed)" : contribs(i.user)}`, i);
-        else {
+        const about = async () => {
+            const faith = isGoodFaith(i) ? `${GOOD_FAITH} ` : "";
+            if (isEnglish(i)) return summary(`Reverted ${faith}edits by ${i.options.hideName === true ? "(username removed)" : contribs(i.user)}`, i);
             const { query } = await api.get({ action: "query", prop: "revisions", rvprop: "ids|user|timestamp", rvlimit: "1", rvexcludeuser: i.user, titles: i.pageTitle });
             const kept = query?.pages?.[0]?.revisions?.[0];
-            about = kept?.user ? await localSummary(api, "revertpage", [kept.user, i.user, String(kept.revid), kept.timestamp, "", "", "1"], i) : "";
-        }
-        return api.post({ action: "rollback", title: i.pageTitle, user: i.user, ...watching(i), ...(about && { summary: about }) }, "rollback");
+            return kept?.user ? localSummary(api, "revertpage", [kept.user, i.user, String(kept.revid), kept.timestamp, "", "", "1"], i) : "";
+        };
+        const [text] = await Promise.all([about(), i.revisionID && nobodyElseSince(api, i)]);
+        return api.post({ action: "rollback", title: i.pageTitle, user: i.user, ...watching(i), ...(text && { summary: text }) }, "rollback");
     },
 
     async undo(api, i) {
-        const { query } = await api.get({ action: "query", prop: "revisions", rvprop: "ids|user|timestamp", rvlimit: "max", titles: i.pageTitle });
-        const revisions: { revid: number, user?: string, timestamp?: string }[] = query?.pages?.[0]?.revisions ?? [];
+        const revisions = await newestRevisions(api, i);
         const before = revisions.findIndex(r => r.user !== i.user); // The last edit to keep
         const several = before > 1 && revisions.slice(0, before).some(r => r.revid === i.revisionID);
         const kept = revisions[before];

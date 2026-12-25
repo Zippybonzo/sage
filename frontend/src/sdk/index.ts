@@ -5,6 +5,7 @@ import { findService } from "../kernel/registry";
 export * from "../kernel/types";
 export { api } from "../kernel/api";
 export { createStore } from "../kernel/store";
+export { replay } from "../kernel/replay";
 export { activeExtensions, contributionsTo, findService, keyedContributionsTo, service } from "../kernel/registry";
 export { default as Contained } from "../kernel/Slot";
 

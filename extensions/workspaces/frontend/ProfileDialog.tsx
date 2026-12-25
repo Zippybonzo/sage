@@ -40,7 +40,7 @@ export default function ProfileDialog(): JSX.Element {
     const close = () => profileStore.set(null);
     const isMe = userID === currentUser().userID;
     const name = data && plainName(data.user.username);
-    const wikiID = workspace?.workspaceConfig.wikis?.[0];
+    const wikiID = workspace && findService("wikis")?.main();
 
     return <Dialog open fullWidth maxWidth="sm" onClose={close}>
         <DialogContent>

@@ -34,7 +34,6 @@
   "saved": "Saved",
   "memberCount_one": "{{count}} member",
   "memberCount_other": "{{count}} members",
-  "moreWikis": "{{count}} more",
   "empty": {
     "title": "No workspaces yet",
     "description": "Join a community workspace, or try $t(ui:sage) in a practice workspace where nothing is saved to a wiki."

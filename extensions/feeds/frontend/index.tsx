@@ -1,6 +1,7 @@
 import * as React from "react";
-import { can, contributionsTo, ExtensionContext, i18n, SageUI, service, Workspace } from "@sage/frontend";
+import { can, contributionsTo, ExtensionContext, i18n, SageUI, service, wikiSupport, Workspace } from "@sage/frontend";
 import { DoneAll, DynamicFeed, SkipNext, SkipPrevious, SwapVert } from "@mui/icons-material";
+import { expand, feedWikis } from "../../../common/src/wiki/scope";
 import { openEdit, showEdit } from "./Feed";
 import { latest, nextFeed, step, upcoming } from "./active";
 import CaughtUp from "./CaughtUp";
@@ -30,7 +31,7 @@ function showNext(): void {
 }
 
 const broken = (w: Workspace) => (w.workspaceConfig.feeds ?? []).filter(feed =>
-    !contributionsTo("feed.source").some(s => s.id === feed.source) || !feed.wikis.some(id => w.workspaceConfig.wikis?.includes(id)));
+    !contributionsTo("feed.source").some(s => s.id === feed.source) || feedWikis(feed.wikis, expand(w.workspaceConfig.wikis, Object.keys(wikiSupport()))).length === 0);
 
 export function activate(ctx: ExtensionContext): void {
     ctx.contribute("patrol.panel", () => can("feeds.use") ? <FeedPanel /> : null);

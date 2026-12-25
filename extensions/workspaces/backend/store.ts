@@ -12,11 +12,11 @@ export const MAX_WORKSPACES = 100;
 const MAX_MEMBERS = 200;
 const INVITE_LIFETIME = 7 * 24 * 60 * 60 * 1000;
 
-export async function list(db: SageDB, userID: string): Promise<Workspace[]> {
+async function find(db: SageDB, userID: string, id?: string): Promise<Workspace[]> {
     const entries = await db.client.select({ ...getTableColumns(workspaces), memberRole: workspaceParticipants.role })
         .from(workspaces)
         .innerJoin(workspaceParticipants, eq(workspaceParticipants.sageWorkspaceID, workspaces.sageWorkspaceID))
-        .where(and(eq(workspaceParticipants.userID, userID), eq(workspaces.workspaceIsDeleted, false)));
+        .where(and(eq(workspaceParticipants.userID, userID), eq(workspaces.workspaceIsDeleted, false), id === undefined ? undefined : eq(workspaces.sageWorkspaceID, id)));
     const participants = await participantsOf(db, entries.map(e => e.sageWorkspaceID));
     return entries.map(({ memberRole, ...e }) => ({
         ...e,
@@ -25,9 +25,11 @@ export async function list(db: SageDB, userID: string): Promise<Workspace[]> {
     }));
 }
 
+export const list = (db: SageDB, userID: string): Promise<Workspace[]> => find(db, userID);
+
 export async function get(db: SageDB, id: unknown, userID: string): Promise<Workspace> {
     if (typeof id !== "string" || !id || id.length > 24) throw new HttpError(400, "workspaces:errors.noWorkspaceIdProvided");
-    const entry = (await list(db, userID)).find(w => w.sageWorkspaceID === id);
+    const [entry] = await find(db, userID, id);
     if (!entry) throw new HttpError(404, "workspaces:errors.workspaceNotFound");
     if (entry.workspaceIsLocked) throw new HttpError(403, "workspaces:errors.workspaceLocked");
     return entry;

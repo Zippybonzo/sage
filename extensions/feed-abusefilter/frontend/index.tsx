@@ -1,7 +1,15 @@
 import * as React from "react";
 import { ExtensionContext, FeedEdit, FeedSource, i18n, service } from "@sage/frontend";
 import { FilterAltOff } from "@mui/icons-material";
+import { eachOf } from "../../../common/src/eachOf";
 import AbuseHit from "./AbuseHit";
+
+const ASK_UP_TO = 12;
+const PARALLEL = 6;
+const BUSIEST = ["enwiki", "commonswiki", "wikidatawiki", "eswiki", "frwiki", "dewiki", "ptwiki", "itwiki", "ruwiki", "jawiki", "zhwiki", "idwiki"];
+
+const busiest = (wikis: string[]): string[] => wikis.length <= ASK_UP_TO ? wikis
+    : [...BUSIEST.filter(id => wikis.includes(id)), ...wikis.filter(id => !BUSIEST.includes(id))].slice(0, ASK_UP_TO);
 
 interface Hit { wikiID: string, log: number, filter: unknown, actions: string, title: string, namespace: number, user: string, summary: string, timestamp: Date }
 
@@ -35,13 +43,14 @@ const source: FeedSource = {
     id: "abusefilter",
     label: () => i18n.t("feed-abusefilter:name"),
     notEdits: true,
-    recent: async wikis => (await Promise.all(wikis.map(recentOn))).flat(),
+    recent: (wikis, _, onFound) => eachOf(busiest(wikis), PARALLEL, recentOn, onFound),
     subscribe(wikis, onEdit, onError) {
+        const wanted = new Set(wikis);
         const stream = new EventSource("https://stream.wikimedia.org/v2/stream/recentchange");
         stream.onmessage = event => {
             if (!event.data.includes("\"abusefilter\"")) return;
             const change = JSON.parse(event.data);
-            if (change.log_type !== "abusefilter" || change.log_action !== "hit" || !wikis.includes(change.wiki)) return;
+            if (change.log_type !== "abusefilter" || change.log_action !== "hit" || !wanted.has(change.wiki)) return;
             const { filter, actions, log } = change.log_params ?? {};
             if (!log) return;
             onEdit(toEdit({

@@ -44,7 +44,7 @@ export default function WorkspaceList(): JSX.Element {
                         primaryTypographyProps={{ component: "div" }}
                         secondary={[
                             t("admin:workspaces.owner", { user: plainName(w.owner) }), t("admin:workspaces.members", { count: w.members }),
-                            w.wikis.map(id => findService("wikis")?.label(id) ?? id).join(", "), t("admin:workspaces.lastActive", { date: dateTime(w.lastActive) }),
+                            findService("wikis")?.describe(w.wikis) ?? w.wikis.join(", "), t("admin:workspaces.lastActive", { date: dateTime(w.lastActive) }),
                         ].filter(Boolean).join(" · ")} />
                     {w.isDeleted ? <Button onClick={() => set(w, { isDeleted: false })}>{t("admin:workspaces.restore")}</Button> : <Box>
                         {w.isPublic && <Button size="small" onClick={() => set(w, { isPublic: false })}>{t("admin:workspaces.unlist")}</Button>}

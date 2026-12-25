@@ -1,15 +1,19 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Box, Button, Chip, LinearProgress, Stack, Typography } from "@mui/material";
-import { can, service, Subject, WarningIcon } from "@sage/frontend";
+import { Article, Edit, Person, PersonOutline } from "@mui/icons-material";
+import { can, service, Shape, ShapeName, Subject, WarningIcon } from "@sage/frontend";
 import { DateTime } from "luxon";
 import { isUnregistered } from "../../../common/src/wiki/users";
 import useLoad from "./useLoad";
-import { getPage, getRevision, getUser, getWarnings } from "./wikiData";
+import { getDiff, getPage, getRevision, getUser, getWarnings, peekDiff, peekRevision } from "./wikiData";
 
-function InfoCard(props: { heading: string, title?: string, loading: boolean, error: string, children: React.ReactNode }): JSX.Element {
+function InfoCard(props: { icon: JSX.Element, shape: ShapeName, heading: string, title?: string, loading: boolean, error: string, children: React.ReactNode }): JSX.Element {
     return <Box component="section" sx={{ p: 2 }}>
-        <Typography variant="caption" component="h2" color="text.secondary" sx={{ fontWeight: 600, mb: 0.5 }}>{props.heading}</Typography>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
+            <Shape shape={props.shape} size={28} tone="secondary">{React.cloneElement(props.icon, { sx: { fontSize: "1rem" } })}</Shape>
+            <Typography variant="subtitle2" component="h2" noWrap sx={{ fontWeight: 600, minWidth: 0 }}>{props.heading}</Typography>
+        </Box>
         {props.title && <Typography variant="subtitle1" component="p" sx={{ lineHeight: 1.2, overflowWrap: "anywhere", mb: 0.5 }}>{props.title}</Typography>}
         {props.error ? <Alert severity="warning">{props.error}</Alert> : props.loading ? <LinearProgress /> : props.children}
     </Box>;
@@ -30,23 +34,24 @@ export function EditCard({ subject }: { subject: Subject }): JSX.Element {
     const { t, i18n } = useTranslation();
     const ago = useAgo();
     const { wikiID, revisionID } = subject;
-    const { data, error } = useLoad(`${wikiID}:${revisionID}`, async () => {
-        if (!revisionID) return null;
-        const revision = await getRevision(wikiID, revisionID);
-        const before = revision?.parentid ? await getRevision(wikiID, revision.parentid) : null;
-        return { revision, change: revision && (revision.parentid && !before ? null : revision.size - (before?.size ?? 0)) };
+    const key = `${wikiID}:${revisionID}`;
+    const { data, error } = useLoad(key, async () => ({ revision: revisionID ? await getRevision(wikiID, revisionID) : null }), () => {
+        const revision = peekRevision(wikiID, revisionID);
+        return revision && { revision };
     });
+    const { data: diff } = useLoad(key, async () => revisionID ? getDiff(wikiID, revisionID) : null, () => peekDiff(wikiID, revisionID));
     if (!revisionID) return null;
     const revision = data?.revision;
+    const change = diff?.change;
 
-    return <InfoCard heading={t("page-viewer:cards.edit")} loading={!data} error={error}>
+    return <InfoCard icon={<Edit />} shape="cookie4" heading={t("page-viewer:cards.edit")} loading={!data} error={error}>
         {data && !revision && <Typography variant="body2">{t("page-viewer:diff.gone")}</Typography>}
         {revision && <Stack spacing={0.5}>
             <Typography variant="body2" sx={{ fontStyle: "italic", overflowWrap: "anywhere" }}>{revision.comment || t("page-viewer:noSummary")}</Typography>
             <Row label={t("page-viewer:cards.when")}>{ago(revision.timestamp)}</Row>
-            {data.change != null && <Row label={t("page-viewer:cards.change")}>
-                <Box component="span" sx={{ color: data.change < 0 ? "error.main" : "success.main" }}>
-                    {data.change > 0 && "+"}{data.change.toLocaleString(i18n.language)}
+            {change != null && <Row label={t("page-viewer:cards.change")}>
+                <Box component="span" sx={{ color: change < 0 ? "error.main" : "success.main" }}>
+                    {change > 0 && "+"}{change.toLocaleString(i18n.language)}
                 </Box>
             </Row>}
             {subject.revertRisk != null && <Row label={t("page-viewer:cards.risk")}>
@@ -74,7 +79,7 @@ export function UserCard({ subject }: { subject: Subject }): JSX.Element {
     if (!user) return null;
     const groups = data?.info.groups.filter(g => !HIDDEN_GROUPS.includes(g)) ?? [];
 
-    return <InfoCard heading={isUnregistered(user) ? t("page-viewer:cards.unregistered") : t("page-viewer:cards.user")} title={user} loading={!data} error={error}>
+    return <InfoCard icon={isUnregistered(user) ? <PersonOutline /> : <Person />} shape="cookie9" heading={isUnregistered(user) ? t("page-viewer:cards.unregistered") : t("page-viewer:cards.user")} title={user} loading={!data} error={error}>
         {data && <Stack spacing={0.5}>
             {data.info.blockedby && <Alert severity="error" sx={{ py: 0 }}>
                 {t("page-viewer:cards.blocked", { by: data.info.blockedby, reason: data.info.blockreason })}
@@ -113,7 +118,7 @@ export function PageCard({ subject }: { subject: Subject }): JSX.Element {
     if (!pageTitle) return null;
     const last = data?.revisions?.[0];
 
-    return <InfoCard heading={service("wikis").label(wikiID)} title={pageTitle} loading={!data} error={error}>
+    return <InfoCard icon={<Article />} shape="cookie6" heading={service("wikis").label(wikiID)} title={pageTitle} loading={!data} error={error}>
         {data?.missing && <Typography variant="body2">{t("page-viewer:cards.missing")}</Typography>}
         {data && !data.missing && !data.special && <Stack spacing={0.5}>
             {last && <Row label={t("page-viewer:cards.lastEdit")}>{t("page-viewer:cards.lastEditBy", { when: ago(last.timestamp), user: last.user ?? t("page-viewer:hidden") })}</Row>}

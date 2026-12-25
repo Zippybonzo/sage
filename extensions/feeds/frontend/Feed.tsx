@@ -14,6 +14,7 @@ import { remember, switchFeed, upcoming } from "./active";
 import FilterDialog from "./FilterDialog";
 import filterSummary from "./filterSummary";
 import { editKey, handledStore, markSeen, openStore, seenStore } from "./handled";
+import { hoverPrefetch, subjectOf, usePrefetch } from "./prefetch";
 import useFeed from "./useFeed";
 
 export function openEdit(edit: FeedEdit, newTab = false): void {
@@ -26,9 +27,7 @@ export function showEdit(edit: FeedEdit, newTab = false): void {
     openStore.set(edit.id);
     const options = newTab ? {} : { slot: "feed" };
     if (edit.open) return service("patrol").openTab(edit.open(), options);
-    findService("pageViewer")?.openRevision({
-        wikiID: edit.wikiId, pageTitle: edit.pageTitle, revisionID: edit.revisionID, user: edit.user, revertRisk: edit.revertRisk ?? undefined,
-    }, options);
+    findService("pageViewer")?.openRevision(subjectOf(edit), options);
 }
 
 interface FeedEntryProps {
@@ -48,7 +47,7 @@ const FeedEntry = React.memo(function FeedEntry({ edit, risk, when, wiki, handle
     const summary = edit.note ?? edit.summary;
 
     return <div className={["entry", seen && "seen", handledBy && "handled", open && "open"].filter(Boolean).join(" ")}
-        role="button" tabIndex={0} aria-current={open || undefined}
+        role="button" tabIndex={0} {...hoverPrefetch(edit)} aria-current={open || undefined}
         onClick={e => openEdit(edit, e.ctrlKey || e.metaKey)}
         // eslint-disable-next-line react/no-unknown-property
         onAuxClick={e => { if (e.button === 1) openEdit(edit, true); }}
@@ -159,7 +158,7 @@ export default function Feed({ config }: { config: FeedConfig }) {
     const handled = handledStore.useValue();
     const seen = seenStore.useValue();
     const open = openStore.useValue();
-    const namespaces = service("wikis").useNamespaces();
+    const namespaces = service("wikis").useNamespaces(config.wikis);
 
     const { useSetting, setUserSetting } = service("workspaces");
     const compact = useSetting("compactFeed", false);
@@ -196,6 +195,7 @@ export default function Feed({ config }: { config: FeedConfig }) {
     const shown = sorted.filter(e => !(filters.hideHandled && handledBy(e)) && !(filters.hideViewed && seen.has(e.id)));
     React.useEffect(() => { upcoming.set(shown.filter(e => !handledBy(e))); }, [sorted, handled, seen, filters]);
     React.useEffect(() => () => upcoming.set([]), []);
+    usePrefetch(shown.filter(e => !handledBy(e) && !seen.has(e.id)));
 
     const saveFilters = async (next: FeedFilters | null) => {
         const { [config.id]: _, ...others } = mine;
@@ -207,8 +207,8 @@ export default function Feed({ config }: { config: FeedConfig }) {
         }
     };
 
-    const summary = filterSummary(filters, id => namespaces[config.wikis[0]]?.[id]?.title ?? String(id));
-    const wikis = config.wikis.map(w => service("wikis").label(w)).join(", ");
+    const summary = filterSummary(filters, id => namespaces[id] ?? String(id));
+    const wikis = service("wikis").describe(config.wikis);
 
     return <Box component="section" aria-label={config.title} sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
         <Box sx={{ px: 1, pt: 1, pb: 0.75, borderBottom: 1, borderColor: "divider" }}>

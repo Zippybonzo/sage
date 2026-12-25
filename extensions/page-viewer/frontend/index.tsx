@@ -7,6 +7,7 @@ import EditList from "./EditList";
 import RenderWikiPage from "./RenderWikiPage";
 import RevisionView, { View } from "./RevisionView";
 import { pagePreferences } from "./preferences";
+import { forget, prefetch } from "./wikiData";
 
 const views = new WeakMap<Subject, Store<View>>();
 
@@ -46,6 +47,8 @@ const pageViewer: Services["pageViewer"] = {
             </Box>,
         });
     },
+    prefetch,
+    forget,
 };
 
 export function activate(ctx: ExtensionContext): void {

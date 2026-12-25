@@ -12,13 +12,10 @@ interface FilterFormProps {
 
 export default function FilterForm({ wikis, edits, value, onChange }: FilterFormProps): JSX.Element {
     const { t, i18n } = useTranslation();
-    const namespaces = service("wikis").useNamespaces();
+    const names = service("wikis").useNamespaces(wikis);
     const set = (changes: Partial<FeedFilters>) => onChange({ ...value, ...changes });
     const hasRisk = contributionsTo("feed.enricher").some(e => e.provides === "risk" && can(e.permission));
 
-    const names: Record<number, string> = {};
-    for (const wiki of wikis)
-        for (const [id, ns] of Object.entries(namespaces[wiki] ?? {})) if (Number(id) >= 0) names[Number(id)] ??= ns.title;
     const nameOf = (id: number) => names[id] ?? String(id);
 
     const toggle = (key: "bots" | "minor" | "ignoreTrusted" | "hideHandled" | "hideViewed") => <FormControlLabel label={t(`feeds:filters.${key}`)}

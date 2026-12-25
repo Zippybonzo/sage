@@ -1,11 +1,13 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Box, Chip, Dialog, InputBase, LinearProgress, List, ListItemButton, ListItemIcon, ListItemText, ListSubheader, Typography } from "@mui/material";
+import { Alert, Autocomplete, Box, Chip, Dialog, InputBase, LinearProgress, List, ListItemButton, ListItemIcon, ListItemText, ListSubheader, TextField, Typography } from "@mui/material";
 import { Article, History, Person, Search, Settings } from "@mui/icons-material";
 import { can, contributionsTo, createStore, service } from "@sage/frontend";
 import { find, Found, pieces } from "./find";
 
 const DELAY = 250;
+const FEW = 12;
+const SHOWN = 50;
 
 interface Item {
     key: string;
@@ -27,10 +29,12 @@ export default function SearchDialog(props: { open: boolean, onClose: () => void
 function SearchBody({ onClose }: { onClose: () => void }): JSX.Element {
     const { t, i18n } = useTranslation();
     const { current, canManage } = service("workspaces");
-    const wikis = current.useValue().workspaceConfig.wikis ?? [];
-    const label = service("wikis").label;
+    current.useValue();
+    const { label, chosen: inWorkspace, main } = service("wikis");
+    const wikis = inWorkspace();
+    const many = wikis.length > FEW;
     const [text, setText] = React.useState("");
-    const [only, setOnly] = React.useState<string | null>(null);
+    const [only, setOnly] = React.useState<string | null>(many ? main() : null);
     const [found, setFound] = React.useState<Record<string, Found | Error>>({});
     const [busy, setBusy] = React.useState(false);
     const [chosen, setChosen] = React.useState(0);
@@ -141,7 +145,10 @@ function SearchBody({ onClose }: { onClose: () => void }): JSX.Element {
                     "aria-controls": "search-results", "aria-activedescendant": position >= 0 ? `search-${position}` : undefined,
                 }} />
         </Box>
-        {wikis.length > 1 && <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, px: 2.5, pb: 1.5 }}>
+        {many && <Autocomplete<string, false, true, false> size="small" disableClearable options={wikis} value={only} getOptionLabel={label} onChange={(_, wiki) => setOnly(wiki)}
+            filterOptions={(options, { inputValue }) => options.filter(w => `${label(w)} ${w}`.toLowerCase().includes(inputValue.trim().toLowerCase())).slice(0, SHOWN)}
+            sx={{ px: 2.5, pb: 1.5 }} renderInput={params => <TextField {...params} label={t("search:wiki")} />} />}
+        {!many && wikis.length > 1 && <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, px: 2.5, pb: 1.5 }}>
             {[null, ...wikis].map(wiki => <Chip key={wiki ?? ""} size="small" label={wiki ? label(wiki) : t("search:allWikis")} aria-pressed={only === wiki}
                 color={only === wiki ? "primary" : "default"} onClick={() => setOnly(wiki)} />)}
         </Box>}

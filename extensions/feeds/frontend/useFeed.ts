@@ -1,13 +1,14 @@
 import * as React from "react";
-import { can, contributionsTo, FeedConfig, FeedEdit, FeedFilters, preferences, VisibilityChange } from "@sage/frontend";
+import { can, contributionsTo, FeedConfig, FeedEdit, FeedFilters, findService, preferences, VisibilityChange } from "@sage/frontend";
 import { forget } from "./active";
 import { matchesBasics, matchesRisk, matchesUser, needsRisk, needsUser } from "../filters";
 
 const MAX_EDITS = 50;
 const MAX_WAITING = 200;
-const MAX_REMEMBERED = 300;
+const MAX_REMEMBERED = 600;
 
 const COMMIT_DELAY = 50;
+const MANY_WIKIS = 50;
 
 const EMPTY = { edits: [] as FeedEdit[], waiting: 0, checked: 0, unscored: 0 };
 
@@ -34,6 +35,7 @@ export default function useFeed(config: FeedConfig, filters: FeedFilters, held: 
             return Math.max(fastest, slowest - (slowest - fastest) * (queue.length / 50));
         };
 
+        const many = config.wikis.length > MANY_WIKIS;
         const remembered = new Map<string, FeedEdit>();
         const hidden = new Set<string>();
         const lookups = new Map<string, Promise<unknown>>();
@@ -75,7 +77,7 @@ export default function useFeed(config: FeedConfig, filters: FeedFilters, held: 
         const matches = async (edit: FeedEdit): Promise<boolean> => {
             const f = wanted;
             if (!matchesBasics(edit, f)) return false;
-            if (needsUser(f)) await enrich(edit, "user");
+            if (needsUser(many ? { ...f, bots: true } : f)) await enrich(edit, "user");
             if (!matchesUser(edit, f)) return false;
             if (needsRisk(f)) {
                 await enrich(edit, "risk");
@@ -99,6 +101,8 @@ export default function useFeed(config: FeedConfig, filters: FeedFilters, held: 
             return true;
         };
 
+        const isTooOld = (edit: FeedEdit) => list.length >= MAX_EDITS && newestFirst(edit, list[list.length - 1]) > 0;
+
         const check = async (edit: FeedEdit, then: (edit: FeedEdit) => void) => {
             const started = round;
             const matched = await matches(edit);
@@ -119,15 +123,15 @@ export default function useFeed(config: FeedConfig, filters: FeedFilters, held: 
             list = list.filter(e => matchesBasics(e, next) && matchesUser(e, next) && matchesRisk(e, next));
             commit();
             [...remembered.values()].filter(e => matchesBasics(e, next)).sort(newestFirst).slice(0, MAX_EDITS).forEach(e => check(e, show));
-            source.recent?.(config.wikis, next)
-                .then(found => {
-                    if (stopped || started !== round) return;
-                    found.sort(newestFirst).slice(0, MAX_EDITS).forEach(e => {
-                        if (!remember(e)) return;
-                        total++;
-                        check(e, show);
-                    });
-                })
+            source.recent?.(config.wikis, next, found => {
+                if (stopped || started !== round) return false;
+                found.sort(newestFirst).slice(0, MAX_EDITS).forEach(e => {
+                    if (!remember(e)) return;
+                    total++;
+                    if (!isTooOld(e)) check(e, show);
+                });
+                return true;
+            })
                 .catch(problem => console.warn("Could not load earlier edits", problem));
         };
 
@@ -158,6 +162,7 @@ export default function useFeed(config: FeedConfig, filters: FeedFilters, held: 
             }
             while (hidden.size > 2000) hidden.delete(hidden.values().next().value);
             if (!hide || ids.length === 0) return;
+            findService("pageViewer")?.forget(wikiID, ids.map(id => Number(id.split(":")[1])));
             list = list.filter(e => !hidden.has(e.id));
             queue = queue.filter(e => !hidden.has(e.id));
             forget(ids);

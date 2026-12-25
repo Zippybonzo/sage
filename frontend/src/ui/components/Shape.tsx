@@ -62,12 +62,16 @@ export default function Shape({ shape, hover, size, tone = "primary", children, 
 }
 
 const LOADING: ShapeName[] = ["cookie9", "sunny", "cookie4", "clover", "diamond", "flower"];
-const morph = keyframes(Object.fromEntries([...LOADING, LOADING[0]].map((name, i) =>
-    [`${(i / LOADING.length * 100).toFixed(2)}%`, { clipPath: SHAPES[name], transform: `rotate(${i * 60}deg)` }])));
+const EASING = "cubic-bezier(0.4, 0, 0.2, 1)";
+const looped = [...LOADING, LOADING[0]];
+const at = (i: number) => `${(i / LOADING.length * 100).toFixed(2)}%`;
+const morph = keyframes(Object.fromEntries(looped.map((name, i) => [at(i), { clipPath: SHAPES[name] }])));
+const turn = keyframes(Object.fromEntries(looped.map((_, i) => [at(i), { transform: `rotate(${i * 60}deg)` }])));
 
 export function ShapeLoader({ size = 56, label, slow }: { size?: number, label: string, slow?: boolean }): JSX.Element {
-    return <Box role="progressbar" aria-label={label} sx={{
-        width: size, height: size, mx: "auto", bgcolor: "primary.main", clipPath: SHAPES.cookie9, animation: `${morph} ${slow ? 30 : 4}s cubic-bezier(0.4, 0, 0.2, 1) infinite`,
-        "@media (prefers-reduced-motion: reduce)": { animationDuration: "60s" },
-    }} />;
+    const timing = `${slow ? 30 : 4}s ${EASING} infinite`;
+    const calm = { "@media (prefers-reduced-motion: reduce)": { animationDuration: "60s" } };
+    return <Box role="progressbar" aria-label={label} sx={{ width: size, height: size, mx: "auto", animation: `${turn} ${timing}`, ...calm }}>
+        <Box sx={{ width: "100%", height: "100%", bgcolor: "primary.main", clipPath: SHAPES.cookie9, animation: `${morph} ${timing}`, ...calm }} />
+    </Box>;
 }

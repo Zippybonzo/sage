@@ -1,6 +1,8 @@
 import * as React from "react";
-import { createStore, i18n, Services, TabSpec } from "@sage/frontend";
+import { contributionsTo, createStore, i18n, Services, TabSpec } from "@sage/frontend";
 import { Settings } from "@mui/icons-material";
+import { hotkeyLabel } from "./hotkeys";
+import { useWorkspaceHotkeys } from "./preferences";
 import WorkspaceSettings, { settingsSection } from "./WorkspaceSettings";
 
 export interface Tab extends TabSpec {
@@ -59,5 +61,10 @@ export const patrolService: Services["patrol"] = {
             icon: <Settings fontSize="small" />,
             render: () => <WorkspaceSettings />,
         }, { slot: "settings" });
+    },
+    useHotkey(actionID) {
+        const custom = useWorkspaceHotkeys();
+        const action = contributionsTo("patrol.action").find(a => a.id === actionID);
+        return action ? hotkeyLabel(action, custom) : "";
     },
 };

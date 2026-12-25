@@ -1,41 +1,11 @@
-import { AxiosInstance } from "axios";
 import { BackendContext, HttpError } from "@sage/backend";
 import type { WikisService } from "../../wiki/backend";
 import type { WorkspacesService } from "../../workspaces/backend";
 import { ActionID, ACTIONS, targetsUser, WikiActionInfo } from "../shared";
-import { OPERATIONS, WikiAPI } from "./operations";
+import { Step, wikiAPI } from "./api";
+import { OPERATIONS } from "./operations";
 
-function wikiAPI(client: AxiosInstance, url: string): WikiAPI {
-    const request = async (params: Record<string, string>, method: "get" | "post") => {
-        const body = new URLSearchParams({ ...params, format: "json", formatversion: "2" }).toString();
-        const { data } = method === "get"
-            ? await client.get(`${url}/w/api.php?${body}`)
-            : await client.post(`${url}/w/api.php`, body, { headers: { "content-type": "application/x-www-form-urlencoded" } }).catch(e => {
-                if (e.response) throw e;
-                throw new HttpError(504, "actions:errors.mayBeSaved");
-            });
-        return data;
-    };
-    const failIfError = (data: any) => {
-        if (data.error) throw new HttpError(502, "actions:errors.refused", { reason: data.error.info ?? data.error.code });
-        return data;
-    };
-    return {
-        get: async params => {
-            const data = await request(params, "get");
-            return data.error?.code === "missingtitle" ? data : failIfError(data);
-        },
-        post: async (params, token = "csrf") => {
-            const tokens = failIfError(await request({ action: "query", meta: "tokens", type: token, assert: "user" }, "get"));
-            const data = failIfError(await request({ ...params, assert: "user", token: tokens.query.tokens[`${token}token`] }, "post"));
-            if (data.edit && data.edit.result !== "Success")
-                throw new HttpError(502, "actions:errors.notSaved", { reason: data.edit.info ?? data.edit.code ?? data.edit.result });
-            if (data.edit?.nochange !== undefined && data.edit.nochange !== false)
-                throw new HttpError(409, "actions:errors.nothingChangedSomeoneMay");
-            return data;
-        },
-    };
-}
+const pause = (time: number) => new Promise(resolve => setTimeout(resolve, time));
 
 export function activate(ctx: BackendContext): void {
     const wikis = ctx.use<WikisService>("wikis");
@@ -58,23 +28,33 @@ export function activate(ctx: BackendContext): void {
         if (missing) throw new HttpError(400, `actions:errors.needs.${missing}`);
 
         const workspace = await workspaces.get(r.db, workspaceID, r.user.userID);
-        const wiki = (await wikis.forWorkspace(r.db, workspaceID, r.user.userID))[String(wikiID)];
+        const wiki = wikis.in(workspace, wikiID);
         if (!wiki) throw new HttpError(400, "actions:errors.wikiNotWorkspace");
         if (info.wikis && !info.wikis.includes(wikiID)) throw new HttpError(400, "actions:errors.actionNotSetWiki");
+
+        const { progressID } = r.body;
+        const onStep = (step: Step) => {
+            if (typeof progressID === "string" && progressID.length <= 64) workspaces.tell(workspace.sageWorkspaceID, r.user.userID, "progress", { id: progressID, step });
+        };
 
         let note: string | undefined;
         const simulated = workspace.workspaceConfig.practice === true;
         if (simulated) {
             // Same checks but do not send to external services
             await OPERATIONS[action]({ get: async () => ({}), post: async () => ({}) }, { ...input, practice: true });
-            await new Promise(resolve => setTimeout(resolve, 800));
+            onStep("checking");
+            await pause(300);
+            onStep("saving");
+            await pause(500);
         } else {
             if (!r.can("actions.edit")) throw new HttpError(403, "actions:errors.needFullAccessSage");
-            const result = await OPERATIONS[action](wikiAPI(r.wikiClient(), wiki.url), input) as { note?: string } | undefined;
+            const access = wikiAPI({ client: r.wikiClient(), url: wiki.url, userID: r.user.userID, wikiID, tokens: wikis.tokens, onStep });
+            access.warm(action === "rollback" || action === "patrol" ? action : "csrf");
+            const result = await OPERATIONS[action](access, input) as { note?: string } | undefined;
             note = result?.note;
         }
 
-        await workspaces.record(r.db, workspace.sageWorkspaceID, r.user, {
+        workspaces.record(r.db, workspace.sageWorkspaceID, r.user, {
             action, wikiID,
             // Mark the edit as handled for everyone if the action touches a revision
             revisionID: info.needs.includes("revisionID") ? input.revisionID : undefined,

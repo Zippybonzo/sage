@@ -7,7 +7,7 @@ import { BLOCK_REASONS, BlockReason, blockNotice, NAMESPACES, userKind } from ".
 import { breaksTemplate, EXPIRIES } from "../shared";
 import { Choice, DialogProps, Frame, LINE, Tick, useLastWarning } from "./dialog";
 import Preview from "./Preview";
-import { run } from "./run";
+import { runBoth } from "./run";
 import UserHeader from "./UserHeader";
 
 type Flag = "nocreate" | "autoblock" | "hardblock" | "noemail" | "disabletalk";
@@ -79,8 +79,8 @@ export default function BlockForm({ subject }: DialogProps): JSX.Element {
 
     return <Frame title={t("actions:dialog.block", { target: user })} confirm={t(own ? "actions:confirm.reblock" : "actions:confirm.block")} danger ready={ready}
         onSubmit={async () => {
-            const done = await run("block", { ...subject, pageTitle: undefined }, { ...options, reason, reblock: own });
-            if (done && english && notify && notice) run("blockNotice", { ...subject, pageTitle: page.trim() || undefined }, { ...options, type: preset.id, details: said });
+            await runBoth(["block", { ...subject, pageTitle: undefined }, { ...options, reason, reblock: own }],
+                english && notify && Boolean(notice) && ["blockNotice", { ...subject, pageTitle: page.trim() || undefined }, { ...options, type: preset.id, details: said }]);
         }}>
         <UserHeader subject={subject} warning={warning} />
         {current && <Alert severity="warning">{t("actions:blockedNow", { by: current.by, expiry: when(current.expiry), reason: current.reason })}</Alert>}

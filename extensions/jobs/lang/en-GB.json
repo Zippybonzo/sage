@@ -26,7 +26,19 @@
   "clear": "Clear finished",
   "retry": "Try again",
   "cancel": "Cancel",
-  "failedMessage": "{{title}} failed: {{error}}",
+  "cancelWaiting": "Undo waiting action",
+  "toasts": {
+    "label": "Action progress",
+    "more_one": "{{count}} more",
+    "more_other": "{{count}} more",
+    "waiting": "{{stage}} in {{count}}s",
+    "done": "Done",
+    "failed": "Failed",
+    "cancelled": "Cancelled",
+    "undo": "Undo",
+    "retry": "Retry",
+    "dismiss": "Dismiss"
+  },
   "online_one": "{{count}} member online",
   "online_other": "{{count}} members online",
   "team": {

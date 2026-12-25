@@ -3,6 +3,8 @@ import { Speed } from "@mui/icons-material";
 import * as React from "react";
 import { can, i18n, Preference, PreferenceGroup, preferences, PreferenceType } from "@sage/frontend";
 
+export const isPrecaching = (): boolean => preferences().getPreference("performance/precache", "enabled") === "enabled";
+
 export function performanceGroup(): PreferenceGroup {
     const { t } = i18n;
     const seconds = (ms: number) => t("feeds:preferences.seconds", { count: ms / 1000 });
@@ -36,6 +38,14 @@ export function performanceGroup(): PreferenceGroup {
             ] : []),
             delay("feedThrottlingDelayMax", 1000, value =>
                 value < preferences().getPreference("performance/feedThrottlingDelayMin", 300, true) && t("feeds:preferences.feedThrottlingDelayMax.underminError") as string),
+            {
+                id: "precache",
+                name: t("feeds:preferences.precache.name"),
+                description: t("feeds:preferences.precache.description"),
+                type: PreferenceType.SWITCH,
+                default: "enabled",
+                options: [{ id: "enabled", label: "" }, { id: "disabled", label: "" }],
+            },
         ],
     };
 }

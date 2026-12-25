@@ -7,7 +7,7 @@ import { ActionID, ACTIONS, WikiActionInfo } from "../shared";
 import ActionDialog from "./ActionDialog";
 import { DeletionMethod, DialogAction, dialogStore } from "./dialog";
 import WarnDialog, { warnStore } from "./WarnDialog";
-import { watchlistGroup } from "./preferences";
+import { actionsGroup, watchlistGroup } from "./preferences";
 import { revertAndWarn, RevertKind, run, warnAtNextLevel } from "./run";
 
 type Rights = ReadonlySet<string> | null;
@@ -113,6 +113,7 @@ export function activate(ctx: ExtensionContext): void {
     add("delete", Delete, "shift+d", 90, (s, r) => deletionMethods(s, r).length > 0, (s, r) => openDeletion(s, r),
         { menu: (s, r) => deletionMethods(s, r).map(m => item(`menu.deletion.${m}`, () => openDeletion(s, r, m))) });
 
+    ctx.contribute("preferences", actionsGroup, 32);
     ctx.contribute("preferences", watchlistGroup, 33);
     ctx.contribute("overlay", ActionDialog);
     ctx.contribute("overlay", WarnDialog);

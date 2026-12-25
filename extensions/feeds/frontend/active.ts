@@ -1,4 +1,5 @@
 import { createStore, FeedConfig, FeedEdit, service } from "@sage/frontend";
+import { hasWiki } from "../../../common/src/wiki/scope";
 
 const chosen = createStore<{ workspaceID: string, feedID: string } | null>(null);
 
@@ -52,7 +53,7 @@ export const latest = (): FeedEdit | undefined => opened[position];
 
 export function step(by: 1 | -1): FeedEdit | undefined {
     const edit = opened[position + by];
-    if (!edit || !service("workspaces").current.get()?.workspaceConfig.wikis?.includes(edit.wikiId)) return undefined;
+    if (!edit || !hasWiki(service("workspaces").current.get()?.workspaceConfig.wikis, edit.wikiId)) return undefined;
     position += by;
     return edit;
 }

@@ -5,7 +5,7 @@ import { service, Subject } from "@sage/frontend";
 import { PROTECTION_PRESETS, PROTECTION_REASONS, PROTECTION_REQUESTS, ProtectionGroup, ProtectionPreset } from "../enwiki/protection";
 import { EXPIRIES, PROTECTION_LEVELS } from "../shared";
 import { Choice, DialogProps, Frame, LINE, Tick } from "./dialog";
-import { run } from "./run";
+import { run, runBoth } from "./run";
 
 interface Facts { exists: boolean, ns: number, wikitext: boolean, edit: string, move: string, create: string, text: string }
 
@@ -94,10 +94,10 @@ export function ProtectForm({ subject }: DialogProps): JSX.Element {
 
     return <Frame title={t("actions:dialog.protect", { target: subject.pageTitle })} confirm={t("actions:confirm.protect")} danger ready={facts !== null && reason.trim() !== ""}
         onSubmit={async () => {
-            const done = pending ? await run("pendingChanges", subject, { expiry, reason })
-                : await run("protect", subject, { ...(Object.values(levels).some(l => l !== undefined) ? levels : missing ? { create } : { edit, move }), expiry, reason });
+            const chosen = Object.values(levels).some(l => l !== undefined) ? levels : missing ? { create } : { edit, move };
             const tag = !edit && !move && !pending ? "" : preset?.tag;
-            if (done && canTag && tagging && tag !== undefined) run("protectionTag", subject, { tag });
+            await runBoth(pending ? ["pendingChanges", subject, { expiry, reason }] : ["protect", subject, { ...chosen, expiry, reason }],
+                canTag && tagging && tag !== undefined && ["protectionTag", subject, { tag }]);
         }}>
         <Current facts={facts} />
         {presets.length > 0 && <Autocomplete<ProtectionPreset, false, false, false> options={presets} value={preset} onChange={(_, p) => pick(p)} groupBy={p => t(`actions:requestLevels.${p.group}`)}

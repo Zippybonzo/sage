@@ -56,9 +56,8 @@ export default function DiscoverDialog(props: { onClose: () => void }): JSX.Elem
                         <div>{w.blurb || w.description}</div>
                         <div>{[
                             t("workspaces:memberCount", { count: w.members }),
-                            ...w.wikis.slice(0, 3).map(id => findService("wikis")?.label(id) ?? id),
-                            ...(w.wikis.length > 3 ? [t("workspaces:moreWikis", { count: w.wikis.length - 3 })] : []),
-                        ].join(" · ")}</div>
+                            findService("wikis")?.describe(w.wikis),
+                        ].filter(Boolean).join(" · ")}</div>
                     </>} />
                 </ListItem>)}
             </List>

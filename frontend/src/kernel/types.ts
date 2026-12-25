@@ -56,7 +56,7 @@ export interface FeedSource {
     id: string;
     label: () => string;
     notEdits?: boolean;
-    recent?(wikis: string[], filters: FeedFilters): Promise<FeedEdit[]>;
+    recent?(wikis: string[], filters: FeedFilters, onFound: (edits: FeedEdit[]) => boolean): Promise<void>;
     subscribe(wikis: string[], onEdit: (edit: FeedEdit) => void, onError: (message: string) => void, onVisibility?: (change: VisibilityChange) => void): () => void;
 }
 
@@ -155,13 +155,23 @@ export interface Guide {
 
 export type JobStatus = "pending" | "running" | "done" | "failed" | "cancelled";
 
+export type JobStep = "sending" | "checking" | "saving";
+
 export interface Job {
     id: number;
     title: string;
     status: JobStatus;
     message?: string;
     created: Date;
-    run: () => Promise<string | void>;
+    step?: JobStep;
+    startsAt?: number;
+    delay?: number;
+    quiet?: boolean;
+    slot?: string;
+    stage?: string;
+    part?: [number, number];
+    hidden?: boolean;
+    run: (report: (step: JobStep) => void) => Promise<string | void>;
 }
 
 export interface ContributionPoints {
@@ -181,6 +191,7 @@ export interface ContributionPoints {
     "patrol.statusbar": React.ComponentType;
     "patrol.action": PatrolAction;
     "patrol.sidebar": React.ComponentType<{ subject: Subject }>;
+    "patrol.overlay": React.ComponentType;
     "feed.source": FeedSource;
     "feed.enricher": FeedEnricher;
 }
@@ -206,12 +217,13 @@ export interface Services {
     };
     profiles: { open(userID: string): void };
     jobs: {
-        add(job: { title: string, run: Job["run"] }): Promise<boolean>;
+        add(job: Pick<Job, "title" | "run" | "delay" | "quiet" | "slot" | "stage" | "part">): Promise<boolean>;
         track<T>(title: string, task: () => Promise<T>): Promise<T>;
     };
     patrol: {
         openTab(tab: TabSpec, options?: { slot?: string }): void;
         openSettings(section?: string): void;
+        useHotkey(actionID: string): string;
     };
     wikis: {
         label(wikiID: string): string;
@@ -221,13 +233,19 @@ export interface Services {
         useAllRights(): ReadonlySet<string> | null;
         usePageAccess(subject: Subject | undefined): void;
         pageAccess(subject: Subject): PageAccess | null;
-        useNamespaces(): Record<string, Record<string, { title: string, prefix: string }>>;
+        useNamespaces(wikis: string[]): Record<number, string>;
+        chosen(): string[];
+        main(): string | undefined;
+        describe(wikis: string[]): string;
+        prepare(wikiID: string): void;
     };
     search: { open(): void };
     pageViewer: {
         open(wikiID: string, pageTitle: string, options?: { slot?: string }): void;
         openRevision(subject: Subject, options?: { slot?: string, view?: "diff" | "page" | "history" }): void;
         openUser(wikiID: string, user: string): void;
+        prefetch(subject: Subject): Promise<void>;
+        forget(wikiID: string, revisionIDs: number[]): void;
     };
 }
 

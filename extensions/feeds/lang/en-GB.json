@@ -59,6 +59,10 @@
       "name": "Feed throttling",
       "description": "Releases edits at an even pace, so busy feeds are easier to read and lighter on your computer. Very busy feeds may fall behind."
     },
+    "precache": {
+      "name": "Load edits ahead",
+      "description": "Fetches the next few edits before you open them."
+    },
     "feedThrottlingDelayMin": {
       "name": "Shortest wait",
       "description": "The time between edits when many are waiting.",
@@ -77,6 +81,8 @@
     "name": "Feed name",
     "source": "Source",
     "wikis": "Wikis",
+    "everyWiki": "All of this workspace's wikis",
+    "someWikis": "Chosen wikis",
     "add": "Add feed",
     "edit": "Feed",
     "remove": "Remove {{feed}}",

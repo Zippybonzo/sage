@@ -1,15 +1,26 @@
-import { ExtensionContext, FeedEdit, FeedFilters, FeedSource, i18n, service, VisibilityChange } from "@sage/frontend";
+import { ExtensionContext, FeedEdit, FeedFilters, FeedSource, i18n, replay, service, VisibilityChange } from "@sage/frontend";
+import { eachOf } from "../../../common/src/eachOf";
 
-const VISIBILITY = "mediawiki.revision-visibility-change"; // Includes suppression
+const STREAM = "https://stream.wikimedia.org/v2/stream/";
+const EDITS = "recentchange";
+const VISIBILITY = "mediawiki.revision-visibility-change";
 const DELETED = "mediawiki.page-delete";
-const URL = `https://stream.wikimedia.org/v2/stream/recentchange,${VISIBILITY},${DELETED}`;
+
+const ASK_UP_TO = 50;
+const PARALLEL = 8;
+const WANTED = 200;
+const MANY = 300;
+const LINGER = 5000;
+const BATCH = 100;
 
 interface Listener {
-    wikis: string[];
+    wikis: Set<string>;
     onEdit: (edit: FeedEdit) => void;
     onError: (message: string) => void;
     onVisibility?: (change: VisibilityChange) => void;
 }
+
+const wikiOf = (data: string): string => /"(?:wiki|database)":"([^"]+)"/.exec(data)?.[1] ?? "";
 
 function visibilityOf(event: any): VisibilityChange | null {
     const stream = event.meta?.stream;
@@ -19,37 +30,38 @@ function visibilityOf(event: any): VisibilityChange | null {
     return { wikiID: event.database, revisionID: event.rev_id, hidden: !(text && user && comment) };
 }
 
+const isEdit = (change: any): boolean => change.type === "edit" || change.type === "new";
+
+const toEdit = (change: any): FeedEdit => ({
+    id: `${change.wiki}:${change.revision.new}`,
+    wikiId: change.wiki,
+    revisionID: change.revision.new,
+    pageTitle: change.title,
+    namespace: change.namespace,
+    user: change.user,
+    summary: change.comment,
+    minor: change.minor,
+    bot: change.bot,
+    isNewPage: change.type === "new",
+    timestamp: new Date(change.timestamp * 1000),
+    diff: (change.length?.new ?? 0) - (change.length?.old ?? 0),
+});
+
 const listeners = new Set<Listener>();
 let stream: EventSource | null = null;
+let closing: ReturnType<typeof setTimeout>;
 
 function open(): void {
-    stream = new EventSource(URL);
+    stream = new EventSource(`${STREAM}${EDITS},${VISIBILITY},${DELETED}`);
     stream.onmessage = event => {
-        if (![...listeners].some(l => l.wikis.some(w => event.data.includes(`"${w}"`)))) return;
+        const wiki = wikiOf(event.data);
+        const wanting = [...listeners].filter(l => l.wikis.has(wiki));
+        if (wanting.length === 0) return;
         const change = JSON.parse(event.data);
         const visibility = visibilityOf(change);
-        if (visibility) {
-            listeners.forEach(l => { if (l.wikis.includes(visibility.wikiID)) l.onVisibility?.(visibility); });
-            return;
-        }
-        if (change.type !== "edit" && change.type !== "new") return;
-        const wanting = [...listeners].filter(l => l.wikis.includes(change.wiki));
-        if (wanting.length === 0) return;
-
-        const edit: FeedEdit = {
-            id: `${change.wiki}:${change.revision.new}`,
-            wikiId: change.wiki,
-            revisionID: change.revision.new,
-            pageTitle: change.title,
-            namespace: change.namespace,
-            user: change.user,
-            summary: change.comment,
-            minor: change.minor,
-            bot: change.bot,
-            isNewPage: change.type === "new",
-            timestamp: new Date(change.timestamp * 1000),
-            diff: (change.length?.new ?? 0) - (change.length?.old ?? 0),
-        };
+        if (visibility) return wanting.forEach(l => l.onVisibility?.(visibility));
+        if (!isEdit(change)) return;
+        const edit = toEdit(change);
         wanting.forEach(l => l.onEdit({ ...edit }));
     };
     stream.onopen = () => listeners.forEach(l => l.onError(""));
@@ -59,9 +71,9 @@ function open(): void {
     };
 }
 
-async function recentOn(wikiID: string, filters: FeedFilters): Promise<FeedEdit[]> {
+async function recentOn(wikiID: string, filters: FeedFilters, limit: number): Promise<FeedEdit[]> {
     const { query } = await service("wikis").query(wikiID, {
-        action: "query", list: "recentchanges", rclimit: "50", rcprop: "title|ids|sizes|flags|user|comment|timestamp|sha1",
+        action: "query", list: "recentchanges", rclimit: String(limit), rcprop: "title|ids|sizes|flags|user|comment|timestamp|sha1",
         rctype: filters.pages === "new" ? "new" : filters.pages === "existing" ? "edit" : "edit|new",
         ...(filters.namespaces.length > 0 && { rcnamespace: filters.namespaces.join("|") }),
         ...(!filters.bots && { rcshow: "!bot" }),
@@ -72,20 +84,39 @@ async function recentOn(wikiID: string, filters: FeedFilters): Promise<FeedEdit[
     }));
 }
 
+async function replayed(wikis: Set<string>, onFound: (edits: FeedEdit[]) => boolean): Promise<void> {
+    const batch: FeedEdit[] = [];
+    const flush = () => onFound(batch.splice(0));
+    await replay(STREAM + EDITS, wikis.size >= MANY ? 15 : 45, data => {
+        if (!wikis.has(wikiOf(data))) return true;
+        const change = JSON.parse(data);
+        if (isEdit(change)) batch.push(toEdit(change));
+        return batch.length < BATCH || flush();
+    });
+    flush();
+}
+
 const source: FeedSource = {
     id: "recentchanges",
     label: () => i18n.t("feed-recentchanges:name"),
-    recent: async (wikis, filters) => (await Promise.all(wikis.map(w => recentOn(w, filters)))).flat(),
+    recent(wikis, filters, onFound) {
+        if (wikis.length > ASK_UP_TO) return replayed(new Set(wikis), onFound);
+        const limit = Math.min(50, Math.max(10, Math.ceil(WANTED / wikis.length)));
+        return eachOf(wikis, PARALLEL, wiki => recentOn(wiki, filters, limit), onFound);
+    },
     subscribe(wikis, onEdit, onError, onVisibility) {
-        const listener = { wikis, onEdit, onError, onVisibility };
+        const listener = { wikis: new Set(wikis), onEdit, onError, onVisibility };
         listeners.add(listener);
+        clearTimeout(closing);
         if (!stream || stream.readyState === EventSource.CLOSED) open();
         return () => {
             listeners.delete(listener);
-            if (listeners.size === 0) {
+            clearTimeout(closing);
+            closing = setTimeout(() => {
+                if (listeners.size > 0) return;
                 stream?.close();
                 stream = null;
-            }
+            }, LINGER);
         };
     },
 };

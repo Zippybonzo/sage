@@ -1,8 +1,9 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Box, Button, Card, CardActionArea, CardContent, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, List, ListItem, ListItemButton, ListItemText, MenuItem, Stack, TextField, Tooltip, Typography } from "@mui/material";
+import { Alert, Autocomplete, Box, Button, Card, CardActionArea, CardContent, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, List, ListItem, ListItemButton, ListItemText, MenuItem, Stack, TextField, Tooltip, Typography } from "@mui/material";
 import { Delete } from "@mui/icons-material";
 import { contributionsTo, FeedConfig, FeedFilters, LocalisedButtons, SageUI, service } from "@sage/frontend";
+import { EVERY_WIKI, feedWikis, isEvery } from "../../../common/src/wiki/scope";
 import { cleanFilters, DEFAULT_FILTERS, withoutEditFilters } from "../filters";
 import FilterForm from "./FilterForm";
 import filterSummary from "./filterSummary";
@@ -18,6 +19,8 @@ const PRESETS: { id: string, source: string, filters: Partial<FeedFilters> }[] =
 
 const isEdits = (source: string) => !contributionsTo("feed.source").find(s => s.id === source)?.notEdits;
 
+const SHOWN = 50;
+
 const newID = () => Math.random().toString(36).substring(2, 10);
 
 function FeedDialog(props: { feed: FeedConfig, wikis: string[], onSave: (feed: FeedConfig) => Promise<boolean>, onClose: () => void }): JSX.Element {
@@ -25,7 +28,9 @@ function FeedDialog(props: { feed: FeedConfig, wikis: string[], onSave: (feed: F
     const lB = LocalisedButtons();
     const [feed, setFeed] = React.useState(props.feed);
     const set = (changes: Partial<FeedConfig>) => setFeed({ ...feed, ...changes });
-    const chosen = feed.wikis.filter(w => props.wikis.includes(w));
+    const every = isEvery(feed.wikis);
+    const chosen = feedWikis(feed.wikis, props.wikis);
+    const label = service("wikis").label;
 
     return <Dialog open fullWidth maxWidth="sm" onClose={props.onClose}>
         <DialogTitle>{t("feeds:settings.edit")}</DialogTitle>
@@ -36,17 +41,20 @@ function FeedDialog(props: { feed: FeedConfig, wikis: string[], onSave: (feed: F
                     onChange={e => set({ source: e.target.value })}>
                     {contributionsTo("feed.source").map(s => <MenuItem key={s.id} value={s.id}>{s.label()}</MenuItem>)}
                 </TextField>
-                <TextField select label={t("feeds:settings.wikis")} value={chosen} SelectProps={{ multiple: true }}
-                    onChange={e => set({ wikis: e.target.value as unknown as string[] })}>
-                    {props.wikis.map(w => <MenuItem key={w} value={w}>{service("wikis").label(w)}</MenuItem>)}
+                <TextField select label={t("feeds:settings.wikis")} value={every ? "every" : "some"} onChange={e => set({ wikis: e.target.value === "every" ? [EVERY_WIKI] : [] })}>
+                    <MenuItem value="every">{t("feeds:settings.everyWiki")}</MenuItem>
+                    <MenuItem value="some">{t("feeds:settings.someWikis")}</MenuItem>
                 </TextField>
+                {!every && <Autocomplete multiple disableCloseOnSelect limitTags={6} options={props.wikis} value={chosen} getOptionLabel={label}
+                    filterOptions={(options, { inputValue }) => options.filter(w => `${label(w)} ${w}`.toLowerCase().includes(inputValue.trim().toLowerCase())).slice(0, SHOWN)}
+                    onChange={(_, wikis) => set({ wikis })} renderInput={params => <TextField {...params} label={t("feeds:settings.someWikis")} />} />}
                 <FilterForm wikis={chosen} edits={isEdits(feed.source)} value={feed.filters} onChange={filters => set({ filters })} />
             </Stack>
         </DialogContent>
         <DialogActions>
             <Button onClick={props.onClose}>{lB.CANCEL}</Button>
             <Button variant="contained" disabled={!feed.title.trim() || chosen.length === 0}
-                onClick={async () => { if (await props.onSave({ ...feed, wikis: chosen })) props.onClose(); }}>{lB.SAVE}</Button>
+                onClick={async () => { if (await props.onSave({ ...feed, wikis: every ? [EVERY_WIKI] : chosen })) props.onClose(); }}>{lB.SAVE}</Button>
         </DialogActions>
     </Dialog>;
 }
@@ -55,16 +63,16 @@ export default function FeedSettings(): JSX.Element {
     const { t } = useTranslation();
     const workspace = service("workspaces").current.useValue();
     const feeds = workspace.workspaceConfig.feeds ?? [];
-    const wikis = workspace.workspaceConfig.wikis ?? [];
+    const wikis = service("wikis").chosen();
     const sources = contributionsTo("feed.source").map(s => s.id);
-    const namespaces = service("wikis").useNamespaces();
+    const namespaces = service("wikis").useNamespaces(wikis);
     const [editing, setEditing] = React.useState<FeedConfig | null>(null);
 
     const describe = (feed: FeedConfig) => {
         const clean = cleanFilters(feed.filters);
         return [
-            feed.wikis.map(w => service("wikis").label(w)).join(", "),
-            ...filterSummary(isEdits(feed.source) ? clean : withoutEditFilters(clean), id => namespaces[feed.wikis[0]]?.[id]?.title ?? String(id)),
+            isEvery(feed.wikis) ? t("feeds:settings.everyWiki") : service("wikis").describe(feed.wikis),
+            ...filterSummary(isEdits(feed.source) ? clean : withoutEditFilters(clean), id => namespaces[id] ?? String(id)),
         ].join(" · ");
     };
 
@@ -93,7 +101,7 @@ export default function FeedSettings(): JSX.Element {
             <Box sx={{ display: "grid", gap: 1.5, gridTemplateColumns: "repeat(auto-fill, minmax(13rem, 1fr))" }}>
                 {PRESETS.filter(p => sources.includes(p.source)).map(preset => <Card key={preset.id} variant="outlined">
                     <CardActionArea sx={{ height: "100%" }} onClick={() => setEditing({
-                        id: newID(), title: t(`feeds:presets.${preset.id}.title`), source: preset.source, wikis, filters: { ...DEFAULT_FILTERS, ...preset.filters },
+                        id: newID(), title: t(`feeds:presets.${preset.id}.title`), source: preset.source, wikis: [EVERY_WIKI], filters: { ...DEFAULT_FILTERS, ...preset.filters },
                     })}>
                         <CardContent>
                             <Typography>{t(`feeds:presets.${preset.id}.title`)}</Typography>

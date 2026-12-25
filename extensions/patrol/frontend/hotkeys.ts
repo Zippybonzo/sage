@@ -15,10 +15,10 @@ export function keysOf(event: KeyboardEvent | React.KeyboardEvent): string | nul
 export const hotkeysOf = (action: PatrolAction, custom: Hotkeys): string[] =>
     (custom[action.id] ?? action.hotkey ?? "").split(" ").filter(Boolean);
 
-const ARROWS: Record<string, string> = { arrowleft: "←", arrowright: "→", arrowup: "↑", arrowdown: "↓" };
+const NAMES: Record<string, string> = { arrowleft: "←", arrowright: "→", arrowup: "↑", arrowdown: "↓", escape: "esc" };
 
 export const hotkeyLabel = (action: PatrolAction, custom: Hotkeys): string =>
-    hotkeysOf(action, custom).map(keys => keys.replace(/arrow\w+$/, arrow => ARROWS[arrow] ?? arrow)).join(" / ");
+    hotkeysOf(action, custom).map(keys => keys.replace(/(arrow\w+|escape)$/, name => NAMES[name] ?? name)).join(" / ");
 
 function isTyping(target: EventTarget | null): boolean {
     return target instanceof HTMLElement && (target.isContentEditable || Boolean(target.closest("input, textarea, select, [role=listbox], [role=menu]")));

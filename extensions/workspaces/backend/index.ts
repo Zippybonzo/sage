@@ -9,6 +9,7 @@ export interface WorkspacesService {
     get(db: SageDB, id: unknown, userID: string, extension?: string): Promise<store.Workspace>;
     registerConfigKey(key: string, validator: ConfigValidator): void;
     publish(workspaceID: string | null, type: string, data: unknown): void;
+    tell(workspaceID: string, userID: string, type: string, data: unknown): void;
     close(workspaceID: string): void;
     record(db: SageDB, workspaceID: string, user: schema.UserEntry, activity: store.Activity): Promise<void>;
 }
@@ -26,6 +27,7 @@ export function activate(ctx: BackendContext): void {
         },
         registerConfigKey: (key, validator) => { configKeys.set(key, validator); },
         publish: live.publish,
+        tell: live.tell,
         close: id => live.disconnect(id),
         async record(db, workspaceID, user, activity) {
             await store.recordActivity(db, workspaceID, user.userID, activity);

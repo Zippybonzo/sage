@@ -32,6 +32,7 @@ function Main(): JSX.Element {
 
     const pane = chosenPane === "details" && !subject || chosenPane === "panel" && panels.length === 0 ? "main" : chosenPane;
     const shows = (part: typeof pane) => !narrow || pane === part;
+    const overlays = keyedContributionsTo("patrol.overlay").map(({ key, value: Overlay }) => <Contained key={key}><Overlay /></Contained>);
 
     return <Box sx={{
         height: "100vh", "@supports (height: 100dvh)": { height: "100dvh" },
@@ -41,7 +42,7 @@ function Main(): JSX.Element {
         <PatrolAppBar subject={subject} access={access} onTogglePanel={() => narrow ? paneStore.set("panel") : setPanelOpen(!panelOpen)} />
         {narrow && <PaneSwitch pane={pane} hasPanel={panels.length > 0} hasDetails={Boolean(subject)} />}
 
-        <Box sx={{ flex: 1, display: "flex", minHeight: 0, gap: 1, p: 1, pb: 0 }}>
+        <Box sx={{ position: "relative", flex: 1, display: "flex", minHeight: 0, gap: 1, p: 1, pb: 0 }}>
             {panels.length > 0 && <Box sx={{
                 ...PANE, width: narrow ? "100%" : "clamp(17rem, 24vw, 22rem)", flexShrink: 0, overflowY: "auto",
                 display: shows("panel") && (narrow || panelOpen) ? "block" : "none",
@@ -49,14 +50,16 @@ function Main(): JSX.Element {
                 {panels.map(({ key, value: Panel }) => <Contained key={key}><Panel /></Contained>)}
             </Box>}
 
-            <Box sx={{ ...PANE, flex: 1, minWidth: 0, display: shows("main") ? "flex" : "none", flexDirection: layout === "vertical" ? "row" : "column" }}>
+            <Box sx={{ ...PANE, position: "relative", flex: 1, minWidth: 0, display: shows("main") ? "flex" : "none", flexDirection: layout === "vertical" ? "row" : "column" }}>
                 <TabStrip layout={layout} />
                 <Box sx={{ flex: 1, minWidth: 0, minHeight: 0 }}>
                     {tabs.map(tab => <Box key={tab.key} role="tabpanel" sx={{ height: "100%", overflow: "auto", display: tab.key === active ? "block" : "none" }}>
                         <TabContent tab={tab} />
                     </Box>)}
                 </Box>
+                {shows("main") && overlays}
             </Box>
+            {!shows("main") && overlays}
 
             {subject && shows("details") && <Stack key={active} divider={<Divider />} sx={{
                 ...PANE, width: narrow ? "100%" : "clamp(14rem, 20vw, 19rem)", flexShrink: 0, overflowY: "auto",

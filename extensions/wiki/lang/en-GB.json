@@ -4,9 +4,48 @@
     "description": "Core logic for connecting workspaces to wikis"
   },
   "mainspaceTitle": "Main",
+  "every": "All wikis",
+  "andMore_one": "{{wikis}} and {{count}} more",
+  "andMore_other": "{{wikis}} and {{count}} more",
   "settings": {
     "title": "Wikis",
     "empty": "Add at least one wiki to search, read pages and run feeds."
+  },
+  "scope": {
+    "label": "Wikis to patrol",
+    "some": "Chosen wikis",
+    "chosen_one": "{{count}} chosen",
+    "chosen_other": "{{count}} chosen",
+    "every": "All wikis",
+    "everyAbout_one": "Patrol {{count}} wiki",
+    "everyAbout_other": "Patrol {{count}} wikis"
+  },
+  "picker": {
+    "selected": "Selected",
+    "clear": "Remove all",
+    "by": "Add by",
+    "views": {
+      "projects": "Projects",
+      "languages": "Languages",
+      "wikis": "Wikis"
+    },
+    "search": {
+      "languages": "Search languages",
+      "wikis": "Search wikis"
+    },
+    "other": "Wikimedia sites",
+    "count_one": "{{count}} wiki",
+    "count_other": "{{count}} wikis",
+    "some": "{{chosen}} of {{count}}",
+    "allOf": "Every {{name}}",
+    "allIn": "All in {{name}}",
+    "more_one": "+{{count}} more",
+    "more_other": "+{{count}} more",
+    "addResults_one": "Add {{count}} result",
+    "addResults_other": "Add all {{count}}",
+    "nothing": "No results for “{{text}}”",
+    "showMore_one": "Show {{count}} more",
+    "showMore_other": "Show {{count}} more"
   },
   "unknown": "Unknown wiki: {{wikiID}}",
   "httpError": "Wiki answered with error {{status}}",
@@ -14,7 +53,7 @@
   "check": {
     "title": "Choose wikis",
     "problem": "No wikis have been chosen",
-    "description": "Pick the wikis you'll work on, up to 15."
+    "description": "Pick the wikis you'll work on, or all of them."
   },
   "jobs": {
     "rights": "Your rights on {{wiki}}",
@@ -24,7 +63,7 @@
     "badPage": "Bad page",
     "page": "Could not check this page. {{reason}}",
     "rights": "Could not check your rights on this wiki. {{reason}}",
-    "tooManyWikis": "Choose up to {{count}} supported wikis",
+    "unknownWikis": "Choose from the supported wikis",
     "wikiNotWorkspace": "That wiki is not in this workspace"
   }
 }

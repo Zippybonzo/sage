@@ -9,6 +9,9 @@ interface Details {
 
 const NOTHING: Details = { userEditCount: null, userRegistration: null, userGroups: null };
 const WAIT = 250;
+const LONG_WAIT = 1500;
+const FEW = 5;
+const PARALLEL = 4;
 const KEEP = 10 * 60 * 1000;
 const known = new Map<string, { time: number, details: Promise<Details> }>();
 const batches = new Map<string, Map<string, (details: Details) => void>>(); // By wiki, then user
@@ -34,6 +37,19 @@ async function flush(wikiID: string): Promise<void> {
     }
 }
 
+const ready: string[] = [];
+let running = 0;
+
+function work(): void {
+    while (running < PARALLEL && ready.length > 0) {
+        running++;
+        flush(ready.shift()).finally(() => {
+            running--;
+            work();
+        });
+    }
+}
+
 export const userInfo: FeedEnricher = {
     id: "user-info",
     permission: "feeds.use",
@@ -47,7 +63,10 @@ export const userInfo: FeedEnricher = {
         const details = new Promise<Details>(resolve => {
             if (!batches.has(wikiId)) {
                 batches.set(wikiId, new Map());
-                setTimeout(() => flush(wikiId), WAIT);
+                setTimeout(() => {
+                    ready.push(wikiId);
+                    work();
+                }, batches.size > FEW ? LONG_WAIT : WAIT);
             }
             batches.get(wikiId).set(user, resolve);
         });

@@ -1,37 +1,17 @@
 import * as React from "react";
 import { api, createStore, ExtensionContext, i18n, PageAccess, service, Services, Subject, track, wikiSupport } from "@sage/frontend";
 import { Public } from "@mui/icons-material";
+import { expand, isEvery } from "../../../common/src/wiki/scope";
 import WikiSettings from "./WikiSettings";
+import { useNamespaces } from "./namespaces";
 
-type Namespaces = Record<string, Record<string, { title: string, prefix: string }>>;
 type Access = { rights: ReadonlySet<string> | null, error: string };
-
-const namespaces = createStore<Namespaces>({});
-let loadedFor = "";
-
-function useNamespaces(): Namespaces {
-    const workspace = service("workspaces").current.useValue();
-    const value = namespaces.useValue();
-    const key = `${workspace?.sageWorkspaceID}:${workspace?.workspaceConfig.wikis}`;
-
-    React.useEffect(() => {
-        if (!workspace || loadedFor === key) return;
-        loadedFor = key;
-        api("wiki").get<Namespaces>("namespaces", { workspaceID: workspace.sageWorkspaceID })
-            .then(found => {
-                for (const wiki in found) found[wiki]["0"] = { title: i18n.t("wiki:mainspaceTitle"), prefix: "" };
-                namespaces.set(found);
-            })
-            .catch(e => {
-                loadedFor = "";
-                console.error(e);
-            });
-    }, [key]);
-    return value;
-}
 
 const PRACTICE: Access = { rights: new Set(["edit", "rollback", "patrol", "protect", "stablesettings", "block", "delete"]), error: "" };
 const UNKNOWN: Access = { rights: null, error: "" };
+
+const ASK_UP_TO = 15;
+const NAMED = 2;
 
 const access = createStore<Record<string, Access>>({});
 const checking = new Set<string>();
@@ -74,7 +54,34 @@ async function checkPage(subject: Subject, canPatrol: boolean): Promise<void> {
     checkingPages.delete(key);
 }
 
+const everyWiki = () => Object.keys(wikiSupport());
+
+const TOO_MANY = 429;
+const TRIES = 3;
+
+async function ask(url: string, tried = 1): Promise<Response> {
+    const response = await fetch(url);
+    if (response.status !== TOO_MANY || tried >= TRIES) return response;
+    const seconds = Math.min(Number(response.headers.get("retry-after")) || tried, 10);
+    await new Promise(resolve => setTimeout(resolve, seconds * 1000 + Math.random() * 500));
+    return ask(url, tried + 1);
+}
+
 const wikis: Services["wikis"] = {
+    chosen: () => expand(service("workspaces").current.get()?.workspaceConfig.wikis, everyWiki()),
+    main() {
+        const all = wikis.chosen();
+        return all.includes("enwiki") ? "enwiki" : all[0];
+    },
+    describe(ids) {
+        if (isEvery(ids) || ids.length === everyWiki().length) return i18n.t("wiki:every");
+        const some = ids.length > NAMED + 1 ? ids.slice(0, NAMED) : ids;
+        const names = some.map(wikis.label).join(", ");
+        return some.length === ids.length ? names : i18n.t("wiki:andMore", { wikis: names, count: ids.length - some.length });
+    },
+    prepare(wikiID) {
+        if (!isPractice() && !access.get()[wikiID]) checkRights(wikiID);
+    },
     label(wikiID) {
         const wiki = wikiSupport()[wikiID];
         if (!wiki) return wikiID;
@@ -89,7 +96,7 @@ const wikis: Services["wikis"] = {
         if (!wiki) throw new Error(i18n.t("wiki:unknown", { wikiID }));
         // origin=* makes this an anonymous request, so it never uses the user's wiki login
         const query = new URLSearchParams({ ...params, format: "json", formatversion: "2", origin: "*" });
-        const response = await fetch(`${wiki.url}/w/api.php?${query}`);
+        const response = await ask(`${wiki.url}/w/api.php?${query}`);
         if (!response.ok) throw new Error(i18n.t("wiki:httpError", { status: response.status }));
         const data = await response.json();
         if (data.error) throw new Error(data.error.info ?? data.error.code);
@@ -104,11 +111,13 @@ const wikis: Services["wikis"] = {
     },
     useAllRights() {
         const workspace = service("workspaces").current.useValue();
-        const { practice, wikis: ids = [] } = workspace?.workspaceConfig ?? {};
+        const { practice, wikis: chosen = [] } = workspace?.workspaceConfig ?? {};
+        const many = isEvery(chosen) || chosen.length > ASK_UP_TO;
+        const ids = many ? [] : chosen;
         const found = access.useValue();
         React.useEffect(() => { if (!practice) ids.filter(id => !found[id]).forEach(checkRights); }, [String(ids), practice]);
         if (!workspace) return new Set(["edit", ...Object.values(found).flatMap(a => [...a.rights ?? []])]);
-        if (practice) return PRACTICE.rights;
+        if (practice || many) return PRACTICE.rights;
         if (!ids.every(id => found[id])) return null;
         return new Set(ids.flatMap(id => [...found[id].rights ?? []]));
     },

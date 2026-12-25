@@ -1,42 +1,48 @@
-import { axios, BackendContext, HttpError, SageDB, WikiSupport } from "@sage/backend";
+import { BackendContext, HttpError, WikiSupport } from "@sage/backend";
 import type { WorkspacesService } from "../../workspaces/backend";
 import type { WikiSupportInfo } from "../../../common/src/objects/WikiSupportMap";
+import { EVERY_WIKI, hasWiki, isEvery } from "../../../common/src/wiki/scope";
+import { TOKEN_TYPES, TokenCache } from "./tokens";
+
+interface HasWikis { workspaceConfig: { wikis?: string[] } }
 
 export interface WikisService {
-    forWorkspace(db: SageDB, workspaceID: unknown, userID: string): Promise<Record<string, WikiSupportInfo>>;
+    in(workspace: HasWikis, wikiID: unknown): WikiSupportInfo | null;
+    tokens: TokenCache;
 }
 
-const MAX_WIKIS = 15;
+const isKnown = (id: unknown): id is string => typeof id === "string" && Object.prototype.hasOwnProperty.call(WikiSupport, id);
 
 export function activate(ctx: BackendContext): void {
     const workspaces = ctx.use<WorkspacesService>("workspaces");
 
     workspaces.registerConfigKey("wikis", value => {
-        if (!Array.isArray(value) || value.length > MAX_WIKIS || !value.every(w => typeof w === "string" && Object.prototype.hasOwnProperty.call(WikiSupport, w)))
-            throw new HttpError(400, "wiki:errors.tooManyWikis", { count: MAX_WIKIS });
+        if (Array.isArray(value) && isEvery(value)) return [EVERY_WIKI];
+        if (!Array.isArray(value) || !value.every(isKnown)) throw new HttpError(400, "wiki:errors.unknownWikis");
         return [...new Set(value)];
     });
 
     const wikis: WikisService = {
-        async forWorkspace(db, workspaceID, userID) {
-            const workspace = await workspaces.get(db, workspaceID, userID);
-            const ids: string[] = workspace.workspaceConfig.wikis ?? [];
-            return Object.assign(Object.create(null), Object.fromEntries(ids.filter(id => Object.prototype.hasOwnProperty.call(WikiSupport, id)).slice(0, MAX_WIKIS).map(id => [id, WikiSupport[id]])));
-        },
+        in: (workspace, wikiID) => isKnown(wikiID) && hasWiki(workspace.workspaceConfig.wikis, wikiID) ? WikiSupport[wikiID] : null,
+        tokens: new TokenCache(),
     };
     ctx.provide("wikis", wikis);
 
     ctx.route("get", "rights", "workspaces.use", async r => {
-        const wiki = (await wikis.forWorkspace(r.db, r.query.workspaceID, r.user.userID))[String(r.query.wikiID)];
+        const wiki = wikis.in(await workspaces.get(r.db, r.query.workspaceID, r.user.userID), r.query.wikiID);
         if (!wiki) throw new HttpError(400, "wiki:errors.wikiNotWorkspace");
-        const { data } = await r.wikiClient().get(`${wiki.url}/w/api.php?action=query&meta=userinfo&uiprop=rights%7Cblockinfo&format=json&formatversion=2`);
+        const { data } = await r.wikiClient().get(`${wiki.url}/w/api.php?action=query&meta=userinfo%7Ctokens&type=${TOKEN_TYPES.join("%7C")}&uiprop=rights%7Cblockinfo&format=json&formatversion=2`);
         const user = data.query?.userinfo;
         if (!user || user.anon) throw new HttpError(502, "wiki:errors.rights", { reason: data.error?.info ?? "" });
+        for (const type of TOKEN_TYPES) {
+            const token = data.query.tokens?.[`${type}token`];
+            if (token) wikis.tokens.set(r.user.userID, r.query.wikiID, type, Promise.resolve(token));
+        }
         return { rights: user.rights, blocked: user.blockid !== undefined };
     });
 
     ctx.route("get", "page", "workspaces.use", async r => {
-        const wiki = (await wikis.forWorkspace(r.db, r.query.workspaceID, r.user.userID))[String(r.query.wikiID)];
+        const wiki = wikis.in(await workspaces.get(r.db, r.query.workspaceID, r.user.userID), r.query.wikiID);
         const revision = Number(r.query.revisionID) || 0;
         const title = String(r.query.pageTitle ?? "").slice(0, 255);
         if (!wiki) throw new HttpError(400, "wiki:errors.wikiNotWorkspace");
@@ -70,17 +76,5 @@ export function activate(ctx: BackendContext): void {
             latestUser: latest?.user ?? null,
             unpatrolled,
         };
-    });
-
-    ctx.route("get", "namespaces", "workspaces.use", async r => {
-        const found = await wikis.forWorkspace(r.db, r.query.workspaceID, r.user.userID);
-        const results = await Promise.all(Object.entries(found).map(async ([id, wiki]) => {
-            const data = await axios.get(`${wiki.url}/w/api.php?action=query&meta=siteinfo&siprop=namespaces&format=json&formatversion=2`)
-                .then(answer => answer.data, (e: Error): null => { r.log.warn(`No namespaces from ${id}: ${e.message}`); return null; });
-            const namespaces = Object.values<{ id: number, name: string, canonical?: string }>(data?.query?.namespaces ?? {})
-                .map(ns => [ns.id, { title: ns.name, prefix: ns.canonical ?? "" }]);
-            return [id, Object.fromEntries(namespaces)];
-        }));
-        return Object.fromEntries(results);
     });
 }

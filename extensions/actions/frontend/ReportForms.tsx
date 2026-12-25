@@ -6,7 +6,7 @@ import { currentUser, service } from "@sage/frontend";
 import { USERNAME_PROBLEMS, VANDALISM_REASONS } from "../enwiki/reports";
 import { breaksEvidence, breaksTemplate } from "../shared";
 import { DialogProps, Frame, LINE, PickOne, Tick, toggle, useLastWarning } from "./dialog";
-import { run } from "./run";
+import { run, runBoth } from "./run";
 import UserHeader from "./UserHeader";
 
 const keysOf = <T extends object>(list: T) => Object.keys(list) as (keyof T & string)[];
@@ -126,7 +126,7 @@ export function EditWarForm({ subject }: DialogProps): JSX.Element {
     const list = { wikiID, empty: t("actions:editWar.none") };
     return <Frame title={t("actions:dialog.reportEditWar", { target: user })} confirm={t("actions:confirm.report")} ready={reverts.length > 0 && !bad}
         onSubmit={async () => {
-            if (await run("reportEditWar", subject, { reverts, warnings, attempts, reason: comment }) && notify) run("editWarNotice", subject);
+            await runBoth(["reportEditWar", subject, { reverts, warnings, attempts, reason: comment }], notify && ["editWarNotice", subject]);
         }}>
         <UserHeader subject={subject} warning={warning} />
         <Typography variant="body2">{t("actions:editWar.about", { page: pageTitle })}</Typography>

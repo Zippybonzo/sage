@@ -2,9 +2,8 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { alpha } from "@mui/material/styles";
 import { Alert, Box, LinearProgress } from "@mui/material";
-import { service, track } from "@sage/frontend";
 import useLoad from "./useLoad";
-import { Revision } from "./wikiData";
+import { getDiff, peekDiff } from "./wikiData";
 
 const TAGS = ["table", "tbody", "tr", "td", "div", "ins", "del", "span"];
 
@@ -112,35 +111,24 @@ function Row(props: { row: Element }): JSX.Element | null {
     return <>{rebuild(!open && short ? short : props.row, 0, () => setOpen(true), t("page-viewer:diff.expand"))}</>;
 }
 
-export default function DiffView(props: { wikiID: string, revision: Revision }): JSX.Element {
+export default function DiffView({ wikiID, revisionID }: { wikiID: string, revisionID: number }): JSX.Element {
     const { t } = useTranslation();
-    const { wikiID, revision } = props;
-    const isNew = revision.parentid === 0;
-
-    const { data, error } = useLoad(`${wikiID}:${revision.revid}`, async () => {
-        const query = (id: string, params: Record<string, string>) => track(t("page-viewer:jobs.diff", { of: revision.revid }), () => service("wikis").query(id, params));
-        if (isNew) {
-            const found = await query(wikiID, { action: "query", prop: "revisions", rvprop: "content", rvslots: "main", revids: String(revision.revid) });
-            return found.query.pages[0].revisions[0].slots.main.content as string ?? "";
-        }
-        const found = await query(wikiID, { action: "compare", fromrev: String(revision.revid), torelative: "prev", prop: "diff" });
-        return found.compare.body as string;
-    });
+    const { data, error } = useLoad(`${wikiID}:${revisionID}`, () => getDiff(wikiID, revisionID), () => peekDiff(wikiID, revisionID));
 
     const rows = React.useMemo(() => {
-        if (!data || isNew) return [];
-        return [...new DOMParser().parseFromString(`<table><tbody>${data}</tbody></table>`, "text/html").querySelectorAll("tbody > tr")];
+        if (!data?.body || data.isNew) return [];
+        return [...new DOMParser().parseFromString(`<table><tbody>${data.body}</tbody></table>`, "text/html").querySelector("tbody").children];
     }, [data]);
 
     if (error) return <Alert severity="error">{t("page-viewer:diff.error", { error })}</Alert>;
     if (data === null) return <LinearProgress />;
-    if (isNew) {
+    if (data.isNew) {
         return <Box>
             <Alert severity="info">{t("page-viewer:diff.newPage")}</Alert>
-            <Box component="pre" sx={{ m: 0, p: 2, whiteSpace: "pre-wrap", overflowWrap: "anywhere", bgcolor: theme => alpha(theme.palette.success.main, 0.12) }}>{data}</Box>
+            <Box component="pre" sx={{ m: 0, p: 2, whiteSpace: "pre-wrap", overflowWrap: "anywhere", bgcolor: theme => alpha(theme.palette.success.main, 0.12) }}>{data.body}</Box>
         </Box>;
     }
-    if (!data) return <Alert severity="info">{t("page-viewer:diff.same")}</Alert>;
+    if (!data.body) return <Alert severity="info">{t("page-viewer:diff.same")}</Alert>;
 
     return <Box sx={{
         p: 1,
@@ -160,6 +148,7 @@ export default function DiffView(props: { wikiID: string, revision: Revision }):
             "& table, & tbody": { display: "block" },
             "& colgroup": { display: "none" },
             "& tr": { display: "grid", gridTemplateColumns: "1rem 1fr", mb: "2px" },
+            "& td tr": { gridTemplateColumns: "1fr 1fr" },
             "& td": { minWidth: 0 },
             "& td[colspan]": { gridColumn: "2" },
             "& td.diff-empty, & .diff-lineno ~ .diff-lineno, & .diff-context ~ .diff-marker, & .diff-context ~ .diff-context": { display: "none" },
@@ -167,7 +156,7 @@ export default function DiffView(props: { wikiID: string, revision: Revision }):
     }}>
         <table>
             <colgroup><col style={{ width: "1.25rem" }} /><col /><col style={{ width: "1.25rem" }} /><col /></colgroup>
-            <tbody>{rows.map((row, index) => <Row key={`${wikiID}:${revision.revid}:${index}`} row={row} />)}</tbody>
+            <tbody>{rows.map((row, index) => <Row key={`${wikiID}:${revisionID}:${index}`} row={row} />)}</tbody>
         </table>
     </Box>;
 }
